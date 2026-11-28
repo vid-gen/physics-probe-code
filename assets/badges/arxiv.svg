@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="28" role="img" aria-label="arXiv: soon">
+  <title>arXiv: link forthcoming</title>
+  <clipPath id="r"><rect width="120" height="28" rx="5"/></clipPath>
+  <g clip-path="url(#r)"><path fill="#a33c3c" d="M0 0h68v28H0z"/><path fill="#687987" d="M68 0h52v28h-52z"/></g>
+  <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" text-anchor="middle"><text x="34" y="18">arXiv</text><text x="94" y="18">soon</text></g>
+</svg>

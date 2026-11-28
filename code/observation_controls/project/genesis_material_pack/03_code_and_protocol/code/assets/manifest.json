@@ -1,0 +1,26 @@
+[
+  {
+    "file": "box_045_uv.obj",
+    "shape": "box",
+    "sha256": "83b787a5a925c55b54e6fcc8116cc7ed98a9c7ad4a0ba8f51ddc2dfa42893cf9",
+    "collision": "unchanged_primitive",
+    "size": [
+      0.45,
+      0.45,
+      0.45
+    ],
+    "radius": null,
+    "height": 0.45,
+    "sections": null
+  },
+  {
+    "file": "cylinder_equalvolume_uv.obj",
+    "shape": "cylinder",
+    "sha256": "7d0f4643530069f7c11b76dcba889eb4799aea8ee56c5233343654791e5656c3",
+    "collision": "unchanged_primitive",
+    "size": null,
+    "radius": 0.25388531259649033,
+    "height": 0.45,
+    "sections": 128
+  }
+]

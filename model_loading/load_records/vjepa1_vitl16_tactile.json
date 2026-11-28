@@ -1,0 +1,95 @@
+{
+ "area": "tactile",
+ "device": "cpu",
+ "env": {
+  "conda_env": "touch_probe",
+  "cuda_available": false,
+  "python": "3.11.17",
+  "torch": "2.11.0+cu128"
+ },
+ "input": {
+  "repeated_frames": 16,
+  "shape": [
+   1,
+   3,
+   224,
+   224
+  ],
+  "values": "standard normal random, seed 0"
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "checkpoint_dtypes": [
+   "float32"
+  ],
+  "checkpoint_entry": "target_encoder",
+  "checkpoint_epoch": 300,
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 293,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "vjepa1_vitl16_tactile",
+ "n_params": 305490944,
+ "outputs": {
+  "n_tokens": {
+   "shape": [
+    1,
+    1568,
+    1024
+   ]
+  },
+  "patch_mean_L12": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 7.0857415199279785,
+   "mean": 0.01697731763124466,
+   "min": -8.978927612304688,
+   "shape": [
+    1,
+    1024
+   ],
+   "std": 1.0596870183944702
+  },
+  "patch_mean_L18": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 7.1900153160095215,
+   "mean": 0.01311236247420311,
+   "min": -8.44310188293457,
+   "shape": [
+    1,
+    1024
+   ],
+   "std": 1.1000416278839111
+  },
+  "patch_mean_L24": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 5.42495059967041,
+   "mean": 0.00997995212674141,
+   "min": -6.427238464355469,
+   "shape": [
+    1,
+    1024
+   ],
+   "std": 0.9468052983283997
+  },
+  "patch_mean_L6": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 7.335138320922852,
+   "mean": 0.012226979248225689,
+   "min": -6.8192033767700195,
+   "shape": [
+    1,
+    1024
+   ],
+   "std": 0.8471739888191223
+  }
+ },
+ "seconds": 11.4,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:04:46Z"
+}

@@ -1,0 +1,200 @@
+item,cell,paper_value,replay_value,n_samples,note,abs_err,status
+Table 17,BEATs | accuracy mean,0.487000,0.486587,4080,,0.000413,rounding
+Table 17,BEATs | accuracy SD,0.041000,0.040638,4080,,0.000362,rounding
+Table 17 (per-run results),BEATs | accuracy mean,0.487000,0.486587,15,full-precision per-run test accuracy from the released selection log,0.000413,rounding
+Table 17 (per-run results),BEATs | accuracy SD,0.041000,0.040638,15,full-precision per-run test accuracy from the released selection log,0.000362,rounding
+Table 17,AudioMAE | accuracy mean,0.394000,0.393690,4080,,0.000310,rounding
+Table 17,AudioMAE | accuracy SD,0.026000,0.026295,4080,,0.000295,rounding
+Table 17 (per-run results),AudioMAE | accuracy mean,0.394000,0.393691,15,full-precision per-run test accuracy from the released selection log,0.000309,rounding
+Table 17 (per-run results),AudioMAE | accuracy SD,0.026000,0.026295,15,full-precision per-run test accuracy from the released selection log,0.000295,rounding
+Table 17,AST | accuracy mean,0.438000,0.438373,4080,,0.000373,rounding
+Table 17,AST | accuracy SD,0.039000,0.039942,4080,,0.000942,float16_argmax
+Table 17 (per-run results),AST | accuracy mean,0.438000,0.438135,15,full-precision per-run test accuracy from the released selection log,0.000135,rounding
+Table 17 (per-run results),AST | accuracy SD,0.039000,0.039419,15,full-precision per-run test accuracy from the released selection log,0.000419,rounding
+Table 17,Whisper-large-v3 | accuracy mean,0.540000,0.540278,4080,,0.000278,rounding
+Table 17,Whisper-large-v3 | accuracy SD,0.049000,0.049137,4080,,0.000137,rounding
+Table 17 (per-run results),Whisper-large-v3 | accuracy mean,0.540000,0.540278,15,full-precision per-run test accuracy from the released selection log,0.000278,rounding
+Table 17 (per-run results),Whisper-large-v3 | accuracy SD,0.049000,0.049137,15,full-precision per-run test accuracy from the released selection log,0.000137,rounding
+Table 17,Qwen2.5-Omni (audio) | accuracy mean,0.535000,0.535238,4080,,0.000238,rounding
+Table 17,Qwen2.5-Omni (audio) | accuracy SD,0.080000,0.080071,4080,,0.000071,rounding
+Table 17 (per-run results),Qwen2.5-Omni (audio) | accuracy mean,0.535000,0.535238,15,full-precision per-run test accuracy from the released selection log,0.000238,rounding
+Table 17 (per-run results),Qwen2.5-Omni (audio) | accuracy SD,0.080000,0.080071,15,full-precision per-run test accuracy from the released selection log,0.000071,rounding
+Table 17,Random BEATs | accuracy mean,0.316000,0.316270,4080,,0.000270,rounding
+Table 17,Random BEATs | accuracy SD,0.038000,0.037879,4080,,0.000121,rounding
+Table 17 (per-run results),Random BEATs | accuracy mean,0.316000,0.316270,15,full-precision per-run test accuracy from the released selection log,0.000270,rounding
+Table 17 (per-run results),Random BEATs | accuracy SD,0.038000,0.037879,15,full-precision per-run test accuracy from the released selection log,0.000121,rounding
+Table 17,Log-mel statistics | accuracy mean,0.418000,0.417698,4080,,0.000302,rounding
+Table 17,Log-mel statistics | accuracy SD,0.051000,0.051095,4080,,0.000095,rounding
+Table 17 (per-run results),Log-mel statistics | accuracy mean,0.418000,0.417698,15,full-precision per-run test accuracy from the released selection log,0.000302,rounding
+Table 17 (per-run results),Log-mel statistics | accuracy SD,0.051000,0.051095,15,full-precision per-run test accuracy from the released selection log,0.000095,rounding
+Table 17,RMS level | accuracy mean,0.349000,0.350119,4080,,0.001119,float16_argmax
+Table 17,RMS level | accuracy SD,0.038000,0.038169,4080,,0.000169,rounding
+Table 17 (per-run results),RMS level | accuracy mean,0.349000,0.349167,15,full-precision per-run test accuracy from the released selection log,0.000167,rounding
+Table 17 (per-run results),RMS level | accuracy SD,0.038000,0.038492,15,full-precision per-run test accuracy from the released selection log,0.000492,rounding
+Table 13,BEATs | accuracy (pooled out-of-fold),0.716000,0.715536,16800,,0.000464,rounding
+Table 13,BEATs | macro-F1 (pooled out-of-fold),0.615000,0.615195,16800,,0.000195,rounding
+Table 13 (run summary),BEATs | accuracy (pooled out-of-fold),0.716000,0.715536,16800,full-precision pooled value from the released run summary,0.000464,rounding
+Table 13 (run summary),BEATs | macro-F1 (pooled out-of-fold),0.615000,0.615195,16800,full-precision pooled value from the released run summary,0.000195,rounding
+Table 13,AudioMAE | accuracy (pooled out-of-fold),0.687000,0.687262,16800,,0.000262,rounding
+Table 13,AudioMAE | macro-F1 (pooled out-of-fold),0.573000,0.572575,16800,,0.000425,rounding
+Table 13 (run summary),AudioMAE | accuracy (pooled out-of-fold),0.687000,0.687262,16800,full-precision pooled value from the released run summary,0.000262,rounding
+Table 13 (run summary),AudioMAE | macro-F1 (pooled out-of-fold),0.573000,0.572575,16800,full-precision pooled value from the released run summary,0.000425,rounding
+Table 13,AST | accuracy (pooled out-of-fold),0.676000,0.676607,16800,,0.000607,float16_argmax
+Table 13,AST | macro-F1 (pooled out-of-fold),0.595000,0.595178,16800,,0.000178,rounding
+Table 13 (run summary),AST | accuracy (pooled out-of-fold),0.676000,0.676488,16800,full-precision pooled value from the released run summary,0.000488,rounding
+Table 13 (run summary),AST | macro-F1 (pooled out-of-fold),0.595000,0.595139,16800,full-precision pooled value from the released run summary,0.000139,rounding
+Table 13,Whisper-large-v3 | accuracy (pooled out-of-fold),0.765000,0.765119,16800,,0.000119,rounding
+Table 13,Whisper-large-v3 | macro-F1 (pooled out-of-fold),0.622000,0.621719,16800,,0.000281,rounding
+Table 13 (run summary),Whisper-large-v3 | accuracy (pooled out-of-fold),0.765000,0.765119,16800,full-precision pooled value from the released run summary,0.000119,rounding
+Table 13 (run summary),Whisper-large-v3 | macro-F1 (pooled out-of-fold),0.622000,0.621719,16800,full-precision pooled value from the released run summary,0.000281,rounding
+Table 13,Qwen2.5-Omni (audio) | accuracy (pooled out-of-fold),0.759000,0.759167,16800,,0.000167,rounding
+Table 13,Qwen2.5-Omni (audio) | macro-F1 (pooled out-of-fold),0.615000,0.615313,16800,,0.000313,rounding
+Table 13 (run summary),Qwen2.5-Omni (audio) | accuracy (pooled out-of-fold),0.759000,0.759167,16800,full-precision pooled value from the released run summary,0.000167,rounding
+Table 13 (run summary),Qwen2.5-Omni (audio) | macro-F1 (pooled out-of-fold),0.615000,0.615313,16800,full-precision pooled value from the released run summary,0.000313,rounding
+Table 13,Random BEATs | accuracy (pooled out-of-fold),0.625000,0.625476,16800,,0.000476,rounding
+Table 13,Random BEATs | macro-F1 (pooled out-of-fold),0.553000,0.552800,16800,,0.000200,rounding
+Table 13 (run summary),Random BEATs | accuracy (pooled out-of-fold),0.625000,0.625417,16800,full-precision pooled value from the released run summary,0.000417,rounding
+Table 13 (run summary),Random BEATs | macro-F1 (pooled out-of-fold),0.553000,0.552758,16800,full-precision pooled value from the released run summary,0.000242,rounding
+Table 13,Log-mel statistics | accuracy (pooled out-of-fold),0.600000,0.600357,16800,,0.000357,rounding
+Table 13,Log-mel statistics | macro-F1 (pooled out-of-fold),0.458000,0.458164,16800,,0.000164,rounding
+Table 13 (run summary),Log-mel statistics | accuracy (pooled out-of-fold),0.600000,0.600357,16800,full-precision pooled value from the released run summary,0.000357,rounding
+Table 13 (run summary),Log-mel statistics | macro-F1 (pooled out-of-fold),0.458000,0.458164,16800,full-precision pooled value from the released run summary,0.000164,rounding
+Table 13,Majority class | accuracy (pooled out-of-fold),0.500000,0.500000,16800,,0.000000,exact
+Table 13,Majority class | macro-F1 (pooled out-of-fold),0.167000,0.166667,16800,,0.000333,rounding
+Table 12,Random BEATs | mean AUROC,0.704000,0.704457,1600000,from float16 scores; stored full-precision mean 0.704457; max per-run |float16 - stored| 2.20e-06,0.000457,rounding
+Table 12,Random BEATs | SD,0.104000,0.104339,1600000,stored full-precision SD 0.104339,0.000339,rounding
+Table 12,BEATs | mean AUROC,0.734000,0.734376,1600000,from float16 scores; stored full-precision mean 0.734377; max per-run |float16 - stored| 3.47e-06,0.000376,rounding
+Table 12,BEATs | SD,0.093000,0.092867,1600000,stored full-precision SD 0.092867,0.000133,rounding
+Table 12,AudioMAE | mean AUROC,0.736000,0.735556,1600000,from float16 scores; stored full-precision mean 0.735557; max per-run |float16 - stored| 7.21e-06,0.000444,rounding
+Table 12,AudioMAE | SD,0.125000,0.125246,1600000,stored full-precision SD 0.125247,0.000246,rounding
+Table 12,AST | mean AUROC,0.709000,0.708535,1600000,from float16 scores; stored full-precision mean 0.708535; max per-run |float16 - stored| 2.45e-06,0.000465,rounding
+Table 12,AST | SD,0.156000,0.156142,1600000,stored full-precision SD 0.156142,0.000142,rounding
+Table 12,Whisper-large-v3 | mean AUROC,0.735000,0.734755,1600000,from float16 scores; stored full-precision mean 0.734755; max per-run |float16 - stored| 2.54e-06,0.000245,rounding
+Table 12,Whisper-large-v3 | SD,0.129000,0.128952,1600000,stored full-precision SD 0.128952,0.000048,rounding
+Table 12,Qwen2.5-Omni (audio) | mean AUROC,0.730000,0.730016,1600000,from float16 scores; stored full-precision mean 0.730017; max per-run |float16 - stored| 5.23e-06,0.000016,rounding
+Table 12,Qwen2.5-Omni (audio) | SD,0.110000,0.110378,1600000,stored full-precision SD 0.110378,0.000378,rounding
+Table 12,BEATs | gain over Random BEATs (from rounded values),0.030000,0.030000,0,,0.000000,exact
+Table 12,BEATs | bar length (gain / max gain),0.938000,0.937500,0,,0.000500,rounding
+Table 12,AudioMAE | gain over Random BEATs (from rounded values),0.032000,0.032000,0,,0.000000,exact
+Table 12,AudioMAE | bar length (gain / max gain),1.000000,1.000000,0,,0.000000,exact
+Table 12,AST | gain over Random BEATs (from rounded values),0.005000,0.005000,0,,0.000000,exact
+Table 12,AST | bar length (gain / max gain),0.156000,0.156250,0,,0.000250,rounding
+Table 12,Whisper-large-v3 | gain over Random BEATs (from rounded values),0.031000,0.031000,0,,0.000000,exact
+Table 12,Whisper-large-v3 | bar length (gain / max gain),0.969000,0.968750,0,,0.000250,rounding
+Table 12,Qwen2.5-Omni (audio) | gain over Random BEATs (from rounded values),0.026000,0.026000,0,,0.000000,exact
+Table 12,Qwen2.5-Omni (audio) | bar length (gain / max gain),0.813000,0.812500,0,,0.000500,rounding
+Table 11,SPARSH-DINO ViT-B | cosine AUROC,0.685000,0.685064,82620,,0.000064,rounding
+Table 11,SPARSH-DINO ViT-B | projection AUROC,0.939000,0.939045,82620,,0.000045,rounding
+Table 11,SPARSH-DINO ViT-S | cosine AUROC,0.693000,0.693281,82620,,0.000281,rounding
+Table 11,SPARSH-DINO ViT-S | projection AUROC,0.932000,0.932338,82620,,0.000338,rounding
+Table 11,SPARSH-DINOv2 ViT-B | cosine AUROC,0.694000,0.694490,82620,,0.000490,rounding
+Table 11,SPARSH-DINOv2 ViT-B | projection AUROC,0.943000,0.942731,82620,,0.000269,rounding
+Table 4,SPARSH-DINOv2 ViT-B | projection AUROC,0.943000,0.942731,82620,,0.000269,rounding
+Table 11,SPARSH-MAE ViT-B | cosine AUROC,0.717000,0.716525,82620,,0.000475,rounding
+Table 11,SPARSH-MAE ViT-B | projection AUROC,0.949000,0.948680,82620,,0.000320,rounding
+Table 4,SPARSH-MAE ViT-B | projection AUROC,0.949000,0.948680,82620,,0.000320,rounding
+Table 11,SPARSH-IJEPA ViT-B | cosine AUROC,0.632000,0.631931,82620,,0.000069,rounding
+Table 11,SPARSH-IJEPA ViT-B | projection AUROC,0.919000,0.918502,82620,,0.000498,rounding
+Table 4,SPARSH-IJEPA ViT-B | projection AUROC,0.919000,0.918502,82620,,0.000498,rounding
+Table 11,SPARSH-VJEPA ViT-B | cosine AUROC,0.725000,0.724639,82620,,0.000361,rounding
+Table 11,SPARSH-VJEPA ViT-B | projection AUROC,0.938000,0.937577,82620,,0.000423,rounding
+Table 4,SPARSH-VJEPA ViT-B | projection AUROC,0.938000,0.937577,82620,,0.000423,rounding
+Table 11,TVL ViT-B | cosine AUROC,0.564000,0.564077,82620,,0.000077,rounding
+Table 11,TVL ViT-B | projection AUROC,0.903000,0.903202,82620,,0.000202,rounding
+Table 4,TVL ViT-B | projection AUROC,0.903000,0.903202,82620,,0.000202,rounding
+Table 11,UniTouch ViT-L/14 | cosine AUROC,0.560000,0.559503,82620,,0.000497,rounding
+Table 11,UniTouch ViT-L/14 | projection AUROC,0.904000,0.903601,82620,,0.000399,rounding
+Table 4,UniTouch ViT-L/14 | projection AUROC,0.904000,0.903601,82620,,0.000399,rounding
+Table 11,AnyTouch ViT-L/14 | cosine AUROC,0.655000,0.655062,82620,,0.000062,rounding
+Table 11,AnyTouch ViT-L/14 | projection AUROC,0.930000,0.929531,82620,,0.000469,rounding
+Table 4,AnyTouch ViT-L/14 | projection AUROC,0.930000,0.929531,82620,,0.000469,rounding
+Table 11,T3-Large | cosine AUROC,0.566000,0.565516,82620,,0.000484,rounding
+Table 11,T3-Large | projection AUROC,0.902000,0.901860,82620,,0.000140,rounding
+Table 4,T3-Large | projection AUROC,0.902000,0.901860,82620,,0.000140,rounding
+Table 11,Image DINOv2 ViT-B/14 | cosine AUROC,0.692000,0.692041,82620,,0.000041,rounding
+Table 11,Image DINOv2 ViT-B/14 | projection AUROC,0.925000,0.925232,82620,,0.000232,rounding
+Table 4,Image DINOv2 ViT-B/14 | projection AUROC,0.925000,0.925232,82620,,0.000232,rounding
+Table 11,Image MAE ViT-B/16 | cosine AUROC,0.649000,0.649298,82620,,0.000298,rounding
+Table 11,Image MAE ViT-B/16 | projection AUROC,0.936000,0.936141,82620,,0.000141,rounding
+Table 4,Image MAE ViT-B/16 | projection AUROC,0.936000,0.936141,82620,,0.000141,rounding
+Table 11,Image I-JEPA ViT-H/14 | cosine AUROC,0.699000,0.699097,82620,,0.000097,rounding
+Table 11,Image I-JEPA ViT-H/14 | projection AUROC,0.947000,0.946707,82620,,0.000293,rounding
+Table 4,Image I-JEPA ViT-H/14 | projection AUROC,0.947000,0.946707,82620,,0.000293,rounding
+Table 11,V-JEPA 1 ViT-L/16 | cosine AUROC,0.683000,0.683092,82620,,0.000092,rounding
+Table 11,V-JEPA 1 ViT-L/16 | projection AUROC,0.943000,0.942637,82620,,0.000363,rounding
+Table 4,V-JEPA 1 ViT-L/16 | projection AUROC,0.943000,0.942637,82620,,0.000363,rounding
+Table 11,Pixel baseline | cosine AUROC,0.697000,0.696650,82620,,0.000350,rounding
+Table 11,Pixel baseline | projection AUROC,0.884000,0.884086,82620,,0.000086,rounding
+Table 4,Pixel baseline | projection AUROC,0.884000,0.884086,82620,,0.000086,rounding
+Table 11,SPARSH-DINO ViT-B | rank (mean of per-column ranks),6.000000,6.000000,0,,0.000000,exact
+Table 11,SPARSH-DINO ViT-B | cosine bar length,,0.087591,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-DINO ViT-B | projection bar length,,0.846154,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-DINO ViT-S | rank (mean of per-column ranks),7.000000,7.000000,0,,0.000000,exact
+Table 11,SPARSH-DINO ViT-S | cosine bar length,,0.029197,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-DINO ViT-S | projection bar length,,0.738462,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-DINOv2 ViT-B | rank (mean of per-column ranks),4.000000,4.000000,0,,0.000000,exact
+Table 11,SPARSH-DINOv2 ViT-B | cosine bar length,,0.021898,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-DINOv2 ViT-B | projection bar length,,0.907692,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-MAE ViT-B | rank (mean of per-column ranks),1.000000,1.000000,0,,0.000000,exact
+Table 11,SPARSH-MAE ViT-B | cosine bar length,,0.145985,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-MAE ViT-B | projection bar length,,1.000000,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-IJEPA ViT-B | rank (mean of per-column ranks),11.000000,11.000000,0,,0.000000,exact
+Table 11,SPARSH-IJEPA ViT-B | cosine bar length,,0.474453,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-IJEPA ViT-B | projection bar length,,0.538462,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-VJEPA ViT-B | rank (mean of per-column ranks),3.000000,3.000000,0,,0.000000,exact
+Table 11,SPARSH-VJEPA ViT-B | cosine bar length,,0.204380,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,SPARSH-VJEPA ViT-B | projection bar length,,0.830769,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,TVL ViT-B | rank (mean of per-column ranks),12.000000,12.000000,0,,0.000000,exact
+Table 11,TVL ViT-B | cosine bar length,,0.970803,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,TVL ViT-B | projection bar length,,0.292308,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,UniTouch ViT-L/14 | rank (mean of per-column ranks),12.000000,12.000000,0,,0.000000,exact
+Table 11,UniTouch ViT-L/14 | cosine bar length,,1.000000,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,UniTouch ViT-L/14 | projection bar length,,0.307692,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,AnyTouch ViT-L/14 | rank (mean of per-column ranks),10.000000,10.000000,0,,0.000000,exact
+Table 11,AnyTouch ViT-L/14 | cosine bar length,,0.306569,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,AnyTouch ViT-L/14 | projection bar length,,0.707692,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,T3-Large | rank (mean of per-column ranks),12.000000,12.000000,0,,0.000000,exact
+Table 11,T3-Large | cosine bar length,,0.956204,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,T3-Large | projection bar length,,0.276923,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,Image DINOv2 ViT-B/14 | rank (mean of per-column ranks),8.000000,8.000000,0,,0.000000,exact
+Table 11,Image DINOv2 ViT-B/14 | cosine bar length,,0.036496,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,Image DINOv2 ViT-B/14 | projection bar length,,0.630769,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,Image MAE ViT-B/16 | rank (mean of per-column ranks),9.000000,9.000000,0,,0.000000,exact
+Table 11,Image MAE ViT-B/16 | cosine bar length,,0.350365,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,Image MAE ViT-B/16 | projection bar length,,0.800000,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,Image I-JEPA ViT-H/14 | rank (mean of per-column ranks),2.000000,2.000000,0,,0.000000,exact
+Table 11,Image I-JEPA ViT-H/14 | cosine bar length,,0.014599,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,Image I-JEPA ViT-H/14 | projection bar length,,0.969231,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,V-JEPA 1 ViT-L/16 | rank (mean of per-column ranks),5.000000,5.000000,0,,0.000000,exact
+Table 11,V-JEPA 1 ViT-L/16 | cosine bar length,,0.102190,0,bar = |value - pixel baseline| / column max,,derived
+Table 11,V-JEPA 1 ViT-L/16 | projection bar length,,0.907692,0,bar = |value - pixel baseline| / column max,,derived
+Table 4,SPARSH-DINOv2 ViT-B | rank (projection AUROC),3.000000,3.000000,0,,0.000000,exact
+Table 4,SPARSH-DINOv2 ViT-B | bar length,,0.907692,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,SPARSH-MAE ViT-B | rank (projection AUROC),1.000000,1.000000,0,,0.000000,exact
+Table 4,SPARSH-MAE ViT-B | bar length,,1.000000,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,SPARSH-IJEPA ViT-B | rank (projection AUROC),9.000000,9.000000,0,,0.000000,exact
+Table 4,SPARSH-IJEPA ViT-B | bar length,,0.538462,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,SPARSH-VJEPA ViT-B | rank (projection AUROC),5.000000,5.000000,0,,0.000000,exact
+Table 4,SPARSH-VJEPA ViT-B | bar length,,0.830769,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,TVL ViT-B | rank (projection AUROC),11.000000,11.000000,0,,0.000000,exact
+Table 4,TVL ViT-B | bar length,,0.292308,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,UniTouch ViT-L/14 | rank (projection AUROC),10.000000,10.000000,0,,0.000000,exact
+Table 4,UniTouch ViT-L/14 | bar length,,0.307692,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,AnyTouch ViT-L/14 | rank (projection AUROC),7.000000,7.000000,0,,0.000000,exact
+Table 4,AnyTouch ViT-L/14 | bar length,,0.707692,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,T3-Large | rank (projection AUROC),12.000000,12.000000,0,,0.000000,exact
+Table 4,T3-Large | bar length,,0.276923,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,Image DINOv2 ViT-B/14 | rank (projection AUROC),8.000000,8.000000,0,,0.000000,exact
+Table 4,Image DINOv2 ViT-B/14 | bar length,,0.630769,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,Image MAE ViT-B/16 | rank (projection AUROC),6.000000,6.000000,0,,0.000000,exact
+Table 4,Image MAE ViT-B/16 | bar length,,0.800000,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,Image I-JEPA ViT-H/14 | rank (projection AUROC),2.000000,2.000000,0,,0.000000,exact
+Table 4,Image I-JEPA ViT-H/14 | bar length,,0.969231,0,bar = (value - pixel baseline) / max gain,,derived
+Table 4,V-JEPA 1 ViT-L/16 | rank (projection AUROC),3.000000,3.000000,0,,0.000000,exact
+Table 4,V-JEPA 1 ViT-L/16 | bar length,,0.907692,0,bar = (value - pixel baseline) / max gain,,derived
+Section 4 Object Properties,SPARSH-MAE projection AUROC 0.949,0.949000,0.948680,0,,0.000320,rounding
+Section 4 Object Properties,I-JEPA projection AUROC 0.947,0.947000,0.946707,0,,0.000293,rounding
+Section 4 Object Properties,V-JEPA 1 projection AUROC 0.943,0.943000,0.942637,0,,0.000363,rounding
+Section 4 Object Properties,pixel baseline projection AUROC 0.884,0.884000,0.884086,0,,0.000086,rounding
+Section 4 Object Properties,best audio mean AUROC 0.736,0.736000,0.736000,0,,0.000000,exact
+Section 4 Object Properties,random-weight BEATs mean AUROC 0.704,0.704000,0.704000,0,,0.000000,exact

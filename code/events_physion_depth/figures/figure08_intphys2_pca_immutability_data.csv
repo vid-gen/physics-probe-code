@@ -1,0 +1,1441 @@
+figure,law,model,model_label,clip_id,quad_id,label,possible_impossible,pc1,pc2,pc1_explained_variance,pc2_explained_variance
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q100_8228ae73,i2_main_100,1,impossible,0.134243,-0.405061,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q100_5d7d3c16,i2_main_100,0,possible,4.522701,-2.828120,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q100_31ac001f,i2_main_100,1,impossible,-7.146744,5.311883,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q100_1e679cf4,i2_main_100,0,possible,2.489801,-2.078702,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q109_ca9ff607,i2_main_109,1,impossible,-1.575360,-0.698996,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q109_f3da1fee,i2_main_109,0,possible,1.904516,-0.154338,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q109_c08b8ba3,i2_main_109,1,impossible,-0.406777,0.732129,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q109_19106a00,i2_main_109,0,possible,0.077621,0.121204,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q110_f3dd8cf5,i2_main_110,1,impossible,0.663429,-0.260637,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q110_60f9ae3c,i2_main_110,0,possible,-0.322228,-0.648372,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q110_7040bc63,i2_main_110,1,impossible,-1.666361,-0.089357,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q110_0dbf29e7,i2_main_110,0,possible,1.325161,0.998366,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q111_2e30d5db,i2_main_111,1,impossible,-0.907720,0.133250,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q111_78415f5a,i2_main_111,0,possible,-1.182728,0.939984,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q111_99355742,i2_main_111,1,impossible,-0.184019,0.012344,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q111_032d6cbf,i2_main_111,0,possible,2.274467,-1.085577,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q112_57eabba2,i2_main_112,1,impossible,-1.757097,-0.113101,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q112_6166be0c,i2_main_112,0,possible,3.696463,-2.699504,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q112_6fa47868,i2_main_112,1,impossible,1.361910,-1.656204,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q112_90148e35,i2_main_112,0,possible,-3.301276,4.468809,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q12_4cdc5bf9,i2_main_12,1,impossible,-1.044244,1.093094,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q12_8558d9be,i2_main_12,0,possible,0.639562,0.626671,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q12_6fb0d3fe,i2_main_12,1,impossible,1.251285,-1.232963,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q12_311fc907,i2_main_12,0,possible,-0.846602,-0.486802,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q120_08f725b4,i2_main_120,1,impossible,-5.033108,2.126092,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q120_1fa7c34a,i2_main_120,0,possible,5.864275,-1.074103,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q120_edf44828,i2_main_120,1,impossible,-1.583611,0.886364,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q120_872b2166,i2_main_120,0,possible,0.752444,-1.938353,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q121_7dbff329,i2_main_121,1,impossible,1.621403,-1.909008,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q121_3d89f3f3,i2_main_121,0,possible,0.455153,1.488253,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q121_8b8871fd,i2_main_121,1,impossible,0.481352,-1.716732,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q121_51281183,i2_main_121,0,possible,-2.557908,2.137486,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q122_06b64583,i2_main_122,1,impossible,0.184468,-0.183352,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q122_7c249631,i2_main_122,0,possible,0.089842,-0.400016,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q122_83bdf286,i2_main_122,1,impossible,0.491602,-0.458405,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q122_64ad256c,i2_main_122,0,possible,-0.765913,1.041773,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q15_944940a7,i2_main_15,1,impossible,-0.245094,0.250949,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q15_ac3133d6,i2_main_15,0,possible,-0.174487,-0.507602,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q15_9394be6a,i2_main_15,1,impossible,0.971283,0.261198,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q15_b5fa4e5e,i2_main_15,0,possible,-0.551703,-0.004546,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q161_10e5b467,i2_main_161,1,impossible,-2.552499,-2.047238,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q161_14ee35ab,i2_main_161,0,possible,-17.832470,1.161918,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q161_182cf075,i2_main_161,1,impossible,11.008684,-0.758622,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q161_546089ee,i2_main_161,0,possible,9.376284,1.643941,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q162_c789cb53,i2_main_162,1,impossible,-1.352208,2.878056,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q162_8cea59b2,i2_main_162,0,possible,-2.655545,-0.830870,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q162_4c854060,i2_main_162,1,impossible,0.860175,-0.310908,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q162_023a7804,i2_main_162,0,possible,3.147578,-1.736278,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q163_ea181dde,i2_main_163,1,impossible,-10.470059,4.558021,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q163_2b8051d9,i2_main_163,0,possible,-0.908696,0.176049,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q163_b6a4df9f,i2_main_163,1,impossible,12.350087,-4.226000,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q163_2e76e894,i2_main_163,0,possible,-0.971331,-0.508070,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q164_eae9a606,i2_main_164,1,impossible,-1.068147,2.837068,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q164_ca3e63b5,i2_main_164,0,possible,-3.920252,-2.330378,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q164_ebe143e9,i2_main_164,1,impossible,5.313533,-0.915863,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q164_50be537f,i2_main_164,0,possible,-0.325135,0.409173,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q172_3934d26d,i2_main_172,1,impossible,-0.414776,-0.130476,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q172_ba8fe56e,i2_main_172,0,possible,2.130915,-0.306843,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q172_d9d5cb9d,i2_main_172,1,impossible,0.209617,0.764068,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q172_e8f96a91,i2_main_172,0,possible,-1.925756,-0.326749,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q173_a626fff0,i2_main_173,1,impossible,-1.939586,0.897897,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q173_5bb77926,i2_main_173,0,possible,-2.737669,2.422219,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q173_f6dad376,i2_main_173,1,impossible,4.940668,-5.329080,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q173_a436f075,i2_main_173,0,possible,-0.263413,2.008963,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q174_084d6b77,i2_main_174,1,impossible,0.265068,0.804627,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q174_9204bd50,i2_main_174,0,possible,-0.733099,-0.739319,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q174_15e9bd04,i2_main_174,1,impossible,-1.261548,0.059282,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q174_cb5a77a2,i2_main_174,0,possible,1.729580,-0.124591,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q18_fcfc2737,i2_main_18,1,impossible,-0.367588,-1.638447,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q18_42f17bdf,i2_main_18,0,possible,1.348232,-0.524129,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q18_1093b06d,i2_main_18,1,impossible,0.506853,0.321194,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q18_1c4a5d80,i2_main_18,0,possible,-1.487498,1.841383,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q184_95c95fc7,i2_main_184,1,impossible,-0.529946,-0.914817,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q184_b6d4c06d,i2_main_184,0,possible,-1.416215,0.487718,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q184_f0c20c51,i2_main_184,1,impossible,-0.650042,1.273638,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q184_8e41050f,i2_main_184,0,possible,2.596204,-0.846540,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q185_a91b9d40,i2_main_185,1,impossible,-0.939867,-1.167136,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q185_1107d5f3,i2_main_185,0,possible,2.966026,-4.603384,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q185_c8aa95f8,i2_main_185,1,impossible,-1.565997,1.429764,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q185_0ee7090d,i2_main_185,0,possible,-0.460161,4.340756,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q186_4409dfa1,i2_main_186,1,impossible,-0.728234,0.253770,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q186_a11ca197,i2_main_186,0,possible,-1.617516,1.419398,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q186_6a68eaf0,i2_main_186,1,impossible,2.484817,-1.959953,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q186_7630b511,i2_main_186,0,possible,-0.139067,0.286785,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q187_c203ee7e,i2_main_187,1,impossible,-0.830740,-0.791653,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q187_65c3778f,i2_main_187,0,possible,0.244746,1.836467,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q187_9c9e72b3,i2_main_187,1,impossible,0.316458,-0.117730,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q187_beba5e80,i2_main_187,0,possible,0.269537,-0.927084,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q188_54fd941d,i2_main_188,1,impossible,0.250604,0.721117,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q188_b5e1280e,i2_main_188,0,possible,-0.639678,-2.146796,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q188_346453d3,i2_main_188,1,impossible,0.278430,-0.640371,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q188_1046176c,i2_main_188,0,possible,0.110644,2.066050,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q189_7be5b258,i2_main_189,1,impossible,1.060385,-0.565466,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q189_1a5767d9,i2_main_189,0,possible,-1.634568,-0.149747,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q189_0a505e8b,i2_main_189,1,impossible,-0.775695,0.793439,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q189_4e31508e,i2_main_189,0,possible,1.349878,-0.078225,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_898da935,i2_main_197,1,impossible,0.575083,-0.786505,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_d8426fa9,i2_main_197,0,possible,-0.434112,0.275277,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_825c81e8,i2_main_197,1,impossible,0.443801,0.481734,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_92171276,i2_main_197,0,possible,-0.584772,0.029493,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_0_f9496a11,i2_main_197_0,1,impossible,-0.268560,-0.542399,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_0_d147e9d5,i2_main_197_0,0,possible,0.708472,0.089556,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_0_15bb3084,i2_main_197_0,1,impossible,1.062706,-0.254369,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_0_cbe7f931,i2_main_197_0,0,possible,-1.502617,0.707212,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_1_2d626b3b,i2_main_197_1,1,impossible,-0.992099,0.049529,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_1_9f1dde55,i2_main_197_1,0,possible,0.497535,-0.246909,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_1_9eb07c06,i2_main_197_1,1,impossible,0.628197,0.077796,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q197_1_b60bb234,i2_main_197_1,0,possible,-0.133632,0.119583,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q204_ad8c08ef,i2_main_204,1,impossible,0.450717,0.195026,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q204_cc186586,i2_main_204,0,possible,0.997828,0.023937,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q204_3a3fc351,i2_main_204,1,impossible,0.267896,-0.766215,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q204_1771bb49,i2_main_204,0,possible,-1.716441,0.547252,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q205_8e0950e4,i2_main_205,1,impossible,-1.876453,3.274963,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q205_1b9074e0,i2_main_205,0,possible,9.235992,-10.138865,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q205_66c89478,i2_main_205,1,impossible,-7.823503,8.347286,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q205_af420074,i2_main_205,0,possible,0.463964,-1.483383,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q206_8731d5f0,i2_main_206,1,impossible,-0.409935,0.512562,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q206_09acaff5,i2_main_206,0,possible,-0.054484,0.037127,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q206_0ccd2b07,i2_main_206,1,impossible,0.729385,-0.612572,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q206_fe75e20a,i2_main_206,0,possible,-0.264966,0.062883,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q207_bf13159e,i2_main_207,1,impossible,0.914465,-0.285412,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q207_36c54fb7,i2_main_207,0,possible,-1.303768,0.709166,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q207_b4e89e72,i2_main_207,1,impossible,0.136019,-0.349738,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q207_db35758f,i2_main_207,0,possible,0.253284,-0.074016,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q208_e831f7d9,i2_main_208,1,impossible,0.435732,-0.052692,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q208_c84e6e48,i2_main_208,0,possible,-0.590259,0.207383,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q208_cd9718f2,i2_main_208,1,impossible,0.006555,-0.012421,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q208_4a223671,i2_main_208,0,possible,0.147972,-0.142270,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q21_d289eaba,i2_main_21,1,impossible,0.103916,-0.608621,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q21_13da2839,i2_main_21,0,possible,-1.068775,0.976637,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q21_883397d3,i2_main_21,1,impossible,0.294031,0.003184,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q21_600caba5,i2_main_21,0,possible,0.670828,-0.371200,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_8fd387b4,i2_main_215,1,impossible,0.041305,0.048516,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_bdca8d05,i2_main_215,0,possible,-0.216020,0.380399,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_033ceb4f,i2_main_215,1,impossible,-0.840961,-0.094391,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_9535d801,i2_main_215,0,possible,1.015675,-0.334524,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_0_4486f446,i2_main_215_0,1,impossible,1.081054,-0.534298,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_0_060dd649,i2_main_215_0,0,possible,-1.492219,0.505442,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_0_51ea700e,i2_main_215_0,1,impossible,-1.533387,0.840907,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_0_2232ed66,i2_main_215_0,0,possible,1.944551,-0.812051,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_1_e2077839,i2_main_215_1,1,impossible,-0.603802,-0.317359,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_1_ef82b3c0,i2_main_215_1,0,possible,-0.228308,-0.182499,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_1_c7c3d70a,i2_main_215_1,1,impossible,0.214850,0.457173,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q215_1_4e6654de,i2_main_215_1,0,possible,0.617259,0.042685,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q221_da2e2f95,i2_main_221,1,impossible,-0.966043,0.577649,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q221_daf30904,i2_main_221,0,possible,-0.269988,-0.214513,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q221_903f631c,i2_main_221,1,impossible,-0.864097,0.606619,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q221_85c5b9d3,i2_main_221,0,possible,2.100128,-0.969756,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q222_6d371884,i2_main_222,1,impossible,0.142323,0.041767,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q222_25cea854,i2_main_222,0,possible,-0.322964,0.747512,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q222_150e1e8c,i2_main_222,1,impossible,0.808462,-0.225150,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q222_e4355d4d,i2_main_222,0,possible,-0.627821,-0.564129,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q223_a7bb0275,i2_main_223,1,impossible,0.366811,-0.308723,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q223_73dba92e,i2_main_223,0,possible,0.645856,-0.506528,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q223_40c9b9a3,i2_main_223,1,impossible,-0.196669,0.096884,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q223_662410b2,i2_main_223,0,possible,-0.815999,0.718368,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q224_42505dd4,i2_main_224,1,impossible,-0.662965,0.738554,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q224_4b601904,i2_main_224,0,possible,0.072906,0.163002,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q224_a3bef5a2,i2_main_224,1,impossible,0.061811,-1.109463,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q224_1f3a56c6,i2_main_224,0,possible,0.528247,0.207908,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q232_41190f98,i2_main_232,1,impossible,-0.296074,0.449066,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q232_b283bfc1,i2_main_232,0,possible,0.703606,0.720383,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q232_357a3b36,i2_main_232,1,impossible,-1.450964,-0.804651,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q232_4b807403,i2_main_232,0,possible,1.043432,-0.364799,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q233_160eee59,i2_main_233,1,impossible,0.818372,-0.108701,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q233_ea635800,i2_main_233,0,possible,-0.372410,0.485974,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q233_8f7c386c,i2_main_233,1,impossible,-0.682003,0.020781,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q233_fc8936a9,i2_main_233,0,possible,0.236041,-0.398054,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q234_41e683ca,i2_main_234,1,impossible,-1.337623,1.380520,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q234_b5986127,i2_main_234,0,possible,-0.560218,-0.456508,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q234_400af131,i2_main_234,1,impossible,1.283574,-1.217899,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q234_58fc52e5,i2_main_234,0,possible,0.614266,0.293887,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q24_1e7ec8c3,i2_main_24,1,impossible,-1.230710,-0.765505,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q24_c92fb5f4,i2_main_24,0,possible,-1.541753,0.784597,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q24_b23a9b5a,i2_main_24,1,impossible,0.825167,0.565936,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q24_3d7737fa,i2_main_24,0,possible,1.947296,-0.585029,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q61_88fdec3b,i2_main_61,1,impossible,1.234446,-2.470026,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q61_cd673630,i2_main_61,0,possible,-2.555893,1.801919,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q61_4cc16b46,i2_main_61,1,impossible,0.593106,0.638077,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q61_0f8eb818,i2_main_61,0,possible,0.728341,0.030030,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q62_601ec453,i2_main_62,1,impossible,-0.596966,1.406007,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q62_16071c0b,i2_main_62,0,possible,0.749641,0.313109,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q62_7c189f63,i2_main_62,1,impossible,-0.446688,1.156599,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q62_69c70405,i2_main_62,0,possible,0.294014,-2.875714,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q63_0102b71d,i2_main_63,1,impossible,0.200912,-2.187870,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q63_575f0b18,i2_main_63,0,possible,-0.155519,1.569682,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q63_cb294ae4,i2_main_63,1,impossible,0.769041,2.088305,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q63_05c99568,i2_main_63,0,possible,-0.814433,-1.470118,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q64_f13bbbbe,i2_main_64,1,impossible,0.169163,2.026753,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q64_db990a2f,i2_main_64,0,possible,4.544452,-2.308004,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q64_a70930f9,i2_main_64,1,impossible,-1.631540,-1.699111,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q64_d0dcce97,i2_main_64,0,possible,-3.082075,1.980362,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q73_10029053,i2_main_73,1,impossible,-2.753234,-0.365973,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q73_6de22b67,i2_main_73,0,possible,5.547327,-0.067935,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q73_132d3091,i2_main_73,1,impossible,2.132819,-0.326959,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q73_40b790e8,i2_main_73,0,possible,-4.926911,0.760867,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q74_5948a65d,i2_main_74,1,impossible,-0.420438,2.116265,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q74_b614f793,i2_main_74,0,possible,4.443563,-3.947141,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q74_1cf2704d,i2_main_74,1,impossible,0.482103,0.740176,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q74_55a4c9ba,i2_main_74,0,possible,-4.505228,1.090699,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q75_8ffd1f8d,i2_main_75,1,impossible,2.222303,0.337899,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q75_3ee0ada7,i2_main_75,0,possible,-2.059031,-1.328218,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q75_77d8ea42,i2_main_75,1,impossible,-0.043422,-0.173078,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q75_c7b02ae3,i2_main_75,0,possible,-0.119850,1.163397,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q76_5de3d4ba,i2_main_76,1,impossible,-2.503179,0.559470,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q76_89a593fc,i2_main_76,0,possible,4.910086,-1.166003,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q76_6b45c761,i2_main_76,1,impossible,1.534120,-1.030400,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q76_bea91d70,i2_main_76,0,possible,-3.941027,1.636933,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q85_8df9c1ca,i2_main_85,1,impossible,2.226376,-0.713741,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q85_8034e102,i2_main_85,0,possible,0.685440,2.061940,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q85_5b75882e,i2_main_85,1,impossible,-1.579826,-0.190296,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q85_6b50b490,i2_main_85,0,possible,-1.331990,-1.157902,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q86_1501f39b,i2_main_86,1,impossible,0.792568,-0.551133,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q86_0add6524,i2_main_86,0,possible,-0.182712,0.335450,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q86_55d83f38,i2_main_86,1,impossible,1.501258,0.263699,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q86_5b7c0572,i2_main_86,0,possible,-2.111115,-0.048016,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q87_ca3cc217,i2_main_87,1,impossible,1.698954,-0.231480,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q87_38c6574d,i2_main_87,0,possible,1.276961,-0.759977,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q87_72486cc8,i2_main_87,1,impossible,-0.999394,0.167715,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q87_36530927,i2_main_87,0,possible,-1.976521,0.823742,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q88_46fbea56,i2_main_88,1,impossible,-2.501464,-0.762345,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q88_2eb700c3,i2_main_88,0,possible,3.360894,0.160409,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q88_dea95849,i2_main_88,1,impossible,3.529342,-1.936708,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q88_0b9bd952,i2_main_88,0,possible,-4.388771,2.538644,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q9_71687498,i2_main_9,1,impossible,-0.678350,-0.233252,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q9_abcd8b55,i2_main_9,0,possible,-2.337183,1.424801,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q9_225d3bad,i2_main_9,1,impossible,1.933459,-0.305650,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q9_8d74bb34,i2_main_9,0,possible,1.082074,-0.885900,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q97_561c3ba7,i2_main_97,1,impossible,0.709600,0.653758,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q97_15660a01,i2_main_97,0,possible,1.483827,-0.306954,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q97_5872c022,i2_main_97,1,impossible,1.384686,1.164197,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q97_f084a168,i2_main_97,0,possible,-3.578113,-1.511001,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q98_a887836f,i2_main_98,1,impossible,3.851701,-1.768691,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q98_06e7bef9,i2_main_98,0,possible,-2.960268,3.003849,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q98_2578e19a,i2_main_98,1,impossible,2.666604,-2.108290,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q98_d8e23aee,i2_main_98,0,possible,-3.558036,0.873132,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q99_48c425e3,i2_main_99,1,impossible,-0.020546,0.364052,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q99_463d8917,i2_main_99,0,possible,-0.480768,0.147329,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q99_ba416579,i2_main_99,1,impossible,0.521881,0.463085,0.114456,0.072372
+Figure 8,immutability,dinov3_vitl16_frame,DINOv3 ViT-L/16,i2_main_q99_618f6fe9,i2_main_99,0,possible,-0.020566,-0.974466,0.114456,0.072372
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q100_8228ae73,i2_main_100,1,impossible,-3.340471,2.098696,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q100_5d7d3c16,i2_main_100,0,possible,17.058456,-1.335393,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q100_31ac001f,i2_main_100,1,impossible,-20.045357,14.856099,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q100_1e679cf4,i2_main_100,0,possible,6.327371,-15.619402,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q109_ca9ff607,i2_main_109,1,impossible,-1.723386,-0.336483,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q109_f3da1fee,i2_main_109,0,possible,3.753233,4.287224,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q109_c08b8ba3,i2_main_109,1,impossible,-4.727368,-1.946228,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q109_19106a00,i2_main_109,0,possible,2.697520,-2.004513,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q110_f3dd8cf5,i2_main_110,1,impossible,0.634168,-0.547354,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q110_60f9ae3c,i2_main_110,0,possible,0.037482,0.658758,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q110_7040bc63,i2_main_110,1,impossible,1.011194,-0.372949,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q110_0dbf29e7,i2_main_110,0,possible,-1.682845,0.261545,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q111_2e30d5db,i2_main_111,1,impossible,0.835492,-1.601891,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q111_78415f5a,i2_main_111,0,possible,0.521694,2.224959,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q111_99355742,i2_main_111,1,impossible,-0.511914,-1.525460,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q111_032d6cbf,i2_main_111,0,possible,-0.845273,0.902392,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q112_57eabba2,i2_main_112,1,impossible,-4.930834,-14.056247,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q112_6166be0c,i2_main_112,0,possible,-4.473851,11.931032,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q112_6fa47868,i2_main_112,1,impossible,2.302922,8.815594,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q112_90148e35,i2_main_112,0,possible,7.101763,-6.690379,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q12_4cdc5bf9,i2_main_12,1,impossible,-3.160389,2.114219,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q12_8558d9be,i2_main_12,0,possible,3.768630,2.210729,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q12_6fb0d3fe,i2_main_12,1,impossible,-0.115381,-2.755438,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q12_311fc907,i2_main_12,0,possible,-0.492860,-1.569510,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q120_08f725b4,i2_main_120,1,impossible,-9.303223,-14.057184,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q120_1fa7c34a,i2_main_120,0,possible,10.103608,16.004717,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q120_edf44828,i2_main_120,1,impossible,-8.895033,-17.699011,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q120_872b2166,i2_main_120,0,possible,8.094647,15.751477,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q121_7dbff329,i2_main_121,1,impossible,-6.303337,0.275668,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q121_3d89f3f3,i2_main_121,0,possible,-1.093035,2.731856,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q121_8b8871fd,i2_main_121,1,impossible,1.345575,1.223357,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q121_51281183,i2_main_121,0,possible,6.050797,-4.230881,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q122_06b64583,i2_main_122,1,impossible,-1.332922,-0.642151,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q122_7c249631,i2_main_122,0,possible,1.802753,0.509869,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q122_83bdf286,i2_main_122,1,impossible,1.691387,2.313859,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q122_64ad256c,i2_main_122,0,possible,-2.161218,-2.181577,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q15_944940a7,i2_main_15,1,impossible,-0.552553,2.362322,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q15_ac3133d6,i2_main_15,0,possible,-0.256066,-1.983901,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q15_9394be6a,i2_main_15,1,impossible,-0.516434,-0.931539,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q15_b5fa4e5e,i2_main_15,0,possible,1.325052,0.553118,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q161_10e5b467,i2_main_161,1,impossible,-8.000424,-3.459932,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q161_14ee35ab,i2_main_161,0,possible,-24.880457,-0.456920,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q161_182cf075,i2_main_161,1,impossible,17.409599,-0.678893,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q161_546089ee,i2_main_161,0,possible,15.471282,4.595746,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q162_c789cb53,i2_main_162,1,impossible,1.224828,3.833172,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q162_8cea59b2,i2_main_162,0,possible,-4.081614,1.060222,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q162_4c854060,i2_main_162,1,impossible,-1.699363,-4.941897,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q162_023a7804,i2_main_162,0,possible,4.556149,0.048503,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q163_ea181dde,i2_main_163,1,impossible,-12.419213,-3.099713,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q163_2b8051d9,i2_main_163,0,possible,1.388005,1.385465,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q163_b6a4df9f,i2_main_163,1,impossible,8.589753,4.132630,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q163_2e76e894,i2_main_163,0,possible,2.441455,-2.418382,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q164_eae9a606,i2_main_164,1,impossible,-1.420884,1.527331,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q164_ca3e63b5,i2_main_164,0,possible,-3.379331,-2.427662,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q164_ebe143e9,i2_main_164,1,impossible,3.871181,3.317826,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q164_50be537f,i2_main_164,0,possible,0.929035,-2.417494,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q172_3934d26d,i2_main_172,1,impossible,-4.352578,0.144111,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q172_ba8fe56e,i2_main_172,0,possible,4.875328,0.834890,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q172_d9d5cb9d,i2_main_172,1,impossible,1.142056,0.149296,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q172_e8f96a91,i2_main_172,0,possible,-1.664806,-1.128297,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q173_a626fff0,i2_main_173,1,impossible,-7.789230,4.628191,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q173_5bb77926,i2_main_173,0,possible,-11.539910,10.185896,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q173_f6dad376,i2_main_173,1,impossible,24.769814,-18.701929,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q173_a436f075,i2_main_173,0,possible,-5.440673,3.887842,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q174_084d6b77,i2_main_174,1,impossible,0.213319,0.045458,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q174_9204bd50,i2_main_174,0,possible,-1.210531,-0.678733,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q174_15e9bd04,i2_main_174,1,impossible,-0.433005,-1.329409,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q174_cb5a77a2,i2_main_174,0,possible,1.430217,1.962684,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q18_fcfc2737,i2_main_18,1,impossible,0.738001,1.317371,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q18_42f17bdf,i2_main_18,0,possible,0.506560,-3.980677,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q18_1093b06d,i2_main_18,1,impossible,-0.135714,1.210269,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q18_1c4a5d80,i2_main_18,0,possible,-1.108847,1.453037,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q184_95c95fc7,i2_main_184,1,impossible,-1.382714,-0.504408,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q184_b6d4c06d,i2_main_184,0,possible,-0.787203,-0.194180,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q184_f0c20c51,i2_main_184,1,impossible,2.061186,0.763361,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q184_8e41050f,i2_main_184,0,possible,0.108732,-0.064773,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q185_a91b9d40,i2_main_185,1,impossible,-2.420569,-1.290689,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q185_1107d5f3,i2_main_185,0,possible,-1.224525,-1.746179,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q185_c8aa95f8,i2_main_185,1,impossible,2.412309,3.439319,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q185_0ee7090d,i2_main_185,0,possible,1.232785,-0.402451,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q186_4409dfa1,i2_main_186,1,impossible,-2.092868,1.867602,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q186_a11ca197,i2_main_186,0,possible,-7.691346,3.230488,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q186_6a68eaf0,i2_main_186,1,impossible,10.082446,-7.022120,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q186_7630b511,i2_main_186,0,possible,-0.298232,1.924031,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q187_c203ee7e,i2_main_187,1,impossible,-0.515043,-0.716464,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q187_65c3778f,i2_main_187,0,possible,1.830603,2.370847,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q187_9c9e72b3,i2_main_187,1,impossible,-1.042543,-0.759570,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q187_beba5e80,i2_main_187,0,possible,-0.273017,-0.894813,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q188_54fd941d,i2_main_188,1,impossible,0.651628,-0.086208,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q188_b5e1280e,i2_main_188,0,possible,-2.498316,-1.419886,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q188_346453d3,i2_main_188,1,impossible,0.674668,-0.103223,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q188_1046176c,i2_main_188,0,possible,1.172021,1.609317,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q189_7be5b258,i2_main_189,1,impossible,-0.241422,0.252372,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q189_1a5767d9,i2_main_189,0,possible,-0.285466,-1.077229,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q189_0a505e8b,i2_main_189,1,impossible,-0.019383,-0.690765,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q189_4e31508e,i2_main_189,0,possible,0.546271,1.515622,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_898da935,i2_main_197,1,impossible,0.067639,-0.341776,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_d8426fa9,i2_main_197,0,possible,-0.614877,0.108136,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_825c81e8,i2_main_197,1,impossible,-0.115721,-0.719324,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_92171276,i2_main_197,0,possible,0.662959,0.952964,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_0_f9496a11,i2_main_197_0,1,impossible,-0.208942,-0.701043,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_0_d147e9d5,i2_main_197_0,0,possible,-0.612963,-0.517360,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_0_15bb3084,i2_main_197_0,1,impossible,-0.503755,0.671401,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_0_cbe7f931,i2_main_197_0,0,possible,1.325661,0.547002,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_1_2d626b3b,i2_main_197_1,1,impossible,0.552139,0.223588,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_1_9f1dde55,i2_main_197_1,0,possible,-0.941171,-0.408878,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_1_9eb07c06,i2_main_197_1,1,impossible,-0.407859,0.194088,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q197_1_b60bb234,i2_main_197_1,0,possible,0.796891,-0.008798,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q204_ad8c08ef,i2_main_204,1,impossible,-1.215654,-0.986210,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q204_cc186586,i2_main_204,0,possible,0.224213,-0.223247,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q204_3a3fc351,i2_main_204,1,impossible,0.664473,1.029387,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q204_1771bb49,i2_main_204,0,possible,0.326968,0.180070,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q205_8e0950e4,i2_main_205,1,impossible,-22.163404,14.834109,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q205_1b9074e0,i2_main_205,0,possible,70.795738,-51.383274,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q205_66c89478,i2_main_205,1,impossible,-49.813877,42.835045,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q205_af420074,i2_main_205,0,possible,1.181547,-6.285880,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q206_8731d5f0,i2_main_206,1,impossible,-0.134188,0.342205,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q206_09acaff5,i2_main_206,0,possible,0.433059,-0.608579,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q206_0ccd2b07,i2_main_206,1,impossible,-0.815816,-0.725472,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q206_fe75e20a,i2_main_206,0,possible,0.516944,0.991846,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q207_bf13159e,i2_main_207,1,impossible,0.912858,-0.543386,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q207_36c54fb7,i2_main_207,0,possible,0.606003,0.241817,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q207_b4e89e72,i2_main_207,1,impossible,-1.259732,0.374766,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q207_db35758f,i2_main_207,0,possible,-0.259129,-0.073197,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q208_e831f7d9,i2_main_208,1,impossible,0.177629,0.301014,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q208_c84e6e48,i2_main_208,0,possible,-0.386040,-0.181905,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q208_cd9718f2,i2_main_208,1,impossible,-0.574279,-0.371798,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q208_4a223671,i2_main_208,0,possible,0.782689,0.252688,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q21_d289eaba,i2_main_21,1,impossible,0.835497,1.055705,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q21_13da2839,i2_main_21,0,possible,-1.687168,0.609900,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q21_883397d3,i2_main_21,1,impossible,-0.281457,-1.265376,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q21_600caba5,i2_main_21,0,possible,1.133128,-0.400230,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_8fd387b4,i2_main_215,1,impossible,0.271255,0.030702,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_bdca8d05,i2_main_215,0,possible,-0.757421,-1.288965,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_033ceb4f,i2_main_215,1,impossible,-0.438759,-0.931466,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_9535d801,i2_main_215,0,possible,0.924925,2.189729,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_0_4486f446,i2_main_215_0,1,impossible,-0.529249,-0.727612,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_0_060dd649,i2_main_215_0,0,possible,-0.257279,-0.858581,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_0_51ea700e,i2_main_215_0,1,impossible,-0.365432,0.826239,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_0_2232ed66,i2_main_215_0,0,possible,1.151960,0.759953,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_1_e2077839,i2_main_215_1,1,impossible,-1.671703,-0.280062,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_1_ef82b3c0,i2_main_215_1,0,possible,0.357196,-0.441240,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_1_c7c3d70a,i2_main_215_1,1,impossible,0.897139,0.861797,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q215_1_4e6654de,i2_main_215_1,0,possible,0.417367,-0.140496,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q221_da2e2f95,i2_main_221,1,impossible,1.154981,-1.303476,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q221_daf30904,i2_main_221,0,possible,-0.326359,0.342889,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q221_903f631c,i2_main_221,1,impossible,-1.403529,-1.096292,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q221_85c5b9d3,i2_main_221,0,possible,0.574907,2.056879,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q222_6d371884,i2_main_222,1,impossible,-1.353394,0.465144,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q222_25cea854,i2_main_222,0,possible,0.293419,-0.133294,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q222_150e1e8c,i2_main_222,1,impossible,-1.961590,-2.925082,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q222_e4355d4d,i2_main_222,0,possible,3.021564,2.593231,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q223_a7bb0275,i2_main_223,1,impossible,0.278904,1.738003,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q223_73dba92e,i2_main_223,0,possible,-0.037862,0.021596,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q223_40c9b9a3,i2_main_223,1,impossible,-1.230681,-3.185179,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q223_662410b2,i2_main_223,0,possible,0.989639,1.425580,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q224_42505dd4,i2_main_224,1,impossible,-0.874160,-0.358148,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q224_4b601904,i2_main_224,0,possible,-0.371072,0.380642,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q224_a3bef5a2,i2_main_224,1,impossible,-0.270217,0.615114,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q224_1f3a56c6,i2_main_224,0,possible,1.515449,-0.637608,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q232_41190f98,i2_main_232,1,impossible,-0.877715,-1.883467,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q232_b283bfc1,i2_main_232,0,possible,-0.419761,1.264474,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q232_357a3b36,i2_main_232,1,impossible,0.309729,-2.328435,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q232_4b807403,i2_main_232,0,possible,0.987747,2.947429,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q233_160eee59,i2_main_233,1,impossible,-0.425112,-1.337400,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q233_ea635800,i2_main_233,0,possible,-1.322917,0.198305,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q233_8f7c386c,i2_main_233,1,impossible,1.240827,1.334843,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q233_fc8936a9,i2_main_233,0,possible,0.507201,-0.195747,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q234_41e683ca,i2_main_234,1,impossible,-0.241514,4.356732,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q234_b5986127,i2_main_234,0,possible,2.703713,-5.421944,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q234_400af131,i2_main_234,1,impossible,-4.202028,0.501250,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q234_58fc52e5,i2_main_234,0,possible,1.739829,0.563961,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q24_1e7ec8c3,i2_main_24,1,impossible,-1.145840,1.241248,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q24_c92fb5f4,i2_main_24,0,possible,-0.712872,0.328867,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q24_b23a9b5a,i2_main_24,1,impossible,1.096884,0.035587,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q24_3d7737fa,i2_main_24,0,possible,0.761828,-1.605702,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q61_88fdec3b,i2_main_61,1,impossible,-1.694936,-0.945690,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q61_cd673630,i2_main_61,0,possible,0.895996,-2.555537,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q61_4cc16b46,i2_main_61,1,impossible,1.080664,-0.062632,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q61_0f8eb818,i2_main_61,0,possible,-0.281724,3.563860,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q62_601ec453,i2_main_62,1,impossible,0.852177,-0.267104,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q62_16071c0b,i2_main_62,0,possible,-0.852395,3.987024,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q62_7c189f63,i2_main_62,1,impossible,-0.275462,-5.701275,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q62_69c70405,i2_main_62,0,possible,0.275680,1.981355,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q63_0102b71d,i2_main_63,1,impossible,-1.507078,-0.596268,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q63_575f0b18,i2_main_63,0,possible,2.222794,0.487038,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q63_cb294ae4,i2_main_63,1,impossible,-0.295622,0.003894,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q63_05c99568,i2_main_63,0,possible,-0.420095,0.105336,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q64_f13bbbbe,i2_main_64,1,impossible,1.295432,4.956745,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q64_db990a2f,i2_main_64,0,possible,4.445996,-2.573922,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q64_a70930f9,i2_main_64,1,impossible,-4.358850,-4.412495,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q64_d0dcce97,i2_main_64,0,possible,-1.382577,2.029671,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q73_10029053,i2_main_73,1,impossible,-6.098526,-3.827592,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q73_6de22b67,i2_main_73,0,possible,1.331307,-2.844423,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q73_132d3091,i2_main_73,1,impossible,2.021476,2.522985,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q73_40b790e8,i2_main_73,0,possible,2.745744,4.149030,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q74_5948a65d,i2_main_74,1,impossible,-5.223062,0.864713,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q74_b614f793,i2_main_74,0,possible,9.360858,-1.425045,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q74_1cf2704d,i2_main_74,1,impossible,-6.915317,2.559210,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q74_55a4c9ba,i2_main_74,0,possible,2.777521,-1.998877,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q75_8ffd1f8d,i2_main_75,1,impossible,0.990661,1.427937,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q75_3ee0ada7,i2_main_75,0,possible,-0.800801,-2.660936,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q75_77d8ea42,i2_main_75,1,impossible,-2.714965,-1.876760,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q75_c7b02ae3,i2_main_75,0,possible,2.525106,3.109758,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q76_5de3d4ba,i2_main_76,1,impossible,1.769197,-3.277681,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q76_89a593fc,i2_main_76,0,possible,-3.567638,8.237762,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q76_6b45c761,i2_main_76,1,impossible,6.775705,-5.298809,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q76_bea91d70,i2_main_76,0,possible,-4.977264,0.338727,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q85_8df9c1ca,i2_main_85,1,impossible,-0.539937,1.243364,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q85_8034e102,i2_main_85,0,possible,1.368786,0.114380,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q85_5b75882e,i2_main_85,1,impossible,0.694201,0.642062,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q85_6b50b490,i2_main_85,0,possible,-1.523050,-1.999806,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q86_1501f39b,i2_main_86,1,impossible,-1.645803,0.851353,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q86_0add6524,i2_main_86,0,possible,-0.855887,-1.317199,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q86_55d83f38,i2_main_86,1,impossible,-0.553070,0.777710,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q86_5b7c0572,i2_main_86,0,possible,3.054760,-0.311864,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q87_ca3cc217,i2_main_87,1,impossible,0.278335,1.160768,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q87_38c6574d,i2_main_87,0,possible,-3.742782,-4.994361,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q87_72486cc8,i2_main_87,1,impossible,0.632054,0.650076,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q87_36530927,i2_main_87,0,possible,2.832393,3.183517,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q88_46fbea56,i2_main_88,1,impossible,-2.117934,-6.986888,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q88_2eb700c3,i2_main_88,0,possible,-2.991715,1.486057,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q88_dea95849,i2_main_88,1,impossible,3.492107,7.037446,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q88_0b9bd952,i2_main_88,0,possible,1.617541,-1.536615,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q9_71687498,i2_main_9,1,impossible,-1.962576,-1.134220,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q9_abcd8b55,i2_main_9,0,possible,-1.385167,-0.539733,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q9_225d3bad,i2_main_9,1,impossible,2.299203,-0.090434,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q9_8d74bb34,i2_main_9,0,possible,1.048539,1.764387,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q97_561c3ba7,i2_main_97,1,impossible,-3.149534,0.343638,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q97_15660a01,i2_main_97,0,possible,1.837627,-0.755532,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q97_5872c022,i2_main_97,1,impossible,2.880034,1.476647,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q97_f084a168,i2_main_97,0,possible,-1.568126,-1.064753,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q98_a887836f,i2_main_98,1,impossible,-4.487891,1.788471,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q98_06e7bef9,i2_main_98,0,possible,6.716236,0.416526,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q98_2578e19a,i2_main_98,1,impossible,1.258435,-9.816951,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q98_d8e23aee,i2_main_98,0,possible,-3.486780,7.611954,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q99_48c425e3,i2_main_99,1,impossible,-0.607759,-0.271663,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q99_463d8917,i2_main_99,0,possible,-0.214525,-0.137656,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q99_ba416579,i2_main_99,1,impossible,0.849769,0.321624,0.101104,0.084393
+Figure 8,immutability,vjepa21_vitl,V-JEPA 2.1 ViT-L,i2_main_q99_618f6fe9,i2_main_99,0,possible,-0.027486,0.087695,0.101104,0.084393
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q100_8228ae73,i2_main_100,1,impossible,-0.615218,0.483499,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q100_5d7d3c16,i2_main_100,0,possible,1.343362,4.276035,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q100_31ac001f,i2_main_100,1,impossible,4.667882,-7.249043,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q100_1e679cf4,i2_main_100,0,possible,-5.396027,2.489509,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q109_ca9ff607,i2_main_109,1,impossible,-0.601871,0.073551,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q109_f3da1fee,i2_main_109,0,possible,-0.743376,-0.093089,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q109_c08b8ba3,i2_main_109,1,impossible,0.433557,0.395165,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q109_19106a00,i2_main_109,0,possible,0.911690,-0.375628,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q110_f3dd8cf5,i2_main_110,1,impossible,0.284633,0.238052,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q110_60f9ae3c,i2_main_110,0,possible,-0.219528,-0.399415,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q110_7040bc63,i2_main_110,1,impossible,-0.307219,1.538360,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q110_0dbf29e7,i2_main_110,0,possible,0.242115,-1.376997,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q111_2e30d5db,i2_main_111,1,impossible,0.176703,0.522370,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q111_78415f5a,i2_main_111,0,possible,1.414345,-1.371382,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q111_99355742,i2_main_111,1,impossible,-0.321659,-0.176975,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q111_032d6cbf,i2_main_111,0,possible,-1.269389,1.025986,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q112_57eabba2,i2_main_112,1,impossible,0.011476,-0.329829,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q112_6166be0c,i2_main_112,0,possible,2.077328,0.070480,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q112_6fa47868,i2_main_112,1,impossible,2.597205,0.728885,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q112_90148e35,i2_main_112,0,possible,-4.686009,-0.469536,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q12_4cdc5bf9,i2_main_12,1,impossible,2.360077,-4.888607,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q12_8558d9be,i2_main_12,0,possible,-4.093543,0.397619,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q12_6fb0d3fe,i2_main_12,1,impossible,-1.830115,2.976630,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q12_311fc907,i2_main_12,0,possible,3.563582,1.514357,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q120_08f725b4,i2_main_120,1,impossible,-1.318252,0.380138,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q120_1fa7c34a,i2_main_120,0,possible,0.193827,0.232223,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q120_edf44828,i2_main_120,1,impossible,2.156074,-1.140526,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q120_872b2166,i2_main_120,0,possible,-1.031650,0.528164,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q121_7dbff329,i2_main_121,1,impossible,1.744035,-1.889246,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q121_3d89f3f3,i2_main_121,0,possible,-0.666196,-2.347960,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q121_8b8871fd,i2_main_121,1,impossible,3.517352,5.272706,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q121_51281183,i2_main_121,0,possible,-4.595192,-1.035500,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q122_06b64583,i2_main_122,1,impossible,0.161971,0.389568,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q122_7c249631,i2_main_122,0,possible,-0.498434,0.690366,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q122_83bdf286,i2_main_122,1,impossible,-0.002594,-0.362704,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q122_64ad256c,i2_main_122,0,possible,0.339057,-0.717230,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q15_944940a7,i2_main_15,1,impossible,0.248796,-0.162778,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q15_ac3133d6,i2_main_15,0,possible,-1.125331,-0.819451,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q15_9394be6a,i2_main_15,1,impossible,0.175668,0.340264,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q15_b5fa4e5e,i2_main_15,0,possible,0.700867,0.641964,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q161_10e5b467,i2_main_161,1,impossible,-5.800879,-0.329473,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q161_14ee35ab,i2_main_161,0,possible,-16.453573,11.395621,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q161_182cf075,i2_main_161,1,impossible,10.895743,-6.017331,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q161_546089ee,i2_main_161,0,possible,11.358708,-5.048817,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q162_c789cb53,i2_main_162,1,impossible,-1.522911,-6.214491,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q162_8cea59b2,i2_main_162,0,possible,-5.059998,-1.068811,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q162_4c854060,i2_main_162,1,impossible,3.202010,4.995003,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q162_023a7804,i2_main_162,0,possible,3.380900,2.288300,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q163_ea181dde,i2_main_163,1,impossible,-11.003833,4.560183,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q163_2b8051d9,i2_main_163,0,possible,1.561003,-5.014955,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q163_b6a4df9f,i2_main_163,1,impossible,9.061330,-5.026620,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q163_2e76e894,i2_main_163,0,possible,0.381500,5.481393,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q164_eae9a606,i2_main_164,1,impossible,1.299944,-2.348241,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q164_ca3e63b5,i2_main_164,0,possible,-0.939165,1.386111,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q164_ebe143e9,i2_main_164,1,impossible,1.240910,4.899467,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q164_50be537f,i2_main_164,0,possible,-1.601689,-3.937337,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q172_3934d26d,i2_main_172,1,impossible,-0.113114,0.139173,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q172_ba8fe56e,i2_main_172,0,possible,0.849722,-0.730787,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q172_d9d5cb9d,i2_main_172,1,impossible,-1.464375,-0.524654,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q172_e8f96a91,i2_main_172,0,possible,0.727766,1.116269,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q173_a626fff0,i2_main_173,1,impossible,1.061758,-3.476556,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q173_5bb77926,i2_main_173,0,possible,1.180622,-4.855908,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q173_f6dad376,i2_main_173,1,impossible,-2.223785,8.723273,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q173_a436f075,i2_main_173,0,possible,-0.018595,-0.390808,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q174_084d6b77,i2_main_174,1,impossible,-0.287944,1.078520,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q174_9204bd50,i2_main_174,0,possible,-0.326985,-1.500665,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q174_15e9bd04,i2_main_174,1,impossible,0.150553,-0.808275,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q174_cb5a77a2,i2_main_174,0,possible,0.464376,1.230420,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q18_fcfc2737,i2_main_18,1,impossible,1.051324,3.032330,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q18_42f17bdf,i2_main_18,0,possible,-3.808015,5.042006,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q18_1093b06d,i2_main_18,1,impossible,0.844366,-5.239371,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q18_1c4a5d80,i2_main_18,0,possible,1.912325,-2.834965,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q184_95c95fc7,i2_main_184,1,impossible,0.966257,-0.181991,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q184_b6d4c06d,i2_main_184,0,possible,-1.493299,0.690795,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q184_f0c20c51,i2_main_184,1,impossible,-0.465749,0.530192,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q184_8e41050f,i2_main_184,0,possible,0.992791,-1.038996,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q185_a91b9d40,i2_main_185,1,impossible,-6.274151,0.194399,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q185_1107d5f3,i2_main_185,0,possible,-4.234922,2.664932,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q185_c8aa95f8,i2_main_185,1,impossible,5.228567,0.089047,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q185_0ee7090d,i2_main_185,0,possible,5.280507,-2.948379,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q186_4409dfa1,i2_main_186,1,impossible,0.013959,-0.169766,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q186_a11ca197,i2_main_186,0,possible,0.896483,-3.994303,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q186_6a68eaf0,i2_main_186,1,impossible,-0.242315,-0.172176,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q186_7630b511,i2_main_186,0,possible,-0.668126,4.336244,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q187_c203ee7e,i2_main_187,1,impossible,0.818811,1.841668,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q187_65c3778f,i2_main_187,0,possible,1.146206,-5.107594,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q187_9c9e72b3,i2_main_187,1,impossible,-0.124695,-0.767295,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q187_beba5e80,i2_main_187,0,possible,-1.840322,4.033221,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q188_54fd941d,i2_main_188,1,impossible,0.437948,-2.076988,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q188_b5e1280e,i2_main_188,0,possible,0.302373,6.362227,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q188_346453d3,i2_main_188,1,impossible,0.150990,1.592214,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q188_1046176c,i2_main_188,0,possible,-0.891311,-5.877453,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q189_7be5b258,i2_main_189,1,impossible,-0.779681,0.541907,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q189_1a5767d9,i2_main_189,0,possible,-0.398790,-2.062136,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q189_0a505e8b,i2_main_189,1,impossible,0.309981,0.348983,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q189_4e31508e,i2_main_189,0,possible,0.868490,1.171246,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_898da935,i2_main_197,1,impossible,1.142059,0.932921,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_d8426fa9,i2_main_197,0,possible,-1.587286,-0.850269,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_825c81e8,i2_main_197,1,impossible,0.276432,0.021083,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_92171276,i2_main_197,0,possible,0.168795,-0.103735,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_0_f9496a11,i2_main_197_0,1,impossible,0.453544,0.162223,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_0_d147e9d5,i2_main_197_0,0,possible,-0.281179,-0.292841,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_0_15bb3084,i2_main_197_0,1,impossible,-0.069047,0.069665,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_0_cbe7f931,i2_main_197_0,0,possible,-0.103318,0.060953,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_1_2d626b3b,i2_main_197_1,1,impossible,-0.007073,0.647191,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_1_9f1dde55,i2_main_197_1,0,possible,-0.559437,-0.346981,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_1_9eb07c06,i2_main_197_1,1,impossible,0.450902,-0.861752,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q197_1_b60bb234,i2_main_197_1,0,possible,0.115607,0.561542,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q204_ad8c08ef,i2_main_204,1,impossible,-0.155195,0.242433,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q204_cc186586,i2_main_204,0,possible,-0.737338,-0.785284,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q204_3a3fc351,i2_main_204,1,impossible,0.231660,-0.327160,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q204_1771bb49,i2_main_204,0,possible,0.660872,0.870011,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q205_8e0950e4,i2_main_205,1,impossible,1.834684,-5.694572,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q205_1b9074e0,i2_main_205,0,possible,-5.564119,19.067797,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q205_66c89478,i2_main_205,1,impossible,1.944684,-9.562631,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q205_af420074,i2_main_205,0,possible,1.784750,-3.810594,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q206_8731d5f0,i2_main_206,1,impossible,-0.448939,0.597832,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q206_09acaff5,i2_main_206,0,possible,-0.145669,0.054145,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q206_0ccd2b07,i2_main_206,1,impossible,0.462535,-0.563595,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q206_fe75e20a,i2_main_206,0,possible,0.132073,-0.088381,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q207_bf13159e,i2_main_207,1,impossible,0.000300,-0.312516,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q207_36c54fb7,i2_main_207,0,possible,0.644728,0.601333,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q207_b4e89e72,i2_main_207,1,impossible,-0.403450,-0.205632,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q207_db35758f,i2_main_207,0,possible,-0.241578,-0.083184,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q208_e831f7d9,i2_main_208,1,impossible,0.372080,0.313744,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q208_c84e6e48,i2_main_208,0,possible,-0.140193,-0.312743,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q208_cd9718f2,i2_main_208,1,impossible,-0.092066,-0.322651,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q208_4a223671,i2_main_208,0,possible,-0.139820,0.321650,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q21_d289eaba,i2_main_21,1,impossible,-0.373547,-0.481810,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q21_13da2839,i2_main_21,0,possible,0.834352,-0.034559,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q21_883397d3,i2_main_21,1,impossible,-0.134658,0.478245,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q21_600caba5,i2_main_21,0,possible,-0.326147,0.038124,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_8fd387b4,i2_main_215,1,impossible,-0.326645,0.573067,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_bdca8d05,i2_main_215,0,possible,-0.105614,-2.159884,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_033ceb4f,i2_main_215,1,impossible,0.978030,-0.185286,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_9535d801,i2_main_215,0,possible,-0.545771,1.772103,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_0_4486f446,i2_main_215_0,1,impossible,-0.471369,0.223231,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_0_060dd649,i2_main_215_0,0,possible,-0.280120,-0.721822,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_0_51ea700e,i2_main_215_0,1,impossible,0.522226,0.188382,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_0_2232ed66,i2_main_215_0,0,possible,0.229263,0.310210,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_1_e2077839,i2_main_215_1,1,impossible,0.116313,-0.006714,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_1_ef82b3c0,i2_main_215_1,0,possible,-0.449532,0.468953,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_1_c7c3d70a,i2_main_215_1,1,impossible,0.035304,0.124705,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q215_1_4e6654de,i2_main_215_1,0,possible,0.297915,-0.586945,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q221_da2e2f95,i2_main_221,1,impossible,-0.148140,0.334829,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q221_daf30904,i2_main_221,0,possible,-0.447564,-0.905986,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q221_903f631c,i2_main_221,1,impossible,0.204038,0.028006,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q221_85c5b9d3,i2_main_221,0,possible,0.391666,0.543151,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q222_6d371884,i2_main_222,1,impossible,0.706403,-0.213885,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q222_25cea854,i2_main_222,0,possible,0.171342,0.129948,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q222_150e1e8c,i2_main_222,1,impossible,-0.874843,0.567508,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q222_e4355d4d,i2_main_222,0,possible,-0.002901,-0.483571,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q223_a7bb0275,i2_main_223,1,impossible,-0.408897,0.077742,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q223_73dba92e,i2_main_223,0,possible,0.180371,0.893506,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q223_40c9b9a3,i2_main_223,1,impossible,-0.252024,-0.465595,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q223_662410b2,i2_main_223,0,possible,0.480550,-0.505653,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q224_42505dd4,i2_main_224,1,impossible,-0.317025,-0.119585,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q224_4b601904,i2_main_224,0,possible,0.078394,0.116010,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q224_a3bef5a2,i2_main_224,1,impossible,0.196767,0.271603,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q224_1f3a56c6,i2_main_224,0,possible,0.041864,-0.268028,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q232_41190f98,i2_main_232,1,impossible,0.534486,-1.409923,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q232_b283bfc1,i2_main_232,0,possible,-0.764940,0.076229,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q232_357a3b36,i2_main_232,1,impossible,0.499724,0.626462,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q232_4b807403,i2_main_232,0,possible,-0.269270,0.707232,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q233_160eee59,i2_main_233,1,impossible,0.306691,-0.442568,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q233_ea635800,i2_main_233,0,possible,-0.945798,0.870043,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q233_8f7c386c,i2_main_233,1,impossible,0.094712,-0.188495,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q233_fc8936a9,i2_main_233,0,possible,0.544395,-0.238981,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q234_41e683ca,i2_main_234,1,impossible,1.243509,-0.316976,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q234_b5986127,i2_main_234,0,possible,-0.081631,0.716228,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q234_400af131,i2_main_234,1,impossible,-1.008377,-1.795441,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q234_58fc52e5,i2_main_234,0,possible,-0.153502,1.396189,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q24_1e7ec8c3,i2_main_24,1,impossible,0.110645,-0.979029,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q24_c92fb5f4,i2_main_24,0,possible,0.295422,0.234586,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q24_b23a9b5a,i2_main_24,1,impossible,-0.275788,-0.361226,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q24_3d7737fa,i2_main_24,0,possible,-0.130279,1.105669,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q61_88fdec3b,i2_main_61,1,impossible,-1.741402,-3.214643,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q61_cd673630,i2_main_61,0,possible,3.167965,-1.023480,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q61_4cc16b46,i2_main_61,1,impossible,-0.061372,5.127321,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q61_0f8eb818,i2_main_61,0,possible,-1.365191,-0.889198,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q62_601ec453,i2_main_62,1,impossible,-4.676098,0.306945,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q62_16071c0b,i2_main_62,0,possible,2.924140,0.393287,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q62_7c189f63,i2_main_62,1,impossible,2.980841,-3.886214,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q62_69c70405,i2_main_62,0,possible,-1.228884,3.185981,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q63_0102b71d,i2_main_63,1,impossible,-1.774992,1.461243,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q63_575f0b18,i2_main_63,0,possible,3.249923,-1.508112,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q63_cb294ae4,i2_main_63,1,impossible,0.368717,0.783332,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q63_05c99568,i2_main_63,0,possible,-1.843648,-0.736462,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q64_f13bbbbe,i2_main_64,1,impossible,4.173840,-5.868921,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q64_db990a2f,i2_main_64,0,possible,-1.008162,3.043399,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q64_a70930f9,i2_main_64,1,impossible,-1.699950,5.461354,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q64_d0dcce97,i2_main_64,0,possible,-1.465728,-2.635831,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q73_10029053,i2_main_73,1,impossible,-1.235032,0.836150,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q73_6de22b67,i2_main_73,0,possible,-0.119023,-0.839508,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q73_132d3091,i2_main_73,1,impossible,1.148300,0.281418,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q73_40b790e8,i2_main_73,0,possible,0.205755,-0.278059,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q74_5948a65d,i2_main_74,1,impossible,1.274836,-4.416018,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q74_b614f793,i2_main_74,0,possible,-0.545406,6.095273,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q74_1cf2704d,i2_main_74,1,impossible,3.651578,-3.534672,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q74_55a4c9ba,i2_main_74,0,possible,-4.381009,1.855417,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q75_8ffd1f8d,i2_main_75,1,impossible,-0.117328,0.569683,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q75_3ee0ada7,i2_main_75,0,possible,0.272114,-1.291515,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q75_77d8ea42,i2_main_75,1,impossible,0.160996,-0.731717,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q75_c7b02ae3,i2_main_75,0,possible,-0.315783,1.453549,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q76_5de3d4ba,i2_main_76,1,impossible,1.768525,-0.379710,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q76_89a593fc,i2_main_76,0,possible,5.178083,-3.887030,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q76_6b45c761,i2_main_76,1,impossible,2.080632,2.765942,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q76_bea91d70,i2_main_76,0,possible,-9.027240,1.500797,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q85_8df9c1ca,i2_main_85,1,impossible,0.836692,1.728840,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q85_8034e102,i2_main_85,0,possible,-2.870546,-0.061061,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q85_5b75882e,i2_main_85,1,impossible,1.058173,-0.763201,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q85_6b50b490,i2_main_85,0,possible,0.975680,-0.904578,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q86_1501f39b,i2_main_86,1,impossible,-1.139250,0.128681,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q86_0add6524,i2_main_86,0,possible,3.519357,2.744447,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q86_55d83f38,i2_main_86,1,impossible,1.179106,1.419976,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q86_5b7c0572,i2_main_86,0,possible,-3.559214,-4.293105,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q87_ca3cc217,i2_main_87,1,impossible,-1.263195,-0.364063,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q87_38c6574d,i2_main_87,0,possible,1.148091,-1.027183,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q87_72486cc8,i2_main_87,1,impossible,0.916921,1.621047,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q87_36530927,i2_main_87,0,possible,-0.801818,-0.229802,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q88_46fbea56,i2_main_88,1,impossible,-5.617031,-0.632003,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q88_2eb700c3,i2_main_88,0,possible,3.158092,1.397151,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q88_dea95849,i2_main_88,1,impossible,4.259815,1.519457,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q88_0b9bd952,i2_main_88,0,possible,-1.800876,-2.284605,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q9_71687498,i2_main_9,1,impossible,-4.130835,3.063482,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q9_abcd8b55,i2_main_9,0,possible,2.325567,-1.436261,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q9_225d3bad,i2_main_9,1,impossible,3.575247,-2.587781,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q9_8d74bb34,i2_main_9,0,possible,-1.769979,0.960560,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q97_561c3ba7,i2_main_97,1,impossible,1.147643,-0.611015,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q97_15660a01,i2_main_97,0,possible,0.970428,1.962051,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q97_5872c022,i2_main_97,1,impossible,0.138662,-0.846125,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q97_f084a168,i2_main_97,0,possible,-2.256732,-0.504910,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q98_a887836f,i2_main_98,1,impossible,-2.734543,-1.160215,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q98_06e7bef9,i2_main_98,0,possible,1.187232,1.669382,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q98_2578e19a,i2_main_98,1,impossible,-1.720829,1.562982,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q98_d8e23aee,i2_main_98,0,possible,3.268140,-2.072149,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q99_48c425e3,i2_main_99,1,impossible,-0.344760,0.297371,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q99_463d8917,i2_main_99,0,possible,0.801778,-0.029723,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q99_ba416579,i2_main_99,1,impossible,-0.816663,-0.720771,0.148736,0.087630
+Figure 8,immutability,qwen3vl_8b_vis,Qwen3-VL-8B (visual),i2_main_q99_618f6fe9,i2_main_99,0,possible,0.359645,0.453123,0.148736,0.087630
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q100_8228ae73,i2_main_100,1,impossible,1.057932,-1.662596,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q100_5d7d3c16,i2_main_100,0,possible,-0.396155,-3.541375,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q100_31ac001f,i2_main_100,1,impossible,-0.460083,2.971615,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q100_1e679cf4,i2_main_100,0,possible,-0.201694,2.232356,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q109_ca9ff607,i2_main_109,1,impossible,1.054497,0.479285,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q109_f3da1fee,i2_main_109,0,possible,-0.732067,-0.504631,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q109_c08b8ba3,i2_main_109,1,impossible,0.911403,1.051541,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q109_19106a00,i2_main_109,0,possible,-1.233833,-1.026195,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q110_f3dd8cf5,i2_main_110,1,impossible,-0.085823,-0.457283,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q110_60f9ae3c,i2_main_110,0,possible,0.061824,0.903242,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q110_7040bc63,i2_main_110,1,impossible,-1.673747,0.241139,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q110_0dbf29e7,i2_main_110,0,possible,1.697747,-0.687098,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q111_2e30d5db,i2_main_111,1,impossible,-0.342584,-0.013065,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q111_78415f5a,i2_main_111,0,possible,-0.134111,-0.025022,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q111_99355742,i2_main_111,1,impossible,-0.100111,-0.046881,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q111_032d6cbf,i2_main_111,0,possible,0.576806,0.084968,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q112_57eabba2,i2_main_112,1,impossible,-1.694438,-2.178185,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q112_6166be0c,i2_main_112,0,possible,0.658229,2.269591,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q112_6fa47868,i2_main_112,1,impossible,1.538394,4.480416,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q112_90148e35,i2_main_112,0,possible,-0.502186,-4.571821,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q12_4cdc5bf9,i2_main_12,1,impossible,-0.888557,-1.289459,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q12_8558d9be,i2_main_12,0,possible,1.031187,0.310374,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q12_6fb0d3fe,i2_main_12,1,impossible,0.839955,1.121589,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q12_311fc907,i2_main_12,0,possible,-0.982585,-0.142503,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q120_08f725b4,i2_main_120,1,impossible,-2.573327,0.814590,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q120_1fa7c34a,i2_main_120,0,possible,2.364284,-0.449234,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q120_edf44828,i2_main_120,1,impossible,-2.706399,0.776178,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q120_872b2166,i2_main_120,0,possible,2.915443,-1.141534,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q121_7dbff329,i2_main_121,1,impossible,4.406249,2.286972,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q121_3d89f3f3,i2_main_121,0,possible,-0.668419,-1.363370,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q121_8b8871fd,i2_main_121,1,impossible,3.610825,0.168777,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q121_51281183,i2_main_121,0,possible,-7.348654,-1.092379,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q122_06b64583,i2_main_122,1,impossible,-0.013139,0.406814,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q122_7c249631,i2_main_122,0,possible,0.282868,-0.200759,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q122_83bdf286,i2_main_122,1,impossible,-0.182086,0.136801,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q122_64ad256c,i2_main_122,0,possible,-0.087643,-0.342856,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q15_944940a7,i2_main_15,1,impossible,0.667655,-0.589521,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q15_ac3133d6,i2_main_15,0,possible,0.123365,0.855122,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q15_9394be6a,i2_main_15,1,impossible,-0.600505,0.107674,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q15_b5fa4e5e,i2_main_15,0,possible,-0.190515,-0.373275,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q161_10e5b467,i2_main_161,1,impossible,-8.083489,5.973241,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q161_14ee35ab,i2_main_161,0,possible,-14.546170,21.660137,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q161_182cf075,i2_main_161,1,impossible,11.432145,-14.254827,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q161_546089ee,i2_main_161,0,possible,11.197515,-13.378551,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q162_c789cb53,i2_main_162,1,impossible,-3.012811,-5.823327,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q162_8cea59b2,i2_main_162,0,possible,-7.775270,-7.188712,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q162_4c854060,i2_main_162,1,impossible,10.867409,9.362187,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q162_023a7804,i2_main_162,0,possible,-0.079328,3.649851,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q163_ea181dde,i2_main_163,1,impossible,-10.881963,0.421558,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q163_2b8051d9,i2_main_163,0,possible,-7.224219,0.552155,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q163_b6a4df9f,i2_main_163,1,impossible,9.668518,-1.483163,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q163_2e76e894,i2_main_163,0,possible,8.437664,0.509450,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q164_eae9a606,i2_main_164,1,impossible,4.857601,-0.965782,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q164_ca3e63b5,i2_main_164,0,possible,0.778965,5.547459,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q164_ebe143e9,i2_main_164,1,impossible,1.850244,-2.814150,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q164_50be537f,i2_main_164,0,possible,-7.486810,-1.767527,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q172_3934d26d,i2_main_172,1,impossible,0.582061,-0.504885,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q172_ba8fe56e,i2_main_172,0,possible,-0.386013,-0.674755,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q172_d9d5cb9d,i2_main_172,1,impossible,0.827000,-1.204146,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q172_e8f96a91,i2_main_172,0,possible,-1.023048,2.383785,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q173_a626fff0,i2_main_173,1,impossible,0.256967,0.010901,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q173_5bb77926,i2_main_173,0,possible,-2.949045,2.056499,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q173_f6dad376,i2_main_173,1,impossible,1.910118,-1.784507,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q173_a436f075,i2_main_173,0,possible,0.781959,-0.282893,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q174_084d6b77,i2_main_174,1,impossible,-2.039105,-0.947742,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q174_9204bd50,i2_main_174,0,possible,1.449152,1.919868,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q174_15e9bd04,i2_main_174,1,impossible,1.410843,1.157977,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q174_cb5a77a2,i2_main_174,0,possible,-0.820891,-2.130102,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q18_fcfc2737,i2_main_18,1,impossible,0.223072,1.006379,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q18_42f17bdf,i2_main_18,0,possible,1.571466,0.224253,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q18_1093b06d,i2_main_18,1,impossible,-1.981793,-1.054536,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q18_1c4a5d80,i2_main_18,0,possible,0.187255,-0.176096,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q184_95c95fc7,i2_main_184,1,impossible,-0.841405,0.078837,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q184_b6d4c06d,i2_main_184,0,possible,-0.156208,-0.049503,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q184_f0c20c51,i2_main_184,1,impossible,-0.137705,-0.446979,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q184_8e41050f,i2_main_184,0,possible,1.135318,0.417645,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q185_a91b9d40,i2_main_185,1,impossible,1.667504,-1.005206,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q185_1107d5f3,i2_main_185,0,possible,2.253222,0.134363,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q185_c8aa95f8,i2_main_185,1,impossible,-1.294880,0.314778,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q185_0ee7090d,i2_main_185,0,possible,-2.625846,0.556065,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q186_4409dfa1,i2_main_186,1,impossible,-0.068805,-0.798653,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q186_a11ca197,i2_main_186,0,possible,1.607792,2.610520,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q186_6a68eaf0,i2_main_186,1,impossible,1.470910,0.915861,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q186_7630b511,i2_main_186,0,possible,-3.009897,-2.727727,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q187_c203ee7e,i2_main_187,1,impossible,-0.995037,0.946268,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q187_65c3778f,i2_main_187,0,possible,2.072084,-0.726045,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q187_9c9e72b3,i2_main_187,1,impossible,0.982156,0.054899,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q187_beba5e80,i2_main_187,0,possible,-2.059203,-0.275122,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q188_54fd941d,i2_main_188,1,impossible,0.544783,0.263914,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q188_b5e1280e,i2_main_188,0,possible,-1.326290,-0.591741,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q188_346453d3,i2_main_188,1,impossible,-0.528687,0.230315,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q188_1046176c,i2_main_188,0,possible,1.310194,0.097511,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q189_7be5b258,i2_main_189,1,impossible,0.673959,0.232226,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q189_1a5767d9,i2_main_189,0,possible,-1.182631,-0.181081,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q189_0a505e8b,i2_main_189,1,impossible,-1.084743,0.513055,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q189_4e31508e,i2_main_189,0,possible,1.593415,-0.564200,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_898da935,i2_main_197,1,impossible,0.799905,0.525667,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_d8426fa9,i2_main_197,0,possible,0.000729,0.212381,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_825c81e8,i2_main_197,1,impossible,-0.115716,0.281314,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_92171276,i2_main_197,0,possible,-0.684918,-1.019361,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_0_f9496a11,i2_main_197_0,1,impossible,0.160799,0.745900,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_0_d147e9d5,i2_main_197_0,0,possible,0.016011,-1.241360,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_0_15bb3084,i2_main_197_0,1,impossible,0.342140,-0.467139,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_0_cbe7f931,i2_main_197_0,0,possible,-0.518950,0.962598,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_1_2d626b3b,i2_main_197_1,1,impossible,-0.247908,0.566972,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_1_9f1dde55,i2_main_197_1,0,possible,0.747587,-0.486363,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_1_9eb07c06,i2_main_197_1,1,impossible,-0.155192,-0.295530,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q197_1_b60bb234,i2_main_197_1,0,possible,-0.344488,0.214921,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q204_ad8c08ef,i2_main_204,1,impossible,-0.835020,-0.033378,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q204_cc186586,i2_main_204,0,possible,0.888575,-0.034931,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q204_3a3fc351,i2_main_204,1,impossible,0.370025,-0.484370,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q204_1771bb49,i2_main_204,0,possible,-0.423580,0.552679,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q205_8e0950e4,i2_main_205,1,impossible,-1.040551,0.725858,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q205_1b9074e0,i2_main_205,0,possible,2.775067,-3.253885,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q205_66c89478,i2_main_205,1,impossible,-3.509402,1.217230,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q205_af420074,i2_main_205,0,possible,1.774886,1.310797,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q206_8731d5f0,i2_main_206,1,impossible,0.113755,-0.305875,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q206_09acaff5,i2_main_206,0,possible,0.450924,0.389971,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q206_0ccd2b07,i2_main_206,1,impossible,0.423312,-0.434774,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q206_fe75e20a,i2_main_206,0,possible,-0.987990,0.350678,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q207_bf13159e,i2_main_207,1,impossible,0.350087,0.248738,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q207_36c54fb7,i2_main_207,0,possible,-0.288588,-0.466039,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q207_b4e89e72,i2_main_207,1,impossible,-0.421965,-0.293009,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q207_db35758f,i2_main_207,0,possible,0.360466,0.510311,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q208_e831f7d9,i2_main_208,1,impossible,0.295955,0.037129,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q208_c84e6e48,i2_main_208,0,possible,-0.109906,-0.183622,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q208_cd9718f2,i2_main_208,1,impossible,0.091847,-0.304754,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q208_4a223671,i2_main_208,0,possible,-0.277897,0.451247,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q21_d289eaba,i2_main_21,1,impossible,0.128976,-0.094598,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q21_13da2839,i2_main_21,0,possible,0.057393,-0.486773,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q21_883397d3,i2_main_21,1,impossible,0.263769,0.407247,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q21_600caba5,i2_main_21,0,possible,-0.450137,0.174125,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_8fd387b4,i2_main_215,1,impossible,0.354470,0.604618,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_bdca8d05,i2_main_215,0,possible,0.239899,-0.464602,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_033ceb4f,i2_main_215,1,impossible,-0.382425,-0.917174,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_9535d801,i2_main_215,0,possible,-0.211944,0.777157,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_0_4486f446,i2_main_215_0,1,impossible,0.134848,0.915361,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_0_060dd649,i2_main_215_0,0,possible,0.325202,-0.054525,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_0_51ea700e,i2_main_215_0,1,impossible,-0.115391,0.023925,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_0_2232ed66,i2_main_215_0,0,possible,-0.344659,-0.884760,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_1_e2077839,i2_main_215_1,1,impossible,0.703436,-0.387263,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_1_ef82b3c0,i2_main_215_1,0,possible,-0.860799,0.886973,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_1_c7c3d70a,i2_main_215_1,1,impossible,-0.144993,0.519490,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q215_1_4e6654de,i2_main_215_1,0,possible,0.302356,-1.019199,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q221_da2e2f95,i2_main_221,1,impossible,-0.104086,1.375897,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q221_daf30904,i2_main_221,0,possible,-0.034539,-0.737712,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q221_903f631c,i2_main_221,1,impossible,-0.820202,-0.489292,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q221_85c5b9d3,i2_main_221,0,possible,0.958827,-0.148893,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q222_6d371884,i2_main_222,1,impossible,0.479938,0.978413,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q222_25cea854,i2_main_222,0,possible,1.046021,0.564909,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q222_150e1e8c,i2_main_222,1,impossible,-0.093070,0.574320,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q222_e4355d4d,i2_main_222,0,possible,-1.432889,-2.117642,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q223_a7bb0275,i2_main_223,1,impossible,-0.377849,0.118662,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q223_73dba92e,i2_main_223,0,possible,0.353460,-0.155061,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q223_40c9b9a3,i2_main_223,1,impossible,-0.317629,0.144914,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q223_662410b2,i2_main_223,0,possible,0.342018,-0.108515,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q224_42505dd4,i2_main_224,1,impossible,-0.738576,-0.128907,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q224_4b601904,i2_main_224,0,possible,-0.055179,-0.570063,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q224_a3bef5a2,i2_main_224,1,impossible,0.308230,0.858400,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q224_1f3a56c6,i2_main_224,0,possible,0.485525,-0.159429,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q232_41190f98,i2_main_232,1,impossible,-0.321682,-0.392274,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q232_b283bfc1,i2_main_232,0,possible,-0.698799,0.409475,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q232_357a3b36,i2_main_232,1,impossible,0.288121,0.347902,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q232_4b807403,i2_main_232,0,possible,0.732360,-0.365102,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q233_160eee59,i2_main_233,1,impossible,-0.450745,0.801918,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q233_ea635800,i2_main_233,0,possible,0.252472,-0.112829,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q233_8f7c386c,i2_main_233,1,impossible,0.475830,-0.325534,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q233_fc8936a9,i2_main_233,0,possible,-0.277558,-0.363555,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q234_41e683ca,i2_main_234,1,impossible,0.747347,-0.197303,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q234_b5986127,i2_main_234,0,possible,0.244707,2.033140,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q234_400af131,i2_main_234,1,impossible,-1.053438,-2.390427,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q234_58fc52e5,i2_main_234,0,possible,0.061384,0.554591,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q24_1e7ec8c3,i2_main_24,1,impossible,1.073605,0.737617,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q24_c92fb5f4,i2_main_24,0,possible,-0.878369,0.225964,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q24_b23a9b5a,i2_main_24,1,impossible,-0.345377,-0.360120,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q24_3d7737fa,i2_main_24,0,possible,0.150141,-0.603462,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q61_88fdec3b,i2_main_61,1,impossible,0.494118,-0.272548,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q61_cd673630,i2_main_61,0,possible,-4.116269,1.290135,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q61_4cc16b46,i2_main_61,1,impossible,4.316637,3.312317,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q61_0f8eb818,i2_main_61,0,possible,-0.694486,-4.329905,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q62_601ec453,i2_main_62,1,impossible,-4.979518,2.359584,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q62_16071c0b,i2_main_62,0,possible,2.093396,-4.086973,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q62_7c189f63,i2_main_62,1,impossible,-1.388027,-4.186393,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q62_69c70405,i2_main_62,0,possible,4.274149,5.913781,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q63_0102b71d,i2_main_63,1,impossible,0.379568,-2.714020,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q63_575f0b18,i2_main_63,0,possible,-1.925450,0.980012,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q63_cb294ae4,i2_main_63,1,impossible,0.302628,5.272534,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q63_05c99568,i2_main_63,0,possible,1.243254,-3.538525,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q64_f13bbbbe,i2_main_64,1,impossible,5.585572,-5.627660,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q64_db990a2f,i2_main_64,0,possible,-2.694020,-1.742511,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q64_a70930f9,i2_main_64,1,impossible,-0.382959,7.664348,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q64_d0dcce97,i2_main_64,0,possible,-2.508594,-0.294177,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q73_10029053,i2_main_73,1,impossible,-5.200510,-2.568090,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q73_6de22b67,i2_main_73,0,possible,10.620639,1.897982,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q73_132d3091,i2_main_73,1,impossible,5.325345,1.924025,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q73_40b790e8,i2_main_73,0,possible,-10.745474,-1.253917,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q74_5948a65d,i2_main_74,1,impossible,0.901996,-1.185218,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q74_b614f793,i2_main_74,0,possible,7.887136,0.975865,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q74_1cf2704d,i2_main_74,1,impossible,4.538932,1.270448,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q74_55a4c9ba,i2_main_74,0,possible,-13.328065,-1.061095,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q75_8ffd1f8d,i2_main_75,1,impossible,2.560173,2.346621,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q75_3ee0ada7,i2_main_75,0,possible,-4.413054,-4.874549,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q75_77d8ea42,i2_main_75,1,impossible,-1.564513,-2.576757,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q75_c7b02ae3,i2_main_75,0,possible,3.417394,5.104686,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q76_5de3d4ba,i2_main_76,1,impossible,-2.199851,0.853698,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q76_89a593fc,i2_main_76,0,possible,6.930476,1.128885,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q76_6b45c761,i2_main_76,1,impossible,3.583116,-1.805540,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q76_bea91d70,i2_main_76,0,possible,-8.313741,-0.177043,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q85_8df9c1ca,i2_main_85,1,impossible,2.292207,0.182776,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q85_8034e102,i2_main_85,0,possible,-2.134344,-1.174654,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q85_5b75882e,i2_main_85,1,impossible,0.375274,-1.213893,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q85_6b50b490,i2_main_85,0,possible,-0.533137,2.205770,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q86_1501f39b,i2_main_86,1,impossible,0.399207,1.122049,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q86_0add6524,i2_main_86,0,possible,-1.666100,-4.802363,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q86_55d83f38,i2_main_86,1,impossible,-0.645086,-0.254197,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q86_5b7c0572,i2_main_86,0,possible,1.911980,3.934510,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q87_ca3cc217,i2_main_87,1,impossible,1.209273,-1.647074,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q87_38c6574d,i2_main_87,0,possible,-1.645138,2.300843,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q87_72486cc8,i2_main_87,1,impossible,-0.421648,1.345239,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q87_36530927,i2_main_87,0,possible,0.857513,-1.999008,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q88_46fbea56,i2_main_88,1,impossible,-3.529172,0.638766,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q88_2eb700c3,i2_main_88,0,possible,0.905978,-1.037565,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q88_dea95849,i2_main_88,1,impossible,5.806261,-0.346955,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q88_0b9bd952,i2_main_88,0,possible,-3.183066,0.745754,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q9_71687498,i2_main_9,1,impossible,0.110429,0.175223,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q9_abcd8b55,i2_main_9,0,possible,1.003837,-1.043613,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q9_225d3bad,i2_main_9,1,impossible,0.782663,1.591409,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q9_8d74bb34,i2_main_9,0,possible,-1.896930,-0.723019,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q97_561c3ba7,i2_main_97,1,impossible,-0.074179,-0.610324,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q97_15660a01,i2_main_97,0,possible,0.008077,-0.510311,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q97_5872c022,i2_main_97,1,impossible,-0.424074,0.404269,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q97_f084a168,i2_main_97,0,possible,0.490176,0.716366,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q98_a887836f,i2_main_98,1,impossible,-1.933692,-2.857386,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q98_06e7bef9,i2_main_98,0,possible,0.127266,2.130159,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q98_2578e19a,i2_main_98,1,impossible,-2.124411,0.256043,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q98_d8e23aee,i2_main_98,0,possible,3.930837,0.471185,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q99_48c425e3,i2_main_99,1,impossible,0.371102,0.228261,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q99_463d8917,i2_main_99,0,possible,0.057860,1.064910,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q99_ba416579,i2_main_99,1,impossible,0.032759,-0.973051,0.141035,0.099429
+Figure 8,immutability,vggt_1b_frame,VGGT-1B,i2_main_q99_618f6fe9,i2_main_99,0,possible,-0.461721,-0.320119,0.141035,0.099429
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q100_8228ae73,i2_main_100,1,impossible,-2.101658,4.245610,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q100_5d7d3c16,i2_main_100,0,possible,-11.133204,2.381469,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q100_31ac001f,i2_main_100,1,impossible,8.500783,-4.890157,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q100_1e679cf4,i2_main_100,0,possible,4.734079,-1.736923,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q109_ca9ff607,i2_main_109,1,impossible,-2.739856,2.516149,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q109_f3da1fee,i2_main_109,0,possible,3.951215,-2.749336,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q109_c08b8ba3,i2_main_109,1,impossible,-0.786140,-1.753482,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q109_19106a00,i2_main_109,0,possible,-0.425218,1.986668,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q110_f3dd8cf5,i2_main_110,1,impossible,-1.803615,3.011052,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q110_60f9ae3c,i2_main_110,0,possible,1.088630,-1.564899,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q110_7040bc63,i2_main_110,1,impossible,-1.708222,0.567270,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q110_0dbf29e7,i2_main_110,0,possible,2.423207,-2.013423,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q111_2e30d5db,i2_main_111,1,impossible,0.410724,-1.664889,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q111_78415f5a,i2_main_111,0,possible,-0.198721,0.695274,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q111_99355742,i2_main_111,1,impossible,0.409008,-0.705549,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q111_032d6cbf,i2_main_111,0,possible,-0.621012,1.675164,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q112_57eabba2,i2_main_112,1,impossible,4.675806,-3.207587,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q112_6166be0c,i2_main_112,0,possible,-1.134922,-2.536488,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q112_6fa47868,i2_main_112,1,impossible,1.530518,-3.789601,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q112_90148e35,i2_main_112,0,possible,-5.071402,9.533675,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q12_4cdc5bf9,i2_main_12,1,impossible,0.880651,0.621017,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q12_8558d9be,i2_main_12,0,possible,-5.491745,1.752462,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q12_6fb0d3fe,i2_main_12,1,impossible,10.015161,-7.677663,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q12_311fc907,i2_main_12,0,possible,-5.404067,5.304184,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q120_08f725b4,i2_main_120,1,impossible,-1.544723,-8.248334,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q120_1fa7c34a,i2_main_120,0,possible,7.598021,5.885412,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q120_edf44828,i2_main_120,1,impossible,-13.606678,1.987868,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q120_872b2166,i2_main_120,0,possible,7.553380,0.375053,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q121_7dbff329,i2_main_121,1,impossible,1.104755,-0.020092,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q121_3d89f3f3,i2_main_121,0,possible,-0.910789,-0.616379,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q121_8b8871fd,i2_main_121,1,impossible,-3.988718,2.063562,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q121_51281183,i2_main_121,0,possible,3.794752,-1.427091,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q122_06b64583,i2_main_122,1,impossible,2.769455,0.005583,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q122_7c249631,i2_main_122,0,possible,2.567235,-1.601014,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q122_83bdf286,i2_main_122,1,impossible,-3.091498,1.967513,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q122_64ad256c,i2_main_122,0,possible,-2.245192,-0.372082,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q15_944940a7,i2_main_15,1,impossible,-23.772449,13.591452,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q15_ac3133d6,i2_main_15,0,possible,35.992878,-22.052578,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q15_9394be6a,i2_main_15,1,impossible,-10.308991,-0.701618,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q15_b5fa4e5e,i2_main_15,0,possible,-1.911436,9.162745,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q161_10e5b467,i2_main_161,1,impossible,0.407469,0.558982,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q161_14ee35ab,i2_main_161,0,possible,25.561184,-8.928572,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q161_182cf075,i2_main_161,1,impossible,-11.353887,1.971282,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q161_546089ee,i2_main_161,0,possible,-14.614767,6.398308,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q162_c789cb53,i2_main_162,1,impossible,-2.292417,0.885505,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q162_8cea59b2,i2_main_162,0,possible,3.963936,-0.507886,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q162_4c854060,i2_main_162,1,impossible,0.786331,-0.462421,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q162_023a7804,i2_main_162,0,possible,-2.457850,0.084802,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q163_ea181dde,i2_main_163,1,impossible,11.533435,-4.477336,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q163_2b8051d9,i2_main_163,0,possible,-3.321921,0.856705,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q163_b6a4df9f,i2_main_163,1,impossible,-8.949040,4.493952,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q163_2e76e894,i2_main_163,0,possible,0.737526,-0.873321,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q164_eae9a606,i2_main_164,1,impossible,-0.125744,0.107549,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q164_ca3e63b5,i2_main_164,0,possible,-3.044422,2.873536,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q164_ebe143e9,i2_main_164,1,impossible,-0.616096,-4.423689,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q164_50be537f,i2_main_164,0,possible,3.786262,1.442603,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q172_3934d26d,i2_main_172,1,impossible,16.095707,-24.694315,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q172_ba8fe56e,i2_main_172,0,possible,11.312697,-12.003848,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q172_d9d5cb9d,i2_main_172,1,impossible,8.069641,-1.529443,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q172_e8f96a91,i2_main_172,0,possible,-35.478046,38.227604,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q173_a626fff0,i2_main_173,1,impossible,1.192361,-2.620575,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q173_5bb77926,i2_main_173,0,possible,3.626430,-0.019900,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q173_f6dad376,i2_main_173,1,impossible,-3.484926,2.852887,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q173_a436f075,i2_main_173,0,possible,-1.333865,-0.212412,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q174_084d6b77,i2_main_174,1,impossible,5.471959,-4.249949,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q174_9204bd50,i2_main_174,0,possible,0.011064,1.999876,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q174_15e9bd04,i2_main_174,1,impossible,-1.124152,0.627456,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q174_cb5a77a2,i2_main_174,0,possible,-4.358871,1.622618,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q18_fcfc2737,i2_main_18,1,impossible,-5.906919,10.268404,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q18_42f17bdf,i2_main_18,0,possible,2.881173,2.123689,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q18_1093b06d,i2_main_18,1,impossible,4.216443,-7.061714,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q18_1c4a5d80,i2_main_18,0,possible,-1.190698,-5.330379,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q184_95c95fc7,i2_main_184,1,impossible,20.026306,-34.494038,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q184_b6d4c06d,i2_main_184,0,possible,5.201452,16.104631,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q184_f0c20c51,i2_main_184,1,impossible,-10.823078,7.611204,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q184_8e41050f,i2_main_184,0,possible,-14.404680,10.778201,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q185_a91b9d40,i2_main_185,1,impossible,33.903992,-28.315874,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q185_1107d5f3,i2_main_185,0,possible,-33.435513,43.206940,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q185_c8aa95f8,i2_main_185,1,impossible,27.568499,-34.522881,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q185_0ee7090d,i2_main_185,0,possible,-28.036976,19.631819,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q186_4409dfa1,i2_main_186,1,impossible,-14.926457,19.214178,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q186_a11ca197,i2_main_186,0,possible,-25.362694,26.794788,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q186_6a68eaf0,i2_main_186,1,impossible,-20.814535,20.220022,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q186_7630b511,i2_main_186,0,possible,61.103687,-66.228989,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q187_c203ee7e,i2_main_187,1,impossible,-0.837348,1.781190,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q187_65c3778f,i2_main_187,0,possible,7.192325,-7.827253,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q187_9c9e72b3,i2_main_187,1,impossible,4.186400,-4.263063,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q187_beba5e80,i2_main_187,0,possible,-10.541377,10.309126,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q188_54fd941d,i2_main_188,1,impossible,-11.453454,13.240221,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q188_b5e1280e,i2_main_188,0,possible,28.931587,-29.297781,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q188_346453d3,i2_main_188,1,impossible,-6.729393,4.628745,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q188_1046176c,i2_main_188,0,possible,-10.748740,11.428814,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q189_7be5b258,i2_main_189,1,impossible,2.833547,-1.468689,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q189_1a5767d9,i2_main_189,0,possible,3.258476,0.046438,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q189_0a505e8b,i2_main_189,1,impossible,-3.528008,0.181171,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q189_4e31508e,i2_main_189,0,possible,-2.564015,1.241080,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_898da935,i2_main_197,1,impossible,-1.891210,-0.693594,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_d8426fa9,i2_main_197,0,possible,0.807034,-4.206706,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_825c81e8,i2_main_197,1,impossible,1.664888,4.071016,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_92171276,i2_main_197,0,possible,-0.580712,0.829284,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_0_f9496a11,i2_main_197_0,1,impossible,-1.026600,2.610343,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_0_d147e9d5,i2_main_197_0,0,possible,0.515595,-3.907394,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_0_15bb3084,i2_main_197_0,1,impossible,0.657176,-0.082809,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_0_cbe7f931,i2_main_197_0,0,possible,-0.146170,1.379859,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_1_2d626b3b,i2_main_197_1,1,impossible,-1.534341,0.145910,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_1_9f1dde55,i2_main_197_1,0,possible,-1.623191,1.552428,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_1_9eb07c06,i2_main_197_1,1,impossible,4.154086,-2.420036,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q197_1_b60bb234,i2_main_197_1,0,possible,-0.996555,0.721698,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q204_ad8c08ef,i2_main_204,1,impossible,2.674781,1.887983,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q204_cc186586,i2_main_204,0,possible,-2.610188,0.005233,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q204_3a3fc351,i2_main_204,1,impossible,-0.522102,-0.576934,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q204_1771bb49,i2_main_204,0,possible,0.457508,-1.316282,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q205_8e0950e4,i2_main_205,1,impossible,12.029613,-3.947391,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q205_1b9074e0,i2_main_205,0,possible,-28.993944,3.239660,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q205_66c89478,i2_main_205,1,impossible,17.123112,1.625636,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q205_af420074,i2_main_205,0,possible,-0.158782,-0.917906,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q206_8731d5f0,i2_main_206,1,impossible,0.400601,0.507309,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q206_09acaff5,i2_main_206,0,possible,-1.390391,-0.278552,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q206_0ccd2b07,i2_main_206,1,impossible,0.762547,-0.706037,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q206_fe75e20a,i2_main_206,0,possible,0.227242,0.477281,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q207_bf13159e,i2_main_207,1,impossible,-1.514970,1.787903,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q207_36c54fb7,i2_main_207,0,possible,-1.618777,-1.978643,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q207_b4e89e72,i2_main_207,1,impossible,0.647340,1.620700,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q207_db35758f,i2_main_207,0,possible,2.486408,-1.429960,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q208_e831f7d9,i2_main_208,1,impossible,-0.445045,-1.527507,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q208_c84e6e48,i2_main_208,0,possible,0.274331,-1.997288,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q208_cd9718f2,i2_main_208,1,impossible,-0.771564,3.449784,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q208_4a223671,i2_main_208,0,possible,0.942278,0.075011,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q21_d289eaba,i2_main_21,1,impossible,5.554177,-8.306218,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q21_13da2839,i2_main_21,0,possible,-4.826939,5.651076,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q21_883397d3,i2_main_21,1,impossible,-0.938153,2.293824,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q21_600caba5,i2_main_21,0,possible,0.210915,0.361317,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_8fd387b4,i2_main_215,1,impossible,-0.000297,0.414797,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_bdca8d05,i2_main_215,0,possible,-1.571241,1.408541,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_033ceb4f,i2_main_215,1,impossible,-0.188232,-0.017334,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_9535d801,i2_main_215,0,possible,1.759769,-1.806004,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_0_4486f446,i2_main_215_0,1,impossible,-1.645096,0.117989,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_0_060dd649,i2_main_215_0,0,possible,-0.541229,-0.544196,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_0_51ea700e,i2_main_215_0,1,impossible,1.441657,-3.370058,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_0_2232ed66,i2_main_215_0,0,possible,0.744668,3.796265,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_1_e2077839,i2_main_215_1,1,impossible,0.577631,0.741020,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_1_ef82b3c0,i2_main_215_1,0,possible,0.699492,-2.605248,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_1_c7c3d70a,i2_main_215_1,1,impossible,-0.377375,1.513991,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q215_1_4e6654de,i2_main_215_1,0,possible,-0.899747,0.350236,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q221_da2e2f95,i2_main_221,1,impossible,1.072720,-3.147294,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q221_daf30904,i2_main_221,0,possible,1.120533,-1.758805,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q221_903f631c,i2_main_221,1,impossible,-1.393998,2.749895,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q221_85c5b9d3,i2_main_221,0,possible,-0.799256,2.156204,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q222_6d371884,i2_main_222,1,impossible,-0.360379,2.075062,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q222_25cea854,i2_main_222,0,possible,0.706336,-1.387007,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q222_150e1e8c,i2_main_222,1,impossible,-0.716713,0.036443,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q222_e4355d4d,i2_main_222,0,possible,0.370757,-0.724498,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q223_a7bb0275,i2_main_223,1,impossible,-3.191213,0.611329,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q223_73dba92e,i2_main_223,0,possible,-0.715167,0.760760,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q223_40c9b9a3,i2_main_223,1,impossible,0.372722,1.426869,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q223_662410b2,i2_main_223,0,possible,3.533658,-2.798957,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q224_42505dd4,i2_main_224,1,impossible,-0.889562,-0.284438,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q224_4b601904,i2_main_224,0,possible,0.608629,0.364680,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q224_a3bef5a2,i2_main_224,1,impossible,-1.755603,1.427716,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q224_1f3a56c6,i2_main_224,0,possible,2.036536,-1.507958,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q232_41190f98,i2_main_232,1,impossible,-4.052302,1.415634,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q232_b283bfc1,i2_main_232,0,possible,-7.095609,7.419709,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q232_357a3b36,i2_main_232,1,impossible,4.407727,-6.190073,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q232_4b807403,i2_main_232,0,possible,6.740183,-2.645269,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q233_160eee59,i2_main_233,1,impossible,-1.596594,-0.787783,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q233_ea635800,i2_main_233,0,possible,-6.030162,6.889817,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q233_8f7c386c,i2_main_233,1,impossible,11.962515,-11.349753,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q233_fc8936a9,i2_main_233,0,possible,-4.335758,5.247719,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q234_41e683ca,i2_main_234,1,impossible,1.621344,-2.487205,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q234_b5986127,i2_main_234,0,possible,-2.362777,2.812162,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q234_400af131,i2_main_234,1,impossible,-1.071118,-0.048818,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q234_58fc52e5,i2_main_234,0,possible,1.812551,-0.276139,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q24_1e7ec8c3,i2_main_24,1,impossible,-5.649224,8.057456,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q24_c92fb5f4,i2_main_24,0,possible,-5.475682,2.547702,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q24_b23a9b5a,i2_main_24,1,impossible,6.952252,-7.240641,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q24_3d7737fa,i2_main_24,0,possible,4.172654,-3.364517,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q61_88fdec3b,i2_main_61,1,impossible,-2.721221,2.356940,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q61_cd673630,i2_main_61,0,possible,4.264204,-4.787237,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q61_4cc16b46,i2_main_61,1,impossible,-1.592441,3.243463,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q61_0f8eb818,i2_main_61,0,possible,0.049458,-0.813166,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q62_601ec453,i2_main_62,1,impossible,-1.075033,2.722587,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q62_16071c0b,i2_main_62,0,possible,5.132500,0.369975,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q62_7c189f63,i2_main_62,1,impossible,-0.091401,-2.501112,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q62_69c70405,i2_main_62,0,possible,-3.966066,-0.591449,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q63_0102b71d,i2_main_63,1,impossible,0.011215,-2.705539,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q63_575f0b18,i2_main_63,0,possible,-2.422096,-1.787733,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q63_cb294ae4,i2_main_63,1,impossible,-1.320746,4.479898,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q63_05c99568,i2_main_63,0,possible,3.731627,0.013373,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q64_f13bbbbe,i2_main_64,1,impossible,-2.041465,-3.186269,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q64_db990a2f,i2_main_64,0,possible,7.228275,-7.423709,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q64_a70930f9,i2_main_64,1,impossible,2.643839,1.055554,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q64_d0dcce97,i2_main_64,0,possible,-7.830649,9.554423,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q73_10029053,i2_main_73,1,impossible,0.921114,-4.015627,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q73_6de22b67,i2_main_73,0,possible,-5.459354,5.254576,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q73_132d3091,i2_main_73,1,impossible,13.133869,-8.328175,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q73_40b790e8,i2_main_73,0,possible,-8.595629,7.089226,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q74_5948a65d,i2_main_74,1,impossible,5.662326,-2.138570,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q74_b614f793,i2_main_74,0,possible,-12.454864,3.828727,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q74_1cf2704d,i2_main_74,1,impossible,9.663278,-9.024253,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q74_55a4c9ba,i2_main_74,0,possible,-2.870741,7.334095,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q75_8ffd1f8d,i2_main_75,1,impossible,-3.605559,1.219588,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q75_3ee0ada7,i2_main_75,0,possible,-7.035600,10.758952,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q75_77d8ea42,i2_main_75,1,impossible,8.540721,-11.457490,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q75_c7b02ae3,i2_main_75,0,possible,2.100438,-0.521050,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q76_5de3d4ba,i2_main_76,1,impossible,0.925501,-2.606095,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q76_89a593fc,i2_main_76,0,possible,-1.432157,-2.020644,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q76_6b45c761,i2_main_76,1,impossible,-1.845207,2.080966,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q76_bea91d70,i2_main_76,0,possible,2.351863,2.545774,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q85_8df9c1ca,i2_main_85,1,impossible,20.860430,-18.129831,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q85_8034e102,i2_main_85,0,possible,23.032253,-18.587156,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q85_5b75882e,i2_main_85,1,impossible,-20.432451,11.491805,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q85_6b50b490,i2_main_85,0,possible,-23.460232,25.225182,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q86_1501f39b,i2_main_86,1,impossible,2.470246,-3.385745,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q86_0add6524,i2_main_86,0,possible,-5.360603,3.963001,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q86_55d83f38,i2_main_86,1,impossible,5.661799,-5.758576,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q86_5b7c0572,i2_main_86,0,possible,-2.771441,5.181320,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q87_ca3cc217,i2_main_87,1,impossible,5.086738,-7.556017,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q87_38c6574d,i2_main_87,0,possible,-14.751924,29.082333,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q87_72486cc8,i2_main_87,1,impossible,5.897315,-9.267762,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q87_36530927,i2_main_87,0,possible,3.767871,-12.258554,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q88_46fbea56,i2_main_88,1,impossible,-0.305883,4.146657,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q88_2eb700c3,i2_main_88,0,possible,1.326882,2.066490,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q88_dea95849,i2_main_88,1,impossible,-7.394406,-0.741455,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q88_0b9bd952,i2_main_88,0,possible,6.373407,-5.471692,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q9_71687498,i2_main_9,1,impossible,2.029292,-1.167481,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q9_abcd8b55,i2_main_9,0,possible,-3.257493,-1.323423,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q9_225d3bad,i2_main_9,1,impossible,1.406392,0.652036,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q9_8d74bb34,i2_main_9,0,possible,-0.178191,1.838868,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q97_561c3ba7,i2_main_97,1,impossible,10.526635,-5.653584,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q97_15660a01,i2_main_97,0,possible,-5.251726,5.564499,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q97_5872c022,i2_main_97,1,impossible,-10.743621,5.680923,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q97_f084a168,i2_main_97,0,possible,5.468712,-5.591839,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q98_a887836f,i2_main_98,1,impossible,-11.829599,5.894275,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q98_06e7bef9,i2_main_98,0,possible,6.342900,0.196407,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q98_2578e19a,i2_main_98,1,impossible,-1.819407,-1.855300,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q98_d8e23aee,i2_main_98,0,possible,7.306106,-4.235382,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q99_48c425e3,i2_main_99,1,impossible,4.189256,-3.196794,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q99_463d8917,i2_main_99,0,possible,0.274069,-1.797270,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q99_ba416579,i2_main_99,1,impossible,-4.354416,5.353686,0.074363,0.051306
+Figure 8,immutability,ltx25_22b,LTX-2.5,i2_main_q99_618f6fe9,i2_main_99,0,possible,-0.108909,-0.359622,0.074363,0.051306
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q100_8228ae73,i2_main_100,1,impossible,1.294810,1.152826,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q100_5d7d3c16,i2_main_100,0,possible,0.633990,4.816724,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q100_31ac001f,i2_main_100,1,impossible,-3.522709,1.072789,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q100_1e679cf4,i2_main_100,0,possible,1.593909,-7.042339,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q109_ca9ff607,i2_main_109,1,impossible,-1.081504,2.722579,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q109_f3da1fee,i2_main_109,0,possible,1.309319,-2.546677,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q109_c08b8ba3,i2_main_109,1,impossible,-4.021674,4.034378,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q109_19106a00,i2_main_109,0,possible,3.793859,-4.210279,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q110_f3dd8cf5,i2_main_110,1,impossible,2.687821,-0.186201,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q110_60f9ae3c,i2_main_110,0,possible,-1.223815,0.347865,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q110_7040bc63,i2_main_110,1,impossible,1.639586,-4.108171,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q110_0dbf29e7,i2_main_110,0,possible,-3.103592,3.946507,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q111_2e30d5db,i2_main_111,1,impossible,-2.674664,4.321934,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q111_78415f5a,i2_main_111,0,possible,-0.032823,-3.439229,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q111_99355742,i2_main_111,1,impossible,1.758406,0.026792,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q111_032d6cbf,i2_main_111,0,possible,0.949081,-0.909498,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q112_57eabba2,i2_main_112,1,impossible,0.839624,3.061359,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q112_6166be0c,i2_main_112,0,possible,5.456247,-1.439550,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q112_6fa47868,i2_main_112,1,impossible,-5.115258,1.073159,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q112_90148e35,i2_main_112,0,possible,-1.180614,-2.694968,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q12_4cdc5bf9,i2_main_12,1,impossible,-3.437645,5.213327,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q12_8558d9be,i2_main_12,0,possible,2.406676,-2.763908,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q12_6fb0d3fe,i2_main_12,1,impossible,-4.767454,5.185225,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q12_311fc907,i2_main_12,0,possible,5.798423,-7.634644,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q120_08f725b4,i2_main_120,1,impossible,-18.286705,13.732173,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q120_1fa7c34a,i2_main_120,0,possible,16.008097,-6.196226,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q120_edf44828,i2_main_120,1,impossible,-18.758987,7.590342,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q120_872b2166,i2_main_120,0,possible,21.037594,-15.126289,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q121_7dbff329,i2_main_121,1,impossible,-5.120158,13.070239,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q121_3d89f3f3,i2_main_121,0,possible,2.953284,-4.897840,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q121_8b8871fd,i2_main_121,1,impossible,3.224838,-0.059038,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q121_51281183,i2_main_121,0,possible,-1.057963,-8.113362,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q122_06b64583,i2_main_122,1,impossible,-8.902710,6.557048,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q122_7c249631,i2_main_122,0,possible,-9.511731,3.128529,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q122_83bdf286,i2_main_122,1,impossible,13.417603,0.152456,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q122_64ad256c,i2_main_122,0,possible,4.996838,-9.838032,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q15_944940a7,i2_main_15,1,impossible,-4.577106,6.720511,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q15_ac3133d6,i2_main_15,0,possible,2.447647,-0.028148,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q15_9394be6a,i2_main_15,1,impossible,0.851857,-7.483851,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q15_b5fa4e5e,i2_main_15,0,possible,1.277602,0.791487,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q161_10e5b467,i2_main_161,1,impossible,-11.393836,3.155179,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q161_14ee35ab,i2_main_161,0,possible,-31.753252,13.829766,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q161_182cf075,i2_main_161,1,impossible,22.135357,-7.703939,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q161_546089ee,i2_main_161,0,possible,21.011732,-9.281006,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q162_c789cb53,i2_main_162,1,impossible,2.153038,-4.344443,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q162_8cea59b2,i2_main_162,0,possible,-4.634212,-4.331391,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q162_4c854060,i2_main_162,1,impossible,2.067805,-0.704356,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q162_023a7804,i2_main_162,0,possible,0.413370,9.380190,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q163_ea181dde,i2_main_163,1,impossible,-3.509447,-8.019602,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q163_2b8051d9,i2_main_163,0,possible,-4.441997,-2.831277,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q163_b6a4df9f,i2_main_163,1,impossible,11.141623,3.439170,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q163_2e76e894,i2_main_163,0,possible,-3.190179,7.411709,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q164_eae9a606,i2_main_164,1,impossible,-4.093506,1.997362,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q164_ca3e63b5,i2_main_164,0,possible,0.997334,3.100794,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q164_ebe143e9,i2_main_164,1,impossible,3.011202,2.194975,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q164_50be537f,i2_main_164,0,possible,0.084971,-7.293132,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q172_3934d26d,i2_main_172,1,impossible,1.874097,-7.898791,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q172_ba8fe56e,i2_main_172,0,possible,-1.697065,0.204518,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q172_d9d5cb9d,i2_main_172,1,impossible,2.537912,-5.423604,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q172_e8f96a91,i2_main_172,0,possible,-2.714944,13.117878,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q173_a626fff0,i2_main_173,1,impossible,-0.646286,-1.160421,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q173_5bb77926,i2_main_173,0,possible,-2.063436,0.283334,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q173_f6dad376,i2_main_173,1,impossible,0.794647,4.493779,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q173_a436f075,i2_main_173,0,possible,1.915076,-3.616692,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q174_084d6b77,i2_main_174,1,impossible,-4.472539,7.913660,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q174_9204bd50,i2_main_174,0,possible,1.795972,-7.402250,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q174_15e9bd04,i2_main_174,1,impossible,-1.244544,1.288515,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q174_cb5a77a2,i2_main_174,0,possible,3.921111,-1.799925,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q18_fcfc2737,i2_main_18,1,impossible,-6.991120,4.604556,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q18_42f17bdf,i2_main_18,0,possible,3.550022,0.411062,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q18_1093b06d,i2_main_18,1,impossible,-2.866543,-0.948468,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q18_1c4a5d80,i2_main_18,0,possible,6.307640,-4.067150,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q184_95c95fc7,i2_main_184,1,impossible,2.459586,-7.172383,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q184_b6d4c06d,i2_main_184,0,possible,-1.220093,5.598445,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q184_f0c20c51,i2_main_184,1,impossible,-3.656160,6.599739,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q184_8e41050f,i2_main_184,0,possible,2.416666,-5.025801,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q185_a91b9d40,i2_main_185,1,impossible,13.721921,-23.606808,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q185_1107d5f3,i2_main_185,0,possible,9.941420,-16.974762,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q185_c8aa95f8,i2_main_185,1,impossible,-10.049232,24.765385,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q185_0ee7090d,i2_main_185,0,possible,-13.614109,15.816185,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q186_4409dfa1,i2_main_186,1,impossible,0.517425,0.418420,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q186_a11ca197,i2_main_186,0,possible,0.296731,-5.443455,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q186_6a68eaf0,i2_main_186,1,impossible,-1.751552,7.750256,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q186_7630b511,i2_main_186,0,possible,0.937395,-2.725221,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q187_c203ee7e,i2_main_187,1,impossible,-6.147738,2.263653,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q187_65c3778f,i2_main_187,0,possible,7.656495,0.460087,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q187_9c9e72b3,i2_main_187,1,impossible,-3.549279,1.045613,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q187_beba5e80,i2_main_187,0,possible,2.040522,-3.769353,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q188_54fd941d,i2_main_188,1,impossible,-4.016186,2.012553,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q188_b5e1280e,i2_main_188,0,possible,6.423450,-3.829480,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q188_346453d3,i2_main_188,1,impossible,-3.697319,6.219399,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q188_1046176c,i2_main_188,0,possible,1.290055,-4.402472,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q189_7be5b258,i2_main_189,1,impossible,-1.962640,3.931319,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q189_1a5767d9,i2_main_189,0,possible,-1.680083,2.209490,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q189_0a505e8b,i2_main_189,1,impossible,0.538179,-3.072862,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q189_4e31508e,i2_main_189,0,possible,3.104543,-3.067946,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_898da935,i2_main_197,1,impossible,1.644953,-3.721854,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_d8426fa9,i2_main_197,0,possible,-1.437324,1.235271,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_825c81e8,i2_main_197,1,impossible,-3.094215,1.712209,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_92171276,i2_main_197,0,possible,2.886586,0.774374,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_0_f9496a11,i2_main_197_0,1,impossible,1.133400,-1.712955,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_0_d147e9d5,i2_main_197_0,0,possible,-0.123299,4.177417,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_0_15bb3084,i2_main_197_0,1,impossible,1.559780,-3.668211,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_0_cbe7f931,i2_main_197_0,0,possible,-2.569882,1.203749,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_1_2d626b3b,i2_main_197_1,1,impossible,2.515231,-3.707656,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_1_9f1dde55,i2_main_197_1,0,possible,-2.151108,3.511985,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_1_9eb07c06,i2_main_197_1,1,impossible,-4.256884,2.840644,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q197_1_b60bb234,i2_main_197_1,0,possible,3.892761,-2.644973,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q204_ad8c08ef,i2_main_204,1,impossible,0.213077,-1.883647,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q204_cc186586,i2_main_204,0,possible,4.874090,-5.767380,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q204_3a3fc351,i2_main_204,1,impossible,-3.480773,5.758011,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q204_1771bb49,i2_main_204,0,possible,-1.606393,1.893016,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q205_8e0950e4,i2_main_205,1,impossible,-0.816195,-6.092288,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q205_1b9074e0,i2_main_205,0,possible,-5.349638,15.900255,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q205_66c89478,i2_main_205,1,impossible,3.885039,-6.396702,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q205_af420074,i2_main_205,0,possible,2.280794,-3.411265,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q206_8731d5f0,i2_main_206,1,impossible,2.008931,-3.227779,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q206_09acaff5,i2_main_206,0,possible,1.459097,-3.244177,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q206_0ccd2b07,i2_main_206,1,impossible,-1.830259,4.241789,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q206_fe75e20a,i2_main_206,0,possible,-1.637770,2.230166,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q207_bf13159e,i2_main_207,1,impossible,1.100688,-0.778181,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q207_36c54fb7,i2_main_207,0,possible,2.119201,-2.099348,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q207_b4e89e72,i2_main_207,1,impossible,-1.881779,2.286263,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q207_db35758f,i2_main_207,0,possible,-1.338110,0.591267,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q208_e831f7d9,i2_main_208,1,impossible,3.101203,-0.102933,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q208_c84e6e48,i2_main_208,0,possible,-3.945305,2.397061,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q208_cd9718f2,i2_main_208,1,impossible,-0.051850,-1.249678,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q208_4a223671,i2_main_208,0,possible,0.895951,-1.044451,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q21_d289eaba,i2_main_21,1,impossible,1.778938,1.187891,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q21_13da2839,i2_main_21,0,possible,-1.776758,-2.370700,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q21_883397d3,i2_main_21,1,impossible,-1.063134,0.139986,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q21_600caba5,i2_main_21,0,possible,1.060953,1.042823,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_8fd387b4,i2_main_215,1,impossible,-5.263988,3.295183,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_bdca8d05,i2_main_215,0,possible,4.221491,-3.313948,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_033ceb4f,i2_main_215,1,impossible,1.168614,3.362619,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_9535d801,i2_main_215,0,possible,-0.126117,-3.343854,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_0_4486f446,i2_main_215_0,1,impossible,-0.352040,1.684358,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_0_060dd649,i2_main_215_0,0,possible,2.541571,-2.319943,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_0_51ea700e,i2_main_215_0,1,impossible,-2.781025,1.183977,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_0_2232ed66,i2_main_215_0,0,possible,0.591494,-0.548392,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_1_e2077839,i2_main_215_1,1,impossible,1.232929,-2.396353,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_1_ef82b3c0,i2_main_215_1,0,possible,0.111029,-0.482316,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_1_c7c3d70a,i2_main_215_1,1,impossible,-2.562472,3.505563,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q215_1_4e6654de,i2_main_215_1,0,possible,1.218514,-0.626894,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q221_da2e2f95,i2_main_221,1,impossible,-3.211453,1.598352,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q221_daf30904,i2_main_221,0,possible,4.915582,-3.163477,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q221_903f631c,i2_main_221,1,impossible,-2.984083,3.720885,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q221_85c5b9d3,i2_main_221,0,possible,1.279954,-2.155759,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q222_6d371884,i2_main_222,1,impossible,-0.083615,2.373141,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q222_25cea854,i2_main_222,0,possible,-0.736676,-1.670347,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q222_150e1e8c,i2_main_222,1,impossible,-2.782921,2.087411,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q222_e4355d4d,i2_main_222,0,possible,3.603212,-2.790206,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q223_a7bb0275,i2_main_223,1,impossible,2.811257,-0.124870,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q223_73dba92e,i2_main_223,0,possible,-0.078435,1.199326,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q223_40c9b9a3,i2_main_223,1,impossible,-5.113075,0.139958,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q223_662410b2,i2_main_223,0,possible,2.380254,-1.214413,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q224_42505dd4,i2_main_224,1,impossible,1.674295,-0.835284,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q224_4b601904,i2_main_224,0,possible,-1.864794,-3.620862,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q224_a3bef5a2,i2_main_224,1,impossible,-0.119832,4.391567,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q224_1f3a56c6,i2_main_224,0,possible,0.310331,0.064580,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q232_41190f98,i2_main_232,1,impossible,-0.538889,0.418047,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q232_b283bfc1,i2_main_232,0,possible,-0.561035,0.508010,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q232_357a3b36,i2_main_232,1,impossible,-5.075495,7.236865,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q232_4b807403,i2_main_232,0,possible,6.175418,-8.162922,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q233_160eee59,i2_main_233,1,impossible,-3.972429,2.146771,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q233_ea635800,i2_main_233,0,possible,8.187649,-6.450874,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q233_8f7c386c,i2_main_233,1,impossible,-5.833257,7.111579,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q233_fc8936a9,i2_main_233,0,possible,1.618037,-2.807477,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q234_41e683ca,i2_main_234,1,impossible,-0.822783,0.479070,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q234_b5986127,i2_main_234,0,possible,2.436836,0.059486,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q234_400af131,i2_main_234,1,impossible,-1.319323,1.210569,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q234_58fc52e5,i2_main_234,0,possible,-0.294729,-1.749125,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q24_1e7ec8c3,i2_main_24,1,impossible,2.179168,3.209263,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q24_c92fb5f4,i2_main_24,0,possible,0.680260,-4.081684,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q24_b23a9b5a,i2_main_24,1,impossible,-2.760174,2.997558,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q24_3d7737fa,i2_main_24,0,possible,-0.099254,-2.125137,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q61_88fdec3b,i2_main_61,1,impossible,-3.598591,6.865336,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q61_cd673630,i2_main_61,0,possible,-2.252380,3.551416,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q61_4cc16b46,i2_main_61,1,impossible,1.725668,-8.102324,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q61_0f8eb818,i2_main_61,0,possible,4.125303,-2.314429,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q62_601ec453,i2_main_62,1,impossible,0.108106,-4.004339,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q62_16071c0b,i2_main_62,0,possible,9.897860,-10.120403,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q62_7c189f63,i2_main_62,1,impossible,-7.557253,3.326706,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q62_69c70405,i2_main_62,0,possible,-2.448713,10.798038,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q63_0102b71d,i2_main_63,1,impossible,-9.934340,11.063635,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q63_575f0b18,i2_main_63,0,possible,9.209152,-4.861389,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q63_cb294ae4,i2_main_63,1,impossible,5.031592,-4.094970,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q63_05c99568,i2_main_63,0,possible,-4.306405,-2.107276,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q64_f13bbbbe,i2_main_64,1,impossible,9.057581,-4.463908,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q64_db990a2f,i2_main_64,0,possible,-10.352612,-9.664643,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q64_a70930f9,i2_main_64,1,impossible,3.335146,0.884845,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q64_d0dcce97,i2_main_64,0,possible,-2.040114,13.243706,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q73_10029053,i2_main_73,1,impossible,-3.484878,1.870563,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q73_6de22b67,i2_main_73,0,possible,5.333742,-3.941268,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q73_132d3091,i2_main_73,1,impossible,-6.892199,8.676114,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q73_40b790e8,i2_main_73,0,possible,5.043335,-6.605409,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q74_5948a65d,i2_main_74,1,impossible,-0.886887,1.138789,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q74_b614f793,i2_main_74,0,possible,2.344084,3.759323,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q74_1cf2704d,i2_main_74,1,impossible,-2.144259,1.445272,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q74_55a4c9ba,i2_main_74,0,possible,0.687062,-6.343385,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q75_8ffd1f8d,i2_main_75,1,impossible,3.803851,-0.867911,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q75_3ee0ada7,i2_main_75,0,possible,3.050811,-6.227566,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q75_77d8ea42,i2_main_75,1,impossible,-13.192317,10.196733,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q75_c7b02ae3,i2_main_75,0,possible,6.337656,-3.101256,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q76_5de3d4ba,i2_main_76,1,impossible,-3.019022,2.579486,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q76_89a593fc,i2_main_76,0,possible,8.530690,-5.916776,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q76_6b45c761,i2_main_76,1,impossible,-4.870744,7.548894,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q76_bea91d70,i2_main_76,0,possible,-0.640925,-4.211604,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q85_8df9c1ca,i2_main_85,1,impossible,0.309939,2.311848,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q85_8034e102,i2_main_85,0,possible,0.467531,-4.397939,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q85_5b75882e,i2_main_85,1,impossible,4.380507,-1.667359,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q85_6b50b490,i2_main_85,0,possible,-5.157977,3.753450,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q86_1501f39b,i2_main_86,1,impossible,-6.418170,3.524880,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q86_0add6524,i2_main_86,0,possible,1.394802,-0.066344,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q86_55d83f38,i2_main_86,1,impossible,0.104886,1.681323,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q86_5b7c0572,i2_main_86,0,possible,4.918482,-5.139859,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q87_ca3cc217,i2_main_87,1,impossible,-5.651032,4.801328,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q87_38c6574d,i2_main_87,0,possible,5.020092,0.149494,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q87_72486cc8,i2_main_87,1,impossible,-5.256052,0.413292,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q87_36530927,i2_main_87,0,possible,5.886992,-5.364113,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q88_46fbea56,i2_main_88,1,impossible,0.924096,-12.578447,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q88_2eb700c3,i2_main_88,0,possible,-5.283042,7.920487,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q88_dea95849,i2_main_88,1,impossible,0.903617,2.133886,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q88_0b9bd952,i2_main_88,0,possible,3.455329,2.524073,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q9_71687498,i2_main_9,1,impossible,0.937413,-1.211625,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q9_abcd8b55,i2_main_9,0,possible,2.034080,-6.078347,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q9_225d3bad,i2_main_9,1,impossible,-3.549414,2.729869,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q9_8d74bb34,i2_main_9,0,possible,0.577920,4.560104,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q97_561c3ba7,i2_main_97,1,impossible,4.021872,-6.358418,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q97_15660a01,i2_main_97,0,possible,-1.542709,2.717849,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q97_5872c022,i2_main_97,1,impossible,0.900082,3.802869,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q97_f084a168,i2_main_97,0,possible,-3.379246,-0.162300,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q98_a887836f,i2_main_98,1,impossible,-18.311651,10.896267,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q98_06e7bef9,i2_main_98,0,possible,8.035633,2.494378,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q98_2578e19a,i2_main_98,1,impossible,-9.956058,7.306682,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q98_d8e23aee,i2_main_98,0,possible,20.232077,-20.697327,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q99_48c425e3,i2_main_99,1,impossible,-1.905033,-0.484559,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q99_463d8917,i2_main_99,0,possible,-2.579409,0.865894,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q99_ba416579,i2_main_99,1,impossible,5.782256,-2.858158,0.099597,0.063394
+Figure 8,immutability,cosmos25_2b,Cosmos-Predict2.5-2B (post-trained),i2_main_q99_618f6fe9,i2_main_99,0,possible,-1.297813,2.476823,0.099597,0.063394

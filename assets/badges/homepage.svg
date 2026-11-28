@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="28" role="img" aria-label="Homepage: soon">
+  <title>Homepage: link forthcoming</title>
+  <clipPath id="r"><rect width="154" height="28" rx="5"/></clipPath>
+  <g clip-path="url(#r)"><path fill="#294860" d="M0 0h102v28H0z"/><path fill="#687987" d="M102 0h52v28h-52z"/></g>
+  <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" text-anchor="middle"><text x="51" y="18">Homepage</text><text x="128" y="18">soon</text></g>
+</svg>

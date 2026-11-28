@@ -1,0 +1,705 @@
+panel,model,layer,n_points,rel_depth_pct,value,readout,source
+mass,DINOv3 ViT-L/16,1,24,0.0,2.480117195719917,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,2,24,4.3478260869565215,2.301270389347575,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,3,24,8.695652173913043,2.090832889855646,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,4,24,13.043478260869565,1.955750464056235,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,5,24,17.391304347826086,1.883396852626053,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,6,24,21.73913043478261,1.8023873361306475,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,7,24,26.08695652173913,1.5987385522577129,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,8,24,30.43478260869565,1.591741040447668,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,9,24,34.78260869565217,1.5052005793154946,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,10,24,39.130434782608695,1.4383085061071983,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,11,24,43.47826086956522,1.3417878123246818,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,12,24,47.82608695652174,1.2899080838544068,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,13,24,52.17391304347826,1.3821928673393995,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,14,24,56.52173913043478,1.2037053734509882,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,15,24,60.869565217391305,1.054574001085322,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,16,24,65.21739130434783,1.0391798706288982,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,17,24,69.56521739130434,1.005300653065494,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,18,24,73.91304347826087,0.934386905646852,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,19,24,78.26086956521739,0.8682223149827695,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,20,24,82.6086956521739,0.8251819665350018,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,21,24,86.95652173913044,0.8084790995851695,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,22,24,91.30434782608695,0.7506565595387803,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,23,24,95.65217391304348,0.7853307715739092,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,DINOv3 ViT-L/16,24,24,100.0,0.7158773276733493,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,1,24,0.0,0.539284290565297,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,2,24,4.3478260869565215,0.552868966575438,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,3,24,8.695652173913043,0.5562640631248206,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,4,24,13.043478260869565,0.566013014586855,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,5,24,17.391304347826086,0.5757152443941475,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,6,24,21.73913043478261,0.579341690330406,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,7,24,26.08695652173913,0.5853302480116822,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,8,24,30.43478260869565,0.5943870786202039,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,9,24,34.78260869565217,0.6116269961928017,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,10,24,39.130434782608695,0.6371279219633763,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,11,24,43.47826086956522,0.6469925532997819,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,12,24,47.82608695652174,0.6590189289742979,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,13,24,52.17391304347826,0.671814714662389,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,14,24,56.52173913043478,0.6912483429303556,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,15,24,60.869565217391305,0.7113492857441279,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,16,24,65.21739130434783,0.735036729499918,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,17,24,69.56521739130434,0.7527299165480164,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,18,24,73.91304347826087,0.7582869646728336,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,19,24,78.26086956521739,0.7777183651395652,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,20,24,82.6086956521739,0.8058572977048715,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,21,24,86.95652173913044,0.8245138481782679,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,22,24,91.30434782608695,0.8267345929825796,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,23,24,95.65217391304348,0.8401960871272132,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,DINOv3 ViT-L/16,24,24,100.0,0.8339977327407783,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,1,24,0.0,0.8088702115123901,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,2,24,4.3478260869565215,0.8382759517593629,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,3,24,8.695652173913043,0.8293915576123135,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,4,24,13.043478260869565,0.8571438270601646,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,5,24,17.391304347826086,0.9210480031945366,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,6,24,21.73913043478261,0.9707383094654436,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,7,24,26.08695652173913,0.97495331734887,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,8,24,30.43478260869565,0.9793351513521532,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,9,24,34.78260869565217,0.9828825763856252,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,10,24,39.130434782608695,0.9804739102040336,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,11,24,43.47826086956522,0.9866879872543723,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,12,24,47.82608695652174,0.9894052364160888,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,13,24,52.17391304347826,0.9912398391321168,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,14,24,56.52173913043478,0.9906293235603376,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,15,24,60.869565217391305,0.9868002200827176,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,16,24,65.21739130434783,0.9901961114289703,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,17,24,69.56521739130434,0.9898814655111116,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,18,24,73.91304347826087,0.9889566119031904,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,19,24,78.26086956521739,0.9860840828389058,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,20,24,82.6086956521739,0.9868908170142356,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,21,24,86.95652173913044,0.984689772094486,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,22,24,91.30434782608695,0.9841847027008032,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,23,24,95.65217391304348,0.9869902416516548,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,DINOv3 ViT-L/16,24,24,100.0,0.9877946529934428,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,1,24,0.0,0.7433610716066837,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,2,24,4.3478260869565215,0.7932139721071517,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,3,24,8.695652173913043,0.7774636409876051,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,4,24,13.043478260869565,0.8055310544033102,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,5,24,17.391304347826086,0.8714321984974732,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,6,24,21.73913043478261,0.9121133542652116,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,7,24,26.08695652173913,0.9108276977334792,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,8,24,30.43478260869565,0.9210566873606284,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,9,24,34.78260869565217,0.9221858749098498,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,10,24,39.130434782608695,0.9206607897149808,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,11,24,43.47826086956522,0.9250420489804018,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,12,24,47.82608695652174,0.9286108942150998,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,13,24,52.17391304347826,0.9298452034074643,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,14,24,56.52173913043478,0.9294115792149684,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,15,24,60.869565217391305,0.9316717796847774,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,16,24,65.21739130434783,0.9313815937572728,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,17,24,69.56521739130434,0.9287303959996928,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,18,24,73.91304347826087,0.9294541171153582,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,19,24,78.26086956521739,0.9255657071877388,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,20,24,82.6086956521739,0.9269084198194328,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,21,24,86.95652173913044,0.920968064577818,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,22,24,91.30434782608695,0.9194310988037646,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,23,24,95.65217391304348,0.9239741316201592,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,DINOv3 ViT-L/16,24,24,100.0,0.9211077184425136,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,1,24,0.0,2.3130164771299166,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,2,24,4.3478260869565215,1.8335767969609809,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,3,24,8.695652173913043,1.657565892495512,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,4,24,13.043478260869565,1.6851763214641773,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,5,24,17.391304347826086,1.4828571155031325,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,6,24,21.73913043478261,1.431781856169318,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,7,24,26.08695652173913,1.3609423786429973,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,8,24,30.43478260869565,1.2955078714547683,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,9,24,34.78260869565217,1.2182918000384784,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,10,24,39.130434782608695,1.246491812095928,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,11,24,43.47826086956522,1.2933656185426354,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,12,24,47.82608695652174,1.1431211803264996,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,13,24,52.17391304347826,1.099838797036868,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,14,24,56.52173913043478,1.135139478461941,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,15,24,60.869565217391305,1.043295683975545,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,16,24,65.21739130434783,0.9730869209004,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,17,24,69.56521739130434,0.9960993482555616,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,18,24,73.91304347826087,0.9728763027243068,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,19,24,78.26086956521739,0.9006321417976428,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,20,24,82.6086956521739,0.8547053158226355,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,21,24,86.95652173913044,0.8488520845714883,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,22,24,91.30434782608695,0.8143532284301294,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,23,24,95.65217391304348,0.8359875394341979,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,V-JEPA 2.1 ViT-L,24,24,100.0,0.8387412840573704,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,1,24,0.0,0.538472541966387,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,2,24,4.3478260869565215,0.5608713115072088,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,3,24,8.695652173913043,0.5739610322540856,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,4,24,13.043478260869565,0.5829547694592532,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,5,24,17.391304347826086,0.5930052097805406,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,6,24,21.73913043478261,0.6080390445895143,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,7,24,26.08695652173913,0.6278404154892824,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,8,24,30.43478260869565,0.6432415784554089,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,9,24,34.78260869565217,0.6577365754977178,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,10,24,39.130434782608695,0.6711885367254381,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,11,24,43.47826086956522,0.6957324716184339,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,12,24,47.82608695652174,0.7079784877710084,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,13,24,52.17391304347826,0.7191197735575785,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,14,24,56.52173913043478,0.724804977243684,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,15,24,60.869565217391305,0.7425238099106526,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,16,24,65.21739130434783,0.7454517520838126,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,17,24,69.56521739130434,0.7667752189586672,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,18,24,73.91304347826087,0.763601731641923,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,19,24,78.26086956521739,0.776702995507758,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,20,24,82.6086956521739,0.7730488937505844,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,21,24,86.95652173913044,0.7757737226222916,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,22,24,91.30434782608695,0.7790821007133606,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,23,24,95.65217391304348,0.7873687441683417,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,24,24,100.0,0.7881536451719009,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,1,24,0.0,0.976283925948939,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,2,24,4.3478260869565215,0.9839516000960792,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,3,24,8.695652173913043,0.9795553157761564,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,4,24,13.043478260869565,0.9854912653869864,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,5,24,17.391304347826086,0.9883651777593856,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,6,24,21.73913043478261,0.9902909749409404,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,7,24,26.08695652173913,0.9930599462783456,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,8,24,30.43478260869565,0.9911975469741556,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,9,24,34.78260869565217,0.9913335279136384,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,10,24,39.130434782608695,0.9877519422845552,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,11,24,43.47826086956522,0.989026166884134,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,12,24,47.82608695652174,0.9889996929448608,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,13,24,52.17391304347826,0.9907785592207448,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,14,24,56.52173913043478,0.98877322173287,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,15,24,60.869565217391305,0.9885885154727604,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,16,24,65.21739130434783,0.991400853580354,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,17,24,69.56521739130434,0.9889989344787408,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,18,24,73.91304347826087,0.99044386176678,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,19,24,78.26086956521739,0.991498571743313,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,20,24,82.6086956521739,0.9907010602077966,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,21,24,86.95652173913044,0.990221491405523,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,22,24,91.30434782608695,0.992614412221234,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,23,24,95.65217391304348,0.9932965155557314,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,V-JEPA 2.1 ViT-L,24,24,100.0,0.9927085100942928,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,1,24,0.0,0.944230448519047,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,2,24,4.3478260869565215,0.9514256272872048,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,3,24,8.695652173913043,0.943965847974432,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,4,24,13.043478260869565,0.9620974484209532,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,5,24,17.391304347826086,0.9612719509982394,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,6,24,21.73913043478261,0.9664789064067434,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,7,24,26.08695652173913,0.963937033860652,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,8,24,30.43478260869565,0.9590631351358118,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,9,24,34.78260869565217,0.9538536581336104,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,10,24,39.130434782608695,0.95680400083712,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,11,24,43.47826086956522,0.9532877398051302,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,12,24,47.82608695652174,0.9509783813561156,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,13,24,52.17391304347826,0.9621137846879232,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,14,24,56.52173913043478,0.9680980017642932,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,15,24,60.869565217391305,0.968323141893566,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,16,24,65.21739130434783,0.975970050277729,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,17,24,69.56521739130434,0.9686388172732896,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,18,24,73.91304347826087,0.972225898743466,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,19,24,78.26086956521739,0.9719945533904474,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,20,24,82.6086956521739,0.9715038985084304,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,21,24,86.95652173913044,0.970681000434296,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,22,24,91.30434782608695,0.969653194153296,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,23,24,95.65217391304348,0.9686874639619768,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,V-JEPA 2.1 ViT-L,24,24,100.0,0.9765627908962706,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),1,27,0.0,1.9943724769482924,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),2,27,3.8461538461538463,1.7780875738530044,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),3,27,7.6923076923076925,1.5694749317405805,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),4,27,11.538461538461538,1.522893568969047,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),5,27,15.384615384615383,1.455451669968703,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),6,27,19.23076923076923,1.4243476513420352,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),7,27,23.07692307692308,1.329627464508395,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),8,27,26.923076923076923,1.245301850656143,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),9,27,30.76923076923077,1.2675842909121149,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),10,27,34.61538461538461,1.1536008750995683,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),11,27,38.46153846153846,1.083529983078117,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),12,27,42.30769230769231,1.0059240812507442,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),13,27,46.15384615384615,0.923512284219214,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),14,27,50.0,0.9051579111614492,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),15,27,53.84615384615385,0.9033906145873348,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),16,27,57.69230769230769,0.857091783266354,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),17,27,61.53846153846154,0.8324258246382296,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),18,27,65.38461538461539,0.8232017858460856,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),19,27,69.23076923076923,0.7683102840046695,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),20,27,73.07692307692308,0.7177468358488773,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),21,27,76.92307692307692,0.7286207753522101,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),22,27,80.76923076923077,0.7165714110220387,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),23,27,84.61538461538461,0.7204844076051536,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),24,27,88.46153846153847,0.7183777750532203,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),25,27,92.3076923076923,0.7124126371396139,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),26,27,96.15384615384616,0.7467656651066098,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Qwen3-VL-8B (visual),27,27,100.0,0.7740077226651351,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),1,27,0.0,0.546007649627006,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),2,27,3.8461538461538463,0.5607947476777815,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),3,27,7.6923076923076925,0.5772403453104349,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),4,27,11.538461538461538,0.5878583879389867,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),5,27,15.384615384615383,0.6001427326346728,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),6,27,19.23076923076923,0.6094207061918533,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),7,27,23.07692307692308,0.631147394728413,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),8,27,26.923076923076923,0.6541489865597476,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),9,27,30.76923076923077,0.6699011059344149,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),10,27,34.61538461538461,0.6807763404441709,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),11,27,38.46153846153846,0.7022918852329646,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),12,27,42.30769230769231,0.7143786602256201,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),13,27,46.15384615384615,0.7310083571352308,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),14,27,50.0,0.7304336155021476,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),15,27,53.84615384615385,0.7597996313496687,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),16,27,57.69230769230769,0.7680857049020082,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),17,27,61.53846153846154,0.788100965444088,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),18,27,65.38461538461539,0.8011958049528726,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),19,27,69.23076923076923,0.8072441920496467,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),20,27,73.07692307692308,0.819040306333239,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),21,27,76.92307692307692,0.8209076078811194,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),22,27,80.76923076923077,0.8201870955141906,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),23,27,84.61538461538461,0.8181064224173089,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),24,27,88.46153846153847,0.8119710060062351,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),25,27,92.3076923076923,0.8211182853449059,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),26,27,96.15384615384616,0.8178122386737341,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),27,27,100.0,0.7061733988678542,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),1,27,0.0,0.9903323902970824,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),2,27,3.8461538461538463,0.9940918973060818,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),3,27,7.6923076923076925,0.9947292989164264,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),4,27,11.538461538461538,0.9946924607276024,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),5,27,15.384615384615383,0.9943686301521651,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),6,27,19.23076923076923,0.9941055596770556,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),7,27,23.07692307692308,0.994740858080308,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),8,27,26.923076923076923,0.9957171289104646,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),9,27,30.76923076923077,0.9966158801527047,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),10,27,34.61538461538461,0.9966686477727524,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),11,27,38.46153846153846,0.9959551763568162,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),12,27,42.30769230769231,0.9965897630372548,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),13,27,46.15384615384615,0.9959955056435864,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),14,27,50.0,0.996412474440054,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),15,27,53.84615384615385,0.9936689855533224,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),16,27,57.69230769230769,0.9953523251883796,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),17,27,61.53846153846154,0.9962703293135048,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),18,27,65.38461538461539,0.995488650086894,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),19,27,69.23076923076923,0.994117802465755,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),20,27,73.07692307692308,0.9936701647251006,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),21,27,76.92307692307692,0.9942421974364132,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),22,27,80.76923076923077,0.9940545967956624,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),23,27,84.61538461538461,0.9928373802108194,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),24,27,88.46153846153847,0.9921694153167444,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),25,27,92.3076923076923,0.9916894339780224,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),26,27,96.15384615384616,0.990728239200448,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Qwen3-VL-8B (visual),27,27,100.0,0.9905090649680082,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),1,27,0.0,0.9577796563406168,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),2,27,3.8461538461538463,0.9685535943882488,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),3,27,7.6923076923076925,0.9698474830810558,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),4,27,11.538461538461538,0.9689302399532776,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),5,27,15.384615384615383,0.9655176534140876,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),6,27,19.23076923076923,0.965854190694821,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),7,27,23.07692307692308,0.9668850598398788,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),8,27,26.923076923076923,0.9650649366257475,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),9,27,30.76923076923077,0.9644348694248916,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),10,27,34.61538461538461,0.9624689535874792,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),11,27,38.46153846153846,0.961189429675669,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),12,27,42.30769230769231,0.963173143659169,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),13,27,46.15384615384615,0.964365656873583,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),14,27,50.0,0.9629946827020592,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),15,27,53.84615384615385,0.9581323250945762,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),16,27,57.69230769230769,0.9578536938180612,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),17,27,61.53846153846154,0.962409134966164,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),18,27,65.38461538461539,0.961824424066354,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),19,27,69.23076923076923,0.959315960220946,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),20,27,73.07692307692308,0.957048640368576,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),21,27,76.92307692307692,0.958251517754238,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),22,27,80.76923076923077,0.9588733078919084,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),23,27,84.61538461538461,0.9574873992954486,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),24,27,88.46153846153847,0.9588910149127292,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),25,27,92.3076923076923,0.95550925653091,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),26,27,96.15384615384616,0.9575474798943806,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Qwen3-VL-8B (visual),27,27,100.0,0.9491042136094092,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,1,48,0.0,2.1157587440037644,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,2,48,2.127659574468085,2.06227505479081,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,3,48,4.25531914893617,1.815858727328431,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,4,48,6.382978723404255,1.7502277901292211,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,5,48,8.51063829787234,1.6969281500012403,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,6,48,10.638297872340424,1.7214591817548854,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,7,48,12.76595744680851,1.679067799039476,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,8,48,14.893617021276595,1.6620975678284968,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,9,48,17.02127659574468,1.6439905909818735,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,10,48,19.148936170212767,1.616214334207288,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,11,48,21.27659574468085,1.616843478558496,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,12,48,23.404255319148938,1.5768663931024869,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,13,48,25.53191489361702,1.4767914948647027,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,14,48,27.659574468085108,1.4716256074912164,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,15,48,29.78723404255319,1.471643386943697,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,16,48,31.91489361702128,1.523744460873551,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,17,48,34.04255319148936,1.5124191612448656,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,18,48,36.17021276595744,1.5661214785701874,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,19,48,38.297872340425535,1.5876675782560032,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,20,48,40.42553191489362,1.5067955369684898,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,21,48,42.5531914893617,1.4831905608219795,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,22,48,44.680851063829785,1.466134708263301,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,23,48,46.80851063829788,1.4178196815803514,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,24,48,48.93617021276596,1.4067071463899703,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,25,48,51.06382978723404,1.294787425404038,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,26,48,53.191489361702125,1.2419582967661658,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,27,48,55.319148936170215,1.2281019676946794,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,28,48,57.4468085106383,1.1895093117096611,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,29,48,59.57446808510638,1.212820944538461,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,30,48,61.70212765957447,1.1912618517100542,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,31,48,63.82978723404256,1.184567283444926,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,32,48,65.95744680851064,1.1476474120038502,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,33,48,68.08510638297872,1.1503367198876115,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,34,48,70.2127659574468,1.181933109360944,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,35,48,72.34042553191489,1.2228906089182732,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,36,48,74.46808510638297,1.189255665344283,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,37,48,76.59574468085107,1.2783888619604595,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,38,48,78.72340425531915,1.2646426494154095,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,39,48,80.85106382978724,1.3102784337023707,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,40,48,82.97872340425532,1.3305635219886214,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,41,48,85.1063829787234,1.3196676181230724,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,42,48,87.23404255319149,1.3753360567707045,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,43,48,89.36170212765957,1.3440954089447057,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,44,48,91.48936170212764,1.384450250262307,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,45,48,93.61702127659576,1.4317958613447372,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,46,48,95.74468085106383,1.4988211162846048,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,47,48,97.87234042553192,1.508536654402376,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,LTX-2.5,48,48,100.0,1.5767527530370489,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,1,48,0.0,0.5408860481014555,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,2,48,2.127659574468085,0.532526666252348,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,3,48,4.25531914893617,0.5343857540218255,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,4,48,6.382978723404255,0.5360457266059004,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,5,48,8.51063829787234,0.5315985254192791,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,6,48,10.638297872340424,0.5351363128203832,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,7,48,12.76595744680851,0.533979991478898,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,8,48,14.893617021276595,0.5339251690810183,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,9,48,17.02127659574468,0.5336801814904935,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,10,48,19.148936170212767,0.533181079089107,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,11,48,21.27659574468085,0.5358719845022752,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,12,48,23.404255319148938,0.5334269528175286,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,13,48,25.53191489361702,0.5348380683422629,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,14,48,27.659574468085108,0.5348883418989392,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,15,48,29.78723404255319,0.5344902887557135,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,16,48,31.91489361702128,0.5348862447059168,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,17,48,34.04255319148936,0.5330954486303499,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,18,48,36.17021276595744,0.5316985113119638,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,19,48,38.297872340425535,0.5339820886719203,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,20,48,40.42553191489362,0.5352615241051957,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,21,48,42.5531914893617,0.5364742333548449,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,22,48,44.680851063829785,0.5377317811820701,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,23,48,46.80851063829788,0.5377746702562735,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,24,48,48.93617021276596,0.5389789907338333,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,25,48,51.06382978723404,0.5401297294065688,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,26,48,53.191489361702125,0.5421229193777564,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,27,48,55.319148936170215,0.5397209835327222,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,28,48,57.4468085106383,0.5414951202158301,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,29,48,59.57446808510638,0.5425850698288478,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,30,48,61.70212765957447,0.5482840294084356,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,31,48,63.82978723404256,0.5472114185602646,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,32,48,65.95744680851064,0.549927194910402,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,33,48,68.08510638297872,0.5444847722519268,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,34,48,70.2127659574468,0.5438370054493936,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,35,48,72.34042553191489,0.5461708563660265,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,36,48,74.46808510638297,0.5360471148886053,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,37,48,76.59574468085107,0.535892306598041,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,38,48,78.72340425531915,0.5350925376082831,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,39,48,80.85106382978724,0.5397863214336435,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,40,48,82.97872340425532,0.5412767758380679,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,41,48,85.1063829787234,0.5409084673902436,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,42,48,87.23404255319149,0.5499552264058696,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,43,48,89.36170212765957,0.5464685691614087,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,44,48,91.48936170212764,0.5451175042481451,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,45,48,93.61702127659576,0.5525156627827046,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,46,48,95.74468085106383,0.5504264745393679,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,47,48,97.87234042553192,0.5435822112661446,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,48,48,100.0,0.5395693358006562,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,1,48,0.0,0.9981559769992496,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,2,48,2.127659574468085,0.9980869106756166,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,3,48,4.25531914893617,0.998503764226191,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,4,48,6.382978723404255,0.9987744350228244,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,5,48,8.51063829787234,0.998889275584415,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,6,48,10.638297872340424,0.9989697490078808,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,7,48,12.76595744680851,0.9990548965944164,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,8,48,14.893617021276595,0.9992281193855672,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,9,48,17.02127659574468,0.999232415191117,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,10,48,19.148936170212767,0.9991914066120144,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,11,48,21.27659574468085,0.999163974405525,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,12,48,23.404255319148938,0.9991431697337346,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,13,48,25.53191489361702,0.999264691066018,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,14,48,27.659574468085108,0.9993400668376542,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,15,48,29.78723404255319,0.9993751592862696,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,16,48,31.91489361702128,0.9993687697881268,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,17,48,34.04255319148936,0.9993843838496796,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,18,48,36.17021276595744,0.9994528843068412,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,19,48,38.297872340425535,0.9994194038708198,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,20,48,40.42553191489362,0.9994413619105492,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,21,48,42.5531914893617,0.9996417819004908,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,22,48,44.680851063829785,0.9996373654010542,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,23,48,46.80851063829788,0.9996757053227115,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,24,48,48.93617021276596,0.9997493467962892,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,25,48,51.06382978723404,0.9996510782104964,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,26,48,53.191489361702125,0.9995764319063848,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,27,48,55.319148936170215,0.9992129437778616,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,28,48,57.4468085106383,0.9991816216510656,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,29,48,59.57446808510638,0.9988274797329574,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,30,48,61.70212765957447,0.998024856278397,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,31,48,63.82978723404256,0.9977824163405408,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,32,48,65.95744680851064,0.9969733839947664,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,33,48,68.08510638297872,0.9966846128416194,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,34,48,70.2127659574468,0.9970806324748288,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,35,48,72.34042553191489,0.997921052083106,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,36,48,74.46808510638297,0.9983933194802308,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,37,48,76.59574468085107,0.998100851717342,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,38,48,78.72340425531915,0.997921892598586,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,39,48,80.85106382978724,0.9975132144031668,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,40,48,82.97872340425532,0.9974234974834856,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,41,48,85.1063829787234,0.997347271160007,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,42,48,87.23404255319149,0.9970584166989834,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,43,48,89.36170212765957,0.9970340827719694,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,44,48,91.48936170212764,0.9963038585083512,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,45,48,93.61702127659576,0.9964832001445691,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,46,48,95.74468085106383,0.9963955712828244,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,47,48,97.87234042553192,0.9955499105131324,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,LTX-2.5,48,48,100.0,0.9948760635415264,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,1,48,0.0,0.9873566898974724,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,2,48,2.127659574468085,0.9873174426705322,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,3,48,4.25531914893617,0.9881146672485356,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,4,48,6.382978723404255,0.988740588559458,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,5,48,8.51063829787234,0.990461205045184,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,6,48,10.638297872340424,0.9906652759197816,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,7,48,12.76595744680851,0.991331832026552,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,8,48,14.893617021276595,0.9925278910058714,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,9,48,17.02127659574468,0.992449523372658,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,10,48,19.148936170212767,0.9928423387571784,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,11,48,21.27659574468085,0.9928913592574768,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,12,48,23.404255319148938,0.9929123848589182,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,13,48,25.53191489361702,0.9939776339302095,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,14,48,27.659574468085108,0.9950641843214144,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,15,48,29.78723404255319,0.9947765092200612,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,16,48,31.91489361702128,0.9949436944261376,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,17,48,34.04255319148936,0.9952892549093892,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,18,48,36.17021276595744,0.9954070806134544,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,19,48,38.297872340425535,0.9962236924468796,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,20,48,40.42553191489362,0.9966041105085708,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,21,48,42.5531914893617,0.9983533553599688,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,22,48,44.680851063829785,0.9983029014948872,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,23,48,46.80851063829788,0.9984350188592592,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,24,48,48.93617021276596,0.998641779834146,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,25,48,51.06382978723404,0.9984317874006674,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,26,48,53.191489361702125,0.9979684954145396,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,27,48,55.319148936170215,0.9973574810349112,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,28,48,57.4468085106383,0.996227618231154,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,29,48,59.57446808510638,0.9942617741914732,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,30,48,61.70212765957447,0.993000127573092,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,31,48,63.82978723404256,0.9926770912827906,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,32,48,65.95744680851064,0.9910898256714488,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,33,48,68.08510638297872,0.9917082751900048,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,34,48,70.2127659574468,0.9920894087126012,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,35,48,72.34042553191489,0.9924679644904084,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,36,48,74.46808510638297,0.9907037393810516,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,37,48,76.59574468085107,0.9890371119267196,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,38,48,78.72340425531915,0.9892882542745828,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,39,48,80.85106382978724,0.9899895094436972,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,40,48,82.97872340425532,0.9914044527626604,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,41,48,85.1063829787234,0.9895500269640406,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,42,48,87.23404255319149,0.9910817125865712,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,43,48,89.36170212765957,0.9923118199844329,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,44,48,91.48936170212764,0.9904987871354898,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,45,48,93.61702127659576,0.9874562359584896,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,46,48,95.74468085106383,0.9839172740271528,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,47,48,97.87234042553192,0.9811903352441712,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,LTX-2.5,48,48,100.0,0.979476202697451,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,0,25,0.0,0.833749786768778,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,1,25,4.166666666666667,0.8389250504396579,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,2,25,8.333333333333334,0.8488484985795829,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,3,25,12.5,0.8264458387938431,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,4,25,16.666666666666668,0.8483289332036995,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,5,25,20.83333333333333,0.8676357308927167,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,6,25,25.0,0.8846185671912778,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,7,25,29.166666666666668,0.8905390862489564,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,8,25,33.333333333333336,0.8638193143349213,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,9,25,37.5,0.8986004405162489,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,10,25,41.66666666666666,0.8729681895778493,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,11,25,45.833333333333336,0.8588182109308969,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,12,25,50.0,0.8636029643708978,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,13,25,54.16666666666666,0.872810490944317,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,14,25,58.333333333333336,0.9346584929622712,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,15,25,62.5,0.9634151146647084,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,16,25,66.66666666666667,0.9896598502094064,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,17,25,70.83333333333333,1.037513880240635,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,18,25,75.0,1.0170005703359533,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,19,25,79.16666666666667,1.023071688154231,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,20,25,83.33333333333333,1.0599411673153687,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,21,25,87.5,1.0764357410865697,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,22,25,91.66666666666669,1.0467623217203943,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,23,25,95.83333333333331,1.0633687616814913,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,VGGT-1B,24,25,100.0,1.032561153210498,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,0,25,0.0,0.798669685589479,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,1,25,4.166666666666667,0.7996771283936355,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,2,25,8.333333333333334,0.7961418047088299,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,3,25,12.5,0.7991605582774566,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,4,25,16.666666666666668,0.7926741336485109,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,5,25,20.83333333333333,0.7998885829973879,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,6,25,25.0,0.7939061388171755,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,7,25,29.166666666666668,0.7913232467888163,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,8,25,33.333333333333336,0.7899565580831509,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,9,25,37.5,0.7872815594260487,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,10,25,41.66666666666666,0.7822524794702417,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,11,25,45.833333333333336,0.7718806555065776,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,12,25,50.0,0.7396913834202182,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,13,25,54.16666666666666,0.7135194750031997,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,14,25,58.333333333333336,0.6883933379334493,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,15,25,62.5,0.6662003757792953,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,16,25,66.66666666666667,0.6585199222213454,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,17,25,70.83333333333333,0.6455661906066119,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,18,25,75.0,0.6417836638796286,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,19,25,79.16666666666667,0.6395056283170406,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,20,25,83.33333333333333,0.6355414373516595,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,21,25,87.5,0.628865266228672,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,22,25,91.66666666666669,0.6207825650244407,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,23,25,95.83333333333331,0.6169144181969624,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,VGGT-1B,24,25,100.0,0.5965476831530313,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,0,25,0.0,0.9929089637196716,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,1,25,4.166666666666667,0.9927845848902628,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,2,25,8.333333333333334,0.9925064289388906,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,3,25,12.5,0.991334422741823,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,4,25,16.666666666666668,0.9910850827559742,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,5,25,20.83333333333333,0.9915366365780568,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,6,25,25.0,0.9920865872595024,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,7,25,29.166666666666668,0.9925678433735744,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,8,25,33.333333333333336,0.992748280582256,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,9,25,37.5,0.9933947472168928,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,10,25,41.66666666666666,0.9933372415694064,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,11,25,45.833333333333336,0.9935701567555084,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,12,25,50.0,0.99282629733918,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,13,25,54.16666666666666,0.9925227745829852,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,14,25,58.333333333333336,0.9931264253210188,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,15,25,62.5,0.9922924085422968,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,16,25,66.66666666666667,0.9923648489124304,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,17,25,70.83333333333333,0.9945664463876728,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,18,25,75.0,0.9935419093848752,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,19,25,79.16666666666667,0.9934901971480244,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,20,25,83.33333333333333,0.993080255558571,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,21,25,87.5,0.9945341248157008,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,22,25,91.66666666666669,0.9946580851472544,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,23,25,95.83333333333331,0.9946911526285556,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,VGGT-1B,24,25,100.0,0.9952081467421308,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,0,25,0.0,0.9336766909669272,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,1,25,4.166666666666667,0.9339464075555286,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,2,25,8.333333333333334,0.9344383010852684,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,3,25,12.5,0.933108495428177,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,4,25,16.666666666666668,0.931674581531083,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,5,25,20.83333333333333,0.9332995866904912,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,6,25,25.0,0.9343038431970752,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,7,25,29.166666666666668,0.9315529491185272,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,8,25,33.333333333333336,0.9312660792841574,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,9,25,37.5,0.9318522057119348,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,10,25,41.66666666666666,0.9334894397282364,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,11,25,45.833333333333336,0.9294390875373444,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,12,25,50.0,0.9200415836895768,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,13,25,54.16666666666666,0.918869951693314,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,14,25,58.333333333333336,0.9203941066775791,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,15,25,62.5,0.9268664594316556,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,16,25,66.66666666666667,0.9295159868499347,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,17,25,70.83333333333333,0.9327120724826928,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,18,25,75.0,0.9279902169337564,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,19,25,79.16666666666667,0.9267787039364724,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,20,25,83.33333333333333,0.9310204910592534,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,21,25,87.5,0.9326214504457452,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,22,25,91.66666666666669,0.9393327601371838,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,23,25,95.83333333333331,0.9413068117290854,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,VGGT-1B,24,25,100.0,0.9356028983390412,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,1,28,0.0,1.84930971584056,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,2,28,3.703703703703704,1.8515433353926984,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,3,28,7.407407407407407,1.623347674768358,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,4,28,11.11111111111111,1.442464808122385,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,5,28,14.814814814814817,1.3904099041207605,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,6,28,18.51851851851852,1.3319998378444529,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,7,28,22.22222222222222,1.326826614222243,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,8,28,25.925925925925927,1.3133456587952428,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,9,28,29.62962962962963,1.3536302812048424,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,10,28,33.333333333333336,1.3002048524965668,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,11,28,37.03703703703704,1.2298905831231666,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,12,28,40.74074074074074,1.212132342080199,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,13,28,44.44444444444444,1.207804717089448,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,14,28,48.14814814814815,1.2290867261880445,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,15,28,51.851851851851855,1.229987621588374,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,16,28,55.55555555555556,1.2028916889026788,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,17,28,59.25925925925926,1.2048501598754575,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,18,28,62.96296296296296,1.1477157597012526,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,19,28,66.66666666666667,1.1730678834381096,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,20,28,70.37037037037037,1.2359080523699548,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,21,28,74.07407407407408,1.2681719830254443,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,22,28,77.77777777777777,1.2464840682286304,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,23,28,81.48148148148148,1.2975066042406425,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,24,28,85.18518518518519,1.4431766915752842,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,25,28,88.88888888888889,1.607395753426882,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,26,28,92.5925925925926,1.5962528013521466,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,27,28,96.29629629629628,1.588171211655609,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+mass,Cosmos-Predict2.5-2B,28,28,100.0,1.5346976935952186,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,1,28,0.0,0.5415798376817802,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,2,28,3.703703703703704,0.5406288981340683,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,3,28,7.407407407407407,0.5477294394876961,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,4,28,11.11111111111111,0.5367871118942287,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,5,28,14.814814814814817,0.5482879648001602,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,6,28,18.51851851851852,0.542285314980838,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,7,28,22.22222222222222,0.5512415525921908,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,8,28,25.925925925925927,0.5533122264881796,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,9,28,29.62962962962963,0.5592943080030743,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,10,28,33.333333333333336,0.5686774441404228,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,11,28,37.03703703703704,0.5769693203378399,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,12,28,40.74074074074074,0.5895526670448885,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,13,28,44.44444444444444,0.6054369831086659,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,14,28,48.14814814814815,0.6361071641611398,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,15,28,51.851851851851855,0.6543166104694307,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,16,28,55.55555555555556,0.6741255455315323,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,17,28,59.25925925925926,0.6807577927036546,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,18,28,62.96296296296296,0.6804787372847467,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,19,28,66.66666666666667,0.6701762238441629,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,20,28,70.37037037037037,0.6569307435244138,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,21,28,74.07407407407408,0.6475842883934498,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,22,28,77.77777777777777,0.6413185404291835,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,23,28,81.48148148148148,0.6275654530075275,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,24,28,85.18518518518519,0.6213773050593097,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,25,28,88.88888888888889,0.6214431961665405,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,26,28,92.5925925925926,0.6068057959969044,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,27,28,96.29629629629628,0.5851985176065515,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,28,28,100.0,0.592213677182607,LDA,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,1,28,0.0,0.9983375097114112,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,2,28,3.703703703703704,0.99926359029844,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,3,28,7.407407407407407,0.9995950058946308,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,4,28,11.11111111111111,0.999848653423748,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,5,28,14.814814814814817,0.999821816542643,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,6,28,18.51851851851852,0.9998610611182386,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,7,28,22.22222222222222,0.99980200088228,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,8,28,25.925925925925927,0.9997959997217456,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,9,28,29.62962962962963,0.999586360156608,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,10,28,33.333333333333336,0.9993068146823294,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,11,28,37.03703703703704,0.9990019934830298,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,12,28,40.74074074074074,0.9985041778486392,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,13,28,44.44444444444444,0.9974560460785408,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,14,28,48.14814814814815,0.9965883972970888,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,15,28,51.851851851851855,0.996080212287796,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,16,28,55.55555555555556,0.9968762240441312,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,17,28,59.25925925925926,0.996254036048783,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,18,28,62.96296296296296,0.9962392201770816,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,19,28,66.66666666666667,0.9970850790454884,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,20,28,70.37037037037037,0.997649971597924,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,21,28,74.07407407407408,0.9961940568722611,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,22,28,77.77777777777777,0.9977289400328576,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,23,28,81.48148148148148,0.9982938748111524,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,24,28,85.18518518518519,0.9984497321796018,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,25,28,88.88888888888889,0.9986207674143732,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,26,28,92.5925925925926,0.99924868374606,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,27,28,96.29629629629628,0.9988946246492048,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+speed,Cosmos-Predict2.5-2B,28,28,100.0,0.998990252844414,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,1,28,0.0,0.98607483480611,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,2,28,3.703703703703704,0.9945974471165484,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,3,28,7.407407407407407,0.9925727930986664,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,4,28,11.11111111111111,0.9924663740007308,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,5,28,14.814814814814817,0.9930644396108136,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,6,28,18.51851851851852,0.9933580105625778,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,7,28,22.22222222222222,0.9917771971159256,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,8,28,25.925925925925927,0.9937335257351648,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,9,28,29.62962962962963,0.9947339098577214,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,10,28,33.333333333333336,0.9955996497893744,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,11,28,37.03703703703704,0.9928812585561108,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,12,28,40.74074074074074,0.9923596032452884,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,13,28,44.44444444444444,0.9896585871877296,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,14,28,48.14814814814815,0.9863260678800166,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,15,28,51.851851851851855,0.986713541390636,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,16,28,55.55555555555556,0.9851268809995244,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,17,28,59.25925925925926,0.9755567852193794,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,18,28,62.96296296296296,0.9758795192612642,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,19,28,66.66666666666667,0.982806022826888,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,20,28,70.37037037037037,0.9821632777126474,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,21,28,74.07407407407408,0.9829076596072512,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,22,28,77.77777777777777,0.9856178206784336,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,23,28,81.48148148148148,0.9868535553833656,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,24,28,85.18518518518519,0.9854316067745876,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,25,28,88.88888888888889,0.9875829441396634,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,26,28,92.5925925925926,0.9855752043791776,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,27,28,96.29629629629628,0.9868521293211442,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+friction,Cosmos-Predict2.5-2B,28,28,100.0,0.9886279370095886,ridge,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv

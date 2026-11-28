@@ -1,0 +1,170 @@
+{
+ "area": "generative",
+ "device": "cpu",
+ "env": {
+  "conda_env": "ltx25_probe",
+  "cuda_available": false,
+  "python": "3.12.15",
+  "torch": "2.11.0+cu130"
+ },
+ "input": {
+  "audio": null,
+  "context": [
+   1,
+   1024,
+   4096
+  ],
+  "image": [
+   1,
+   3,
+   1,
+   256,
+   256
+  ],
+  "latent": [
+   1,
+   128,
+   1,
+   8,
+   8
+  ],
+  "noise_seed": 1000,
+  "sigma": 0.42
+ },
+ "load": {
+  "components": {
+   "transformer_video_stream": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_key_groups": {
+     "audio_adaln_single.emb.timestep_embedder": 4,
+     "audio_adaln_single.linear.bias": 1,
+     "audio_adaln_single.linear.weight": 1,
+     "audio_embeddings_connector.learnable_registers": 1,
+     "audio_embeddings_connector.transformer_1d_blocks": 128,
+     "audio_patchify_proj.bias": 1,
+     "audio_patchify_proj.weight": 1,
+     "audio_proj_out.bias": 1,
+     "audio_proj_out.weight": 1,
+     "audio_prompt_adaln_single.emb.timestep_embedder": 4,
+     "audio_prompt_adaln_single.linear.bias": 1,
+     "audio_prompt_adaln_single.linear.weight": 1,
+     "audio_scale_shift_table": 1,
+     "av_ca_a2v_gate_adaln_single.emb.timestep_embedder": 4,
+     "av_ca_a2v_gate_adaln_single.linear.bias": 1,
+     "av_ca_a2v_gate_adaln_single.linear.weight": 1,
+     "av_ca_audio_scale_shift_adaln_single.emb.timestep_embedder": 4,
+     "av_ca_audio_scale_shift_adaln_single.linear.bias": 1,
+     "av_ca_audio_scale_shift_adaln_single.linear.weight": 1,
+     "av_ca_v2a_gate_adaln_single.emb.timestep_embedder": 4,
+     "av_ca_v2a_gate_adaln_single.linear.bias": 1,
+     "av_ca_v2a_gate_adaln_single.linear.weight": 1,
+     "av_ca_video_scale_shift_adaln_single.emb.timestep_embedder": 4,
+     "av_ca_video_scale_shift_adaln_single.linear.bias": 1,
+     "av_ca_video_scale_shift_adaln_single.linear.weight": 1,
+     "transformer_blocks.audio_attn1": 576,
+     "transformer_blocks.audio_attn2": 576,
+     "transformer_blocks.audio_ff": 192,
+     "transformer_blocks.audio_prompt_scale_shift_table": 48,
+     "transformer_blocks.audio_scale_shift_table": 48,
+     "transformer_blocks.audio_to_video_attn": 576,
+     "transformer_blocks.scale_shift_table_a2v_ca_audio": 48,
+     "transformer_blocks.scale_shift_table_a2v_ca_video": 48,
+     "transformer_blocks.video_to_audio_attn": 576,
+     "video_embeddings_connector.learnable_registers": 1,
+     "video_embeddings_connector.transformer_1d_blocks": 128
+    },
+    "allowed_unexpected_keys_count": 2987,
+    "missing_keys": [],
+    "n_keys_in_checkpoint": 4349,
+    "n_keys_in_model": 1362,
+    "params_left_on_meta": [],
+    "strict_match": true,
+    "unexpected_keys": []
+   },
+   "vae_encoder": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_key_groups": {},
+    "allowed_unexpected_keys_count": 0,
+    "missing_keys": [],
+    "n_keys_in_checkpoint": 86,
+    "n_keys_in_model": 86,
+    "params_left_on_meta": [],
+    "strict_match": true,
+    "unexpected_keys": []
+   }
+  },
+  "strict_match": true
+ },
+ "model_key": "ltx25_22b",
+ "n_params": {
+  "transformer_video_stream": 13123337344,
+  "vae_encoder": 318936897
+ },
+ "outputs": {
+  "L10": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 116.0,
+   "mean": -0.0413006953895092,
+   "min": -294.0,
+   "shape": [
+    1,
+    4096,
+    1,
+    8,
+    8
+   ],
+   "std": 6.41805362701416
+  },
+  "L29": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 71.5,
+   "mean": -0.13726109266281128,
+   "min": -2352.0,
+   "shape": [
+    1,
+    4096,
+    1,
+    8,
+    8
+   ],
+   "std": 7.858256816864014
+  },
+  "L48": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1760.0,
+   "mean": 0.480779230594635,
+   "min": -2272.0,
+   "shape": [
+    1,
+    4096,
+    1,
+    8,
+    8
+   ],
+   "std": 44.32167053222656
+  }
+ },
+ "seconds": 49.9,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:28:42Z",
+ "weights_found": [
+  {
+   "bytes": 42018190584,
+   "found": true,
+   "locator": "hf:Lightricks/LTX-2.5@49b093a39c19169a8a81721dcc541e07e945232f:diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors"
+  },
+  {
+   "bytes": 1472223346,
+   "found": true,
+   "locator": "hf:Lightricks/LTX-2.5@49b093a39c19169a8a81721dcc541e07e945232f:vae/ltx-2.5-video-vae-bf16.safetensors"
+  },
+  {
+   "bytes": 12594144,
+   "found": true,
+   "locator": "release:model_loading/assets/ltx25_empty_prompt_ctx_bf16.pt"
+  }
+ ]
+}

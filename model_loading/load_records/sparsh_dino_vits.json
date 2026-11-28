@@ -1,0 +1,64 @@
+{
+ "area": "tactile",
+ "device": "cpu",
+ "env": {
+  "conda_env": "touch_probe",
+  "cuda_available": false,
+  "python": "3.11.17",
+  "torch": "2.11.0+cu128"
+ },
+ "input": {
+  "shape": [
+   1,
+   6,
+   224,
+   224
+  ],
+  "values": "uniform[0,1) random, seed 0"
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "checkpoint_dtypes": [
+   "float32"
+  ],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 174,
+  "param_dtypes": [
+   "float32"
+  ],
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "sparsh_dino_vits",
+ "n_params": 21894144,
+ "outputs": {
+  "patch_mean_final": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.447525143623352,
+   "mean": 0.00017730891704559326,
+   "min": -1.5855790376663208,
+   "shape": [
+    1,
+    384
+   ],
+   "std": 0.5468591451644897
+  },
+  "register_final": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 5.710874557495117,
+   "mean": 0.0033198099117726088,
+   "min": -4.660528182983398,
+   "shape": [
+    1,
+    384
+   ],
+   "std": 1.528048038482666
+  }
+ },
+ "seconds": 56.7,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:03:55Z"
+}

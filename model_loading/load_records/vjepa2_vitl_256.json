@@ -1,0 +1,81 @@
+{
+ "area": "video",
+ "config": {
+  "crop_size": 256,
+  "hidden_size": 1024,
+  "num_hidden_layers": 24,
+  "patch_size": 16,
+  "tubelet_size": 2
+ },
+ "device": "cpu",
+ "env": {
+  "conda_env": "vjepa_probe",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "desc": "uniform random RGB in [0,1], ImageNet-normalised",
+  "shape": [
+   1,
+   2,
+   3,
+   384,
+   384
+  ]
+ },
+ "load": {
+  "loader": "transformers VJEPA2Model.from_pretrained",
+  "mismatched_keys": [],
+  "missing_keys": [],
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "vjepa2_vitl_256",
+ "n_params": 325971328,
+ "outputs": {
+  "block_00": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 28.875,
+   "mean": -0.04447466880083084,
+   "min": -242.0,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 8.256011009216309
+  },
+  "block_12": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 48.5,
+   "mean": -0.1268559843301773,
+   "min": -262.0,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 7.060617446899414
+  },
+  "block_23": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 59.75,
+   "mean": -0.05403722822666168,
+   "min": -276.0,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 5.2940216064453125
+  }
+ },
+ "rope_true_grid_patch": true,
+ "seconds": 50.9,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:00:27Z"
+}

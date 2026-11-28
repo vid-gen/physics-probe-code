@@ -1,0 +1,622 @@
+{
+ "sparsh_dino_vits": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/sparsh/sparsh-dino-small/dino_vitsmall.safetensors"
+  ],
+  "arch": "vit_small",
+  "build_kwargs": {
+   "img_size": 224,
+   "in_chans": 6,
+   "pos_embed_fn": "sinusoidal",
+   "num_register_tokens": 1
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    6,
+    224,
+    224
+   ],
+   "frames": "current frame k and frame k-2",
+   "condition": "background-subtracted (D)"
+  },
+  "preprocessing": "background-subtracted current frame k and frame k-2 (clip((frame-bg)/255+0.5,0,1)), each rotated 90 deg clockwise to portrait 480x640, PIL Resize to 224x224 (antialias), ToTensor in [0,1], concatenated to 6 channels; no mean/std normalisation",
+  "layers": [
+   "final (block 12, after final LayerNorm)"
+  ],
+  "pooling": "mean over 196 patch tokens (no CLS token)",
+  "feature_dim": 384,
+  "feature_code": "release_tactile_encoders/work/engine/extract.py",
+  "third_party": {
+   "env_var": "SPARSH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party/sparsh",
+   "url": "https://github.com/facebookresearch/sparsh",
+   "commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+  },
+  "conda_env": "touch_probe",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders.py"
+ },
+ "sparsh_dino_vitb": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/sparsh/sparsh-dino-base/dino_vitbase.safetensors"
+  ],
+  "arch": "vit_base",
+  "build_kwargs": {
+   "img_size": 224,
+   "in_chans": 6,
+   "pos_embed_fn": "sinusoidal",
+   "num_register_tokens": 1
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    6,
+    224,
+    224
+   ],
+   "frames": "current frame k and frame k-2",
+   "condition": "background-subtracted (D)"
+  },
+  "preprocessing": "background-subtracted current frame k and frame k-2 (clip((frame-bg)/255+0.5,0,1)), each rotated 90 deg clockwise to portrait 480x640, PIL Resize to 224x224 (antialias), ToTensor in [0,1], concatenated to 6 channels; no mean/std normalisation",
+  "layers": [
+   "final (block 12, after final LayerNorm)"
+  ],
+  "pooling": "mean over 196 patch tokens (no CLS token)",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/engine/extract.py",
+  "third_party": {
+   "env_var": "SPARSH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party/sparsh",
+   "url": "https://github.com/facebookresearch/sparsh",
+   "commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+  },
+  "conda_env": "touch_probe",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders.py"
+ },
+ "sparsh_dinov2_vitb": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/sparsh-dinov2-base/dinov2_vitbase.safetensors"
+  ],
+  "arch": "vit_base",
+  "build_kwargs": {
+   "img_size": 224,
+   "in_chans": 6,
+   "pos_embed_fn": "sinusoidal",
+   "num_register_tokens": 1,
+   "patch_size": 16,
+   "init_values": 1e-05
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    6,
+    224,
+    224
+   ],
+   "frames": "current frame k and frame k-2",
+   "condition": "background-subtracted (D)"
+  },
+  "preprocessing": "background-subtracted current frame k and frame k-2 (clip((frame-bg)/255+0.5,0,1)), each rotated 90 deg clockwise to portrait 480x640, PIL Resize to 224x224 (antialias), ToTensor in [0,1], concatenated to 6 channels; no mean/std normalisation",
+  "layers": [
+   "final (block 12, after final LayerNorm)"
+  ],
+  "pooling": "mean over 196 patch tokens (no CLS token)",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/engine/extract.py",
+  "third_party": {
+   "env_var": "SPARSH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party/sparsh",
+   "url": "https://github.com/facebookresearch/sparsh",
+   "commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+  },
+  "conda_env": "touch_probe",
+  "extra_param_masktoken": true,
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_sparsh_dinov2.py",
+  "load_note": "checkpoint holds an extra 'masktoken' [1,1,768] (DINOv2 training mask token); a parameter of that shape is registered so every tensor loads strictly; forward_features never reads it"
+ },
+ "sparsh_mae_vitb": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/sparsh-mae-base/mae_vitbase.safetensors"
+  ],
+  "arch": "vit_base",
+  "build_kwargs": {
+   "img_size": 224,
+   "patch_size": 16,
+   "in_chans": 6,
+   "pos_embed_fn": "sinusoidal",
+   "num_register_tokens": 0,
+   "init_values": 1
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    6,
+    224,
+    224
+   ],
+   "frames": "current frame k and frame k-2",
+   "condition": "background-subtracted (D)"
+  },
+  "preprocessing": "background-subtracted current frame k and frame k-2 (clip((frame-bg)/255+0.5,0,1)), each rotated 90 deg clockwise to portrait 480x640, PIL Resize to 224x224 (antialias), ToTensor in [0,1], concatenated to 6 channels; no mean/std normalisation",
+  "layers": [
+   "final (block 12, after final LayerNorm)"
+  ],
+  "pooling": "mean over 196 patch tokens (no CLS token)",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/engine/extract.py",
+  "third_party": {
+   "env_var": "SPARSH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party/sparsh",
+   "url": "https://github.com/facebookresearch/sparsh",
+   "commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+  },
+  "conda_env": "touch_probe",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_sparsh_mae.py",
+  "load_note": "config inferred from safetensors keys: no register token, LayerScale present"
+ },
+ "sparsh_ijepa_vitb": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/sparsh-ijepa-base/ijepa_vitbase.safetensors"
+  ],
+  "arch": "vit_base",
+  "build_kwargs": {
+   "img_size": 224,
+   "patch_size": 16,
+   "in_chans": 6,
+   "pos_embed_fn": "sinusoidal",
+   "num_register_tokens": 1
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    6,
+    224,
+    224
+   ],
+   "frames": "current frame k and frame k-2",
+   "condition": "background-subtracted (D)"
+  },
+  "preprocessing": "background-subtracted current frame k and frame k-2 (clip((frame-bg)/255+0.5,0,1)), each rotated 90 deg clockwise to portrait 480x640, PIL Resize to 224x224 (antialias), ToTensor in [0,1], concatenated to 6 channels; no mean/std normalisation",
+  "layers": [
+   "final (block 12, after final LayerNorm)"
+  ],
+  "pooling": "mean over 196 patch tokens (no CLS token)",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/engine/extract.py",
+  "third_party": {
+   "env_var": "SPARSH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party/sparsh",
+   "url": "https://github.com/facebookresearch/sparsh",
+   "commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+  },
+  "conda_env": "touch_probe",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_sparsh_ijepa.py",
+  "load_note": "I-JEPA target-encoder backbone; register token present in checkpoint but untrained (excluded from analyses)"
+ },
+ "sparsh_vjepa_vitb": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/sparsh-vjepa-base/vjepa_vitbase.safetensors"
+  ],
+  "build_kwargs": {
+   "img_size": [
+    320,
+    240
+   ],
+   "in_chans": 3,
+   "num_frames": 4,
+   "tubelet_size": 2,
+   "pos_embed_fn": "sinusoidal",
+   "num_register_tokens": 1
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    4,
+    320,
+    240
+   ],
+   "frames": "clip [k, k-2, k-4, k-6] (clipped at frame 0), current frame first",
+   "condition": "background-subtracted (D)"
+  },
+  "preprocessing": "per frame: background subtraction (offset 0.5), rotate to portrait, PIL Resize((320,240), antialias), ToTensor in [0,1]; stacked to [3,4,320,240]",
+  "layers": [
+   "final (block 12, after final LayerNorm)"
+  ],
+  "pooling": "mean over all 600 tubelet tokens (2x20x15)",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/engine/extract.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_sparsh_vjepa.py",
+  "third_party": {
+   "env_var": "SPARSH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party/sparsh",
+   "url": "https://github.com/facebookresearch/sparsh",
+   "commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+  },
+  "conda_env": "touch_probe"
+ },
+ "tvl_vitb": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/tvl-vitb/ckpt/tvl_enc/tvl_enc_vitb.pth"
+  ],
+  "timm_model": "vit_base_patch16_224",
+  "build_kwargs": {
+   "num_classes": 768,
+   "global_pool": "avg",
+   "drop_rate": 0.0,
+   "drop_path_rate": 0.0
+  },
+  "state_dict_prefix": "tactile_encoder.",
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame only",
+   "condition": "raw frame (R) for the paper tables; background-subtracted and rotated variants were also extracted"
+  },
+  "preprocessing": "TVL tacvis pipeline: zero-pad 640x480 frame to square, rotate +90 deg, Resize(224), ToTensor, Normalize(TVL tactile mean (0.29175,0.29713,0.29104), std (0.18764,0.19468,0.21872))",
+  "layers": [
+   "final (block 12)"
+  ],
+  "pooling": "timm forward_head(pre_logits=True) = fc_norm(mean of 196 patch tokens); 768-d",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/engine/extract.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_tvl.py",
+  "third_party": {
+   "url": "https://github.com/Max-Fu/tvl",
+   "commit": "f489503d829be1eec1f800070cdbec02aede4246",
+   "imported": false,
+   "note": "only the preprocessing constants and model recipe are taken from this repo; the model is built with timm==0.9.7"
+  },
+  "load_note": "only the contrastive temperature 'logit_scale' is dropped from checkpoint['model']",
+  "conda_env": "touch_tvl"
+ },
+ "unitouch_vitl14": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/unitouch/last_new.ckpt"
+  ],
+  "hf_repo": "chfeng/Touch-LLM",
+  "hf_revision": "f236b832e7ba21d85392ac151ebe057f3811d0db",
+  "hf_file": "last_new.ckpt",
+  "derived_state_dict": [
+   "model_root:release_tactile_encoders/work/weights/unitouch/unitouch_touch_only_state_dict.pt"
+  ],
+  "build_kwargs": {
+   "vision_embed_dim": 1280,
+   "vision_num_blocks": 32,
+   "vision_num_heads": 16,
+   "text_embed_dim": 1024,
+   "text_num_blocks": 24,
+   "text_num_heads": 16,
+   "out_embed_dim": 1024,
+   "modality_list": [
+    "touch"
+   ]
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame only",
+   "condition": "raw frame (R)"
+  },
+  "preprocessing": "official ImageBind load_and_transform_vision_data: PIL RGB -> Resize(224, bicubic) -> CenterCrop(224) -> ToTensor -> CLIP mean (0.48145466,0.4578275,0.40821073) std (0.26862954,0.26130258,0.27577711)",
+  "layers": [
+   "final (block 24)"
+  ],
+  "pooling": "mean over 256 patch tokens of the touch head LayerNorm applied to the trunk output (CLS excluded)",
+  "feature_dim": 1024,
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_unitouch.py",
+  "third_party": {
+   "env_var": "UNITOUCH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party_b/UniTouch",
+   "url": "https://github.com/cfeng16/UniTouch",
+   "commit": "15511cc9cde376cc51178b81c8c3c79d2a08ad5e"
+  },
+  "conda_env": "touch_anytouch",
+  "load_note": "touch-branch keys ('.touch.') of ckpt['state_dict'] with the 'model.' prefix removed, loaded strictly into the touch-only model; the extraction run read a filtered copy of exactly these tensors (derived_state_dict)"
+ },
+ "anytouch_vitl14": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/anytouch/checkpoint.pth"
+  ],
+  "probe_args": {
+   "use_sensor_token": true,
+   "use_same_patchemb": true,
+   "pooling": "cls",
+   "dataset": "material"
+  },
+  "clip_config_in_repo": "CLIP-ViT-L-14-DataComp.XL-s13B-b90K/config.json",
+  "sensor_token_index": 1,
+  "allow_missing": [
+   "head."
+  ],
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame only, repeated 3 times along time for the shared Conv3d patch embedding",
+   "condition": "raw frame (R)"
+  },
+  "preprocessing": "official AnyTouch: PIL RGB -> Resize((224,224)) -> ToTensor -> ImageNet mean/std; DIGIT sensor token (index 1)",
+  "layers": [
+   "final (block 24)"
+  ],
+  "pooling": "touch_projection(last_hidden_state)[:, 6:].mean (CLS and 5 sensor tokens dropped); 768-d",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_anytouch.py",
+  "third_party": {
+   "env_var": "ANYTOUCH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party_b/AnyTouch",
+   "url": "https://github.com/GeWu-Lab/AnyTouch",
+   "commit": "9c43a1a6eb38d904fd767712eb9dcb2d98b8d56b"
+  },
+  "conda_env": "touch_anytouch",
+  "load_note": "only the linear-probe classifier head.* (not used for features) is absent from the checkpoint and keeps its seed-0 initialisation"
+ },
+ "t3_large": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/t3-large/models/t3_large/encoders/digit.pth",
+   "model_root:release_tactile_encoders/work/weights/t3-large/models/t3_large/trunk.pth"
+  ],
+  "hf_repo": "alanz-mit/FoundationTactile",
+  "hf_repo_type": "dataset",
+  "hf_revision": "e1a16123575eb26e789cf0129ced6f3ba081f2ed",
+  "hf_files": [
+   "models/t3_large/encoders/digit.pth",
+   "models/t3_large/trunk.pth"
+  ],
+  "dim": 1024,
+  "heads": 8,
+  "encoder_blocks": 6,
+  "trunk_blocks": 9,
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame only",
+   "condition": "raw frame (R)"
+  },
+  "preprocessing": "official T3 eval transform: PIL RGB -> Resize(256, bilinear, antialias) -> CenterCrop(224) -> ToTensor -> Normalize(RCT mean, std); RCT mean/std computed label-free from 500 random RCT frames (seed 0)",
+  "rct_norm": {
+   "mean": [
+    0.43663,
+    0.4476,
+    0.43126
+   ],
+   "std": [
+    0.20215,
+    0.12071,
+    0.09515
+   ],
+   "n_frames": 500,
+   "seed": 0
+  },
+  "layers": [
+   "final (trunk output after final LayerNorm)"
+  ],
+  "pooling": "mean over 196 patch tokens (CLS excluded)",
+  "feature_dim": 1024,
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_t3.py",
+  "third_party": {
+   "url": "https://github.com/alanzjl/t3",
+   "commit": "341177f232df3b824a5246b0d1855cd9e4d2cf29",
+   "imported": false,
+   "note": "architecture re-built with timm Block from t3/models/encoder.py and t3/models/trunk.py"
+  },
+  "conda_env": "touch_probe"
+ },
+ "dinov2_vitb14_tactile": {
+  "weights": [
+   "hf:facebook/dinov2-base@f9e44c814b77203eaa57a6bdbbd535f21ede1415:model.safetensors"
+  ],
+  "hf_class": "Dinov2Model",
+  "from_pretrained_kwargs": {},
+  "dtype": "float32",
+  "n_prefix_tokens": 1,
+  "layers": [
+   3,
+   6,
+   9,
+   12
+  ],
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame only",
+   "condition": "background-subtracted (D) for the paper tables; raw RGB variant also extracted"
+  },
+  "preprocessing": "background subtraction (offset 0.5), rotate to portrait 480x640, then Resize((224,224), antialias) -> ToTensor -> ImageNet mean/std (0.485,0.456,0.406)/(0.229,0.224,0.225)",
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_s2_hf.py",
+  "conda_env": "touch_probe",
+  "pooling": "mean over 256 patch tokens of last_hidden_state (CLS excluded; no register tokens)",
+  "feature_dim": 768
+ },
+ "mae_vitb16_tactile": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/mae-vitb16/model.safetensors"
+  ],
+  "hf_class": "ViTMAEModel",
+  "from_pretrained_kwargs": {
+   "mask_ratio": 0.0
+  },
+  "dtype": "float32",
+  "n_prefix_tokens": 1,
+  "layers": [
+   3,
+   6,
+   9,
+   12
+  ],
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame only",
+   "condition": "background-subtracted (D) for the paper tables; raw RGB variant also extracted"
+  },
+  "preprocessing": "background subtraction (offset 0.5), rotate to portrait 480x640, then Resize((224,224), antialias) -> ToTensor -> ImageNet mean/std (0.485,0.456,0.406)/(0.229,0.224,0.225)",
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_s2_hf.py",
+  "conda_env": "touch_probe",
+  "pooling": "mean over 196 patch tokens of last_hidden_state (CLS excluded); masking disabled (mask_ratio 0, identity noise order)",
+  "feature_dim": 768,
+  "allow_unexpected": [
+   "decoder."
+  ],
+  "load_note": "MAE pixel decoder weights are in the checkpoint but not part of ViTMAEModel (unused)",
+  "hf_repo": "facebook/vit-mae-base",
+  "hf_revision": "25b184bea5538bf5c4c852c79d221195fdd2778d"
+ },
+ "ijepa_vith14_tactile": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/ijepa-vith14/model.safetensors"
+  ],
+  "hf_class": "IJepaModel",
+  "from_pretrained_kwargs": {},
+  "dtype": "float32",
+  "n_prefix_tokens": 0,
+  "layers": [
+   8,
+   16,
+   24,
+   32
+  ],
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame only",
+   "condition": "background-subtracted (D) for the paper tables; raw RGB variant also extracted"
+  },
+  "preprocessing": "background subtraction (offset 0.5), rotate to portrait 480x640, then Resize((224,224), antialias) -> ToTensor -> ImageNet mean/std (0.485,0.456,0.406)/(0.229,0.224,0.225)",
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_s2_hf.py",
+  "conda_env": "touch_probe",
+  "pooling": "mean over 256 patch tokens of last_hidden_state (no CLS token)",
+  "feature_dim": 1280,
+  "hf_repo": "facebook/ijepa_vith14_1k",
+  "hf_revision": "f157467ea509bc356ff9f61fd3c0d840eec5e04e"
+ },
+ "vjepa1_vitl16_tactile": {
+  "weights": [
+   "model_root:release_tactile_encoders/work/weights/vjepa1-vitl16/vitl16.pth.tar"
+  ],
+  "official_url": "https://dl.fbaipublicfiles.com/jepa/vitl16/vitl16.pth.tar",
+  "build_kwargs": {
+   "img_size": 224,
+   "patch_size": 16,
+   "num_frames": 16,
+   "tubelet_size": 2,
+   "uniform_power": true,
+   "use_sdpa": true
+  },
+  "layers": [
+   6,
+   12,
+   18,
+   24
+  ],
+  "repeat_frames": 16,
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "frames": "current frame repeated 16 times -> [1,3,16,224,224]",
+   "condition": "background-subtracted (D) for the paper tables; raw RGB variant also extracted"
+  },
+  "preprocessing": "background subtraction (offset 0.5), rotate to portrait 480x640, then Resize((224,224), antialias) -> ToTensor -> ImageNet mean/std (0.485,0.456,0.406)/(0.229,0.224,0.225); image repeated to 16 frames (official V-JEPA frozen image-eval protocol)",
+  "pooling": "mean over all 1568 tokens (8x14x14) of norm(block 24 output)",
+  "feature_dim": 1024,
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_vjepa1.py",
+  "third_party": {
+   "env_var": "JEPA_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party_b/jepa",
+   "url": "https://github.com/facebookresearch/jepa",
+   "commit": "51c59d518fc63c08464af6de585f78ac0c7ed4d5"
+  },
+  "conda_env": "touch_probe",
+  "load_note": "checkpoint['target_encoder'] (epoch 300) with 'module.'/'backbone.' prefixes removed"
+ },
+ "random_sparsh_dino_vitb": {
+  "weights": [],
+  "random_init_seed": 0,
+  "reference_state_dict": [
+   "model_root:release_tactile_encoders/work/weights/sparsh-dino-base-rand/vit_base_seed0_state_dict.pt"
+  ],
+  "build_kwargs": {
+   "img_size": 224,
+   "in_chans": 6,
+   "pos_embed_fn": "sinusoidal",
+   "num_register_tokens": 1
+  },
+  "dtype": "float32",
+  "input": {
+   "tensor_shape": [
+    1,
+    6,
+    224,
+    224
+   ],
+   "frames": "current frame k and frame k-2",
+   "condition": "background-subtracted (D)"
+  },
+  "preprocessing": "background-subtracted current frame k and frame k-2 (clip((frame-bg)/255+0.5,0,1)), each rotated 90 deg clockwise to portrait 480x640, PIL Resize to 224x224 (antialias), ToTensor in [0,1], concatenated to 6 channels; no mean/std normalisation",
+  "layers": [
+   "final (block 12, after final LayerNorm)"
+  ],
+  "pooling": "mean over 196 patch tokens",
+  "feature_dim": 768,
+  "feature_code": "release_tactile_encoders/work/scripts/s2_extract_main.py",
+  "adapter": "release_tactile_encoders/work/src/touch_probe/encoders_randsparsh.py",
+  "third_party": {
+   "env_var": "SPARSH_REPO",
+   "default_under_model_root": "release_tactile_encoders/work/third_party/sparsh",
+   "url": "https://github.com/facebookresearch/sparsh",
+   "commit": "fee6a05a97330eca014b59c71ac41596fe3974a7"
+  },
+  "conda_env": "touch_probe",
+  "load_note": "no pretrained weights: torch.manual_seed(0) then tactile_ssl vit_base(); the original run saved this initialisation once and reloaded it (reference_state_dict)"
+ }
+}

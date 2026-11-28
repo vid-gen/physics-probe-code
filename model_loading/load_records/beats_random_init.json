@@ -1,0 +1,117 @@
+{
+ "area": "audio",
+ "checks": {
+  "last_layer_equals_extract_features_maxabs": 0.0
+ },
+ "device": "cpu",
+ "env": {
+  "conda_env": "audio_enc",
+  "cuda_available": false,
+  "python": "3.10.12",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "batch": 1,
+  "fbank_frames": 198,
+  "n_samples": 32000,
+  "n_tokens": 96,
+  "padding_mask": "all False",
+  "sample_rate": 16000,
+  "seconds": 2.0,
+  "waveform": "synthetic decaying partials + noise, seed 0, peak 0.95, 2 s at 16 kHz"
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 0,
+  "n_model_keys": 250,
+  "note": "no weights loaded by design; checkpoint used only for its architecture cfg",
+  "param_checksum_sum_abs": 924876.0560231572,
+  "random_init": true,
+  "rebuild_checksum_equal": true,
+  "seed": 0,
+  "strict_match": true,
+  "structure_matches_pretrained_keys": true,
+  "unexpected_keys": []
+ },
+ "model_key": "beats_random_init",
+ "n_params": 90311792,
+ "outputs": {
+  "layer12_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.9940071105957031,
+   "mean": 2.4835269396561444e-09,
+   "min": -2.0728843212127686,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.6902310252189636
+  },
+  "layer12_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 0.8974602818489075,
+   "mean": -4.656612873077393e-10,
+   "min": -0.9660232663154602,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.2930699288845062
+  },
+  "layer4_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.9475202560424805,
+   "mean": -2.4835269396561444e-09,
+   "min": -2.0752856731414795,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.68780118227005
+  },
+  "layer4_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 0.8309078216552734,
+   "mean": 2.1730859334212482e-09,
+   "min": -0.9135554432868958,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.28229251503944397
+  },
+  "layer8_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 2.0293149948120117,
+   "mean": 1.2417634698280722e-09,
+   "min": -2.0977799892425537,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.6888078451156616
+  },
+  "layer8_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 0.8659819960594177,
+   "mean": 4.656612873077393e-10,
+   "min": -0.9381318688392639,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.28715285658836365
+  }
+ },
+ "seconds": 4.9,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:04:34Z"
+}

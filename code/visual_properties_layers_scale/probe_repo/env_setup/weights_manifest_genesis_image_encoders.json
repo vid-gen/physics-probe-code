@@ -1,0 +1,274 @@
+{
+ "step": "Genesis image-encoder weight check",
+ "plan": "Genesis protocol",
+ "models": {
+  "dinov3_vits16": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vits16-pretrain-lvd1689m/snapshots/master/model.safetensors": {
+     "sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+     "bytes": 86406384,
+     "reference_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+     "reference_bytes": 86406384,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 20:43:49",
+   "source": "facebook/dinov3-vits16-pretrain-lvd1689m via modelscope",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  },
+  "dinov3_vitb16": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vitb16-pretrain-lvd1689m/snapshots/master/model.safetensors": {
+     "sha256": "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b",
+     "bytes": 342662192,
+     "reference_sha256": "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b",
+     "reference_bytes": 342662192,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 20:43:49",
+   "source": "facebook/dinov3-vitb16-pretrain-lvd1689m via modelscope",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  },
+  "sam3": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--sam3/snapshots/master/model.safetensors": {
+     "sha256": "6d06f0a5f84e435071fe6603e61d0b4cc7b40e0d39d487cfd4d67d8cc11cc14a",
+     "bytes": 3439938512,
+     "reference_sha256": "6d06f0a5f84e435071fe6603e61d0b4cc7b40e0d39d487cfd4d67d8cc11cc14a",
+     "reference_bytes": 3439938512,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 20:43:49",
+   "source": "modelscope facebook/sam3 (master, 第三方转载, HF 官方 gated)",
+   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
+   "all_match": true
+  },
+  "dinov2_vitl14": {
+   "files": {
+    "<DATA_ROOT>/cache/torch/hub/checkpoints/dinov2_vitl14_pretrain.pth": {
+     "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+     "bytes": 1217586395,
+     "reference_sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+     "reference_bytes": 1217586395,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 20:51:59",
+   "source": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth (= torch.hub dinov2_vitl14, LVD-142M) via dl.fbaipublicfiles.com (torch.hub URL)",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  },
+  "mae_vitl16": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--vit-mae-large/snapshots/master/pytorch_model.bin": {
+     "sha256": "28a019bd1842a7bdea1cfa9bb390047ad3fab82032cea2045873ca0399ca5a84",
+     "bytes": 1318371301,
+     "reference_sha256": "28a019bd1842a7bdea1cfa9bb390047ad3fab82032cea2045873ca0399ca5a84",
+     "reference_bytes": 1318371301,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 20:52:00",
+   "source": "facebook/vit-mae-large via modelscope",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  },
+  "siglip2_base_512": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/google--siglip2-base-patch16-512/snapshots/master/model.safetensors": {
+     "sha256": "fe0e601c625e69eed8e73500d39e9b6164403fe03db8048e87913c3cefbbb3fe",
+     "bytes": 1503344520,
+     "reference_sha256": "fe0e601c625e69eed8e73500d39e9b6164403fe03db8048e87913c3cefbbb3fe",
+     "reference_bytes": 1503344520,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:29",
+   "source": "modelscope google/siglip2-base-patch16-512 (master)",
+   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
+   "all_match": true
+  },
+  "siglip2_so400m_512": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/google--siglip2-so400m-patch16-512/snapshots/master/model.safetensors": {
+     "sha256": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
+     "bytes": 4546331880,
+     "reference_sha256": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
+     "reference_bytes": 4546331880,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:31",
+   "source": "modelscope google/siglip2-so400m-patch16-512 (master)",
+   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
+   "all_match": true
+  },
+  "siglip2_so400m_naflex": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/google--siglip2-so400m-patch16-naflex/snapshots/master/model.safetensors": {
+     "sha256": "11a61a2068800d5f4f35cb041c1fea25de86ce87725e4c97a9ed046d0b22c076",
+     "bytes": 4542792928,
+     "reference_sha256": "11a61a2068800d5f4f35cb041c1fea25de86ce87725e4c97a9ed046d0b22c076",
+     "reference_bytes": 4542792928,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:36",
+   "source": "modelscope google/siglip2-so400m-patch16-naflex (master)",
+   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
+   "all_match": true
+  },
+  "sam_vith": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--sam-vit-huge/snapshots/master/model.safetensors": {
+     "sha256": "edfb0462392541fca9af44ff039bfb32dbd0c939997f3abb77a26e23af7afd7c",
+     "bytes": 2564432288,
+     "reference_sha256": "edfb0462392541fca9af44ff039bfb32dbd0c939997f3abb77a26e23af7afd7c",
+     "reference_bytes": 2564432288,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:41",
+   "source": "facebook/sam-vit-huge via modelscope",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  },
+  "moge2_vitl": {
+   "files": {
+    "<MODEL_ROOT>/hub/models--Ruicheng--moge-2-vitl/snapshots/39c4d5e957afe587e04eec59dc2bcc3be5ecd968/model.pt": {
+     "sha256": "3eefd4abb2102f38f12b2d1992e5ff15e4923e5431c67dd494afe157e0111cd5",
+     "bytes": 1305030700,
+     "reference_sha256": "3eefd4abb2102f38f12b2d1992e5ff15e4923e5431c67dd494afe157e0111cd5",
+     "reference_bytes": 1305030700,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:44",
+   "source": "HF Ruicheng/moge-2-vitl@39c4d5e（非 gated）",
+   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
+   "all_match": true
+  },
+  "vggt_1b": {
+   "files": {
+    "<MODEL_ROOT>/hub/models--facebook--VGGT-1B/snapshots/860abec7937da0a4c03c41d3c269c366e82abdf9/model.safetensors": {
+     "sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+     "bytes": 5026367224,
+     "reference_sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e",
+     "reference_bytes": 5026367224,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:46",
+   "source": "HF facebook/VGGT-1B@860abec（非 gated）",
+   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
+   "all_match": true
+  },
+  "dinov3_vitl16": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vitl16-pretrain-lvd1689m/snapshots/master/model.safetensors": {
+     "sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
+     "bytes": 1212559808,
+     "reference_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
+     "reference_bytes": 1212559808,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:50",
+   "source": "facebook/dinov3-vitl16-pretrain-lvd1689m via modelscope",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  },
+  "dinov3_vith16plus": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vith16plus-pretrain-lvd1689m/snapshots/master/model.safetensors": {
+     "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d",
+     "bytes": 3362432800,
+     "reference_sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d",
+     "reference_bytes": 3362432800,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:51",
+   "source": "facebook/dinov3-vith16plus-pretrain-lvd1689m via modelscope",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  },
+  "qwen25vl_7b_vision": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/Qwen--Qwen2.5-VL-7B-Instruct/snapshots/master/model-00001-of-00005.safetensors": {
+     "sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
+     "bytes": 3900233256,
+     "reference_sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
+     "reference_bytes": 3900233256,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:14:54",
+   "source": "modelscope Qwen/Qwen2.5-VL-7B-Instruct (master)",
+   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
+   "all_match": true
+  },
+  "dinov3_vit7b16": {
+   "files": {
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00001-of-00006.safetensors": {
+     "sha256": "7132627f25459ee8797cb2965d3427706a87119ccfcdfef1bd7977dd7580821f",
+     "bytes": 4980241600,
+     "reference_sha256": "7132627f25459ee8797cb2965d3427706a87119ccfcdfef1bd7977dd7580821f",
+     "reference_bytes": 4980241600,
+     "match": true
+    },
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00002-of-00006.safetensors": {
+     "sha256": "a7b17660c408adf235c318328010ecded0ee24181b97b806c1e45b42efc5ff4b",
+     "bytes": 4967510232,
+     "reference_sha256": "a7b17660c408adf235c318328010ecded0ee24181b97b806c1e45b42efc5ff4b",
+     "reference_bytes": 4967510232,
+     "match": true
+    },
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00003-of-00006.safetensors": {
+     "sha256": "b5937a7a7051239798a6984d07e2d68fb1f8f93d0947c63be9ffe1bbbbe8dab7",
+     "bytes": 4967510568,
+     "reference_sha256": "b5937a7a7051239798a6984d07e2d68fb1f8f93d0947c63be9ffe1bbbbe8dab7",
+     "reference_bytes": 4967510568,
+     "match": true
+    },
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00004-of-00006.safetensors": {
+     "sha256": "569c817cc4424410c1d49df48e053ba4206eb7a1bd2c53381b7f7dfb32c4d57e",
+     "bytes": 4967543448,
+     "reference_sha256": "569c817cc4424410c1d49df48e053ba4206eb7a1bd2c53381b7f7dfb32c4d57e",
+     "reference_bytes": 4967543448,
+     "match": true
+    },
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00005-of-00006.safetensors": {
+     "sha256": "51ab5686ebe67cb48b738caee366d6a0bd0fb19b3f0d37dc37b8e82bf34c0e66",
+     "bytes": 4967543320,
+     "reference_sha256": "51ab5686ebe67cb48b738caee366d6a0bd0fb19b3f0d37dc37b8e82bf34c0e66",
+     "reference_bytes": 4967543320,
+     "match": true
+    },
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00006-of-00006.safetensors": {
+     "sha256": "d3f77e2cbd0f9a349eeaf2559213f2495e43e4229a02a33f083f48ab5539ecbb",
+     "bytes": 2013860920,
+     "reference_sha256": "d3f77e2cbd0f9a349eeaf2559213f2495e43e4229a02a33f083f48ab5539ecbb",
+     "reference_bytes": 2013860920,
+     "match": true
+    },
+    "<MODEL_ROOT>/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model.safetensors.index.json": {
+     "sha256": "ae26856def93bcf537202109c60ef76ca22d1f373dc85d2b68aeb6fe940c85fd",
+     "bytes": 48723,
+     "reference_sha256": "ae26856def93bcf537202109c60ef76ca22d1f373dc85d2b68aeb6fe940c85fd",
+     "reference_bytes": 48723,
+     "match": true
+    }
+   },
+   "checked": "2026-10-12 21:40:55",
+   "source": "facebook/dinov3-vit7b16-pretrain-lvd1689m via modelscope",
+   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
+   "all_match": true
+  }
+ },
+ "updated": "2026-10-12 21:41:18"
+}

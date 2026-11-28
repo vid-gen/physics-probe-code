@@ -1,0 +1,98 @@
+{
+ "area": "image_geometry",
+ "checks": {
+  "norm_last_hidden_vs_last_hidden_state_max_abs": 0.0,
+  "num_register_tokens": 4
+ },
+ "device": "cpu",
+ "env": {
+  "conda_env": "diffusion_encoder",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "desc": "random RGB, ImageNet-normalized, 256x256",
+  "shape": [
+   1,
+   3,
+   256,
+   256
+  ]
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "method": "transformers from_pretrained(output_loading_info=True)",
+  "mismatched_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 211,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "dinov3_vits16",
+ "n_params": 21596544,
+ "outputs": {
+  "L06_cls": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 3.0074565410614014,
+   "mean": -0.00443989597260952,
+   "min": -9.800736427307129,
+   "shape": [
+    1,
+    384
+   ],
+   "std": 0.6345461010932922
+  },
+  "L06_patch_tokens": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 18.89251708984375,
+   "mean": -0.0011288393288850784,
+   "min": -19.609153747558594,
+   "shape": [
+    1,
+    16,
+    16,
+    384
+   ],
+   "std": 1.2613458633422852
+  },
+  "L12_cls": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.7195669412612915,
+   "mean": 0.004048170521855354,
+   "min": -1.747299313545227,
+   "shape": [
+    1,
+    384
+   ],
+   "std": 0.524047315120697
+  },
+  "L12_patch_tokens": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 3.258175849914551,
+   "mean": -0.005502171348780394,
+   "min": -2.018501043319702,
+   "shape": [
+    1,
+    16,
+    16,
+    384
+   ],
+   "std": 0.4218728840351105
+  }
+ },
+ "seconds": 41.4,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:09:36Z",
+ "weights": [
+  {
+   "bytes": 86406384,
+   "locator": "model_root:cache/hf/modelscope/models/facebook--dinov3-vits16-pretrain-lvd1689m/snapshots/master/model.safetensors"
+  }
+ ]
+}

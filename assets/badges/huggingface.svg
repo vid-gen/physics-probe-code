@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="28" role="img" aria-label="Hugging Face: soon">
+  <title>Hugging Face: link forthcoming</title>
+  <clipPath id="r"><rect width="178" height="28" rx="5"/></clipPath>
+  <g clip-path="url(#r)"><path fill="#d6a434" d="M0 0h126v28H0z"/><path fill="#687987" d="M126 0h52v28h-52z"/></g>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" text-anchor="middle"><text x="63" y="18" fill="#27231b">Hugging Face</text><text x="152" y="18" fill="#fff">soon</text></g>
+</svg>

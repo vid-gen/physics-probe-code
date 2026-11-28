@@ -1,0 +1,145 @@
+{
+ "area": "video",
+ "device": "cpu",
+ "env": {
+  "conda_env": "vjepa_probe",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "desc": "uniform random RGB in [0,1], ImageNet-normalised; (B,C,T,H,W)",
+  "image_shape": [
+   1,
+   3,
+   1,
+   384,
+   384
+  ],
+  "predictor_clip_shape": [
+   1,
+   3,
+   4,
+   384,
+   384
+  ],
+  "video_shape": [
+   1,
+   3,
+   2,
+   384,
+   384
+  ]
+ },
+ "load": {
+  "checkpoint_key": "ema_encoder",
+  "checkpoint_top_keys": [
+   "batch_size",
+   "ema_encoder",
+   "encoder",
+   "epoch",
+   "loss",
+   "lr",
+   "opt",
+   "predictor",
+   "scaler",
+   "world_size"
+  ],
+  "loader": "app.vjepa_2_1 vit_large, strict=True, assign=True",
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 302,
+  "predictor": {
+   "missing_keys": [],
+   "n_keys_in_checkpoint": 162,
+   "unexpected_keys": []
+  },
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "vjepa21_vitl",
+ "n_params": 304680960,
+ "n_params_predictor": 22973056,
+ "outputs": {
+  "block_00": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 372.0,
+   "mean": 0.038907408714294434,
+   "min": -61.25,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 12.489307403564453
+  },
+  "block_12": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 302.0,
+   "mean": 0.042721934616565704,
+   "min": -43.25,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 7.564540386199951
+  },
+  "block_23": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 340.0,
+   "mean": -0.011090225540101528,
+   "min": -41.75,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 7.131046295166016
+  },
+  "encoder_output": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 32.75,
+   "mean": -0.032399993389844894,
+   "min": -16.75,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 1.7680846452713013
+  },
+  "image_path_output": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 32.0,
+   "mean": -0.031442321836948395,
+   "min": -18.25,
+   "shape": [
+    1,
+    576,
+    1024
+   ],
+   "std": 1.7699658870697021
+  },
+  "predictor_output": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 13.0,
+   "mean": 0.00025930776610039175,
+   "min": -12.1875,
+   "shape": [
+    1,
+    576,
+    1664
+   ],
+   "std": 0.833682119846344
+  }
+ },
+ "seconds": 9.4,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:00:58Z"
+}

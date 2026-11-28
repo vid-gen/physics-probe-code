@@ -1,0 +1,7 @@
+item,cell,n_samples,metric_paper,metric_replay,stored_summary,max_abs_err,status
+Table 5,dinov3_vitl16_frame SSv2 Coll.,400,0.856,0.85635,0.85635,0.0,exact
+Table 5,vjepa21_vitl SSv2 Coll.,400,0.969,0.969025,0.969025,0.0,exact
+Table 5,qwen3vl_8b_vis SSv2 Coll.,400,0.815,0.81525,0.81525,0.0,exact
+Table 5,vggt_1b_frame SSv2 Coll.,400,0.826,0.8256,0.8256,0.0,exact
+Table 5,ltx25_22b SSv2 Coll.,400,0.904,0.90435,0.90435,0.0,exact
+Table 5,cosmos25_2b_post SSv2 Coll.,400,0.886,0.886275,0.886275,0.0,exact

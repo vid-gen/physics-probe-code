@@ -1,0 +1,116 @@
+{
+ "area": "audio",
+ "checks": {
+  "norm_of_manual_block12_vs_forward_features_maxabs": 0.0
+ },
+ "device": "cpu",
+ "env": {
+  "conda_env": "audio_enc",
+  "cuda_available": false,
+  "python": "3.10.12",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "batch": 1,
+  "fbank_frames": 198,
+  "model_input": [
+   1,
+   1,
+   1024,
+   128
+  ],
+  "n_mean_tokens": 96,
+  "n_onset_tokens": 24,
+  "n_samples": 32000,
+  "sample_rate": 16000,
+  "seconds": 2.0,
+  "waveform": "synthetic decaying partials + noise, seed 0, peak 0.95, 2 s at 16 kHz"
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 150,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "audiomae_vitb16_as2m",
+ "n_params": 85648128,
+ "outputs": {
+  "layer12_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 57.69061279296875,
+   "mean": 0.5984482765197754,
+   "min": -477.1217041015625,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 19.608604431152344
+  },
+  "layer12_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 56.56964111328125,
+   "mean": 0.6961292624473572,
+   "min": -465.9461975097656,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 19.03902244567871
+  },
+  "layer4_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 64.50809478759766,
+   "mean": 0.43530502915382385,
+   "min": -303.93389892578125,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 13.377971649169922
+  },
+  "layer4_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 61.94950485229492,
+   "mean": 0.5525321960449219,
+   "min": -297.9729919433594,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 12.740058898925781
+  },
+  "layer8_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 52.513729095458984,
+   "mean": 0.6068255305290222,
+   "min": -383.5117492675781,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 15.753662109375
+  },
+  "layer8_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 50.70895767211914,
+   "mean": 0.6988298296928406,
+   "min": -375.9485168457031,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 15.214597702026367
+  }
+ },
+ "seconds": 17.6,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:04:51Z"
+}

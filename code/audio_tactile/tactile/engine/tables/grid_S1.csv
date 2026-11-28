@@ -1,0 +1,46 @@
+config,enc,pool,model,input,layer,feature_file,ready_marker,env,methods,split_seeds,group,note
+sparsh-dino-base__inmain__patch_mean__L12,sparsh-dino-base,patch_mean,sparsh-dino-base,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,main,
+sparsh-dino-small__inmain__patch_mean__L12,sparsh-dino-small,patch_mean,sparsh-dino-small,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,main,
+sparsh-dinov2-base__inmain__patch_mean__L12,sparsh-dinov2-base,patch_mean,sparsh-dinov2-base,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,main,
+sparsh-mae-base__inmain__patch_mean__L12,sparsh-mae-base,patch_mean,sparsh-mae-base,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,main,
+sparsh-ijepa-base__inmain__patch_mean__L12,sparsh-ijepa-base,patch_mean,sparsh-ijepa-base,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,main,
+sparsh-vjepa-base__video4__patch_mean__L12,sparsh-vjepa-base,patch_mean,sparsh-vjepa-base,video4,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,main,
+sparsh-dino-base__inmain__register__L12,sparsh-dino-base,register,sparsh-dino-base,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,register,
+sparsh-dino-small__inmain__register__L12,sparsh-dino-small,register,sparsh-dino-small,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,register,
+sparsh-dinov2-base__inmain__register__L12,sparsh-dinov2-base,register,sparsh-dinov2-base,inmain,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,register,
+tvl-vitb__inofficial__patch_mean__L12,tvl-vitb-inofficial,patch_mean,tvl-vitb,inofficial,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__inofficial__cls__L12,tvl-vitb-inofficial,cls,tvl-vitb,inofficial,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__inofficial__head__L12,tvl-vitb-inofficial,head,tvl-vitb,inofficial,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__indiff__patch_mean__L12,tvl-vitb-indiff,patch_mean,tvl-vitb,indiff,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__indiff__cls__L12,tvl-vitb-indiff,cls,tvl-vitb,indiff,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__indiff__head__L12,tvl-vitb-indiff,head,tvl-vitb,indiff,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__inofficialrot__patch_mean__L12,tvl-vitb-inofficialrot,patch_mean,tvl-vitb,inofficialrot,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__inofficialrot__cls__L12,tvl-vitb-inofficialrot,cls,tvl-vitb,inofficialrot,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+tvl-vitb__inofficialrot__head__L12,tvl-vitb-inofficialrot,head,tvl-vitb,inofficialrot,12,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,tvl,
+sparsh-dino-base__inmain__patch_mean__L3,sparsh-dino-base-L3,patch_mean,sparsh-dino-base,inmain,3,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dino-base__inmain__patch_mean__L6,sparsh-dino-base-L6,patch_mean,sparsh-dino-base,inmain,6,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dino-base__inmain__patch_mean__L9,sparsh-dino-base-L9,patch_mean,sparsh-dino-base,inmain,9,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dino-small__inmain__patch_mean__L3,sparsh-dino-small-L3,patch_mean,sparsh-dino-small,inmain,3,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dino-small__inmain__patch_mean__L6,sparsh-dino-small-L6,patch_mean,sparsh-dino-small,inmain,6,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dino-small__inmain__patch_mean__L9,sparsh-dino-small-L9,patch_mean,sparsh-dino-small,inmain,9,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dinov2-base__inmain__patch_mean__L3,sparsh-dinov2-base-L3,patch_mean,sparsh-dinov2-base,inmain,3,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dinov2-base__inmain__patch_mean__L6,sparsh-dinov2-base-L6,patch_mean,sparsh-dinov2-base,inmain,6,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dinov2-base__inmain__patch_mean__L9,sparsh-dinov2-base-L9,patch_mean,sparsh-dinov2-base,inmain,9,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-mae-base__inmain__patch_mean__L3,sparsh-mae-base-L3,patch_mean,sparsh-mae-base,inmain,3,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-mae-base__inmain__patch_mean__L6,sparsh-mae-base-L6,patch_mean,sparsh-mae-base,inmain,6,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-mae-base__inmain__patch_mean__L9,sparsh-mae-base-L9,patch_mean,sparsh-mae-base,inmain,9,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-ijepa-base__inmain__patch_mean__L3,sparsh-ijepa-base-L3,patch_mean,sparsh-ijepa-base,inmain,3,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-ijepa-base__inmain__patch_mean__L6,sparsh-ijepa-base-L6,patch_mean,sparsh-ijepa-base,inmain,6,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-ijepa-base__inmain__patch_mean__L9,sparsh-ijepa-base-L9,patch_mean,sparsh-ijepa-base,inmain,9,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-vjepa-base__video4__patch_mean__L3,sparsh-vjepa-base-L3,patch_mean,sparsh-vjepa-base,video4,3,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,vjepa: block output
+sparsh-vjepa-base__video4__patch_mean__L6,sparsh-vjepa-base-L6,patch_mean,sparsh-vjepa-base,video4,6,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,vjepa: block output
+sparsh-vjepa-base__video4__patch_mean__L9,sparsh-vjepa-base-L9,patch_mean,sparsh-vjepa-base,video4,9,,,touch_probe,P0;P1supcon;P1pair,0;1;2,layers,vjepa: block output
+tvl-vitb__inofficial__patch_mean__L3,tvl-vitb-inofficial-L3,patch_mean,tvl-vitb,inofficial,3,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,layers,
+tvl-vitb__inofficial__patch_mean__L6,tvl-vitb-inofficial-L6,patch_mean,tvl-vitb,inofficial,6,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,layers,
+tvl-vitb__inofficial__patch_mean__L9,tvl-vitb-inofficial-L9,patch_mean,tvl-vitb,inofficial,9,,,touch_tvl,P0;P1supcon;P1pair,0;1;2,layers,
+sparsh-dino-base__inraw__patch_mean__L12,sparsh-dino-base-inraw,patch_mean,sparsh-dino-base,inraw,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,inraw,"[raw(k)/255, raw(k-2)/255]"
+sparsh-dino-small__inraw__patch_mean__L12,sparsh-dino-small-inraw,patch_mean,sparsh-dino-small,inraw,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,inraw,"[raw(k)/255, raw(k-2)/255]"
+sparsh-dinov2-base__inraw__patch_mean__L12,sparsh-dinov2-base-inraw,patch_mean,sparsh-dinov2-base,inraw,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,inraw,"[raw(k)/255, raw(k-2)/255]"
+sparsh-mae-base__inraw__patch_mean__L12,sparsh-mae-base-inraw,patch_mean,sparsh-mae-base,inraw,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,inraw,"[raw(k)/255, raw(k-2)/255]"
+sparsh-ijepa-base__inraw__patch_mean__L12,sparsh-ijepa-base-inraw,patch_mean,sparsh-ijepa-base,inraw,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,inraw,"[raw(k)/255, raw(k-2)/255]"
+sparsh-vjepa-base__video4raw__patch_mean__L12,sparsh-vjepa-base-inraw,patch_mean,sparsh-vjepa-base,video4raw,12,,,touch_probe,P0;P1supcon;P1pair,0;1;2,inraw,"raw 4-frame clip [k,k-2,k-4,k-6]"

@@ -1,0 +1,163 @@
+{
+ "area": "generative",
+ "device": "cpu",
+ "env": {
+  "conda_env": "v2f_diffusion",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "image": [
+   1,
+   3,
+   256,
+   256
+  ],
+  "latent": [
+   1,
+   16,
+   32,
+   32
+  ],
+  "noise_seed": 1000,
+  "sigma": 0.42,
+  "text": "empty prompt: CLIP-L pooled [1,768] + T5-XXL [1,256,4096]"
+ },
+ "load": {
+  "components": {
+   "text_encoder": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_keys_count": 0,
+    "error_msgs": [],
+    "mismatched_keys": [],
+    "missing_keys": [],
+    "n_keys_in_checkpoint": null,
+    "strict_match": true,
+    "unexpected_keys": []
+   },
+   "text_encoder_2": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_keys_count": 0,
+    "error_msgs": [],
+    "mismatched_keys": [],
+    "missing_keys": [],
+    "n_keys_in_checkpoint": null,
+    "strict_match": true,
+    "unexpected_keys": []
+   },
+   "transformer": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_keys_count": 0,
+    "error_msgs": [],
+    "mismatched_keys": [],
+    "missing_keys": [],
+    "n_keys_in_checkpoint": null,
+    "strict_match": true,
+    "unexpected_keys": []
+   },
+   "vae": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_keys_count": 0,
+    "error_msgs": [],
+    "mismatched_keys": [],
+    "missing_keys": [],
+    "n_keys_in_checkpoint": null,
+    "strict_match": true,
+    "unexpected_keys": []
+   }
+  },
+  "strict_match": true
+ },
+ "model_key": "flux_schnell",
+ "n_params": {
+  "clip_l": 123060480,
+  "t5_xxl": 4762310656,
+  "transformer": 11891178560,
+  "vae": 83819683
+ },
+ "outputs": {
+  "D19": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 5952.0,
+   "mean": 0.11382490396499634,
+   "min": -848.0,
+   "shape": [
+    1,
+    3072,
+    16,
+    16
+   ],
+   "std": 31.36899185180664
+  },
+  "D7": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 928.0,
+   "mean": 0.19457583129405975,
+   "min": -384.0,
+   "shape": [
+    1,
+    3072,
+    16,
+    16
+   ],
+   "std": 22.277732849121094
+  },
+  "S38": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 5184.0,
+   "mean": 6.86126184463501,
+   "min": -2912.0,
+   "shape": [
+    1,
+    3072,
+    16,
+    16
+   ],
+   "std": 207.9821319580078
+  }
+ },
+ "seconds": 200.3,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:10:43Z",
+ "weights_found": [
+  {
+   "bytes": 9962580296,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/transformer/diffusion_pytorch_model-00001-of-00003.safetensors"
+  },
+  {
+   "bytes": 9949328904,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/transformer/diffusion_pytorch_model-00002-of-00003.safetensors"
+  },
+  {
+   "bytes": 3870584832,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/transformer/diffusion_pytorch_model-00003-of-00003.safetensors"
+  },
+  {
+   "bytes": 167666902,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/vae/diffusion_pytorch_model.safetensors"
+  },
+  {
+   "bytes": 246144352,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/text_encoder/model.safetensors"
+  },
+  {
+   "bytes": 4994582224,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/text_encoder_2/model-00001-of-00002.safetensors"
+  },
+  {
+   "bytes": 4530066360,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/text_encoder_2/model-00002-of-00002.safetensors"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "area": "video",
+ "device": "cpu",
+ "env": {
+  "conda_env": "vjepa_probe",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "desc": "uniform random RGB in [0,1], processor mean/std, official 2x2-merge packing",
+  "grid_thw": [
+   1,
+   24,
+   24
+  ],
+  "pixels_shape": [
+   576,
+   1536
+  ]
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "loader": "Qwen3VLVisionModel(Qwen3VLVisionConfig(**vision_config)) strict",
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 351,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "qwen3vl_8b_vis",
+ "n_params": 576388336,
+ "outputs": {
+  "block_00": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 6.90625,
+   "mean": 0.02664407156407833,
+   "min": -8.75,
+   "shape": [
+    576,
+    1152
+   ],
+   "std": 0.648964524269104
+  },
+  "block_13": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 298.0,
+   "mean": -0.0034527473617345095,
+   "min": -33.5,
+   "shape": [
+    576,
+    1152
+   ],
+   "std": 0.6973863840103149
+  },
+  "block_26": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 15232.0,
+   "mean": 4.236137390136719,
+   "min": -1912.0,
+   "shape": [
+    576,
+    1152
+   ],
+   "std": 252.91659545898438
+  }
+ },
+ "seconds": 15.3,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:00:43Z",
+ "vision_config": {
+  "depth": 27,
+  "hidden_size": 1152,
+  "patch_size": 16,
+  "spatial_merge_size": 2,
+  "temporal_patch_size": 2
+ }
+}

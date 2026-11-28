@@ -1,0 +1,467 @@
+{
+ "vjepa2_vitl_256": {
+  "family": "vjepa2_hf",
+  "hf_repo": "facebook/vjepa2-vitl-fpc64-256",
+  "revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f",
+  "weights": [
+   "model_root:cache/venc_weights/vjepa2_vitl_256/model.safetensors"
+  ],
+  "weights_dir": "model_root:cache/venc_weights/vjepa2_vitl_256",
+  "dtype": "bfloat16 weights + bfloat16 autocast (ImageNet normalisation in float32)",
+  "input": {
+   "paper": "Physion++ mass/mean-speed: 384-pixel frames",
+   "load_check": {
+    "frames": 2,
+    "resolution": 384
+   }
+  },
+  "preprocessing": "RGB in [0,1], ImageNet mean/std; 384-pixel frames (checkpoint pretrained at 256); RoPE position ids follow the true 24x24 token grid (venc/vjepa.py _true_grid_position_ids) because the encoded grid differs from the 16x16 config grid; images repeated 16 times",
+  "layers": "outputs of encoder blocks 0..23 (residual stream before the final norm); layer chosen per task on validation",
+  "check_layers": [
+   0,
+   12,
+   23
+  ],
+  "n_layers": 24,
+  "dim": 1024,
+  "pooling": "per-analysis spatial/temporal pooling of block outputs (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)"
+ },
+ "vjepa2_vitg_256": {
+  "family": "vjepa2_hf",
+  "hf_repo": "facebook/vjepa2-vitg-fpc64-256",
+  "revision": "875c192b7b704b87d1e1d99345769632dd5f739a",
+  "weights": [
+   "model_root:cache/venc_weights/vjepa2_vitg_256/model.safetensors"
+  ],
+  "weights_dir": "model_root:cache/venc_weights/vjepa2_vitg_256",
+  "dtype": "bfloat16 weights + bfloat16 autocast (ImageNet normalisation in float32)",
+  "input": {
+   "paper": "Genesis states/parameters: 384-pixel frames",
+   "load_check": {
+    "frames": 2,
+    "resolution": 384
+   }
+  },
+  "preprocessing": "RGB in [0,1], ImageNet mean/std; 384-pixel frames (checkpoint pretrained at 256); RoPE position ids follow the true 24x24 token grid (venc/vjepa.py _true_grid_position_ids) because the encoded grid differs from the 16x16 config grid; images repeated 16 times",
+  "layers": "outputs of encoder blocks 0..39 (residual stream before the final norm); layer chosen per task on validation",
+  "check_layers": [
+   0,
+   20,
+   39
+  ],
+  "n_layers": 40,
+  "dim": 1408,
+  "pooling": "per-analysis spatial/temporal pooling of block outputs (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)"
+ },
+ "vjepa21_vitb": {
+  "family": "vjepa21",
+  "url": "https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitb_dist_vitG_384.pt",
+  "weights": [
+   "model_root:cache/venc_weights/vjepa21_vitb/vjepa2_1_vitb_dist_vitG_384.pt"
+  ],
+  "third_party_repo": {
+   "env": "VJEPA2_REPO",
+   "url": "https://github.com/facebookresearch/vjepa2",
+   "commit": "204698b45b3712590f06245fbfba32d3be539812"
+  },
+  "arch": "vit_base",
+  "checkpoint_key": "ema_encoder",
+  "constructor_kwargs": {
+   "img_size": [
+    384,
+    384
+   ],
+   "patch_size": 16,
+   "num_frames": 64,
+   "tubelet_size": 2,
+   "use_rope": true,
+   "use_sdpa": true,
+   "use_silu": false,
+   "wide_silu": true,
+   "uniform_power": false,
+   "img_temporal_dim_size": 1,
+   "interpolate_rope": true,
+   "modality_embedding": true,
+   "n_output_distillation": 1
+  },
+  "dtype": "bfloat16 weights + bfloat16 autocast",
+  "input": {
+   "paper": "model-size analysis (Genesis friction, ABO mass, PACO material)",
+   "load_check": {
+    "frames": 2,
+    "resolution": 384
+   },
+   "paper_single_image_sides": {
+    "mass": 256,
+    "material": 512
+   }
+  },
+  "preprocessing": "RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)",
+  "layers": "object-property tables: candidate block outputs [3, 6, 9, 12] (1-based, residual stream before the final norm), selected on validation; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..11; layer chosen per task on validation",
+  "check_layers": [
+   0,
+   6,
+   11
+  ],
+  "n_layers": 12,
+  "dim": 768,
+  "pooling": "images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)",
+  "property_candidate_layers_1based": [
+   3,
+   6,
+   9,
+   12
+  ]
+ },
+ "vjepa21_vitl": {
+  "family": "vjepa21",
+  "url": "https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitl_dist_vitG_384.pt",
+  "weights": [
+   "model_root:cache/venc_weights/vjepa21_vitl/vjepa2_1_vitl_dist_vitG_384.pt"
+  ],
+  "third_party_repo": {
+   "env": "VJEPA2_REPO",
+   "url": "https://github.com/facebookresearch/vjepa2",
+   "commit": "204698b45b3712590f06245fbfba32d3be539812"
+  },
+  "arch": "vit_large",
+  "checkpoint_key": "ema_encoder",
+  "constructor_kwargs": {
+   "img_size": [
+    384,
+    384
+   ],
+   "patch_size": 16,
+   "num_frames": 64,
+   "tubelet_size": 2,
+   "use_rope": true,
+   "use_sdpa": true,
+   "use_silu": false,
+   "wide_silu": true,
+   "uniform_power": false,
+   "img_temporal_dim_size": 1,
+   "interpolate_rope": true,
+   "modality_embedding": true,
+   "n_output_distillation": 1
+  },
+  "dtype": "bfloat16 weights + bfloat16 autocast",
+  "input": {
+   "paper": "ABO/PACO single image (native image path); Genesis 384-pixel clips; IntPhys2 first 64 frames of the 65-frame cache; SSv2; Physion++",
+   "load_check": {
+    "frames": 2,
+    "resolution": 384
+   },
+   "paper_single_image_sides": {
+    "mass": 256,
+    "material": 512
+   }
+  },
+  "preprocessing": "RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)",
+  "layers": "object-property tables: candidate block outputs [6, 12, 18, 24] (1-based, residual stream before the final norm), selected on validation; layer-wise analyses: every block; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..23; layer chosen per task on validation",
+  "check_layers": [
+   0,
+   12,
+   23
+  ],
+  "n_layers": 24,
+  "dim": 1024,
+  "pooling": "images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)",
+  "predictor": {
+   "checkpoint_key": "predictor",
+   "constructor": "app.vjepa_2_1.models.predictor.vit_predictor",
+   "kwargs": {
+    "img_size": [
+     384,
+     384
+    ],
+    "patch_size": 16,
+    "num_frames": 64,
+    "tubelet_size": 2,
+    "embed_dim": 1024,
+    "predictor_embed_dim": 384,
+    "teacher_embed_dim": 1664,
+    "depth": 12,
+    "num_heads": 12,
+    "use_mask_tokens": true,
+    "num_mask_tokens": 8,
+    "n_output_distillation": 1,
+    "return_all_tokens": true,
+    "use_rope": true,
+    "use_sdpa": true,
+    "uniform_power": false,
+    "use_silu": false,
+    "wide_silu": true,
+    "img_temporal_dim_size": 1
+   },
+   "paper_use": "native-predictor intervention analyses (64-frame 384-pixel clips, 32-frame context)"
+  },
+  "property_candidate_layers_1based": [
+   6,
+   12,
+   18,
+   24
+  ]
+ },
+ "vjepa21_vitg": {
+  "family": "vjepa21",
+  "url": "https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitg_384.pt",
+  "weights": [
+   "model_root:cache/venc_weights/vjepa21_vitg/vjepa2_1_vitg_384.pt"
+  ],
+  "third_party_repo": {
+   "env": "VJEPA2_REPO",
+   "url": "https://github.com/facebookresearch/vjepa2",
+   "commit": "204698b45b3712590f06245fbfba32d3be539812"
+  },
+  "arch": "vit_giant_xformers",
+  "checkpoint_key": "target_encoder",
+  "constructor_kwargs": {
+   "img_size": [
+    384,
+    384
+   ],
+   "patch_size": 16,
+   "num_frames": 64,
+   "tubelet_size": 2,
+   "use_rope": true,
+   "use_sdpa": true,
+   "use_silu": false,
+   "wide_silu": true,
+   "uniform_power": false,
+   "img_temporal_dim_size": 1,
+   "interpolate_rope": true,
+   "modality_embedding": true,
+   "n_output_distillation": 1
+  },
+  "dtype": "bfloat16 weights + bfloat16 autocast",
+  "input": {
+   "paper": "model-size analysis",
+   "load_check": {
+    "frames": 2,
+    "resolution": 384
+   },
+   "paper_single_image_sides": {
+    "mass": 256,
+    "material": 512
+   }
+  },
+  "preprocessing": "RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)",
+  "layers": "object-property tables: candidate block outputs [10, 20, 30, 40] (1-based, residual stream before the final norm), selected on validation; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..39; layer chosen per task on validation",
+  "check_layers": [
+   0,
+   20,
+   39
+  ],
+  "n_layers": 40,
+  "dim": 1408,
+  "pooling": "images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)",
+  "property_candidate_layers_1based": [
+   10,
+   20,
+   30,
+   40
+  ]
+ },
+ "vjepa21_vitG": {
+  "family": "vjepa21",
+  "url": "https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitG_384.pt",
+  "weights": [
+   "model_root:cache/venc_weights/vjepa21_vitG/vjepa2_1_vitG_384.pt"
+  ],
+  "third_party_repo": {
+   "env": "VJEPA2_REPO",
+   "url": "https://github.com/facebookresearch/vjepa2",
+   "commit": "204698b45b3712590f06245fbfba32d3be539812"
+  },
+  "arch": "vit_gigantic_xformers",
+  "checkpoint_key": "target_encoder",
+  "constructor_kwargs": {
+   "img_size": [
+    384,
+    384
+   ],
+   "patch_size": 16,
+   "num_frames": 64,
+   "tubelet_size": 2,
+   "use_rope": true,
+   "use_sdpa": true,
+   "use_silu": false,
+   "wide_silu": true,
+   "uniform_power": false,
+   "img_temporal_dim_size": 1,
+   "interpolate_rope": true,
+   "modality_embedding": true,
+   "n_output_distillation": 1
+  },
+  "dtype": "bfloat16 weights + bfloat16 autocast",
+  "input": {
+   "paper": "model-size analysis; teacher targets for the native-predictor analyses",
+   "load_check": {
+    "frames": 2,
+    "resolution": 384
+   },
+   "paper_single_image_sides": {
+    "mass": 256,
+    "material": 512
+   }
+  },
+  "preprocessing": "RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)",
+  "layers": "object-property tables: candidate block outputs [12, 24, 36, 48] (1-based, residual stream before the final norm), selected on validation; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..47; layer chosen per task on validation",
+  "check_layers": [
+   0,
+   24,
+   47
+  ],
+  "n_layers": 48,
+  "dim": 1664,
+  "pooling": "images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)",
+  "property_candidate_layers_1based": [
+   12,
+   24,
+   36,
+   48
+  ]
+ },
+ "videomaev2_g": {
+  "family": "videomaev2",
+  "hf_repo": "OpenGVLab/VideoMAE2",
+  "revision": "706cc172d65ebd4dedbee3f9c0183a93df9fa125",
+  "weights": [
+   "model_root:cache/venc_weights/videomaev2_g/mae-g/vit_g_hybrid_pt_1200e_k710_ft.pth"
+  ],
+  "hf_filename": "mae-g/vit_g_hybrid_pt_1200e_k710_ft.pth",
+  "third_party_repo": {
+   "env": "VIDEOMAEV2_REPO",
+   "url": "https://github.com/OpenGVLab/VideoMAEv2",
+   "commit": "29eab1e8a588d1b3ec0cdec7b03a86cca491b74b",
+   "file": "models/modeling_finetune.py"
+  },
+  "arch": "vit_giant_patch14_224",
+  "constructor_kwargs": {
+   "img_size": 224,
+   "all_frames": 16,
+   "tubelet_size": 2,
+   "num_classes": 710,
+   "use_mean_pooling": true
+  },
+  "dtype": "bfloat16 weights + bfloat16 autocast",
+  "input": {
+   "paper": "PACO 448-pixel images repeated 16 times; Genesis 392-pixel clips; Physion++",
+   "load_check": {
+    "frames": 16,
+    "resolution": 224
+   },
+   "paper_single_image_sides": {
+    "mass": 224,
+    "material": 448
+   }
+  },
+  "preprocessing": "RGB in [0,1], ImageNet mean/std; built at native 16x224 and strictly loaded from checkpoint['module'] (classification head kept but unused); positional table interpolated (spatial bicubic, temporal linear) to the encoded grid; attention through SDPA with identical math",
+  "layers": "object-property tables: candidate block outputs [10, 20, 30, 40] (1-based, residual stream before the final norm), selected on validation; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..39 (before fc_norm); layer chosen per task on validation",
+  "check_layers": [
+   0,
+   20,
+   39
+  ],
+  "n_layers": 40,
+  "dim": 1408,
+  "pooling": "images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)",
+  "property_candidate_layers_1based": [
+   10,
+   20,
+   30,
+   40
+  ]
+ },
+ "videoprism_l": {
+  "family": "videoprism",
+  "hf_repo": "google/videoprism-large-f8r288",
+  "revision": "8e5ab1916e7930896d38f67f4afb92642b316986",
+  "weights": [
+   "model_root:cache/venc_weights/videoprism_l/flax_large_f8r288_repeated.npz"
+  ],
+  "hf_filename": "flax_large_f8r288_repeated.npz",
+  "third_party_repo": {
+   "url": "https://github.com/google-deepmind/videoprism",
+   "commit": "0f9f868a8bf433907d065e417f6a17fd736cee5d",
+   "install": "pip install git+https://github.com/google-deepmind/videoprism@0f9f868a8bf433907d065e417f6a17fd736cee5d"
+  },
+  "model_name": "videoprism_public_v1_large",
+  "n_spatial": 24,
+  "n_temporal": 4,
+  "dim": 1024,
+  "patch": 18,
+  "dtype": "JAX/flax, bfloat16 fprop, jax_default_matmul_precision=highest",
+  "input": {
+   "paper": "PACO 576-pixel images (repeated); Genesis frames resized to 384 and zero-padded to 396; Physion++",
+   "load_check": {
+    "frames": 1,
+    "resolution": 396
+   },
+   "paper_single_image_sides": {
+    "mass": 288,
+    "material": 576
+   }
+  },
+  "preprocessing": "RGB in [0,1] without normalisation; zero padding to a multiple of the 18-pixel patch; official position tables resized by the model",
+  "layers": "object-property tables: candidate block outputs [7, 14, 21, 28] (1-based, residual stream before the final norm), selected on validation; video analyses (Genesis/IntPhys2/SSv2/Physion++): spatial blocks 1..24 and temporal blocks 1..4 (before the final layer norms), captured by re-running the official scan with per-layer outputs",
+  "pooling": "images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)",
+  "feature_code": "code/<video_area>/venc (videoprism_jax.py; vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)",
+  "property_candidate_layers_1based": [
+   7,
+   14,
+   21,
+   28
+  ]
+ },
+ "qwen3vl_8b_vis": {
+  "family": "qwen3vl",
+  "hf_repo": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "weights": [
+   "model_root:cache/venc_weights/qwen3vl_8b_vis/vision_only.safetensors"
+  ],
+  "weights_dir": "model_root:cache/venc_weights/qwen3vl_8b_vis",
+  "derived_from": {
+   "shard": "model-00004-of-00004.safetensors",
+   "shard_sha256": "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5",
+   "tensors": "model.visual.* (351 tensors), prefix 'model.visual.' stripped"
+  },
+  "dtype": "bfloat16 weights + bfloat16 autocast",
+  "input": {
+   "paper": "single images duplicated to the 2-frame temporal patch; Genesis 384-pixel clips (adjacent frames packed into one temporal step); IntPhys2 first 64 frames",
+   "load_check": {
+    "frames": 2,
+    "resolution": 384
+   },
+   "paper_single_image_sides": {
+    "mass": 256,
+    "material": 512
+   }
+  },
+  "preprocessing": "RGB in [0,1], processor mean/std 0.5/0.5, official 2x2-merge patch packing (equivalent to Qwen3VLVideoProcessor without resize/rescale)",
+  "layers": "object-property tables: candidate block outputs [7, 14, 21, 27] (1-based, residual stream before the final norm), selected on validation; layer-wise analyses: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of vision blocks 0..26 before the merger (reordered to raster order); layer chosen per task on validation",
+  "check_layers": [
+   0,
+   13,
+   26
+  ],
+  "n_layers": 27,
+  "dim": 1152,
+  "pooling": "images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)",
+  "feature_code": "code/<video_area>/venc (vjepa.py, videomae.py, videoprism_jax.py, qwen.py, registry.py, common.py)",
+  "property_candidate_layers_1based": [
+   7,
+   14,
+   21,
+   27
+  ]
+ }
+}

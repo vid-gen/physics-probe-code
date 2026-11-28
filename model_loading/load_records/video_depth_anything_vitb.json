@@ -1,0 +1,91 @@
+{
+ "area": "image_geometry",
+ "device": "cpu",
+ "env": {
+  "conda_env": "diffusion_encoder",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "desc": "one random RGB frame (T=1), ImageNet-normalized, 504x504",
+  "shape": [
+   1,
+   1,
+   3,
+   504,
+   504
+  ]
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 351,
+  "streaming_class": {
+   "allowed_missing_keys": [],
+   "allowed_unexpected_keys": [],
+   "missing_keys": [],
+   "n_keys_in_checkpoint": 351,
+   "strict_match": true,
+   "unexpected_keys": []
+  },
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "video_depth_anything_vitb",
+ "n_params": 114441409,
+ "outputs": {
+  "native_relative_depth": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 20.163728713989258,
+   "mean": 17.540185928344727,
+   "min": 13.733842849731445,
+   "shape": [
+    1,
+    1,
+    504,
+    504
+   ],
+   "std": 0.9384738802909851
+  },
+  "post_motion0_layer3_rn": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 28.955581665039062,
+   "mean": -4.110834121704102,
+   "min": -44.464351654052734,
+   "shape": [
+    1,
+    128,
+    36,
+    36
+   ],
+   "std": 9.262751579284668
+  },
+  "post_motion3_path3": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 127.27787017822266,
+   "mean": 2.9641406536102295,
+   "min": -116.02011108398438,
+   "shape": [
+    1,
+    128,
+    72,
+    72
+   ],
+   "std": 26.40868377685547
+  }
+ },
+ "seconds": 9.3,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:13:37Z",
+ "weights": [
+  {
+   "bytes": 458247082,
+   "locator": "model_root:cache/hf/misc/video_depth_anything_base_7231d0c/video_depth_anything_vitb.pth"
+  }
+ ]
+}

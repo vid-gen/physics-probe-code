@@ -1,0 +1,483 @@
+{
+ "flux_schnell": {
+  "weights": [
+   "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+   "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+   "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+   "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/vae/diffusion_pytorch_model.safetensors",
+   "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/text_encoder/model.safetensors",
+   "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/text_encoder_2/model-00001-of-00002.safetensors",
+   "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master/text_encoder_2/model-00002-of-00002.safetensors"
+  ],
+  "repo_dir": "model_root:cache/hf/modelscope/models/AI-ModelScope--FLUX.1-schnell/snapshots/master",
+  "official_entry": "black-forest-labs/FLUX.1-schnell (local copy: ModelScope mirror AI-ModelScope/FLUX.1-schnell, diffusers layout)",
+  "dtype": "transformer bf16 weights + bf16 autocast; VAE fp32; CLIP-L and T5-XXL bf16",
+  "input": {
+   "side": 256,
+   "side_material": 512,
+   "frames": 1,
+   "layout": "[B,3,S,S] in [-1,1]"
+  },
+  "preprocessing": "white square letterbox (aspect kept), torchvision bilinear+antialias resize to S, x01*2-1; VAE posterior mean, (z-shift)*scale; 2x2 latent packing -> token grid S/16",
+  "text_conditioning": "empty prompt: CLIP-L pooled output + T5-XXL sequence (max_sequence_length 256); guidance=None, no CFG",
+  "timestep_input": "timestep = sigma (diffusers multiplies by 1000), no resolution shift",
+  "layers": [
+   "D7",
+   "D13",
+   "D19",
+   "S13",
+   "S26",
+   "S38"
+  ],
+  "layers_note": "Dn = image-stream output of transformer_blocks[n-1]; Sn = image tokens of single_transformer_blocks[n-1]",
+  "pooling": "object-mask coverage-weighted mean over the S/16 token grid (mass); cells with coverage>=0.5 (material)",
+  "sigma_grid_mass": [
+   0.0,
+   0.15,
+   0.255,
+   0.42,
+   0.671
+  ],
+  "sigma_grid_material": [
+   0.0,
+   0.15,
+   0.255,
+   0.42
+  ],
+  "noise_seeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "forward_process": "x_sigma=(1-sigma)*x0+sigma*eps; sigma>0 averages the K=4 seed feature maps; sigma=0 single forward",
+  "t5_max_sequence_length": 256,
+  "check_positions": [
+   "D7",
+   "D19",
+   "S38"
+  ],
+  "check_sigma": 0.42,
+  "feature_code": "mass_probe/features/flux_backbone.py; mass_probe/v2_fair/models/flux.py; mass_probe_scripts/v2_fair/00_extract.py",
+  "conda_env": "v2f_diffusion"
+ },
+ "minimax_h3": {
+  "weights": [
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00001-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00002-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00003-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00004-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00005-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00006-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00007-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00008-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00009-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00010-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00011-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00012-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00013-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:transformer/diffusion_pytorch_model-00014-of-00014.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:vae/diffusion_pytorch_model-00001-of-00003.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:vae/diffusion_pytorch_model-00002-of-00003.safetensors",
+   "hf:MiniMaxAI/MiniMax-H3@42ed227ee7df40d41602854ae760620d6eb651fe:vae/diffusion_pytorch_model-00003-of-00003.safetensors"
+  ],
+  "hf_repo": "MiniMaxAI/MiniMax-H3",
+  "hf_revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
+  "official_entry": "MiniMaxAI/MiniMax-H3 (diffusers root: transformer/ = FL2VA/T2VA partition, vae/)",
+  "dtype": "transformer bf16 (diffusers keeps some modules fp32), no autocast; VAE fp32 (decoder dropped after load)",
+  "input": {
+   "side": 256,
+   "side_paco": 512,
+   "frames": 1,
+   "frames_video": "T padded to 17n+5 by repeating the last frame (33 -> 39); latents made only of padding are dropped",
+   "layout": "[B,3,T,S,S] in [0,1]"
+  },
+  "preprocessing": "pixels normalised with ImageNet mean/std; VAE posterior mean, per-channel (z-latents_mean)/latents_std; patch (1,2,2) -> token grid S/32",
+  "pixel_mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "pixel_std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "text_conditioning": "empty prompt -> 0 text rows (official tokenizer gives 0 tokens); text encoder (Qwen3-VL) is NOT loaded; token_refiner skipped (identity on empty text)",
+  "audio": "audio rows = fixed randn (CPU generator seed 7001, shared by all samples/sigmas/seeds), audio timestep t_a=0 (pure noise); 2 channels x round(T/24*40) rows",
+  "audio_seed": 7001,
+  "fps": 24.0,
+  "audio_latents_per_second": 40,
+  "timestep_input": "video rows t = 1 - sigma (t=1 clean), unscaled, no shift",
+  "layers": [
+   "L10",
+   "L20",
+   "L30",
+   "L40",
+   "L50"
+  ],
+  "layers_note": "Ln = output of transformer_blocks[n-1], video segment of the packed [text|audio|video] sequence; Genesis/IntPhys runs store all 50 blocks; full PACO run stores all 50 blocks",
+  "pooling": "object-mask coverage-weighted mean over the S/32 token grid (mass); cells with coverage>=0.5, fallback to max-coverage cell (material)",
+  "sigma_grid_mass": [
+   0.0,
+   0.15,
+   0.255,
+   0.42,
+   0.671
+  ],
+  "sigma_grid_material": [
+   0.0,
+   0.15,
+   0.255,
+   0.42
+  ],
+  "noise_seeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "forward_process": "x_sigma=(1-sigma)*x0+sigma*eps; sigma>0 averages the K=4 seed feature maps; sigma=0 single forward",
+  "check_positions": [
+   "L10",
+   "L40",
+   "L50"
+  ],
+  "check_sigma": 0.42,
+  "feature_code": "mass_probe_scripts/h3_ltx25/h3/h3_core.py; mass_probe/v2_fair/models/minimax_h3.py; paper_runs_20261112_full_paco/h3/bin/run_b1_fb.py",
+  "conda_env": "v2f_diffusion"
+ },
+ "ltx25_22b": {
+  "weights": [
+   "hf:Lightricks/LTX-2.5@49b093a39c19169a8a81721dcc541e07e945232f:diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors",
+   "hf:Lightricks/LTX-2.5@49b093a39c19169a8a81721dcc541e07e945232f:vae/ltx-2.5-video-vae-bf16.safetensors",
+   "release:model_loading/assets/ltx25_empty_prompt_ctx_bf16.pt"
+  ],
+  "transformer": "hf:Lightricks/LTX-2.5@49b093a39c19169a8a81721dcc541e07e945232f:diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors",
+  "vae": "hf:Lightricks/LTX-2.5@49b093a39c19169a8a81721dcc541e07e945232f:vae/ltx-2.5-video-vae-bf16.safetensors",
+  "empty_prompt_context": "release:model_loading/assets/ltx25_empty_prompt_ctx_bf16.pt",
+  "empty_prompt_context_source": "computed once with ltx_pipelines PromptEncoder(ModelPaths.from_split(transformer, text_encoder))(['']) from hf:Lightricks/LTX-2.5@49b093a39c19169a8a81721dcc541e07e945232f:text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors (Gemma-4-12B + projection) and the transformer's video connector; video_context [1,1024,4096] bf16",
+  "official_entry": "Lightricks/LTX-2.5 (split package, dev non-distilled transformer); code github.com/Lightricks/LTX-2 (ltx-core, ltx-pipelines)",
+  "dtype": "transformer bf16 weights + bf16 activations (no autocast); VAE encoder fp32",
+  "input": {
+   "side": 256,
+   "side_paco": 512,
+   "frames": 1,
+   "frames_video": "1+8k frames (Genesis 33 frames at 384 px -> 5 latent frames on 12x12; IntPhys2 65 frames)",
+   "layout": "[B,3,T,S,S] in [-1,1]"
+  },
+  "preprocessing": "x01 -> (x-0.5)/0.5; LTX VideoEncoder (per-channel normalised posterior mean), 8x time / 32x space; patch 1 -> token grid S/32",
+  "text_conditioning": "empty prompt context precomputed (see empty_prompt_context_source); no CFG; audio=None (video-only build)",
+  "timestep_input": "sigma (model multiplies by 1000), no shift; RoPE fps 24 for single frames (Genesis 32)",
+  "rope_fps": 24.0,
+  "layers": [
+   "L10",
+   "L19",
+   "L29",
+   "L38",
+   "L48"
+  ],
+  "layers_note": "Ln = video-stream tokens of transformer_blocks[n-1] output (before norm_out); Genesis/IntPhys/full PACO runs store all 48 blocks",
+  "pooling": "object-mask coverage-weighted mean over the S/32 token grid (mass); cells with coverage>=0.5, fallback to max-coverage cell (material)",
+  "sigma_grid_mass": [
+   0.0,
+   0.15,
+   0.255,
+   0.42,
+   0.671
+  ],
+  "sigma_grid_material": [
+   0.0,
+   0.15,
+   0.255,
+   0.42
+  ],
+  "noise_seeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "forward_process": "x_sigma=(1-sigma)*x0+sigma*eps; sigma>0 averages the K=4 seed feature maps; sigma=0 single forward",
+  "allow_unexpected_substrings": [
+   "audio",
+   "av_ca",
+   "a2v",
+   "v2a",
+   "embeddings_connector"
+  ],
+  "allow_unexpected_reason": "video-only build (LTXVideoOnlyModelConfigurator) of the audio-video checkpoint: audio stream, audio-video cross-attention and text-connector weights are not part of the video stream (original code loads with strict=False for the same reason)",
+  "check_positions": [
+   "L10",
+   "L29",
+   "L48"
+  ],
+  "check_sigma": 0.42,
+  "feature_code": "mass_probe_scripts/h3_ltx25/ltx/ltx25_core.py; mass_probe/v2_fair/models/ltx25.py; paper_runs_20261112_full_paco/ltx/code/ltxfb_v2f.py; release_generative_models/paper_runs_20261107_fill/code/genesis_new_shape/extract/run_ltx_genesis_T.py",
+  "conda_env": "ltx25_probe"
+ },
+ "wow_1p3b": {
+  "weights": [
+   "model_root:cache/hf/converted/wow_1p3b_2m_ptdit_diffusers/transformer/diffusion_pytorch_model.safetensors",
+   "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/vae/diffusion_pytorch_model.safetensors",
+   "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/text_encoder/model-00001-of-00005.safetensors",
+   "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/text_encoder/model-00002-of-00005.safetensors",
+   "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/text_encoder/model-00003-of-00005.safetensors",
+   "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/text_encoder/model-00004-of-00005.safetensors",
+   "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/text_encoder/model-00005-of-00005.safetensors"
+  ],
+  "converted_dir": "model_root:cache/hf/converted/wow_1p3b_2m_ptdit_diffusers",
+  "conversion": {
+   "source": "hf:X-Humanoid/WoW-1-Wan-1.3B-2M@2a35e8dd9c17e83fa7eabcb15d79bf26da9cdb17:WoW_video_dit.pt",
+   "script": "mass_probe/features/wow_backbone.py: prepare_converted_dir / convert_wan_official_to_diffusers (rename only, values and dtype unchanged; config = Wan2.1-T2V-1.3B-Diffusers transformer config with in_channels=36, out_channels=16); driver mass_probe_scripts/82_extract_abo_wow_features.py --prepare",
+   "output_sha256": "e3f41c3ea3cb3d61d6a4a93057a486c68de69c702c7dd04872568a78c199c2b4"
+  },
+  "wan_dir": "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master",
+  "text_encoder": "umt5",
+  "t5_max_sequence_length": 512,
+  "official_entry": "X-Humanoid/WoW-1-Wan-1.3B-2M (WoW_video_dit.pt); VAE/umT5 from Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+  "dtype": "transformer bf16 + bf16 autocast; Wan VAE fp32; umT5 bf16",
+  "input": {
+   "side": 256,
+   "side_material": 512,
+   "frames": 1,
+   "layout": "[B,3,1,S,S] in [-1,1]"
+  },
+  "preprocessing": "white square letterbox, resize to S, x01*2-1; Wan2.1 causal VAE posterior mean, per-channel (z-mean)/std; patch (1,2,2) -> token grid S/16",
+  "conditioning": "transformer input = cat([x_sigma (16), y (20)]); y = cat([mask 0 (4 ch), padding latent (16 ch)]); padding latent = last latent frame of the VAE encoding of an all-zero clip in [-1,1] (mid-gray), 81 frames, image independent; empty umT5 prompt (512), no CFG",
+  "pad_frames": 81,
+  "timestep_input": "1000*sigma, no flow shift",
+  "layers": [
+   "L6",
+   "L12",
+   "L18",
+   "L24",
+   "L30"
+  ],
+  "layers_note": "Ln = output of blocks[n-1]",
+  "pooling": "object-mask coverage-weighted mean over the S/16 token grid (mass); cells with coverage>=0.5 (material)",
+  "sigma_grid_mass": [
+   0.0,
+   0.15,
+   0.255,
+   0.42,
+   0.671
+  ],
+  "sigma_grid_material": [
+   0.0,
+   0.15,
+   0.255,
+   0.42
+  ],
+  "noise_seeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "forward_process": "x_sigma=(1-sigma)*x0+sigma*eps; sigma>0 averages the K=4 seed feature maps; sigma=0 single forward",
+  "check_positions": [
+   "L6",
+   "L12",
+   "L30"
+  ],
+  "check_sigma": 0.42,
+  "feature_code": "mass_probe/features/wow_backbone.py; mass_probe/features/wan_backbone.py; mass_probe/v2_fair/models/wow.py",
+  "conda_env": "wow_probe"
+ },
+ "cosmos25_2b": {
+  "weights": [
+   "model_root:cache/modelscope/nv-community/Cosmos-Predict2.5-2B/base/post-trained/81edfebe-bd6a-4039-8c1d-737df1a790bf_ema_bf16.pt",
+   "model_root:cache/modelscope/nv-community/Cosmos-Predict2.5-2B/robot/action-cond/cr1_empty_string_text_embeddings.pt",
+   "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/vae/diffusion_pytorch_model.safetensors"
+  ],
+  "checkpoint": "model_root:cache/modelscope/nv-community/Cosmos-Predict2.5-2B/base/post-trained/81edfebe-bd6a-4039-8c1d-737df1a790bf_ema_bf16.pt",
+  "text_embedding": "model_root:cache/modelscope/nv-community/Cosmos-Predict2.5-2B/robot/action-cond/cr1_empty_string_text_embeddings.pt",
+  "wan_dir": "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master",
+  "text_encoder": null,
+  "official_entry": "nvidia/Cosmos-Predict2.5-2B (local copy: ModelScope mirror nv-community/Cosmos-Predict2.5-2B, revision master); code: diffusers 0.40.0 CosmosTransformer3DModel + key mapping of scripts/convert_cosmos_to_diffusers.py",
+  "dtype": "transformer bf16 + bf16 autocast; Wan2.1 VAE fp32",
+  "input": {
+   "side": 256,
+   "side_material": 512,
+   "frames": 1,
+   "frames_video": "IntPhys2: 65 frames",
+   "layout": "[B,3,T,S,S] in [-1,1]"
+  },
+  "preprocessing": "white square letterbox, resize to S, x01*2-1; Wan2.1 VAE (tokenizer.pth is byte-identical; diffusers AutoencoderKLWan used) posterior mean, per-channel (z-mean)/std; patch (1,2,2) -> token grid S/16",
+  "conditioning": "Text2World: condition mask 0, padding mask 0, no conditioning frame; empty-prompt Cosmos-Reason1 embedding [1,512,100352] (precomputed file shipped with the checkpoint, projected inside the DiT); no CFG",
+  "timestep_input": "sigma (native 1000*sigma x timestep_scale 0.001), no shift",
+  "layers": [
+   "L4",
+   "L7",
+   "L14",
+   "L21",
+   "L28"
+  ],
+  "layers_note": "Ln = output of transformer_blocks[n-1] (before norm_out); Genesis/IntPhys runs store all 28 blocks",
+  "pooling": "object-mask coverage-weighted mean over the S/16 token grid (mass); cells with coverage>=0.5 (material)",
+  "sigma_grid_mass": [
+   0.0,
+   0.15,
+   0.255,
+   0.42,
+   0.671
+  ],
+  "sigma_grid_material": [
+   0.0,
+   0.15,
+   0.255,
+   0.42
+  ],
+  "noise_seeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "forward_process": "x_sigma=(1-sigma)*x0+sigma*eps; sigma>0 averages the K=4 seed feature maps; sigma=0 single forward",
+  "transformer_config": {
+   "in_channels": 17,
+   "out_channels": 16,
+   "num_attention_heads": 16,
+   "attention_head_dim": 128,
+   "num_layers": 28,
+   "mlp_ratio": 4.0,
+   "text_embed_dim": 1024,
+   "adaln_lora_dim": 256,
+   "max_size": [
+    128,
+    240,
+    240
+   ],
+   "patch_size": [
+    1,
+    2,
+    2
+   ],
+   "rope_scale": [
+    1.0,
+    3.0,
+    3.0
+   ],
+   "concat_padding_mask": true,
+   "extra_pos_embed_type": null,
+   "use_crossattn_projection": true,
+   "crossattn_proj_in_channels": 100352,
+   "encoder_hidden_states_channels": 1024
+  },
+  "rename_native_to_diffusers": [
+   [
+    "t_embedder.1",
+    "time_embed.t_embedder"
+   ],
+   [
+    "t_embedding_norm",
+    "time_embed.norm"
+   ],
+   [
+    "blocks",
+    "transformer_blocks"
+   ],
+   [
+    "adaln_modulation_self_attn.1",
+    "norm1.linear_1"
+   ],
+   [
+    "adaln_modulation_self_attn.2",
+    "norm1.linear_2"
+   ],
+   [
+    "adaln_modulation_cross_attn.1",
+    "norm2.linear_1"
+   ],
+   [
+    "adaln_modulation_cross_attn.2",
+    "norm2.linear_2"
+   ],
+   [
+    "adaln_modulation_mlp.1",
+    "norm3.linear_1"
+   ],
+   [
+    "adaln_modulation_mlp.2",
+    "norm3.linear_2"
+   ],
+   [
+    "self_attn",
+    "attn1"
+   ],
+   [
+    "cross_attn",
+    "attn2"
+   ],
+   [
+    "q_proj",
+    "to_q"
+   ],
+   [
+    "k_proj",
+    "to_k"
+   ],
+   [
+    "v_proj",
+    "to_v"
+   ],
+   [
+    "output_proj",
+    "to_out.0"
+   ],
+   [
+    "q_norm",
+    "norm_q"
+   ],
+   [
+    "k_norm",
+    "norm_k"
+   ],
+   [
+    "mlp.layer1",
+    "ff.net.0.proj"
+   ],
+   [
+    "mlp.layer2",
+    "ff.net.2"
+   ],
+   [
+    "x_embedder.proj.1",
+    "patch_embed.proj"
+   ],
+   [
+    "final_layer.adaln_modulation.1",
+    "norm_out.linear_1"
+   ],
+   [
+    "final_layer.adaln_modulation.2",
+    "norm_out.linear_2"
+   ],
+   [
+    "final_layer.linear",
+    "proj_out"
+   ]
+  ],
+  "drop_substrings": [
+   "accum_video_sample_counter",
+   "accum_image_sample_counter",
+   "accum_iteration",
+   "accum_train_in_hours",
+   "pos_embedder.seq",
+   "pos_embedder.dim_spatial_range",
+   "pos_embedder.dim_temporal_range",
+   "_extra_state"
+  ],
+  "drop_reason": "non-parameter bookkeeping dropped exactly as diffusers convert_cosmos_to_diffusers.py does (training counters, RoPE range buffers recomputed by diffusers, Transformer-Engine _extra_state)",
+  "check_positions": [
+   "L4",
+   "L14",
+   "L28"
+  ],
+  "check_sigma": 0.42,
+  "feature_code": "mass_probe/features/cosmos_backbone.py; mass_probe/v2_fair/models/cosmos.py; mass_probe_scripts/genesis/cosmos_genesis.py",
+  "conda_env": "cosmos_probe"
+ }
+}

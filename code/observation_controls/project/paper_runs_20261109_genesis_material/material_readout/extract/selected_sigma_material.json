@@ -1,0 +1,26 @@
+{
+  "ltx25_22b": {
+    "acceleration": "t0",
+    "contact": "t671",
+    "direction": "t671",
+    "force": "t671",
+    "friction": "t671",
+    "gravity": "t671",
+    "kinematics": "t671",
+    "mass": "t671",
+    "rotation": "t671",
+    "material": "t671"
+  },
+  "cosmos25_2b": {
+    "acceleration": "t0",
+    "contact": "t671",
+    "direction": "t671",
+    "force": "t671",
+    "friction": "t671",
+    "gravity": "t671",
+    "kinematics": "t671",
+    "mass": "t671",
+    "rotation": "t671",
+    "material": "t671"
+  }
+}

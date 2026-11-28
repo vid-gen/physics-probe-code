@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "source_release": "physical_probing_release_20261126",
+  "sample_bundle_bytes": 517959,
+  "total_samples": 8,
+  "original_implementation": "code/interventions_editors/native/core.py:head_predict",
+  "transformation": "Exact slices/copies of float64 arrays and string episode IDs; no rounding, refitting, feature extraction, or synthetic examples.",
+  "cases": [
+    {
+      "scene": "friction",
+      "target": "future_displacement",
+      "split_seed": 91801,
+      "selection": "First four stored test_episode_id entries in the released head file; no score-based selection.",
+      "head_path": "readouts/interventions_editors/native_vjepa21/heads/friction_91801/future__future_displacement.npz",
+      "pooled_features_path": "readouts/interventions_editors/native_vjepa21/baseline_pooled_features/friction_baseline_pooled.npz",
+      "pooled_feature_key": "pred__ctxobj",
+      "pooled_feature_row_indices": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "head_test_row_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "episode_ids": [
+        "clear18_friction_g008_b0_camera_a_blue",
+        "clear18_friction_g008_b1_camera_a_blue",
+        "clear18_friction_g008_b2_camera_a_blue",
+        "clear18_friction_g008_b3_camera_a_blue"
+      ],
+      "parameter_keys_copied": [
+        "pp_mean",
+        "pp_scale",
+        "components",
+        "mean",
+        "intercept",
+        "weight"
+      ]
+    },
+    {
+      "scene": "rotation",
+      "target": "future_angle",
+      "split_seed": 91801,
+      "selection": "First four stored test_episode_id entries in the released head file; no score-based selection.",
+      "head_path": "readouts/interventions_editors/native_vjepa21/heads/rotation_91801/future__future_angle.npz",
+      "pooled_features_path": "readouts/interventions_editors/native_vjepa21/baseline_pooled_features/rotation_baseline_pooled.npz",
+      "pooled_feature_key": "pred__ctxobj",
+      "pooled_feature_row_indices": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "head_test_row_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "episode_ids": [
+        "clear18_rotation_g005_b0_camera_a_blue",
+        "clear18_rotation_g005_b1_camera_a_blue",
+        "clear18_rotation_g005_b2_camera_a_blue",
+        "clear18_rotation_g005_b3_camera_a_blue"
+      ],
+      "parameter_keys_copied": [
+        "pp_mean",
+        "pp_scale",
+        "components",
+        "mean",
+        "intercept",
+        "weight"
+      ]
+    }
+  ]
+}

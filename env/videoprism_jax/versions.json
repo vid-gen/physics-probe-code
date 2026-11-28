@@ -1,0 +1,15 @@
+{
+ "python": "3.11.17",
+ "torch": "2.11.0+cu128",
+ "torchvision": "0.26.0+cu128",
+ "numpy": "2.4.6",
+ "scipy": "1.17.1",
+ "huggingface_hub": "2.3.0",
+ "jax": "0.10.2",
+ "jaxlib": "0.10.2",
+ "flax": "0.12.8",
+ "einops": "0.8.2",
+ "sentencepiece": "0.2.2",
+ "torch_cuda": "12.8",
+ "cudnn": 91900
+}

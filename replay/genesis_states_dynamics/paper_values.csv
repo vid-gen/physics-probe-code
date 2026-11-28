@@ -1,0 +1,447 @@
+table,row,model,task,target,metric,paper_value
+Table 14,Free fall | Height at end,WoW-1 1.3B,gravity,position_z,test R2 (mean of 3 partitions),1.0
+Table 14,Free fall | Height at end,Cosmos-Predict2.5-2B,gravity,position_z,test R2 (mean of 3 partitions),1.0
+Table 14,Free fall | Height at end,MiniMax-H3,gravity,position_z,test R2 (mean of 3 partitions),1.0
+Table 14,Free fall | Height at end,V-JEPA 2 ViT-g (256),gravity,position_z,test R2 (mean of 3 partitions),0.997
+Table 14,Free fall | Height at end,VideoMAEv2 ViT-g,gravity,position_z,test R2 (mean of 3 partitions),0.998
+Table 14,Free fall | Height at end,VGGT-1B,gravity,position_z,test R2 (mean of 3 partitions),0.99
+Table 14,Free fall | Height at end,SAM3,gravity,position_z,test R2 (mean of 3 partitions),0.98
+Table 14,Free fall | Height at end,Qwen3-VL-8B (vision tower),gravity,position_z,test R2 (mean of 3 partitions),0.997
+Table 14,Free fall | Height at end,MoGe-2 ViT-L,gravity,position_z,test R2 (mean of 3 partitions),0.991
+Table 14,Free fall | Height at end,DINOv3 ViT-L/16,gravity,position_z,test R2 (mean of 3 partitions),0.988
+Table 14,Free fall | Mean vertical acceleration,WoW-1 1.3B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.998
+Table 14,Free fall | Mean vertical acceleration,Cosmos-Predict2.5-2B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.998
+Table 14,Free fall | Mean vertical acceleration,MiniMax-H3,gravity,acceleration_z,test R2 (mean of 3 partitions),0.997
+Table 14,Free fall | Mean vertical acceleration,V-JEPA 2 ViT-g (256),gravity,acceleration_z,test R2 (mean of 3 partitions),0.987
+Table 14,Free fall | Mean vertical acceleration,VideoMAEv2 ViT-g,gravity,acceleration_z,test R2 (mean of 3 partitions),0.986
+Table 14,Free fall | Mean vertical acceleration,VGGT-1B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.916
+Table 14,Free fall | Mean vertical acceleration,SAM3,gravity,acceleration_z,test R2 (mean of 3 partitions),0.915
+Table 14,Free fall | Mean vertical acceleration,Qwen3-VL-8B (vision tower),gravity,acceleration_z,test R2 (mean of 3 partitions),0.983
+Table 14,Free fall | Mean vertical acceleration,MoGe-2 ViT-L,gravity,acceleration_z,test R2 (mean of 3 partitions),0.969
+Table 14,Free fall | Mean vertical acceleration,DINOv3 ViT-L/16,gravity,acceleration_z,test R2 (mean of 3 partitions),0.924
+Table 14,Free fall | Gravitational acceleration,WoW-1 1.3B,gravity,gravity,test R2 (mean of 3 partitions),0.998
+Table 14,Free fall | Gravitational acceleration,Cosmos-Predict2.5-2B,gravity,gravity,test R2 (mean of 3 partitions),0.998
+Table 14,Free fall | Gravitational acceleration,MiniMax-H3,gravity,gravity,test R2 (mean of 3 partitions),0.997
+Table 14,Free fall | Gravitational acceleration,V-JEPA 2 ViT-g (256),gravity,gravity,test R2 (mean of 3 partitions),0.987
+Table 14,Free fall | Gravitational acceleration,VideoMAEv2 ViT-g,gravity,gravity,test R2 (mean of 3 partitions),0.986
+Table 14,Free fall | Gravitational acceleration,VGGT-1B,gravity,gravity,test R2 (mean of 3 partitions),0.916
+Table 14,Free fall | Gravitational acceleration,SAM3,gravity,gravity,test R2 (mean of 3 partitions),0.915
+Table 14,Free fall | Gravitational acceleration,Qwen3-VL-8B (vision tower),gravity,gravity,test R2 (mean of 3 partitions),0.983
+Table 14,Free fall | Gravitational acceleration,MoGe-2 ViT-L,gravity,gravity,test R2 (mean of 3 partitions),0.969
+Table 14,Free fall | Gravitational acceleration,DINOv3 ViT-L/16,gravity,gravity,test R2 (mean of 3 partitions),0.924
+Table 14,Constant velocity | Lateral position at end,WoW-1 1.3B,kinematics,position_x,test R2 (mean of 3 partitions),0.986
+Table 14,Constant velocity | Lateral position at end,Cosmos-Predict2.5-2B,kinematics,position_x,test R2 (mean of 3 partitions),0.986
+Table 14,Constant velocity | Lateral position at end,MiniMax-H3,kinematics,position_x,test R2 (mean of 3 partitions),0.985
+Table 14,Constant velocity | Lateral position at end,V-JEPA 2 ViT-g (256),kinematics,position_x,test R2 (mean of 3 partitions),0.987
+Table 14,Constant velocity | Lateral position at end,VideoMAEv2 ViT-g,kinematics,position_x,test R2 (mean of 3 partitions),0.985
+Table 14,Constant velocity | Lateral position at end,VGGT-1B,kinematics,position_x,test R2 (mean of 3 partitions),0.984
+Table 14,Constant velocity | Lateral position at end,SAM3,kinematics,position_x,test R2 (mean of 3 partitions),0.982
+Table 14,Constant velocity | Lateral position at end,Qwen3-VL-8B (vision tower),kinematics,position_x,test R2 (mean of 3 partitions),0.979
+Table 14,Constant velocity | Lateral position at end,MoGe-2 ViT-L,kinematics,position_x,test R2 (mean of 3 partitions),0.979
+Table 14,Constant velocity | Lateral position at end,DINOv3 ViT-L/16,kinematics,position_x,test R2 (mean of 3 partitions),0.973
+Table 14,Constant velocity | Depth position at end,WoW-1 1.3B,kinematics,position_y,test R2 (mean of 3 partitions),0.95
+Table 14,Constant velocity | Depth position at end,Cosmos-Predict2.5-2B,kinematics,position_y,test R2 (mean of 3 partitions),0.947
+Table 14,Constant velocity | Depth position at end,MiniMax-H3,kinematics,position_y,test R2 (mean of 3 partitions),0.942
+Table 14,Constant velocity | Depth position at end,V-JEPA 2 ViT-g (256),kinematics,position_y,test R2 (mean of 3 partitions),0.942
+Table 14,Constant velocity | Depth position at end,VideoMAEv2 ViT-g,kinematics,position_y,test R2 (mean of 3 partitions),0.934
+Table 14,Constant velocity | Depth position at end,VGGT-1B,kinematics,position_y,test R2 (mean of 3 partitions),0.974
+Table 14,Constant velocity | Depth position at end,SAM3,kinematics,position_y,test R2 (mean of 3 partitions),0.943
+Table 14,Constant velocity | Depth position at end,Qwen3-VL-8B (vision tower),kinematics,position_y,test R2 (mean of 3 partitions),0.919
+Table 14,Constant velocity | Depth position at end,MoGe-2 ViT-L,kinematics,position_y,test R2 (mean of 3 partitions),0.94
+Table 14,Constant velocity | Depth position at end,DINOv3 ViT-L/16,kinematics,position_y,test R2 (mean of 3 partitions),0.938
+Table 14,Constant velocity | Height at end,WoW-1 1.3B,kinematics,position_z,test R2 (mean of 3 partitions),0.993
+Table 14,Constant velocity | Height at end,Cosmos-Predict2.5-2B,kinematics,position_z,test R2 (mean of 3 partitions),0.993
+Table 14,Constant velocity | Height at end,MiniMax-H3,kinematics,position_z,test R2 (mean of 3 partitions),0.993
+Table 14,Constant velocity | Height at end,V-JEPA 2 ViT-g (256),kinematics,position_z,test R2 (mean of 3 partitions),0.993
+Table 14,Constant velocity | Height at end,VideoMAEv2 ViT-g,kinematics,position_z,test R2 (mean of 3 partitions),0.991
+Table 14,Constant velocity | Height at end,VGGT-1B,kinematics,position_z,test R2 (mean of 3 partitions),0.995
+Table 14,Constant velocity | Height at end,SAM3,kinematics,position_z,test R2 (mean of 3 partitions),0.983
+Table 14,Constant velocity | Height at end,Qwen3-VL-8B (vision tower),kinematics,position_z,test R2 (mean of 3 partitions),0.979
+Table 14,Constant velocity | Height at end,MoGe-2 ViT-L,kinematics,position_z,test R2 (mean of 3 partitions),0.991
+Table 14,Constant velocity | Height at end,DINOv3 ViT-L/16,kinematics,position_z,test R2 (mean of 3 partitions),0.99
+Table 14,Constant velocity | Mean lateral velocity,WoW-1 1.3B,kinematics,vx,test R2 (mean of 3 partitions),0.874
+Table 14,Constant velocity | Mean lateral velocity,Cosmos-Predict2.5-2B,kinematics,vx,test R2 (mean of 3 partitions),0.835
+Table 14,Constant velocity | Mean lateral velocity,MiniMax-H3,kinematics,vx,test R2 (mean of 3 partitions),0.825
+Table 14,Constant velocity | Mean lateral velocity,V-JEPA 2 ViT-g (256),kinematics,vx,test R2 (mean of 3 partitions),0.826
+Table 14,Constant velocity | Mean lateral velocity,VideoMAEv2 ViT-g,kinematics,vx,test R2 (mean of 3 partitions),0.804
+Table 14,Constant velocity | Mean lateral velocity,VGGT-1B,kinematics,vx,test R2 (mean of 3 partitions),0.314
+Table 14,Constant velocity | Mean lateral velocity,SAM3,kinematics,vx,test R2 (mean of 3 partitions),0.27
+Table 14,Constant velocity | Mean lateral velocity,Qwen3-VL-8B (vision tower),kinematics,vx,test R2 (mean of 3 partitions),0.101
+Table 14,Constant velocity | Mean lateral velocity,MoGe-2 ViT-L,kinematics,vx,test R2 (mean of 3 partitions),0.079
+Table 14,Constant velocity | Mean lateral velocity,DINOv3 ViT-L/16,kinematics,vx,test R2 (mean of 3 partitions),0.092
+Table 14,Constant velocity | Mean depth velocity,WoW-1 1.3B,kinematics,vy,test R2 (mean of 3 partitions),0.419
+Table 14,Constant velocity | Mean depth velocity,Cosmos-Predict2.5-2B,kinematics,vy,test R2 (mean of 3 partitions),0.385
+Table 14,Constant velocity | Mean depth velocity,MiniMax-H3,kinematics,vy,test R2 (mean of 3 partitions),0.396
+Table 14,Constant velocity | Mean depth velocity,V-JEPA 2 ViT-g (256),kinematics,vy,test R2 (mean of 3 partitions),0.307
+Table 14,Constant velocity | Mean depth velocity,VideoMAEv2 ViT-g,kinematics,vy,test R2 (mean of 3 partitions),0.301
+Table 14,Constant velocity | Mean depth velocity,VGGT-1B,kinematics,vy,test R2 (mean of 3 partitions),0.726
+Table 14,Constant velocity | Mean depth velocity,SAM3,kinematics,vy,test R2 (mean of 3 partitions),0.285
+Table 14,Constant velocity | Mean depth velocity,Qwen3-VL-8B (vision tower),kinematics,vy,test R2 (mean of 3 partitions),-0.091
+Table 14,Constant velocity | Mean depth velocity,MoGe-2 ViT-L,kinematics,vy,test R2 (mean of 3 partitions),0.388
+Table 14,Constant velocity | Mean depth velocity,DINOv3 ViT-L/16,kinematics,vy,test R2 (mean of 3 partitions),0.309
+Table 14,Constant velocity | Mean vertical velocity,WoW-1 1.3B,kinematics,vz,test R2 (mean of 3 partitions),0.888
+Table 14,Constant velocity | Mean vertical velocity,Cosmos-Predict2.5-2B,kinematics,vz,test R2 (mean of 3 partitions),0.89
+Table 14,Constant velocity | Mean vertical velocity,MiniMax-H3,kinematics,vz,test R2 (mean of 3 partitions),0.88
+Table 14,Constant velocity | Mean vertical velocity,V-JEPA 2 ViT-g (256),kinematics,vz,test R2 (mean of 3 partitions),0.896
+Table 14,Constant velocity | Mean vertical velocity,VideoMAEv2 ViT-g,kinematics,vz,test R2 (mean of 3 partitions),0.894
+Table 14,Constant velocity | Mean vertical velocity,VGGT-1B,kinematics,vz,test R2 (mean of 3 partitions),0.904
+Table 14,Constant velocity | Mean vertical velocity,SAM3,kinematics,vz,test R2 (mean of 3 partitions),0.617
+Table 14,Constant velocity | Mean vertical velocity,Qwen3-VL-8B (vision tower),kinematics,vz,test R2 (mean of 3 partitions),0.386
+Table 14,Constant velocity | Mean vertical velocity,MoGe-2 ViT-L,kinematics,vz,test R2 (mean of 3 partitions),0.842
+Table 14,Constant velocity | Mean vertical velocity,DINOv3 ViT-L/16,kinematics,vz,test R2 (mean of 3 partitions),0.799
+Table 14,Constant velocity | Mean horizontal speed,WoW-1 1.3B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.55
+Table 14,Constant velocity | Mean horizontal speed,Cosmos-Predict2.5-2B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.449
+Table 14,Constant velocity | Mean horizontal speed,MiniMax-H3,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.439
+Table 14,Constant velocity | Mean horizontal speed,V-JEPA 2 ViT-g (256),kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.462
+Table 14,Constant velocity | Mean horizontal speed,VideoMAEv2 ViT-g,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.405
+Table 14,Constant velocity | Mean horizontal speed,VGGT-1B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.333
+Table 14,Constant velocity | Mean horizontal speed,SAM3,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.045
+Table 14,Constant velocity | Mean horizontal speed,Qwen3-VL-8B (vision tower),kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.38
+Table 14,Constant velocity | Mean horizontal speed,MoGe-2 ViT-L,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.225
+Table 14,Constant velocity | Mean horizontal speed,DINOv3 ViT-L/16,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.268
+Table 14,Constant velocity | Mean vertical speed,WoW-1 1.3B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.519
+Table 14,Constant velocity | Mean vertical speed,Cosmos-Predict2.5-2B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.548
+Table 14,Constant velocity | Mean vertical speed,MiniMax-H3,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.462
+Table 14,Constant velocity | Mean vertical speed,V-JEPA 2 ViT-g (256),kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.447
+Table 14,Constant velocity | Mean vertical speed,VideoMAEv2 ViT-g,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.369
+Table 14,Constant velocity | Mean vertical speed,VGGT-1B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.18
+Table 14,Constant velocity | Mean vertical speed,SAM3,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.247
+Table 14,Constant velocity | Mean vertical speed,Qwen3-VL-8B (vision tower),kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.108
+Table 14,Constant velocity | Mean vertical speed,MoGe-2 ViT-L,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.025
+Table 14,Constant velocity | Mean vertical speed,DINOv3 ViT-L/16,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.012
+Table 14,Constant velocity | Mean speed,WoW-1 1.3B,kinematics,speed_mean,test R2 (mean of 3 partitions),0.56
+Table 14,Constant velocity | Mean speed,Cosmos-Predict2.5-2B,kinematics,speed_mean,test R2 (mean of 3 partitions),0.454
+Table 14,Constant velocity | Mean speed,MiniMax-H3,kinematics,speed_mean,test R2 (mean of 3 partitions),0.529
+Table 14,Constant velocity | Mean speed,V-JEPA 2 ViT-g (256),kinematics,speed_mean,test R2 (mean of 3 partitions),0.463
+Table 14,Constant velocity | Mean speed,VideoMAEv2 ViT-g,kinematics,speed_mean,test R2 (mean of 3 partitions),0.397
+Table 14,Constant velocity | Mean speed,VGGT-1B,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.454
+Table 14,Constant velocity | Mean speed,SAM3,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.048
+Table 14,Constant velocity | Mean speed,Qwen3-VL-8B (vision tower),kinematics,speed_mean,test R2 (mean of 3 partitions),0.519
+Table 14,Constant velocity | Mean speed,MoGe-2 ViT-L,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.271
+Table 14,Constant velocity | Mean speed,DINOv3 ViT-L/16,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.179
+Table 14,Constant velocity | Magnitude of mean velocity,WoW-1 1.3B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.56
+Table 14,Constant velocity | Magnitude of mean velocity,Cosmos-Predict2.5-2B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.454
+Table 14,Constant velocity | Magnitude of mean velocity,MiniMax-H3,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.529
+Table 14,Constant velocity | Magnitude of mean velocity,V-JEPA 2 ViT-g (256),kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.463
+Table 14,Constant velocity | Magnitude of mean velocity,VideoMAEv2 ViT-g,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.397
+Table 14,Constant velocity | Magnitude of mean velocity,VGGT-1B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.454
+Table 14,Constant velocity | Magnitude of mean velocity,SAM3,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.048
+Table 14,Constant velocity | Magnitude of mean velocity,Qwen3-VL-8B (vision tower),kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.519
+Table 14,Constant velocity | Magnitude of mean velocity,MoGe-2 ViT-L,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.271
+Table 14,Constant velocity | Magnitude of mean velocity,DINOv3 ViT-L/16,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.179
+Table 14,Varying direction | Mean speed,WoW-1 1.3B,direction,speed_mean,test R2 (mean of 3 partitions),0.962
+Table 14,Varying direction | Mean speed,Cosmos-Predict2.5-2B,direction,speed_mean,test R2 (mean of 3 partitions),0.955
+Table 14,Varying direction | Mean speed,MiniMax-H3,direction,speed_mean,test R2 (mean of 3 partitions),0.828
+Table 14,Varying direction | Mean speed,V-JEPA 2 ViT-g (256),direction,speed_mean,test R2 (mean of 3 partitions),0.832
+Table 14,Varying direction | Mean speed,VideoMAEv2 ViT-g,direction,speed_mean,test R2 (mean of 3 partitions),0.84
+Table 14,Varying direction | Mean speed,VGGT-1B,direction,speed_mean,test R2 (mean of 3 partitions),0.755
+Table 14,Varying direction | Mean speed,SAM3,direction,speed_mean,test R2 (mean of 3 partitions),0.46
+Table 14,Varying direction | Mean speed,Qwen3-VL-8B (vision tower),direction,speed_mean,test R2 (mean of 3 partitions),0.588
+Table 14,Varying direction | Mean speed,MoGe-2 ViT-L,direction,speed_mean,test R2 (mean of 3 partitions),0.868
+Table 14,Varying direction | Mean speed,DINOv3 ViT-L/16,direction,speed_mean,test R2 (mean of 3 partitions),0.337
+Table 14,Varying friction | Mean speed,WoW-1 1.3B,friction,speed_mean,test R2 (mean of 3 partitions),1.0
+Table 14,Varying friction | Mean speed,Cosmos-Predict2.5-2B,friction,speed_mean,test R2 (mean of 3 partitions),1.0
+Table 14,Varying friction | Mean speed,MiniMax-H3,friction,speed_mean,test R2 (mean of 3 partitions),1.0
+Table 14,Varying friction | Mean speed,V-JEPA 2 ViT-g (256),friction,speed_mean,test R2 (mean of 3 partitions),0.996
+Table 14,Varying friction | Mean speed,VideoMAEv2 ViT-g,friction,speed_mean,test R2 (mean of 3 partitions),0.998
+Table 14,Varying friction | Mean speed,VGGT-1B,friction,speed_mean,test R2 (mean of 3 partitions),0.995
+Table 14,Varying friction | Mean speed,SAM3,friction,speed_mean,test R2 (mean of 3 partitions),0.991
+Table 14,Varying friction | Mean speed,Qwen3-VL-8B (vision tower),friction,speed_mean,test R2 (mean of 3 partitions),0.995
+Table 14,Varying friction | Mean speed,MoGe-2 ViT-L,friction,speed_mean,test R2 (mean of 3 partitions),0.996
+Table 14,Varying friction | Mean speed,DINOv3 ViT-L/16,friction,speed_mean,test R2 (mean of 3 partitions),0.989
+Table 14,Varying friction | Friction coefficient,WoW-1 1.3B,friction,friction,test R2 (mean of 3 partitions),0.992
+Table 14,Varying friction | Friction coefficient,Cosmos-Predict2.5-2B,friction,friction,test R2 (mean of 3 partitions),0.996
+Table 14,Varying friction | Friction coefficient,MiniMax-H3,friction,friction,test R2 (mean of 3 partitions),0.997
+Table 14,Varying friction | Friction coefficient,V-JEPA 2 ViT-g (256),friction,friction,test R2 (mean of 3 partitions),0.97
+Table 14,Varying friction | Friction coefficient,VideoMAEv2 ViT-g,friction,friction,test R2 (mean of 3 partitions),0.959
+Table 14,Varying friction | Friction coefficient,VGGT-1B,friction,friction,test R2 (mean of 3 partitions),0.937
+Table 14,Varying friction | Friction coefficient,SAM3,friction,friction,test R2 (mean of 3 partitions),0.952
+Table 14,Varying friction | Friction coefficient,Qwen3-VL-8B (vision tower),friction,friction,test R2 (mean of 3 partitions),0.967
+Table 14,Varying friction | Friction coefficient,MoGe-2 ViT-L,friction,friction,test R2 (mean of 3 partitions),0.931
+Table 14,Varying friction | Friction coefficient,DINOv3 ViT-L/16,friction,friction,test R2 (mean of 3 partitions),0.923
+Table 14,Sustained push | Mean lateral acceleration,WoW-1 1.3B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.769
+Table 14,Sustained push | Mean lateral acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.821
+Table 14,Sustained push | Mean lateral acceleration,MiniMax-H3,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.522
+Table 14,Sustained push | Mean lateral acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_x,test R2 (mean of 3 partitions),0.628
+Table 14,Sustained push | Mean lateral acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.645
+Table 14,Sustained push | Mean lateral acceleration,VGGT-1B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.803
+Table 14,Sustained push | Mean lateral acceleration,SAM3,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.721
+Table 14,Sustained push | Mean lateral acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_x,test R2 (mean of 3 partitions),0.655
+Table 14,Sustained push | Mean lateral acceleration,MoGe-2 ViT-L,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.715
+Table 14,Sustained push | Mean lateral acceleration,DINOv3 ViT-L/16,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.722
+Table 14,Sustained push | Mean depth acceleration,WoW-1 1.3B,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.055
+Table 14,Sustained push | Mean depth acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.409
+Table 14,Sustained push | Mean depth acceleration,MiniMax-H3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.69
+Table 14,Sustained push | Mean depth acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.665
+Table 14,Sustained push | Mean depth acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.513
+Table 14,Sustained push | Mean depth acceleration,VGGT-1B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.702
+Table 14,Sustained push | Mean depth acceleration,SAM3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.006
+Table 14,Sustained push | Mean depth acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.727
+Table 14,Sustained push | Mean depth acceleration,MoGe-2 ViT-L,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.148
+Table 14,Sustained push | Mean depth acceleration,DINOv3 ViT-L/16,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.323
+Table 14,Sustained push | Mean vertical acceleration,WoW-1 1.3B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.895
+Table 14,Sustained push | Mean vertical acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.865
+Table 14,Sustained push | Mean vertical acceleration,MiniMax-H3,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.779
+Table 14,Sustained push | Mean vertical acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_z,test R2 (mean of 3 partitions),0.876
+Table 14,Sustained push | Mean vertical acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.753
+Table 14,Sustained push | Mean vertical acceleration,VGGT-1B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.861
+Table 14,Sustained push | Mean vertical acceleration,SAM3,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.762
+Table 14,Sustained push | Mean vertical acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_z,test R2 (mean of 3 partitions),0.667
+Table 14,Sustained push | Mean vertical acceleration,MoGe-2 ViT-L,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.814
+Table 14,Sustained push | Mean vertical acceleration,DINOv3 ViT-L/16,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.664
+Table 14,Sustained push | Magnitude of mean acceleration,WoW-1 1.3B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.758
+Table 14,Sustained push | Magnitude of mean acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.77
+Table 14,Sustained push | Magnitude of mean acceleration,MiniMax-H3,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.744
+Table 14,Sustained push | Magnitude of mean acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.778
+Table 14,Sustained push | Magnitude of mean acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.677
+Table 14,Sustained push | Magnitude of mean acceleration,VGGT-1B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.43
+Table 14,Sustained push | Magnitude of mean acceleration,SAM3,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.526
+Table 14,Sustained push | Magnitude of mean acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.717
+Table 14,Sustained push | Magnitude of mean acceleration,MoGe-2 ViT-L,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.435
+Table 14,Sustained push | Magnitude of mean acceleration,DINOv3 ViT-L/16,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.572
+Table 14,Varying force | Applied force magnitude,WoW-1 1.3B,force,force,test R2 (mean of 3 partitions),0.953
+Table 14,Varying force | Applied force magnitude,Cosmos-Predict2.5-2B,force,force,test R2 (mean of 3 partitions),0.957
+Table 14,Varying force | Applied force magnitude,MiniMax-H3,force,force,test R2 (mean of 3 partitions),0.953
+Table 14,Varying force | Applied force magnitude,V-JEPA 2 ViT-g (256),force,force,test R2 (mean of 3 partitions),0.935
+Table 14,Varying force | Applied force magnitude,VideoMAEv2 ViT-g,force,force,test R2 (mean of 3 partitions),0.935
+Table 14,Varying force | Applied force magnitude,VGGT-1B,force,force,test R2 (mean of 3 partitions),0.758
+Table 14,Varying force | Applied force magnitude,SAM3,force,force,test R2 (mean of 3 partitions),0.82
+Table 14,Varying force | Applied force magnitude,Qwen3-VL-8B (vision tower),force,force,test R2 (mean of 3 partitions),0.897
+Table 14,Varying force | Applied force magnitude,MoGe-2 ViT-L,force,force,test R2 (mean of 3 partitions),0.799
+Table 14,Varying force | Applied force magnitude,DINOv3 ViT-L/16,force,force,test R2 (mean of 3 partitions),0.687
+Table 14,Varying mass | Object mass (log10),WoW-1 1.3B,mass,mass_log10,test R2 (mean of 3 partitions),0.98
+Table 14,Varying mass | Object mass (log10),Cosmos-Predict2.5-2B,mass,mass_log10,test R2 (mean of 3 partitions),0.982
+Table 14,Varying mass | Object mass (log10),MiniMax-H3,mass,mass_log10,test R2 (mean of 3 partitions),0.977
+Table 14,Varying mass | Object mass (log10),V-JEPA 2 ViT-g (256),mass,mass_log10,test R2 (mean of 3 partitions),0.966
+Table 14,Varying mass | Object mass (log10),VideoMAEv2 ViT-g,mass,mass_log10,test R2 (mean of 3 partitions),0.975
+Table 14,Varying mass | Object mass (log10),VGGT-1B,mass,mass_log10,test R2 (mean of 3 partitions),0.71
+Table 14,Varying mass | Object mass (log10),SAM3,mass,mass_log10,test R2 (mean of 3 partitions),0.677
+Table 14,Varying mass | Object mass (log10),Qwen3-VL-8B (vision tower),mass,mass_log10,test R2 (mean of 3 partitions),0.931
+Table 14,Varying mass | Object mass (log10),MoGe-2 ViT-L,mass,mass_log10,test R2 (mean of 3 partitions),0.509
+Table 14,Varying mass | Object mass (log10),DINOv3 ViT-L/16,mass,mass_log10,test R2 (mean of 3 partitions),0.593
+Table 14,Rotation | Mean angular speed,WoW-1 1.3B,rotation,omega_mean,test R2 (mean of 3 partitions),0.999
+Table 14,Rotation | Mean angular speed,Cosmos-Predict2.5-2B,rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 14,Rotation | Mean angular speed,MiniMax-H3,rotation,omega_mean,test R2 (mean of 3 partitions),0.997
+Table 14,Rotation | Mean angular speed,V-JEPA 2 ViT-g (256),rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 14,Rotation | Mean angular speed,VideoMAEv2 ViT-g,rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 14,Rotation | Mean angular speed,VGGT-1B,rotation,omega_mean,test R2 (mean of 3 partitions),0.054
+Table 14,Rotation | Mean angular speed,SAM3,rotation,omega_mean,test R2 (mean of 3 partitions),0.113
+Table 14,Rotation | Mean angular speed,Qwen3-VL-8B (vision tower),rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 14,Rotation | Mean angular speed,MoGe-2 ViT-L,rotation,omega_mean,test R2 (mean of 3 partitions),0.088
+Table 14,Rotation | Mean angular speed,DINOv3 ViT-L/16,rotation,omega_mean,test R2 (mean of 3 partitions),0.1
+Table 14,Rotation | Mean signed angular velocity,WoW-1 1.3B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.994
+Table 14,Rotation | Mean signed angular velocity,Cosmos-Predict2.5-2B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.991
+Table 14,Rotation | Mean signed angular velocity,MiniMax-H3,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.997
+Table 14,Rotation | Mean signed angular velocity,V-JEPA 2 ViT-g (256),rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.99
+Table 14,Rotation | Mean signed angular velocity,VideoMAEv2 ViT-g,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.995
+Table 14,Rotation | Mean signed angular velocity,VGGT-1B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.051
+Table 14,Rotation | Mean signed angular velocity,SAM3,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.143
+Table 14,Rotation | Mean signed angular velocity,Qwen3-VL-8B (vision tower),rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.797
+Table 14,Rotation | Mean signed angular velocity,MoGe-2 ViT-L,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.077
+Table 14,Rotation | Mean signed angular velocity,DINOv3 ViT-L/16,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.088
+Table 14,Rotation | Signed angular velocity at end,WoW-1 1.3B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.97
+Table 14,Rotation | Signed angular velocity at end,Cosmos-Predict2.5-2B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.964
+Table 14,Rotation | Signed angular velocity at end,MiniMax-H3,rotation,omega_terminal,test R2 (mean of 3 partitions),0.953
+Table 14,Rotation | Signed angular velocity at end,V-JEPA 2 ViT-g (256),rotation,omega_terminal,test R2 (mean of 3 partitions),0.958
+Table 14,Rotation | Signed angular velocity at end,VideoMAEv2 ViT-g,rotation,omega_terminal,test R2 (mean of 3 partitions),0.978
+Table 14,Rotation | Signed angular velocity at end,VGGT-1B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.089
+Table 14,Rotation | Signed angular velocity at end,SAM3,rotation,omega_terminal,test R2 (mean of 3 partitions),0.181
+Table 14,Rotation | Signed angular velocity at end,Qwen3-VL-8B (vision tower),rotation,omega_terminal,test R2 (mean of 3 partitions),0.682
+Table 14,Rotation | Signed angular velocity at end,MoGe-2 ViT-L,rotation,omega_terminal,test R2 (mean of 3 partitions),0.115
+Table 14,Rotation | Signed angular velocity at end,DINOv3 ViT-L/16,rotation,omega_terminal,test R2 (mean of 3 partitions),0.118
+Table 14,Rotation | Rotational damping coefficient,WoW-1 1.3B,rotation,damping,test R2 (mean of 3 partitions),0.996
+Table 14,Rotation | Rotational damping coefficient,Cosmos-Predict2.5-2B,rotation,damping,test R2 (mean of 3 partitions),0.989
+Table 14,Rotation | Rotational damping coefficient,MiniMax-H3,rotation,damping,test R2 (mean of 3 partitions),0.974
+Table 14,Rotation | Rotational damping coefficient,V-JEPA 2 ViT-g (256),rotation,damping,test R2 (mean of 3 partitions),0.978
+Table 14,Rotation | Rotational damping coefficient,VideoMAEv2 ViT-g,rotation,damping,test R2 (mean of 3 partitions),0.976
+Table 14,Rotation | Rotational damping coefficient,VGGT-1B,rotation,damping,test R2 (mean of 3 partitions),0.024
+Table 14,Rotation | Rotational damping coefficient,SAM3,rotation,damping,test R2 (mean of 3 partitions),0.077
+Table 14,Rotation | Rotational damping coefficient,Qwen3-VL-8B (vision tower),rotation,damping,test R2 (mean of 3 partitions),0.928
+Table 14,Rotation | Rotational damping coefficient,MoGe-2 ViT-L,rotation,damping,test R2 (mean of 3 partitions),0.063
+Table 14,Rotation | Rotational damping coefficient,DINOv3 ViT-L/16,rotation,damping,test R2 (mean of 3 partitions),0.076
+Table 3,"Position, lateral",WoW-1 1.3B,kinematics,position_x,test R2 (mean of 3 partitions),0.986
+Table 3,"Position, lateral",Cosmos-Predict2.5-2B,kinematics,position_x,test R2 (mean of 3 partitions),0.986
+Table 3,"Position, lateral",MiniMax-H3,kinematics,position_x,test R2 (mean of 3 partitions),0.985
+Table 3,"Position, lateral",V-JEPA 2 ViT-g (256),kinematics,position_x,test R2 (mean of 3 partitions),0.987
+Table 3,"Position, lateral",VideoMAEv2 ViT-g,kinematics,position_x,test R2 (mean of 3 partitions),0.985
+Table 3,"Position, lateral",VGGT-1B,kinematics,position_x,test R2 (mean of 3 partitions),0.984
+Table 3,"Position, lateral",SAM3,kinematics,position_x,test R2 (mean of 3 partitions),0.982
+Table 3,"Position, lateral",Qwen3-VL-8B (vision tower),kinematics,position_x,test R2 (mean of 3 partitions),0.979
+Table 3,"Position, lateral",MoGe-2 ViT-L,kinematics,position_x,test R2 (mean of 3 partitions),0.979
+Table 3,"Position, lateral",DINOv3 ViT-L/16,kinematics,position_x,test R2 (mean of 3 partitions),0.973
+Table 3,"Position, depth",WoW-1 1.3B,kinematics,position_y,test R2 (mean of 3 partitions),0.95
+Table 3,"Position, depth",Cosmos-Predict2.5-2B,kinematics,position_y,test R2 (mean of 3 partitions),0.947
+Table 3,"Position, depth",MiniMax-H3,kinematics,position_y,test R2 (mean of 3 partitions),0.942
+Table 3,"Position, depth",V-JEPA 2 ViT-g (256),kinematics,position_y,test R2 (mean of 3 partitions),0.942
+Table 3,"Position, depth",VideoMAEv2 ViT-g,kinematics,position_y,test R2 (mean of 3 partitions),0.934
+Table 3,"Position, depth",VGGT-1B,kinematics,position_y,test R2 (mean of 3 partitions),0.974
+Table 3,"Position, depth",SAM3,kinematics,position_y,test R2 (mean of 3 partitions),0.943
+Table 3,"Position, depth",Qwen3-VL-8B (vision tower),kinematics,position_y,test R2 (mean of 3 partitions),0.919
+Table 3,"Position, depth",MoGe-2 ViT-L,kinematics,position_y,test R2 (mean of 3 partitions),0.94
+Table 3,"Position, depth",DINOv3 ViT-L/16,kinematics,position_y,test R2 (mean of 3 partitions),0.938
+Table 3,"Velocity, lateral",WoW-1 1.3B,kinematics,vx,test R2 (mean of 3 partitions),0.874
+Table 3,"Velocity, lateral",Cosmos-Predict2.5-2B,kinematics,vx,test R2 (mean of 3 partitions),0.835
+Table 3,"Velocity, lateral",MiniMax-H3,kinematics,vx,test R2 (mean of 3 partitions),0.825
+Table 3,"Velocity, lateral",V-JEPA 2 ViT-g (256),kinematics,vx,test R2 (mean of 3 partitions),0.826
+Table 3,"Velocity, lateral",VideoMAEv2 ViT-g,kinematics,vx,test R2 (mean of 3 partitions),0.804
+Table 3,"Velocity, lateral",VGGT-1B,kinematics,vx,test R2 (mean of 3 partitions),0.314
+Table 3,"Velocity, lateral",SAM3,kinematics,vx,test R2 (mean of 3 partitions),0.27
+Table 3,"Velocity, lateral",Qwen3-VL-8B (vision tower),kinematics,vx,test R2 (mean of 3 partitions),0.101
+Table 3,"Velocity, lateral",MoGe-2 ViT-L,kinematics,vx,test R2 (mean of 3 partitions),0.079
+Table 3,"Velocity, lateral",DINOv3 ViT-L/16,kinematics,vx,test R2 (mean of 3 partitions),0.092
+Table 3,"Velocity, depth",WoW-1 1.3B,kinematics,vy,test R2 (mean of 3 partitions),0.419
+Table 3,"Velocity, depth",Cosmos-Predict2.5-2B,kinematics,vy,test R2 (mean of 3 partitions),0.385
+Table 3,"Velocity, depth",MiniMax-H3,kinematics,vy,test R2 (mean of 3 partitions),0.396
+Table 3,"Velocity, depth",V-JEPA 2 ViT-g (256),kinematics,vy,test R2 (mean of 3 partitions),0.307
+Table 3,"Velocity, depth",VideoMAEv2 ViT-g,kinematics,vy,test R2 (mean of 3 partitions),0.301
+Table 3,"Velocity, depth",VGGT-1B,kinematics,vy,test R2 (mean of 3 partitions),0.726
+Table 3,"Velocity, depth",SAM3,kinematics,vy,test R2 (mean of 3 partitions),0.285
+Table 3,"Velocity, depth",Qwen3-VL-8B (vision tower),kinematics,vy,test R2 (mean of 3 partitions),-0.091
+Table 3,"Velocity, depth",MoGe-2 ViT-L,kinematics,vy,test R2 (mean of 3 partitions),0.388
+Table 3,"Velocity, depth",DINOv3 ViT-L/16,kinematics,vy,test R2 (mean of 3 partitions),0.309
+Table 3,"Accel., depth",WoW-1 1.3B,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.055
+Table 3,"Accel., depth",Cosmos-Predict2.5-2B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.409
+Table 3,"Accel., depth",MiniMax-H3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.69
+Table 3,"Accel., depth",V-JEPA 2 ViT-g (256),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.665
+Table 3,"Accel., depth",VideoMAEv2 ViT-g,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.513
+Table 3,"Accel., depth",VGGT-1B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.702
+Table 3,"Accel., depth",SAM3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.006
+Table 3,"Accel., depth",Qwen3-VL-8B (vision tower),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.727
+Table 3,"Accel., depth",MoGe-2 ViT-L,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.148
+Table 3,"Accel., depth",DINOv3 ViT-L/16,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.323
+Table 3,Angular speed,WoW-1 1.3B,rotation,omega_mean,test R2 (mean of 3 partitions),0.999
+Table 3,Angular speed,Cosmos-Predict2.5-2B,rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 3,Angular speed,MiniMax-H3,rotation,omega_mean,test R2 (mean of 3 partitions),0.997
+Table 3,Angular speed,V-JEPA 2 ViT-g (256),rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 3,Angular speed,VideoMAEv2 ViT-g,rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 3,Angular speed,VGGT-1B,rotation,omega_mean,test R2 (mean of 3 partitions),0.054
+Table 3,Angular speed,SAM3,rotation,omega_mean,test R2 (mean of 3 partitions),0.113
+Table 3,Angular speed,Qwen3-VL-8B (vision tower),rotation,omega_mean,test R2 (mean of 3 partitions),0.998
+Table 3,Angular speed,MoGe-2 ViT-L,rotation,omega_mean,test R2 (mean of 3 partitions),0.088
+Table 3,Angular speed,DINOv3 ViT-L/16,rotation,omega_mean,test R2 (mean of 3 partitions),0.1
+Table 3,Gravity,WoW-1 1.3B,gravity,gravity,test R2 (mean of 3 partitions),0.998
+Table 3,Gravity,Cosmos-Predict2.5-2B,gravity,gravity,test R2 (mean of 3 partitions),0.998
+Table 3,Gravity,MiniMax-H3,gravity,gravity,test R2 (mean of 3 partitions),0.997
+Table 3,Gravity,V-JEPA 2 ViT-g (256),gravity,gravity,test R2 (mean of 3 partitions),0.987
+Table 3,Gravity,VideoMAEv2 ViT-g,gravity,gravity,test R2 (mean of 3 partitions),0.986
+Table 3,Gravity,VGGT-1B,gravity,gravity,test R2 (mean of 3 partitions),0.916
+Table 3,Gravity,SAM3,gravity,gravity,test R2 (mean of 3 partitions),0.915
+Table 3,Gravity,Qwen3-VL-8B (vision tower),gravity,gravity,test R2 (mean of 3 partitions),0.983
+Table 3,Gravity,MoGe-2 ViT-L,gravity,gravity,test R2 (mean of 3 partitions),0.969
+Table 3,Gravity,DINOv3 ViT-L/16,gravity,gravity,test R2 (mean of 3 partitions),0.924
+Table 3,Friction coefficient,WoW-1 1.3B,friction,friction,test R2 (mean of 3 partitions),0.992
+Table 3,Friction coefficient,Cosmos-Predict2.5-2B,friction,friction,test R2 (mean of 3 partitions),0.996
+Table 3,Friction coefficient,MiniMax-H3,friction,friction,test R2 (mean of 3 partitions),0.997
+Table 3,Friction coefficient,V-JEPA 2 ViT-g (256),friction,friction,test R2 (mean of 3 partitions),0.97
+Table 3,Friction coefficient,VideoMAEv2 ViT-g,friction,friction,test R2 (mean of 3 partitions),0.959
+Table 3,Friction coefficient,VGGT-1B,friction,friction,test R2 (mean of 3 partitions),0.937
+Table 3,Friction coefficient,SAM3,friction,friction,test R2 (mean of 3 partitions),0.952
+Table 3,Friction coefficient,Qwen3-VL-8B (vision tower),friction,friction,test R2 (mean of 3 partitions),0.967
+Table 3,Friction coefficient,MoGe-2 ViT-L,friction,friction,test R2 (mean of 3 partitions),0.931
+Table 3,Friction coefficient,DINOv3 ViT-L/16,friction,friction,test R2 (mean of 3 partitions),0.923
+Table 3,Applied force,WoW-1 1.3B,force,force,test R2 (mean of 3 partitions),0.953
+Table 3,Applied force,Cosmos-Predict2.5-2B,force,force,test R2 (mean of 3 partitions),0.957
+Table 3,Applied force,MiniMax-H3,force,force,test R2 (mean of 3 partitions),0.953
+Table 3,Applied force,V-JEPA 2 ViT-g (256),force,force,test R2 (mean of 3 partitions),0.935
+Table 3,Applied force,VideoMAEv2 ViT-g,force,force,test R2 (mean of 3 partitions),0.935
+Table 3,Applied force,VGGT-1B,force,force,test R2 (mean of 3 partitions),0.758
+Table 3,Applied force,SAM3,force,force,test R2 (mean of 3 partitions),0.82
+Table 3,Applied force,Qwen3-VL-8B (vision tower),force,force,test R2 (mean of 3 partitions),0.897
+Table 3,Applied force,MoGe-2 ViT-L,force,force,test R2 (mean of 3 partitions),0.799
+Table 3,Applied force,DINOv3 ViT-L/16,force,force,test R2 (mean of 3 partitions),0.687
+Table 3,Mass (log10),WoW-1 1.3B,mass,mass_log10,test R2 (mean of 3 partitions),0.98
+Table 3,Mass (log10),Cosmos-Predict2.5-2B,mass,mass_log10,test R2 (mean of 3 partitions),0.982
+Table 3,Mass (log10),MiniMax-H3,mass,mass_log10,test R2 (mean of 3 partitions),0.977
+Table 3,Mass (log10),V-JEPA 2 ViT-g (256),mass,mass_log10,test R2 (mean of 3 partitions),0.966
+Table 3,Mass (log10),VideoMAEv2 ViT-g,mass,mass_log10,test R2 (mean of 3 partitions),0.975
+Table 3,Mass (log10),VGGT-1B,mass,mass_log10,test R2 (mean of 3 partitions),0.71
+Table 3,Mass (log10),SAM3,mass,mass_log10,test R2 (mean of 3 partitions),0.677
+Table 3,Mass (log10),Qwen3-VL-8B (vision tower),mass,mass_log10,test R2 (mean of 3 partitions),0.931
+Table 3,Mass (log10),MoGe-2 ViT-L,mass,mass_log10,test R2 (mean of 3 partitions),0.509
+Table 3,Mass (log10),DINOv3 ViT-L/16,mass,mass_log10,test R2 (mean of 3 partitions),0.593
+Table 3,Rotational damping,WoW-1 1.3B,rotation,damping,test R2 (mean of 3 partitions),0.996
+Table 3,Rotational damping,Cosmos-Predict2.5-2B,rotation,damping,test R2 (mean of 3 partitions),0.989
+Table 3,Rotational damping,MiniMax-H3,rotation,damping,test R2 (mean of 3 partitions),0.974
+Table 3,Rotational damping,V-JEPA 2 ViT-g (256),rotation,damping,test R2 (mean of 3 partitions),0.978
+Table 3,Rotational damping,VideoMAEv2 ViT-g,rotation,damping,test R2 (mean of 3 partitions),0.976
+Table 3,Rotational damping,VGGT-1B,rotation,damping,test R2 (mean of 3 partitions),0.024
+Table 3,Rotational damping,SAM3,rotation,damping,test R2 (mean of 3 partitions),0.077
+Table 3,Rotational damping,Qwen3-VL-8B (vision tower),rotation,damping,test R2 (mean of 3 partitions),0.928
+Table 3,Rotational damping,MoGe-2 ViT-L,rotation,damping,test R2 (mean of 3 partitions),0.063
+Table 3,Rotational damping,DINOv3 ViT-L/16,rotation,damping,test R2 (mean of 3 partitions),0.076
+Table 3,Group rank: Physical states (6 targets),WoW-1 1.3B,,,within-group rank of mean per-target rank (1 = best),1
+Table 3,Group rank: Physical states (6 targets),Cosmos-Predict2.5-2B,,,within-group rank of mean per-target rank (1 = best),2
+Table 3,Group rank: Physical states (6 targets),MiniMax-H3,,,within-group rank of mean per-target rank (1 = best),5
+Table 3,Group rank: Physical states (6 targets),V-JEPA 2 ViT-g (256),,,within-group rank of mean per-target rank (1 = best),4
+Table 3,Group rank: Physical states (6 targets),VideoMAEv2 ViT-g,,,within-group rank of mean per-target rank (1 = best),6
+Table 3,Group rank: Physical states (6 targets),VGGT-1B,,,within-group rank of mean per-target rank (1 = best),3
+Table 3,Group rank: Physical states (6 targets),SAM3,,,within-group rank of mean per-target rank (1 = best),7
+Table 3,Group rank: Physical states (6 targets),Qwen3-VL-8B (vision tower),,,within-group rank of mean per-target rank (1 = best),10
+Table 3,Group rank: Physical states (6 targets),MoGe-2 ViT-L,,,within-group rank of mean per-target rank (1 = best),8
+Table 3,Group rank: Physical states (6 targets),DINOv3 ViT-L/16,,,within-group rank of mean per-target rank (1 = best),9
+Table 3,Group rank: Dynamical parameters (5 targets),WoW-1 1.3B,,,within-group rank of mean per-target rank (1 = best),2
+Table 3,Group rank: Dynamical parameters (5 targets),Cosmos-Predict2.5-2B,,,within-group rank of mean per-target rank (1 = best),1
+Table 3,Group rank: Dynamical parameters (5 targets),MiniMax-H3,,,within-group rank of mean per-target rank (1 = best),3
+Table 3,Group rank: Dynamical parameters (5 targets),V-JEPA 2 ViT-g (256),,,within-group rank of mean per-target rank (1 = best),4
+Table 3,Group rank: Dynamical parameters (5 targets),VideoMAEv2 ViT-g,,,within-group rank of mean per-target rank (1 = best),5
+Table 3,Group rank: Dynamical parameters (5 targets),VGGT-1B,,,within-group rank of mean per-target rank (1 = best),8
+Table 3,Group rank: Dynamical parameters (5 targets),SAM3,,,within-group rank of mean per-target rank (1 = best),7
+Table 3,Group rank: Dynamical parameters (5 targets),Qwen3-VL-8B (vision tower),,,within-group rank of mean per-target rank (1 = best),6
+Table 3,Group rank: Dynamical parameters (5 targets),MoGe-2 ViT-L,,,within-group rank of mean per-target rank (1 = best),8
+Table 3,Group rank: Dynamical parameters (5 targets),DINOv3 ViT-L/16,,,within-group rank of mean per-target rank (1 = best),10
+Table 15,MAE,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,7.114
+Table 15,CI low,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,6.53
+Table 15,CI high,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,7.67
+Table 15,MAE,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.013
+Table 15,CI low,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,3.639
+Table 15,CI high,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.45
+Table 15,MAE,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,13.519
+Table 15,CI low,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,12.064
+Table 15,CI high,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,14.993
+Table 15,MAE,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.35
+Table 15,CI low,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,3.924
+Table 15,CI high,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.77
+Table 15,MAE,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.378
+Table 15,CI low,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.282
+Table 15,CI high,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.483
+Table 15,MAE,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,2.126
+Table 15,CI low,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.918
+Table 15,CI high,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,2.331
+Table 8,Varying mass,,mass,Traj.,count / seconds,100
+Table 8,Varying mass,,mass,Groups,count / seconds,25
+Table 8,Varying mass,,mass,Obs. (s),count / seconds,1
+Table 8,Varying mass,,mass,Future (s),count / seconds,1
+Table 8,Varying force,,force,Traj.,count / seconds,116
+Table 8,Varying force,,force,Groups,count / seconds,29
+Table 8,Varying force,,force,Obs. (s),count / seconds,1
+Table 8,Varying force,,force,Future (s),count / seconds,1
+Table 8,Varying friction,,friction,Traj.,count / seconds,128
+Table 8,Varying friction,,friction,Groups,count / seconds,32
+Table 8,Varying friction,,friction,Obs. (s),count / seconds,1
+Table 8,Varying friction,,friction,Future (s),count / seconds,1
+Table 8,Free fall,,gravity,Traj.,count / seconds,128
+Table 8,Free fall,,gravity,Groups,count / seconds,32
+Table 8,Free fall,,gravity,Obs. (s),count / seconds,0.5
+Table 8,Free fall,,gravity,Future (s),count / seconds,0.5
+Table 8,Rotation,,rotation,Traj.,count / seconds,192
+Table 8,Rotation,,rotation,Groups,count / seconds,48
+Table 8,Rotation,,rotation,Obs. (s),count / seconds,1
+Table 8,Rotation,,rotation,Future (s),count / seconds,1
+Table 8,Wall approach,,contact,Traj.,count / seconds,124
+Table 8,Wall approach,,contact,Groups,count / seconds,62
+Table 8,Wall approach,,contact,Obs. (s),count / seconds,1
+Table 8,Wall approach,,contact,Future (s),count / seconds,1.25
+Table 8,Varying direction,,direction,Traj.,count / seconds,224
+Table 8,Varying direction,,direction,Groups,count / seconds,56
+Table 8,Varying direction,,direction,Obs. (s),count / seconds,1
+Table 8,Varying direction,,direction,Future (s),count / seconds,1
+Table 8,Constant velocity,,kinematics,Traj.,count / seconds,192
+Table 8,Constant velocity,,kinematics,Groups,count / seconds,48
+Table 8,Constant velocity,,kinematics,Obs. (s),count / seconds,1
+Table 8,Constant velocity,,kinematics,Future (s),count / seconds,1
+Table 8,Sustained push,,acceleration,Traj.,count / seconds,128
+Table 8,Sustained push,,acceleration,Groups,count / seconds,32
+Table 8,Sustained push,,acceleration,Obs. (s),count / seconds,1
+Table 8,Sustained push,,acceleration,Future (s),count / seconds,0.75
+Table 8,Total,,,Traj.,count,1332
+Table 8,Total,,,Groups,count,364

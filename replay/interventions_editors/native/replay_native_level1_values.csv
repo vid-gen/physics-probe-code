@@ -1,0 +1,127 @@
+item,scene,edit_var,column,readout_var,paper,replay,abs_err,raw_err
+Table 22,friction,friction_mu,own_before,friction_mu,0.976,0.9759210029748097,0.0,7.899702519031937e-05
+Table 22,friction,friction_mu,own_after,friction_mu,-0.011,-0.01131807948610434,0.0,0.00031807948610434143
+Table 22,friction,friction_mu,nontarget_before,end_position_y,0.977,0.9771533893925991,0.0,0.00015338939259912365
+Table 22,friction,friction_mu,nontarget_after,end_position_y,0.977,0.9767525477893636,0.0,0.00024745221063637857
+Table 22,friction,friction_mu,future_before,future_displacement,0.97,0.9700260226713517,0.0,2.602267135176639e-05
+Table 22,friction,friction_mu,future_after,future_displacement,0.794,0.7942608822807845,0.0,0.00026088228078446907
+Table 22,friction,friction_mu,deletion_over_oracle,future_displacement,0.923,0.9225295768461058,0.0,0.0004704231538942283
+Table 22,friction,friction_mu,exchange_slope,future_displacement,0.249,0.24930424901126194,0.0,0.00030424901126194226
+Table 22,friction,friction_mu,exchange_slope_over_oracle,future_displacement,1.076,1.0758540436949955,0.0,0.0001459563050045798
+Table 22,friction,friction_mu,exchange_direction_accuracy,future_displacement,1.0,1.0,0.0,0.0
+Table 22,friction,speed_terminal,own_before,speed_terminal,0.989,0.98851536785372,0.0,0.0004846321462800285
+Table 22,friction,speed_terminal,own_after,speed_terminal,-0.001,-0.0009125564846322876,0.0,8.744351536771246e-05
+Table 22,friction,speed_terminal,nontarget_before,end_position_y,0.977,0.9771533893925991,0.0,0.00015338939259912365
+Table 22,friction,speed_terminal,nontarget_after,end_position_y,0.977,0.9772232485689468,0.0,0.0002232485689468433
+Table 22,friction,speed_terminal,future_before,future_displacement,0.97,0.9700260226713517,0.0,2.602267135176639e-05
+Table 22,friction,speed_terminal,future_after,future_displacement,0.781,0.7805624145114224,0.0,0.0004375854885776409
+Table 22,friction,speed_terminal,deletion_over_oracle,future_displacement,0.995,0.9952904845833261,0.0,0.0002904845833261449
+Table 22,friction,speed_terminal,exchange_slope,future_displacement,0.253,0.2525751332229809,0.0,0.00042486677701908393
+Table 22,friction,speed_terminal,exchange_slope_over_oracle,future_displacement,1.091,1.0907673861839082,0.0,0.00023261381609174236
+Table 22,friction,speed_terminal,exchange_direction_accuracy,future_displacement,1.0,1.0,0.0,0.0
+Table 22,friction,end_position_y,own_before,end_position_y,0.977,0.9771533893925991,0.0,0.00015338939259912365
+Table 22,friction,end_position_y,own_after,end_position_y,-0.132,-0.1317168462115423,0.0,0.00028315378845769623
+Table 22,friction,end_position_y,nontarget_before,friction_mu,0.976,0.9759210029748097,0.0,7.899702519031937e-05
+Table 22,friction,end_position_y,nontarget_after,friction_mu,0.978,0.9783138977037192,0.0,0.00031389770371925696
+Table 22,friction,end_position_y,nontarget_before,speed_terminal,0.989,0.98851536785372,0.0,0.0004846321462800285
+Table 22,friction,end_position_y,nontarget_after,speed_terminal,0.989,0.988914500638614,0.0,8.54993613860211e-05
+Table 22,friction,end_position_y,future_before,future_displacement,0.97,0.9700260226713517,0.0,2.602267135176639e-05
+Table 22,friction,end_position_y,future_after,future_displacement,0.97,0.9704125075976396,0.0,0.0004125075976396664
+Table 22,friction,end_position_y,deletion_over_oracle,future_displacement,-0.002,-0.0024550227083682766,0.0,0.0004550227083682766
+Table 22,friction,end_position_y,exchange_slope,future_displacement,-0.005,-0.0049689538806570194,0.0,3.104611934298066e-05
+Table 22,friction,end_position_y,exchange_slope_over_oracle,future_displacement,-0.022,-0.021873197597197937,0.0,0.00012680240280206131
+Table 22,friction,end_position_y,exchange_direction_accuracy,future_displacement,0.375,0.375,0.0,0.0
+Table 22,rotation,damping_c,own_before,damping_c,0.973,0.9725845647275135,0.0,0.00041543527248644185
+Table 22,rotation,damping_c,own_after,damping_c,0.039,0.039228623906518455,0.0,0.00022862390651845477
+Table 22,rotation,damping_c,nontarget_before,omega_terminal,0.942,0.9422766894739137,0.0,0.0002766894739137937
+Table 22,rotation,damping_c,nontarget_after,omega_terminal,0.935,0.9354964167004226,0.0,0.0004964167004225528
+Table 22,rotation,damping_c,nontarget_before,end_sin2yaw,0.896,0.8958887074789716,0.0,0.00011129252102837217
+Table 22,rotation,damping_c,nontarget_after,end_sin2yaw,0.892,0.8918878658804585,0.0,0.00011213411954147379
+Table 22,rotation,damping_c,future_before,future_angle,0.673,0.672752132338586,0.0,0.00024786766141404737
+Table 22,rotation,damping_c,future_after,future_angle,0.359,0.35895645304368634,0.0,4.35469563136448e-05
+Table 22,rotation,damping_c,deletion_over_oracle,future_angle,1.795,1.7945150147775062,0.0,0.000484985222493739
+Table 22,rotation,damping_c,exchange_slope,future_angle,0.036,0.03610893890828953,0.0,0.00010893890828952979
+Table 22,rotation,damping_c,exchange_slope_over_oracle,future_angle,0.65,0.6501270702232126,0.0,0.00012707022321256645
+Table 22,rotation,damping_c,exchange_direction_accuracy,future_angle,0.556,0.5555555555555555,0.0,0.00044444444444458053
+Table 22,rotation,omega_terminal,own_before,omega_terminal,0.942,0.9422766894739137,0.0,0.0002766894739137937
+Table 22,rotation,omega_terminal,own_after,omega_terminal,-0.097,-0.09700380828227044,0.0,3.808282270437169e-06
+Table 22,rotation,omega_terminal,nontarget_before,damping_c,0.973,0.9725845647275135,0.0,0.00041543527248644185
+Table 22,rotation,omega_terminal,nontarget_after,damping_c,0.969,0.9694801723332137,0.0,0.0004801723332137353
+Table 22,rotation,omega_terminal,nontarget_before,end_sin2yaw,0.896,0.8958887074789716,0.0,0.00011129252102837217
+Table 22,rotation,omega_terminal,nontarget_after,end_sin2yaw,0.89,0.889620759877269,0.0,0.00037924012273105046
+Table 22,rotation,omega_terminal,future_before,future_angle,0.673,0.672752132338586,0.0,0.00024786766141404737
+Table 22,rotation,omega_terminal,future_after,future_angle,0.504,0.5044842555635897,0.0,0.00048425556358966393
+Table 22,rotation,omega_terminal,deletion_over_oracle,future_angle,1.007,1.006637781348341,0.0,0.00036221865165897427
+Table 22,rotation,omega_terminal,exchange_slope,future_angle,0.081,0.0805117906093508,0.0,0.0004882093906491969
+Table 22,rotation,omega_terminal,exchange_slope_over_oracle,future_angle,0.805,0.8049977645699341,0.0,2.2354300659443993e-06
+Table 22,rotation,omega_terminal,exchange_direction_accuracy,future_angle,0.882,0.8819444444444445,0.0,5.555555555547542e-05
+Table 22,rotation,end_sin2yaw,own_before,end_sin2yaw,0.896,0.8958887074789716,0.0,0.00011129252102837217
+Table 22,rotation,end_sin2yaw,own_after,end_sin2yaw,0.74,0.7399803048990421,0.0,1.969510095789495e-05
+Table 22,rotation,end_sin2yaw,nontarget_before,damping_c,0.973,0.9725845647275135,0.0,0.00041543527248644185
+Table 22,rotation,end_sin2yaw,nontarget_after,damping_c,0.972,0.9717896308943605,0.0,0.00021036910563942968
+Table 22,rotation,end_sin2yaw,nontarget_before,omega_terminal,0.942,0.9422766894739137,0.0,0.0002766894739137937
+Table 22,rotation,end_sin2yaw,nontarget_after,omega_terminal,0.935,0.9353403997481536,0.0,0.00034039974815358587
+Table 22,rotation,end_sin2yaw,future_before,future_angle,0.673,0.672752132338586,0.0,0.00024786766141404737
+Table 22,rotation,end_sin2yaw,future_after,future_angle,0.669,0.6691959217260718,0.0,0.00019592172607174607
+Table 22,rotation,end_sin2yaw,deletion_over_oracle,future_angle,0.022,0.021588317843916932,0.0,0.00041168215608306663
+Table 22,rotation,end_sin2yaw,exchange_slope,future_angle,0.004,0.004310410695864,0.0,0.0003104106958639998
+Table 22,rotation,end_sin2yaw,exchange_slope_over_oracle,future_angle,0.046,0.04619646116999245,0.0,0.0001964611699924526
+Table 22,rotation,end_sin2yaw,exchange_direction_accuracy,future_angle,0.556,0.5555555555555556,0.0,0.0004444444444444695
+Table 22,friction_decorrelated,friction_mu,own_before,friction_mu,0.43,0.4303975941068308,0.0,0.0003975941068308231
+Table 22,friction_decorrelated,friction_mu,own_after,friction_mu,0.369,0.3686253089025604,0.0,0.0003746910974395945
+Table 22,friction_decorrelated,friction_mu,nontarget_before,end_position_y,0.958,0.9576435521974632,0.0,0.00035644780253674124
+Table 22,friction_decorrelated,friction_mu,nontarget_after,end_position_y,0.956,0.9555778237222508,0.0,0.00042217627774920885
+Table 22,friction_decorrelated,friction_mu,future_before,future_displacement,0.421,0.42128663575289976,0.0,0.0002866357528997776
+Table 22,friction_decorrelated,friction_mu,future_after,future_displacement,0.432,0.4319167731961017,0.0,8.322680389827308e-05
+Table 22,friction_decorrelated,friction_mu,deletion_over_oracle,future_displacement,-0.399,-0.3994712604996244,0.0,0.0004712604996243708
+Table 22,friction_decorrelated,friction_mu,exchange_slope,future_displacement,-0.002,-0.0016805815408572906,0.0,0.00031941845914270945
+Table 22,friction_decorrelated,friction_mu,exchange_slope_over_oracle,future_displacement,-0.017,-0.016880097994541966,0.0,0.00011990200545803492
+Table 22,friction_decorrelated,friction_mu,exchange_direction_accuracy,future_displacement,0.483,0.4833333333333334,0.0,0.00033333333333340764
+Table 22,friction_decorrelated,speed_terminal,own_before,speed_terminal,0.845,0.8454806441505408,0.0,0.0004806441505408321
+Table 22,friction_decorrelated,speed_terminal,own_after,speed_terminal,0.183,0.1831913658740523,0.0,0.00019136587405230165
+Table 22,friction_decorrelated,speed_terminal,nontarget_before,end_position_y,0.958,0.9576435521974632,0.0,0.00035644780253674124
+Table 22,friction_decorrelated,speed_terminal,nontarget_after,end_position_y,0.957,0.957024227910997,0.0,2.4227910996987845e-05
+Table 22,friction_decorrelated,speed_terminal,future_before,future_displacement,0.421,0.42128663575289976,0.0,0.0002866357528997776
+Table 22,friction_decorrelated,speed_terminal,future_after,future_displacement,0.381,0.38109550432196837,0.0,9.550432196836489e-05
+Table 22,friction_decorrelated,speed_terminal,deletion_over_oracle,future_displacement,1.638,1.638317592279939,0.0,0.0003175922799389941
+Table 22,friction_decorrelated,speed_terminal,exchange_slope,future_displacement,0.179,0.1794507903475572,0.0,0.0004507903475572117
+Table 22,friction_decorrelated,speed_terminal,exchange_slope_over_oracle,future_displacement,1.585,1.585498923503874,0.0,0.000498923503873927
+Table 22,friction_decorrelated,speed_terminal,exchange_direction_accuracy,future_displacement,0.775,0.775,0.0,0.0
+Table 22,friction_decorrelated,end_position_y,own_before,end_position_y,0.958,0.9576435521974632,0.0,0.00035644780253674124
+Table 22,friction_decorrelated,end_position_y,own_after,end_position_y,0.269,0.2689471885686984,0.0,5.2811431301591494e-05
+Table 22,friction_decorrelated,end_position_y,nontarget_before,friction_mu,0.43,0.4303975941068308,0.0,0.0003975941068308231
+Table 22,friction_decorrelated,end_position_y,nontarget_after,friction_mu,0.433,0.4329730719754128,0.0,2.692802458720278e-05
+Table 22,friction_decorrelated,end_position_y,nontarget_before,speed_terminal,0.845,0.8454806441505408,0.0,0.0004806441505408321
+Table 22,friction_decorrelated,end_position_y,nontarget_after,speed_terminal,0.845,0.8449154743055586,0.0,8.452569444139524e-05
+Table 22,friction_decorrelated,end_position_y,future_before,future_displacement,0.421,0.42128663575289976,0.0,0.0002866357528997776
+Table 22,friction_decorrelated,end_position_y,future_after,future_displacement,0.428,0.42832914861552984,0.0,0.00032914861552985064
+Table 22,friction_decorrelated,end_position_y,deletion_over_oracle,future_displacement,-0.926,-0.9258590782646413,0.0,0.00014092173535873442
+Table 22,friction_decorrelated,end_position_y,exchange_slope,future_displacement,-0.001,-0.0006563535740358508,0.0,0.00034364642596414923
+Table 22,friction_decorrelated,end_position_y,exchange_slope_over_oracle,future_displacement,-0.001,-0.0014964175636132577,0.0,0.0004964175636132577
+Table 22,friction_decorrelated,end_position_y,exchange_direction_accuracy,future_displacement,0.475,0.47500000000000003,0.0,5.551115123125783e-17
+Figure 6(c) top,friction,friction_mu,future_r2_alpha_0,future_displacement,,0.9700260226713517,,
+Figure 6(c) bottom,friction,friction_mu,donor_mae_reduction_alpha_0,future_displacement,,0.0,,
+Figure 6(c) top,friction,friction_mu,future_r2_alpha_0.25,future_displacement,,0.9537834716306587,,
+Figure 6(c) bottom,friction,friction_mu,donor_mae_reduction_alpha_0.25,future_displacement,,0.06491623061588592,,
+Figure 6(c) top,friction,friction_mu,future_r2_alpha_0.5,future_displacement,,0.9162529900542751,,
+Figure 6(c) bottom,friction,friction_mu,donor_mae_reduction_alpha_0.5,future_displacement,,0.13500760424082994,,
+Figure 6(c) top,friction,friction_mu,future_r2_alpha_0.75,future_displacement,,0.8633674478070761,,
+Figure 6(c) bottom,friction,friction_mu,donor_mae_reduction_alpha_0.75,future_displacement,,0.20085480740553216,,
+Figure 6(c) top,friction,friction_mu,future_r2_alpha_1,future_displacement,,0.7942608822807845,,
+Figure 6(c) bottom,friction,friction_mu,donor_mae_reduction_alpha_1,future_displacement,,0.26183289450817443,,
+Figure 6(c) top,friction,end_position_y,future_r2_alpha_0,future_displacement,,0.9700260226713517,,
+Figure 6(c) bottom,friction,end_position_y,donor_mae_reduction_alpha_0,future_displacement,,0.0,,
+Figure 6(c) top,friction,end_position_y,future_r2_alpha_0.25,future_displacement,,0.9696997811996851,,
+Figure 6(c) bottom,friction,end_position_y,donor_mae_reduction_alpha_0.25,future_displacement,,-0.002272612421576836,,
+Figure 6(c) top,friction,end_position_y,future_r2_alpha_0.5,future_displacement,,0.9703164996913355,,
+Figure 6(c) bottom,friction,end_position_y,donor_mae_reduction_alpha_0.5,future_displacement,,-0.002857945072143616,,
+Figure 6(c) top,friction,end_position_y,future_r2_alpha_0.75,future_displacement,,0.9692372794728493,,
+Figure 6(c) bottom,friction,end_position_y,donor_mae_reduction_alpha_0.75,future_displacement,,-0.002783909451527844,,
+Figure 6(c) top,friction,end_position_y,future_r2_alpha_1,future_displacement,,0.9704125075976396,,
+Figure 6(c) bottom,friction,end_position_y,donor_mae_reduction_alpha_1,future_displacement,,-0.004549050287184775,,
+Appendix F text,friction,future_displacement,oracle_ctx_before,future_displacement,0.915,0.915220940274513,0.0,0.0002209402745129152
+Appendix F text,friction,future_displacement,oracle_ctx_after,future_displacement,0.237,0.23726752359348222,0.0,0.0002675235934822273
+Appendix F text,friction_decorrelated,future_displacement,oracle_ctx_before,future_displacement,0.361,0.36083127943316695,0.0,0.00016872056683303605
+Appendix F text,friction_decorrelated,future_displacement,oracle_ctx_after,future_displacement,0.142,0.14190660172853473,0.0,9.339827146526147e-05
+Appendix F text,rotation,future_angle,oracle_ctx_before,future_angle,0.9,0.9003650199001938,0.0,0.00036501990019377484
+Appendix F text,rotation,future_angle,oracle_ctx_after,future_angle,-0.078,-0.07759603342773569,0.0,0.000403966572264311

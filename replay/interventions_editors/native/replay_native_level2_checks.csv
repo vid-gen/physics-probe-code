@@ -1,0 +1,115 @@
+check,run,target,n,max_abs_err,r2_released,r2_replay
+ctx head on baseline pooled features,friction_91801,end_position_y,32,2.220446049250313e-16,0.9866750584207552,0.9866750584207552
+ctx head on baseline pooled features,friction_91801,friction_mu,32,1.1102230246251565e-16,0.9736379401494557,0.9736379401494557
+ctx head on baseline pooled features,friction_91801,future_displacement,32,6.661338147750939e-16,0.9110299828414188,0.9110299828414188
+ctx head on baseline pooled features,friction_91801,speed_terminal,32,8.881784197001252e-16,0.9883554720874355,0.9883554720874355
+future head on baseline pooled features,friction_91801,future_displacement,32,6.661338147750939e-16,0.9809508621194668,0.9809508621194668
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91801/end_position_y,future_displacement,544,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91801/friction_mu,future_displacement,288,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91801/future_displacement,future_displacement,288,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91801/speed_terminal,future_displacement,288,0.0,,
+ctx head on baseline pooled features,friction_91802,end_position_y,32,2.220446049250313e-16,0.9760892113658567,0.9760892113658567
+ctx head on baseline pooled features,friction_91802,friction_mu,32,1.1102230246251565e-16,0.9772193317163904,0.9772193317163904
+ctx head on baseline pooled features,friction_91802,future_displacement,32,4.440892098500626e-16,0.9271637904896963,0.9271637904896963
+ctx head on baseline pooled features,friction_91802,speed_terminal,32,5.551115123125783e-16,0.9881004561161759,0.9881004561161759
+future head on baseline pooled features,friction_91802,future_displacement,32,6.661338147750939e-16,0.95584848980068,0.9558484898006799
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91802/end_position_y,future_displacement,544,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91802/friction_mu,future_displacement,288,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91802/future_displacement,future_displacement,288,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91802/speed_terminal,future_displacement,288,0.0,,
+ctx head on baseline pooled features,friction_91803,end_position_y,32,1.6653345369377348e-16,0.968695893171124,0.968695893171124
+ctx head on baseline pooled features,friction_91803,friction_mu,32,1.1102230246251565e-16,0.9769057353518653,0.9769057353518653
+ctx head on baseline pooled features,friction_91803,future_displacement,32,5.551115123125783e-16,0.907469035734997,0.907469035734997
+ctx head on baseline pooled features,friction_91803,speed_terminal,32,8.881784197001252e-16,0.9890901750794449,0.9890901750794449
+future head on baseline pooled features,friction_91803,future_displacement,32,8.881784197001252e-16,0.9732787160939086,0.9732787160939086
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91803/end_position_y,future_displacement,544,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91803/friction_mu,future_displacement,288,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91803/future_displacement,future_displacement,288,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_91803/speed_terminal,future_displacement,288,0.0,,
+ctx head on baseline pooled features,friction_decorrelated_91801,end_position_y,40,5.551115123125783e-17,0.9664892843725307,0.9664892843725307
+ctx head on baseline pooled features,friction_decorrelated_91801,friction_mu,40,5.551115123125783e-17,0.3357768370101114,0.3357768370101114
+ctx head on baseline pooled features,friction_decorrelated_91801,future_displacement,40,2.220446049250313e-16,0.3974556984617884,0.3974556984617884
+ctx head on baseline pooled features,friction_decorrelated_91801,speed_terminal,40,4.440892098500626e-16,0.8303708941401126,0.8303708941401126
+future head on baseline pooled features,friction_decorrelated_91801,future_displacement,40,0.0,0.398659452479195,0.398659452479195
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91801/end_position_y,future_displacement,680,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91801/friction_mu,future_displacement,360,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91801/future_displacement,future_displacement,360,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91801/speed_terminal,future_displacement,360,0.0,,
+ctx head on baseline pooled features,friction_decorrelated_91802,end_position_y,40,8.326672684688674e-17,0.9566993914249721,0.956699391424972
+ctx head on baseline pooled features,friction_decorrelated_91802,friction_mu,40,5.551115123125783e-17,0.4118602155099116,0.4118602155099115
+ctx head on baseline pooled features,friction_decorrelated_91802,future_displacement,40,2.220446049250313e-16,0.2234469018874451,0.22344690188744498
+ctx head on baseline pooled features,friction_decorrelated_91802,speed_terminal,40,4.440892098500626e-16,0.8386682806735019,0.8386682806735019
+future head on baseline pooled features,friction_decorrelated_91802,future_displacement,40,0.0,0.4026451877068207,0.4026451877068207
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91802/end_position_y,future_displacement,680,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91802/friction_mu,future_displacement,360,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91802/future_displacement,future_displacement,360,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91802/speed_terminal,future_displacement,360,0.0,,
+ctx head on baseline pooled features,friction_decorrelated_91803,end_position_y,40,1.1102230246251565e-16,0.9497419778890029,0.9497419778890029
+ctx head on baseline pooled features,friction_decorrelated_91803,friction_mu,40,1.3877787807814457e-16,0.5435557298004697,0.5435557298004696
+ctx head on baseline pooled features,friction_decorrelated_91803,future_displacement,40,3.3306690738754696e-16,0.4615911937348607,0.46159119373486057
+ctx head on baseline pooled features,friction_decorrelated_91803,speed_terminal,40,4.440892098500626e-16,0.8674027531093369,0.8674027531093369
+future head on baseline pooled features,friction_decorrelated_91803,future_displacement,40,0.0,0.4625552670726838,0.4625552670726838
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91803/end_position_y,future_displacement,680,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91803/friction_mu,future_displacement,360,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91803/future_displacement,future_displacement,360,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),friction_decorrelated_91803/speed_terminal,future_displacement,360,0.0,,
+ctx head on baseline pooled features,rotation_91801,damping_c,48,1.1102230246251565e-16,0.9756583485863919,0.9756583485863919
+ctx head on baseline pooled features,rotation_91801,end_sin2yaw,48,6.661338147750939e-16,0.9083947276781509,0.9083947276781509
+ctx head on baseline pooled features,rotation_91801,future_angle,48,2.220446049250313e-15,0.9117574547822079,0.9117574547822079
+ctx head on baseline pooled features,rotation_91801,future_angle_abs,48,2.6645352591003757e-15,0.9675241249988245,0.9675241249988243
+ctx head on baseline pooled features,rotation_91801,omega_terminal,48,2.6645352591003757e-15,0.9509331589743556,0.9509331589743556
+ctx head on baseline pooled features,rotation_91801,omega_terminal_abs,48,1.7763568394002505e-15,0.989217281272379,0.989217281272379
+future head on baseline pooled features,rotation_91801,future_angle,48,0.0,0.5998416163673448,0.5998416163673448
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/damping_c,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/end_sin2yaw,future_angle,816,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/future_angle,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/future_angle_abs,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/omega_terminal,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/omega_terminal_abs,future_angle,432,0.0,,
+future head on baseline pooled features,rotation_91801,future_angle_abs,48,0.0,0.9259555451669483,0.9259555451669483
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/damping_c,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/end_sin2yaw,future_angle_abs,816,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/future_angle,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/future_angle_abs,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/omega_terminal,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91801/omega_terminal_abs,future_angle_abs,432,0.0,,
+ctx head on baseline pooled features,rotation_91802,damping_c,48,1.1102230246251565e-16,0.9766073766445891,0.9766073766445891
+ctx head on baseline pooled features,rotation_91802,end_sin2yaw,48,7.771561172376096e-16,0.9310915760347018,0.9310915760347018
+ctx head on baseline pooled features,rotation_91802,future_angle,48,3.774758283725532e-15,0.9127618946168954,0.9127618946168954
+ctx head on baseline pooled features,rotation_91802,future_angle_abs,48,1.7763568394002505e-15,0.9677723514281136,0.9677723514281136
+ctx head on baseline pooled features,rotation_91802,omega_terminal,48,4.440892098500626e-15,0.9539396011720483,0.9539396011720483
+ctx head on baseline pooled features,rotation_91802,omega_terminal_abs,48,1.7763568394002505e-15,0.9865928468838818,0.9865928468838818
+future head on baseline pooled features,rotation_91802,future_angle,48,0.0,0.738759661696299,0.738759661696299
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/damping_c,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/end_sin2yaw,future_angle,816,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/future_angle,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/future_angle_abs,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/omega_terminal,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/omega_terminal_abs,future_angle,432,0.0,,
+future head on baseline pooled features,rotation_91802,future_angle_abs,48,0.0,0.9092140805266992,0.9092140805266992
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/damping_c,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/end_sin2yaw,future_angle_abs,816,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/future_angle,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/future_angle_abs,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/omega_terminal,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91802/omega_terminal_abs,future_angle_abs,432,0.0,,
+ctx head on baseline pooled features,rotation_91803,damping_c,48,8.326672684688674e-17,0.9654879639724061,0.9654879639724061
+ctx head on baseline pooled features,rotation_91803,end_sin2yaw,48,7.771561172376096e-16,0.8481798187240627,0.8481798187240626
+ctx head on baseline pooled features,rotation_91803,future_angle,48,3.1086244689504383e-15,0.8765757043990875,0.8765757043990875
+ctx head on baseline pooled features,rotation_91803,future_angle_abs,48,1.9984014443252818e-15,0.9605732022388356,0.9605732022388356
+ctx head on baseline pooled features,rotation_91803,omega_terminal,48,3.1086244689504383e-15,0.921957304420525,0.9219573044205249
+ctx head on baseline pooled features,rotation_91803,omega_terminal_abs,48,1.7763568394002505e-15,0.983627698451806,0.9836276984518061
+future head on baseline pooled features,rotation_91803,future_angle,48,0.0,0.6796551189521144,0.6796551189521144
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/damping_c,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/end_sin2yaw,future_angle,816,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/future_angle,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/future_angle_abs,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/omega_terminal,future_angle,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/omega_terminal_abs,future_angle,432,0.0,,
+future head on baseline pooled features,rotation_91803,future_angle_abs,48,0.0,0.9086949751438771,0.9086949751438771
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/damping_c,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/end_sin2yaw,future_angle_abs,816,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/future_angle,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/future_angle_abs,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/omega_terminal,future_angle_abs,432,0.0,,
+future head on saved pooled predicted tokens (all deletion/exchange strengths),rotation_91803/omega_terminal_abs,future_angle_abs,432,0.0,,

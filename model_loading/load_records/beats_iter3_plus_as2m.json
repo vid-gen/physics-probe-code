@@ -1,0 +1,110 @@
+{
+ "area": "audio",
+ "checks": {
+  "last_layer_equals_extract_features_maxabs": 0.0
+ },
+ "device": "cpu",
+ "env": {
+  "conda_env": "audio_enc",
+  "cuda_available": false,
+  "python": "3.10.12",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "batch": 1,
+  "fbank_frames": 198,
+  "n_samples": 32000,
+  "n_tokens": 96,
+  "padding_mask": "all False",
+  "sample_rate": 16000,
+  "seconds": 2.0,
+  "waveform": "synthetic decaying partials + noise, seed 0, peak 0.95, 2 s at 16 kHz"
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 250,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "beats_iter3_plus_as2m",
+ "n_params": 90311792,
+ "outputs": {
+  "layer12_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.3402096033096313,
+   "mean": 0.001486689317971468,
+   "min": -3.286875009536743,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.25965818762779236
+  },
+  "layer12_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.497017741203308,
+   "mean": 0.0019129011780023575,
+   "min": -2.2811224460601807,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.29798460006713867
+  },
+  "layer4_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.4636367559432983,
+   "mean": 0.0019397105788812041,
+   "min": -2.6525719165802,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.16857558488845825
+  },
+  "layer4_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 0.9918381571769714,
+   "mean": 0.0009148747776634991,
+   "min": -2.094332456588745,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.15949638187885284
+  },
+  "layer8_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.1193305253982544,
+   "mean": -0.0034712806809693575,
+   "min": -1.419174313545227,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.16885630786418915
+  },
+  "layer8_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 0.8961381912231445,
+   "mean": -0.00436425069347024,
+   "min": -1.3272387981414795,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.1878286898136139
+  }
+ },
+ "seconds": 4.5,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:04:29Z"
+}

@@ -1,0 +1,145 @@
+{
+ "area": "audio",
+ "checks": {
+  "hook_vs_hidden_states_layer8_maxabs": 0.0,
+  "layer32_pre_ln_vs_hidden_states32_post_ln_maxabs": 0.0
+ },
+ "device": "cpu",
+ "env": {
+  "conda_env": "audio_enc",
+  "cuda_available": false,
+  "python": "3.10.12",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "attn_implementation": "sdpa",
+  "batch": 1,
+  "encoder_tokens": 1500,
+  "input_features_shape": [
+   1,
+   128,
+   3000
+  ],
+  "model_input": [
+   1,
+   128,
+   3000
+  ],
+  "n_samples": 32000,
+  "sample_rate": 16000,
+  "seconds": 2.0,
+  "waveform": "synthetic decaying partials + noise, seed 0, peak 0.95, 2 s at 16 kHz"
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 1259,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "whisper_large_v3_encoder",
+ "n_params": 636968960,
+ "n_params_note": "encoder only (decoder loaded for strict key check, then discarded)",
+ "outputs": {
+  "layer16_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.4878604412078857,
+   "mean": 0.6106683611869812,
+   "min": -0.14597159624099731,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.10736759752035141
+  },
+  "layer16_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.4748555421829224,
+   "mean": 0.668704628944397,
+   "min": 0.0795685425400734,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.13836131989955902
+  },
+  "layer24_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.4074403047561646,
+   "mean": 0.6024463772773743,
+   "min": -0.16510266065597534,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.14192013442516327
+  },
+  "layer24_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.3878817558288574,
+   "mean": 0.6607984304428101,
+   "min": 0.0436873584985733,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.17465858161449432
+  },
+  "layer32_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 2.7707998752593994,
+   "mean": 0.6322089433670044,
+   "min": -3.1988446712493896,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.2641908824443817
+  },
+  "layer32_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 2.2728776931762695,
+   "mean": 0.690375804901123,
+   "min": -2.400766611099243,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.308610737323761
+  },
+  "layer8_mean": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.5392844676971436,
+   "mean": 0.5963013172149658,
+   "min": -0.5086188316345215,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.13499651849269867
+  },
+  "layer8_onset": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1.5594044923782349,
+   "mean": 0.6537165641784668,
+   "min": -0.3432560861110687,
+   "shape": [
+    1,
+    1280
+   ],
+   "std": 0.16837042570114136
+  }
+ },
+ "seconds": 48.3,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:06:08Z"
+}

@@ -1,0 +1,127 @@
+{
+  "core_protocol_sha": "0be382710badbfa5357fbd0d749d9cfa59b26ae68e69c55f8cb25e9761327b14",
+  "selection_sha": "d88844e58bee07400a788bc9fc5d0b24e6f4dad8e83b0162100dbb8a90350481",
+  "sources": {
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/b_common.py": "4c967b2a24c892367b7714a726673be1641ca682d7a767ffa0561090e3e3d660",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/extract_temporal.py": "2c2c660569a870d3f011a977b53588df003d083352ac881d9f25855f5a9057fb",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/launch.py": "2b3a3a8a120895ba8c46a48bfb3c1e35c49bb772e88f6c41dfecfb8c9132cfbe",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/learning_curves.py": "40b647f59a2d99b5469f60ac31145906c92b52157a0eb8c30a0408625f866676",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/mlp_math.py": "384ed2fe5e8da3f1ebe6138ec0d151d003f9ddfa7fbb4ac52e021aeff92b79e7",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/mlp_readouts.py": "579bbdc4c0d8f4de92ed7aa6e5bb348633906fa244121f9cdaee83ffcfb9fa47",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/prepare.py": "a1cdb30811d19bbc24b0fd8b317ce619e55f96db7274699ae51f87c4d6705424",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/report.py": "ddbdc2916b9b642e4222270cd152a1d024b9d524ca2ab92b28fd2e4caef18648",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/run_pipeline.py": "9c685c5c1177aadfc21ab1d3462c42ef8c9fcf21cb15eec2babacca947c59b61",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/temporal_readouts.py": "bfe6b012a5e1ce6a8efb57d265b8568c32d57a5ce6d03a00f5d87a9b3151b274",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/test_methods.py": "8094ea8f30065e5260ed60b47aeddc40233dff9f9e1d419eeb5810180a2a2b95",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/temporal_capacity/PROTOCOL_中文.md": "36a04b555d02d19de50d966b6fb42e5bb270567e391679d3f0f4dc1d4a6111d3"
+  },
+  "frames": 32,
+  "resolution": 384,
+  "models": [
+    "VideoMAEv2-B",
+    "VJEPA-B",
+    "VJEPA-L"
+  ],
+  "tasks": {
+    "mass": [
+      "mass_log10",
+      "future_displacement"
+    ],
+    "force": [
+      "force",
+      "future_displacement"
+    ],
+    "friction": [
+      "friction",
+      "speed_mean",
+      "future_displacement"
+    ],
+    "gravity": [
+      "gravity",
+      "position_z",
+      "acceleration_z",
+      "future_drop",
+      "future_velocity_z"
+    ],
+    "rotation": [
+      "damping",
+      "omega_mean",
+      "omega_signed_mean",
+      "omega_terminal",
+      "future_omega",
+      "future_angle"
+    ],
+    "contact": [
+      "future_contact",
+      "future_displacement"
+    ],
+    "direction": [
+      "direction",
+      "speed_mean",
+      "future_displacement"
+    ],
+    "kinematics": [
+      "position_x",
+      "position_y",
+      "position_z",
+      "vx",
+      "vy",
+      "vz",
+      "speed_mean",
+      "speed_vector_mean",
+      "speed_horizontal",
+      "speed_vertical_abs",
+      "future_displacement",
+      "future_velocity_x",
+      "future_velocity_y",
+      "future_velocity_z"
+    ],
+    "acceleration": [
+      "acceleration_x",
+      "acceleration_y",
+      "acceleration_z",
+      "acceleration_mag",
+      "future_displacement"
+    ]
+  },
+  "seeds": [
+    91801,
+    91802,
+    91803
+  ],
+  "block_permutation": [
+    0,
+    13,
+    11,
+    9,
+    10,
+    7,
+    6,
+    3,
+    14,
+    1,
+    12,
+    2,
+    8,
+    5,
+    4,
+    15
+  ],
+  "fractions": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "mlp": {
+    "hidden": 128,
+    "epochs": 400,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "pca_dim": 16,
+    "optimizer": "AdamW",
+    "device": "cpu"
+  },
+  "checkpoint_selection": "validation selects layer only; epochs fixed",
+  "learning_curve_refit": "train subset only; validation budget fixed and disclosed"
+}

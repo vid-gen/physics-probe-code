@@ -1,0 +1,2 @@
+item,level,n_samples,max_abs_err,metric_paper,metric_replay,status,note
+Table 2 / Table 20 / Figure 3: DINOv3 ViT-L/16 block 24 ABO mass ridge,3,18,0.016792755858615394,"0.716 (random-split MAE, full test set)",2 random-split test + 16 held-out-category predictions; mean |new - released| = 5.09e-03,check,fresh feature extraction with the released code + released ridge head of the matching fold; error = |new - released per-image prediction| in log2 kg

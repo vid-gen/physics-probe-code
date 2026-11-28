@@ -1,0 +1,31 @@
+{
+ "prompt": "",
+ "video_context_shape": [
+  1,
+  1024,
+  4096
+ ],
+ "audio_context_shape": [
+  1,
+  1024,
+  2048
+ ],
+ "attention_mask_shape": [
+  1,
+  1024
+ ],
+ "attention_mask_sum": 1024.0,
+ "dtype": "bfloat16",
+ "text_encoder": "<MODEL_ROOT>/hub/models--Lightricks--LTX-2.5/snapshots/49b093a39c19169a8a81721dcc541e07e945232f/text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors",
+ "transformer_connectors": "<MODEL_ROOT>/hub/models--Lightricks--LTX-2.5/snapshots/49b093a39c19169a8a81721dcc541e07e945232f/diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors",
+ "code": "ltx_pipelines.utils.blocks.PromptEncoder(ModelPaths.from_split(transformer, text_encoder))([''])",
+ "ltx_commit": "be6d6d0a69d11a0a399c462ed92606692e5f8697",
+ "seconds": 69.9,
+ "created": "2026-10-18 13:29:29",
+ "video_context_finite": true,
+ "video_context_std": 0.999896764755249,
+ "video_context_mean": 0.013403970748186111,
+ "sha256": "27cd4d95f8ce4c5ed78f64e243a3bcea26fad6b9e9bb957dc34dd22651832cd5",
+ "released_file_note": "meta path strings sanitised in the released copy; tensors unchanged; sha256 above is of the original file",
+ "released_file_sha256": "083fffa000f9d2adf93d6a71bd2f8d2c7d21f8c18586914cdb18c737705206b1"
+}

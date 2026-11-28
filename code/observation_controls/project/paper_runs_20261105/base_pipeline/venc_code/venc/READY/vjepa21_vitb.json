@@ -1,0 +1,330 @@
+{
+ "ckpt_id": "vjepa21_vitb",
+ "env": "vjepa_probe",
+ "spec": {
+  "ckpt_id": "vjepa21_vitb",
+  "family": "vjepa21",
+  "n_layers": 12,
+  "dim": 768,
+  "patch": 16,
+  "tubelet": 2,
+  "input_res": 384,
+  "content_res": 384,
+  "grid": [
+   24,
+   24
+  ],
+  "env": "vjepa_probe",
+  "layer_names": [
+   "blocks.0",
+   "blocks.1",
+   "blocks.2",
+   "blocks.3",
+   "blocks.4",
+   "blocks.5",
+   "blocks.6",
+   "blocks.7",
+   "blocks.8",
+   "blocks.9",
+   "blocks.10",
+   "blocks.11"
+  ],
+  "native_frames": 64,
+  "native_res": 384,
+  "dtype": "bfloat16",
+  "precision": "bf16 weights + bf16 autocast",
+  "hook": "block forward output (residual stream, before final norm)",
+  "normalization": "ImageNet mean/std in fp32 on RGB [0,1]",
+  "image_mode": "T==1: native image tokenizer (patch_embed_img + img_mod_embed), 1 temporal slice",
+  "weights": "<DATA_ROOT>/cache/venc_weights/vjepa21_vitb/vjepa2_1_vitb_dist_vitG_384.pt",
+  "source": "https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitb_dist_vitG_384.pt",
+  "load_info": {
+   "loader": "repo app/vjepa_2_1 vit_base @204698b",
+   "checkpoint_key": "ema_encoder",
+   "top_keys": [
+    "batch_size",
+    "ema_encoder",
+    "encoder",
+    "epoch",
+    "loss",
+    "lr",
+    "opt",
+    "predictor",
+    "scaler",
+    "world_size"
+   ],
+   "missing": [],
+   "unexpected": []
+  }
+ },
+ "smoke_runs": [
+  {
+   "n": 3,
+   "frames": 32,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 384,
+    "encoded": 384,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     24,
+     24
+    ]
+   },
+   "layer_shapes": [
+    [
+     16,
+     24,
+     24,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 7.18,
+   "forward_seconds": [
+    0.56,
+    0.09,
+    0.066
+   ],
+   "forward_seconds_warm": 0.078,
+   "peak_gpu_gib": 0.61,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.56,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      155.14488220214844,
+      194.66473388671875
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.09,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      144.79953002929688,
+      188.92327880859375
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.066,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      148.48712158203125,
+      184.2096405029297
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:05:51"
+  },
+  {
+   "n": 3,
+   "frames": 64,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 384,
+    "encoded": 384,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     24,
+     24
+    ]
+   },
+   "layer_shapes": [
+    [
+     32,
+     24,
+     24,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 7.18,
+   "forward_seconds": [
+    0.121,
+    0.079,
+    0.131
+   ],
+   "forward_seconds_warm": 0.105,
+   "peak_gpu_gib": 1.02,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "dev_O1_s01_v1.npy",
+     "seconds": 0.121,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      140.10916137695312,
+      199.24313354492188
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v2.npy",
+     "seconds": 0.079,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      140.14816284179688,
+      199.29220581054688
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v3.npy",
+     "seconds": 0.131,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      140.1206512451172,
+      199.23814392089844
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:05:51"
+  },
+  {
+   "n": 3,
+   "frames": 16,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 256,
+    "encoded": 256,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     16,
+     16
+    ]
+   },
+   "layer_shapes": [
+    [
+     8,
+     16,
+     16,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 7.18,
+   "forward_seconds": [
+    0.039,
+    0.032,
+    0.03
+   ],
+   "forward_seconds_warm": 0.031,
+   "peak_gpu_gib": 0.29,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.039,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      161.78326416015625,
+      196.62904357910156
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.032,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      148.9564666748047,
+      189.08407592773438
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.03,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      153.15338134765625,
+      185.54733276367188
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:05:51"
+  },
+  {
+   "n": 3,
+   "frames": 1,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 256,
+    "encoded": 256,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     16,
+     16
+    ]
+   },
+   "layer_shapes": [
+    [
+     1,
+     16,
+     16,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 7.18,
+   "forward_seconds": [
+    0.188,
+    0.055,
+    0.033
+   ],
+   "forward_seconds_warm": 0.044,
+   "peak_gpu_gib": 0.21,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.188,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      149.01075744628906,
+      184.61322021484375
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.055,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      135.41624450683594,
+      189.18975830078125
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.033,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      139.14962768554688,
+      185.8800048828125
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:05:52"
+  }
+ ]
+}

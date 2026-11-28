@@ -1,0 +1,1933 @@
+{
+  "schema_version": 1,
+  "seed": 20261109,
+  "texture_color_mode": "final_rgb_no_extra_tint",
+  "textures": [
+    {
+      "file": "metal_c0_F0.png",
+      "sha256": "6274637a80111443a519e66f129196e1e89c70a6cbf1f5b91653124c25aae8c0",
+      "material": "metal",
+      "candidate_id": "c0",
+      "color_family": "F0",
+      "color_rgb": [
+        0.76,
+        0.78,
+        0.8
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.15,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_fine",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c0_F1.png",
+      "sha256": "b8afb4d9008bd8e482290b2dc8cf335ea37fa88183b9f982ae34d4755787a8f1",
+      "material": "metal",
+      "candidate_id": "c0",
+      "color_family": "F1",
+      "color_rgb": [
+        0.76,
+        0.58,
+        0.24
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.15,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_fine",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c0_F2.png",
+      "sha256": "40c4f382e624d20497d6f28b7e2c84f77640a7bd9f8aa2fd4c5a315058a282a7",
+      "material": "metal",
+      "candidate_id": "c0",
+      "color_family": "F2",
+      "color_rgb": [
+        0.76,
+        0.39,
+        0.28
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.15,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_fine",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c0_F3.png",
+      "sha256": "184610cf767ec816539ba152b363c142070eb290788c1ad7a3ca95c044e57dd8",
+      "material": "metal",
+      "candidate_id": "c0",
+      "color_family": "F3",
+      "color_rgb": [
+        0.22,
+        0.25,
+        0.29
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.15,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_fine",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c1_F0.png",
+      "sha256": "e96aeb3bb89e52ba39956181f3632eb917f88d8dd47eb65a08fb7b55a3891b4b",
+      "material": "metal",
+      "candidate_id": "c1",
+      "color_family": "F0",
+      "color_rgb": [
+        0.76,
+        0.78,
+        0.8
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.35,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_broad",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c1_F1.png",
+      "sha256": "90b1c25ee82682853ac1765ddb0d2c77eed4ed858ee4d8f12c58c8007abd0412",
+      "material": "metal",
+      "candidate_id": "c1",
+      "color_family": "F1",
+      "color_rgb": [
+        0.76,
+        0.58,
+        0.24
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.35,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_broad",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c1_F2.png",
+      "sha256": "a597db1ea017b519d5be275bbfa83fe09bf05a4e3427ebb68e94dd539f8917e2",
+      "material": "metal",
+      "candidate_id": "c1",
+      "color_family": "F2",
+      "color_rgb": [
+        0.76,
+        0.39,
+        0.28
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.35,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_broad",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c1_F3.png",
+      "sha256": "a168d7427fbebb667c9b90c4d53df93bc87d231efce5556172f1cf4f57fb3cc1",
+      "material": "metal",
+      "candidate_id": "c1",
+      "color_family": "F3",
+      "color_rgb": [
+        0.22,
+        0.25,
+        0.29
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.35,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "brushed_broad",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c2_F0.png",
+      "sha256": "514653ac0b90188ab4442eb2063b52a1673604bf5b2c4bc4b82f2ef85557b116",
+      "material": "metal",
+      "candidate_id": "c2",
+      "color_family": "F0",
+      "color_rgb": [
+        0.76,
+        0.78,
+        0.8
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.3,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_brushed_albedo",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c2_F1.png",
+      "sha256": "75f3a3166a2c7ef265ccb9db154b86e8049e19f715a5224aaa44e82f15d5344d",
+      "material": "metal",
+      "candidate_id": "c2",
+      "color_family": "F1",
+      "color_rgb": [
+        0.76,
+        0.58,
+        0.24
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.3,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_brushed_albedo",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c2_F2.png",
+      "sha256": "0bdec945fe355ca86b70fb5b134c4608a6f15a1c5fa4053647b56d1c74f8c1ce",
+      "material": "metal",
+      "candidate_id": "c2",
+      "color_family": "F2",
+      "color_rgb": [
+        0.76,
+        0.39,
+        0.28
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.3,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_brushed_albedo",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c2_F3.png",
+      "sha256": "64d311ab3af42362db55ab0c6dcce425e686d12ecffc88405a7e435e266976b4",
+      "material": "metal",
+      "candidate_id": "c2",
+      "color_family": "F3",
+      "color_rgb": [
+        0.22,
+        0.25,
+        0.29
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.3,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_brushed_albedo",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c3_F0.png",
+      "sha256": "ced2e693ad595b455a4ce0c881cb74922ad228b11b7f5b1f72ad4f26a5942c5f",
+      "material": "metal",
+      "candidate_id": "c3",
+      "color_family": "F0",
+      "color_rgb": [
+        0.92,
+        0.94,
+        0.96
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c3_F1.png",
+      "sha256": "a7e952dc09a28705b3391195d64d4ed5ef85d6775b0def980282d44e6a22f283",
+      "material": "metal",
+      "candidate_id": "c3",
+      "color_family": "F1",
+      "color_rgb": [
+        0.95,
+        0.75,
+        0.35
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c3_F2.png",
+      "sha256": "2cd7b8a7a81356a2c481d500606e98f7ad7a0ad6c7c2aaa122bdf2f1ea2676ac",
+      "material": "metal",
+      "candidate_id": "c3",
+      "color_family": "F2",
+      "color_rgb": [
+        0.92,
+        0.52,
+        0.38
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c3_F3.png",
+      "sha256": "e2b70250fb5dbd32881a552296ff658d911355fb965992bf21e684c12779ea4d",
+      "material": "metal",
+      "candidate_id": "c3",
+      "color_family": "F3",
+      "color_rgb": [
+        0.52,
+        0.56,
+        0.6
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c4_F0.png",
+      "sha256": "b83b6f4c784c37e53824078f50641e8f0670f22cb89afbdd056b17b8b523ccaf",
+      "material": "metal",
+      "candidate_id": "c4",
+      "color_family": "F0",
+      "color_rgb": [
+        0.92,
+        0.94,
+        0.96
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c4_F1.png",
+      "sha256": "f4ae00ea72dcb75681f2546ee7548c7b9193953491ae869dd6e7331af67a4871",
+      "material": "metal",
+      "candidate_id": "c4",
+      "color_family": "F1",
+      "color_rgb": [
+        0.95,
+        0.75,
+        0.35
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c4_F2.png",
+      "sha256": "8164cb364d0094b2cb66d722fea9e41e8dfca336a3a311fc2caaf6202c0b419c",
+      "material": "metal",
+      "candidate_id": "c4",
+      "color_family": "F2",
+      "color_rgb": [
+        0.92,
+        0.52,
+        0.38
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c4_F3.png",
+      "sha256": "ef858eb05b47b920f2635b1b9399d30da2a9571393c987e590c9adf486f9857f",
+      "material": "metal",
+      "candidate_id": "c4",
+      "color_family": "F3",
+      "color_rgb": [
+        0.52,
+        0.56,
+        0.6
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c5_F0.png",
+      "sha256": "c7f80ec492dee38cc780be3152e2714cd7843af48598538bce4a16aa7c26c7e8",
+      "material": "metal",
+      "candidate_id": "c5",
+      "color_family": "F0",
+      "color_rgb": [
+        0.92,
+        0.94,
+        0.96
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c5_F1.png",
+      "sha256": "ecf55228a0e04d4aab0881a97d9f73eb4b3f7f054f83504681b8df3e1343b48a",
+      "material": "metal",
+      "candidate_id": "c5",
+      "color_family": "F1",
+      "color_rgb": [
+        0.95,
+        0.75,
+        0.35
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c5_F2.png",
+      "sha256": "a9eec8a0f3e4495a71e4120bd414e4e8816e431079b012deca2288490ce43a20",
+      "material": "metal",
+      "candidate_id": "c5",
+      "color_family": "F2",
+      "color_rgb": [
+        0.92,
+        0.52,
+        0.38
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "metal_c5_F3.png",
+      "sha256": "1138d8b6eda3a8eed0032bbf86c50482170a94b72b9c438914ec781226c12b31",
+      "material": "metal",
+      "candidate_id": "c5",
+      "color_family": "F3",
+      "color_rgb": [
+        0.52,
+        0.56,
+        0.6
+      ],
+      "surface": {
+        "type": "Metal",
+        "metallic": 1.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "enhanced_brushed_reflectance",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c0_F0.png",
+      "sha256": "f5519b0b148ab1ec7bdd6e3683b438467ab57505e7a5e8db36f4407423e234c5",
+      "material": "wood",
+      "candidate_id": "c0",
+      "color_family": "F0",
+      "color_rgb": [
+        0.78,
+        0.72,
+        0.6
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.8,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "straight_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c0_F1.png",
+      "sha256": "7ccbad4cf088030a1034d853b4ad3f9f56827d1a34b11134b72287b92a0da74b",
+      "material": "wood",
+      "candidate_id": "c0",
+      "color_family": "F1",
+      "color_rgb": [
+        0.69,
+        0.49,
+        0.24
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.8,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "straight_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c0_F2.png",
+      "sha256": "5d2447771d5b1819a0e81f00f1ffd96ae23ec54b905f1e0ff19f57b7ed2da853",
+      "material": "wood",
+      "candidate_id": "c0",
+      "color_family": "F2",
+      "color_rgb": [
+        0.55,
+        0.28,
+        0.19
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.8,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "straight_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c0_F3.png",
+      "sha256": "f39b4c388c637c89f4b05f11b9b06d91d6b354ae3b50c7e91f7f48fe63689268",
+      "material": "wood",
+      "candidate_id": "c0",
+      "color_family": "F3",
+      "color_rgb": [
+        0.29,
+        0.2,
+        0.14
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.8,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "straight_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c1_F0.png",
+      "sha256": "c898959d76df83d37befbc38cc38a6abc89e909793f485708ded6592eb032d28",
+      "material": "wood",
+      "candidate_id": "c1",
+      "color_family": "F0",
+      "color_rgb": [
+        0.78,
+        0.72,
+        0.6
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.65,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "knotted_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c1_F1.png",
+      "sha256": "7b91b10a1997d8ac7154c61c6c8d7ab6894ed2f37c4306dd4d1446b4927f6e6a",
+      "material": "wood",
+      "candidate_id": "c1",
+      "color_family": "F1",
+      "color_rgb": [
+        0.69,
+        0.49,
+        0.24
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.65,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "knotted_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c1_F2.png",
+      "sha256": "94c5bbc69c31b58a8de082ce76ba2466dd4541a68de0500acc7d6d626b3b0e3f",
+      "material": "wood",
+      "candidate_id": "c1",
+      "color_family": "F2",
+      "color_rgb": [
+        0.55,
+        0.28,
+        0.19
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.65,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "knotted_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c1_F3.png",
+      "sha256": "81b27c9cd83572b33999ca79f1d9e5f48c67de895b8335739ca9b9f82f90a5bc",
+      "material": "wood",
+      "candidate_id": "c1",
+      "color_family": "F3",
+      "color_rgb": [
+        0.29,
+        0.2,
+        0.14
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.65,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "knotted_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c2_F0.png",
+      "sha256": "c9145b343e64b01cb1d815b57091f252680ccb7b1112b34e606100da6d812019",
+      "material": "wood",
+      "candidate_id": "c2",
+      "color_family": "F0",
+      "color_rgb": [
+        0.78,
+        0.72,
+        0.6
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_knot_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c2_F1.png",
+      "sha256": "ca16a5b302ff5f5b216d647bf042efb31ce56bc3620c1ab9d8e89d72f5e325af",
+      "material": "wood",
+      "candidate_id": "c2",
+      "color_family": "F1",
+      "color_rgb": [
+        0.69,
+        0.49,
+        0.24
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_knot_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c2_F2.png",
+      "sha256": "d88101122f314f177ca2d1c9b9d177b388a77391ef8b3a41cfefb9055d95cec7",
+      "material": "wood",
+      "candidate_id": "c2",
+      "color_family": "F2",
+      "color_rgb": [
+        0.55,
+        0.28,
+        0.19
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_knot_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "wood_c2_F3.png",
+      "sha256": "2fc2d74e63eb6458db5449d03a42b78dd2e41f3e763c634a8be2313a527f1811",
+      "material": "wood",
+      "candidate_id": "c2",
+      "color_family": "F3",
+      "color_rgb": [
+        0.29,
+        0.2,
+        0.14
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_knot_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c0_F0.png",
+      "sha256": "a4c9cc43cf0905ac31f9d91b9810db3199c2fbf2b568700f8470b3d48d2cbe6f",
+      "material": "plastic",
+      "candidate_id": "c0",
+      "color_family": "F0",
+      "color_rgb": [
+        0.77,
+        0.79,
+        0.8
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "smooth",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c0_F1.png",
+      "sha256": "7502d2f95b3f58831df1cde8016f8b421e78562c4440d68c95d57e05b2dc176f",
+      "material": "plastic",
+      "candidate_id": "c0",
+      "color_family": "F1",
+      "color_rgb": [
+        0.8,
+        0.64,
+        0.2
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "smooth",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c0_F2.png",
+      "sha256": "4530d0adf89b0050b987f76a05561ca0142e9834bd1a189dc3b039f91290906e",
+      "material": "plastic",
+      "candidate_id": "c0",
+      "color_family": "F2",
+      "color_rgb": [
+        0.7,
+        0.27,
+        0.23
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "smooth",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c0_F3.png",
+      "sha256": "49983d42f588a1e4177dd49b3cb7c9662c1f87cc6e377270935beb754dae923f",
+      "material": "plastic",
+      "candidate_id": "c0",
+      "color_family": "F3",
+      "color_rgb": [
+        0.14,
+        0.19,
+        0.25
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.25,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "smooth",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c1_F0.png",
+      "sha256": "154ff1144e40007455f510c63e11cfcc4f11cfbaae984c8e88ef6494f8013e8f",
+      "material": "plastic",
+      "candidate_id": "c1",
+      "color_family": "F0",
+      "color_rgb": [
+        0.77,
+        0.79,
+        0.8
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "subtle_mold",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c1_F1.png",
+      "sha256": "efda3e1d0930c9613bd32e8d5864a950ea1821dd5cfb07e0e14bc37b5b8860bd",
+      "material": "plastic",
+      "candidate_id": "c1",
+      "color_family": "F1",
+      "color_rgb": [
+        0.8,
+        0.64,
+        0.2
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "subtle_mold",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c1_F2.png",
+      "sha256": "4666d35a7521e051faf5db962dbc526a71359b488204ea959509303f5ff2b33c",
+      "material": "plastic",
+      "candidate_id": "c1",
+      "color_family": "F2",
+      "color_rgb": [
+        0.7,
+        0.27,
+        0.23
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "subtle_mold",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "plastic_c1_F3.png",
+      "sha256": "86fd4683671d544d2bfa239ae4a6409b9c8c2a00b5a77e239e23c73cf75e95b5",
+      "material": "plastic",
+      "candidate_id": "c1",
+      "color_family": "F3",
+      "color_rgb": [
+        0.14,
+        0.19,
+        0.25
+      ],
+      "surface": {
+        "type": "Plastic",
+        "metallic": 0.0,
+        "roughness": 0.45,
+        "opacity": 1.0,
+        "ior": 1.46
+      },
+      "pattern": "subtle_mold",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c0_F0.png",
+      "sha256": "33b15ab54b4ce4dccd63d6bbcc19861e651c63bce20c903b103b36bc5e5c9add",
+      "material": "rubber",
+      "candidate_id": "c0",
+      "color_family": "F0",
+      "color_rgb": [
+        0.69,
+        0.71,
+        0.73
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "fine_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c0_F1.png",
+      "sha256": "e4c1c38edaf103a75f2cb0ff348b6db6dfb13a3d0791ca98197fcd74de35bc61",
+      "material": "rubber",
+      "candidate_id": "c0",
+      "color_family": "F1",
+      "color_rgb": [
+        0.72,
+        0.61,
+        0.38
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "fine_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c0_F2.png",
+      "sha256": "05b75ffaf76f1ac809a66a096e539e31c884c4d28ed6a81ca7d4e78abe5df348",
+      "material": "rubber",
+      "candidate_id": "c0",
+      "color_family": "F2",
+      "color_rgb": [
+        0.6,
+        0.29,
+        0.25
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "fine_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c0_F3.png",
+      "sha256": "dd30d768c545aa63ff4702e89623356acf1b402935f37bbd81b6ce3bd201c3ee",
+      "material": "rubber",
+      "candidate_id": "c0",
+      "color_family": "F3",
+      "color_rgb": [
+        0.12,
+        0.13,
+        0.14
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "fine_grain",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c1_F0.png",
+      "sha256": "97cf3620ef9912220d90e312bfc630820586cbaadb44e7da52cbab2ad668e982",
+      "material": "rubber",
+      "candidate_id": "c1",
+      "color_family": "F0",
+      "color_rgb": [
+        0.69,
+        0.71,
+        0.73
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c1_F1.png",
+      "sha256": "4b6151f7e0b3ce8f543a033ea6be5fe8fca5bd34bfeda77acb22ed953943b1b9",
+      "material": "rubber",
+      "candidate_id": "c1",
+      "color_family": "F1",
+      "color_rgb": [
+        0.72,
+        0.61,
+        0.38
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c1_F2.png",
+      "sha256": "5f49de60091a02b0d08fc65c0d0979062bb99f3c7b6e5ea6d6df3f63b7def7bf",
+      "material": "rubber",
+      "candidate_id": "c1",
+      "color_family": "F2",
+      "color_rgb": [
+        0.6,
+        0.29,
+        0.25
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c1_F3.png",
+      "sha256": "4b4e1ec3369ce5e14a777fb465acb40e6707f200476558ea6e19e77f91f95a85",
+      "material": "rubber",
+      "candidate_id": "c1",
+      "color_family": "F3",
+      "color_rgb": [
+        0.12,
+        0.13,
+        0.14
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c2_F0.png",
+      "sha256": "1fad0ecf932f65db3cb0b5bab98d6e070401e0ddafd043e825137b12952fae3f",
+      "material": "rubber",
+      "candidate_id": "c2",
+      "color_family": "F0",
+      "color_rgb": [
+        0.69,
+        0.71,
+        0.73
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_irregular_pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c2_F1.png",
+      "sha256": "cd21a6f959e19629fd9d2445f7211372ada022edce3a314a97d1ea546be62dfe",
+      "material": "rubber",
+      "candidate_id": "c2",
+      "color_family": "F1",
+      "color_rgb": [
+        0.72,
+        0.61,
+        0.38
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_irregular_pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c2_F2.png",
+      "sha256": "9dffe4c1ac7ed8e5717c1a80ac1259dfda3f6bf6adf0ed1ad0a2a03541f2ea75",
+      "material": "rubber",
+      "candidate_id": "c2",
+      "color_family": "F2",
+      "color_rgb": [
+        0.6,
+        0.29,
+        0.25
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_irregular_pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "rubber_c2_F3.png",
+      "sha256": "0876d3432be470e723c999ac62834c885693a531a50e9fe6b6c3270cb01e4cda",
+      "material": "rubber",
+      "candidate_id": "c2",
+      "color_family": "F3",
+      "color_rgb": [
+        0.12,
+        0.13,
+        0.14
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 1.0,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_irregular_pores",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c0_F0.png",
+      "sha256": "8438375a85b4bdf4f8ce65b8eddab4a3c0b366c19c248f30f5f6366b2efb59c9",
+      "material": "glass",
+      "candidate_id": "c0",
+      "color_family": "F0",
+      "color_rgb": [
+        0.85,
+        0.92,
+        0.93
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.04,
+        "opacity": 0.25,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c0_F1.png",
+      "sha256": "58b8a77280c99a23e105bd84ecccc1db47409bcd397150245bf8edf81732c926",
+      "material": "glass",
+      "candidate_id": "c0",
+      "color_family": "F1",
+      "color_rgb": [
+        0.9,
+        0.74,
+        0.39
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.04,
+        "opacity": 0.25,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c0_F2.png",
+      "sha256": "f535345539b6c7caa0d24a2a324483b8e75ad69103f6395d9e6823587c551e9e",
+      "material": "glass",
+      "candidate_id": "c0",
+      "color_family": "F2",
+      "color_rgb": [
+        0.8,
+        0.47,
+        0.35
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.04,
+        "opacity": 0.25,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c0_F3.png",
+      "sha256": "a5b3d7753d506897a7512fc03c4c1cb89be7f3918d95a20ecffd5087c6170e90",
+      "material": "glass",
+      "candidate_id": "c0",
+      "color_family": "F3",
+      "color_rgb": [
+        0.25,
+        0.35,
+        0.31
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.04,
+        "opacity": 0.25,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c1_F0.png",
+      "sha256": "8438375a85b4bdf4f8ce65b8eddab4a3c0b366c19c248f30f5f6366b2efb59c9",
+      "material": "glass",
+      "candidate_id": "c1",
+      "color_family": "F0",
+      "color_rgb": [
+        0.85,
+        0.92,
+        0.93
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.08,
+        "opacity": 0.45,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c1_F1.png",
+      "sha256": "58b8a77280c99a23e105bd84ecccc1db47409bcd397150245bf8edf81732c926",
+      "material": "glass",
+      "candidate_id": "c1",
+      "color_family": "F1",
+      "color_rgb": [
+        0.9,
+        0.74,
+        0.39
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.08,
+        "opacity": 0.45,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c1_F2.png",
+      "sha256": "f535345539b6c7caa0d24a2a324483b8e75ad69103f6395d9e6823587c551e9e",
+      "material": "glass",
+      "candidate_id": "c1",
+      "color_family": "F2",
+      "color_rgb": [
+        0.8,
+        0.47,
+        0.35
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.08,
+        "opacity": 0.45,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "glass_c1_F3.png",
+      "sha256": "a5b3d7753d506897a7512fc03c4c1cb89be7f3918d95a20ecffd5087c6170e90",
+      "material": "glass",
+      "candidate_id": "c1",
+      "color_family": "F3",
+      "color_rgb": [
+        0.25,
+        0.35,
+        0.31
+      ],
+      "surface": {
+        "type": "Glass",
+        "metallic": 0.0,
+        "roughness": 0.08,
+        "opacity": 0.45,
+        "ior": 1.52
+      },
+      "pattern": "uniform_tint",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c0_F0.png",
+      "sha256": "d01cf70d28e194386504e59c3f64865372ebc61ed038b130471627cef5d8cfa2",
+      "material": "stone",
+      "candidate_id": "c0",
+      "color_family": "F0",
+      "color_rgb": [
+        0.71,
+        0.72,
+        0.73
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.95,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "granite",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c0_F1.png",
+      "sha256": "78f7f91d531ea32b826391332cfc3ea5c288dd8d2346f7cf87cedc14430dfdb6",
+      "material": "stone",
+      "candidate_id": "c0",
+      "color_family": "F1",
+      "color_rgb": [
+        0.7,
+        0.57,
+        0.37
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.95,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "granite",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c0_F2.png",
+      "sha256": "6de0ad4c13aafede7bd8d39bd27723330cbdb0db41924abf57875d635a8c6e78",
+      "material": "stone",
+      "candidate_id": "c0",
+      "color_family": "F2",
+      "color_rgb": [
+        0.62,
+        0.36,
+        0.3
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.95,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "granite",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c0_F3.png",
+      "sha256": "f1dd265fe2278b0eeb421229464f5c69776c061a40310128e8f8f3c0c1b91216",
+      "material": "stone",
+      "candidate_id": "c0",
+      "color_family": "F3",
+      "color_rgb": [
+        0.22,
+        0.24,
+        0.25
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.95,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "granite",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c1_F0.png",
+      "sha256": "e15a857e8e6a62990a861a09fefd5614a2eb6cabf0c63566bbcf27976ef4e33b",
+      "material": "stone",
+      "candidate_id": "c1",
+      "color_family": "F0",
+      "color_rgb": [
+        0.71,
+        0.72,
+        0.73
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "marble",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c1_F1.png",
+      "sha256": "52674b27ab1f207349398d53a419dcb43d26f0493f65f45e8e685175ff5557c7",
+      "material": "stone",
+      "candidate_id": "c1",
+      "color_family": "F1",
+      "color_rgb": [
+        0.7,
+        0.57,
+        0.37
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "marble",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c1_F2.png",
+      "sha256": "ce9701532011e19c8b0b242f7eaaa1f5c98017465973580305198458891a4fc5",
+      "material": "stone",
+      "candidate_id": "c1",
+      "color_family": "F2",
+      "color_rgb": [
+        0.62,
+        0.36,
+        0.3
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "marble",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c1_F3.png",
+      "sha256": "e4cfb28a554ec2140881baaf8845c843975bc2727ec33f424781a4ca8bbcdef2",
+      "material": "stone",
+      "candidate_id": "c1",
+      "color_family": "F3",
+      "color_rgb": [
+        0.22,
+        0.24,
+        0.25
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "marble",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c2_F0.png",
+      "sha256": "08e7a89ec57298d34858ca8597b04553d2d51368e7acd80a11428ce23fa91cc8",
+      "material": "stone",
+      "candidate_id": "c2",
+      "color_family": "F0",
+      "color_rgb": [
+        0.71,
+        0.72,
+        0.73
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_mineral_patches",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c2_F1.png",
+      "sha256": "67e904080192c3d07441019c70e5b49bf06a02aaea16ac890866712e49705857",
+      "material": "stone",
+      "candidate_id": "c2",
+      "color_family": "F1",
+      "color_rgb": [
+        0.7,
+        0.57,
+        0.37
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_mineral_patches",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c2_F2.png",
+      "sha256": "743c5fbe41e7bdbfcee468b3ecf79833d364f6fc3dc79dc950b0c2cdd0727188",
+      "material": "stone",
+      "candidate_id": "c2",
+      "color_family": "F2",
+      "color_rgb": [
+        0.62,
+        0.36,
+        0.3
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_mineral_patches",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "file": "stone_c2_F3.png",
+      "sha256": "7722f7682b1fa372f16f9032ae1d7982468949edce2285d2c21e3b74ff65dff3",
+      "material": "stone",
+      "candidate_id": "c2",
+      "color_family": "F3",
+      "color_rgb": [
+        0.22,
+        0.24,
+        0.25
+      ],
+      "surface": {
+        "type": "Rough",
+        "metallic": 0.0,
+        "roughness": 0.9,
+        "opacity": 1.0,
+        "ior": 1.5
+      },
+      "pattern": "coarse_mineral_patches",
+      "seed": 20261109,
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "file": "box_045_uv.obj",
+      "shape": "box",
+      "sha256": "83b787a5a925c55b54e6fcc8116cc7ed98a9c7ad4a0ba8f51ddc2dfa42893cf9",
+      "collision": "unchanged_primitive",
+      "size": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "radius": null,
+      "height": 0.45,
+      "sections": null
+    },
+    {
+      "file": "cylinder_equalvolume_uv.obj",
+      "shape": "cylinder",
+      "sha256": "7d0f4643530069f7c11b76dcba889eb4799aea8ee56c5233343654791e5656c3",
+      "collision": "unchanged_primitive",
+      "size": null,
+      "radius": 0.25388531259649033,
+      "height": 0.45,
+      "sections": 128
+    }
+  ]
+}

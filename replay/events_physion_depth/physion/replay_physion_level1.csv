@@ -1,0 +1,30 @@
+item,model,metric,n_samples,paper,replay,original_summary,abs_err_vs_original,status
+Table 9,V-JEPA 2 ViT-L,R2 (official 128 test clips),128,0.689,0.6892443796041068,0.6892443796041068,0.0,exact
+Table 9,V-JEPA 2 ViT-L,95% CI low,128,0.587,0.5865678243690808,0.5865678243690808,0.0,exact
+Table 9,V-JEPA 2 ViT-L,95% CI high,128,0.762,0.7615898615250972,0.7615898615250972,0.0,exact
+Table 16,V-JEPA 2 ViT-L,overall R2 (official 768 test clips),768,0.966,0.9657748319644406,0.9657748319644406,0.0,exact
+Table 16,V-JEPA 2 ViT-L,scene-demeaned R2,768,0.744,0.7444772753048515,0.7444772753048515,0.0,exact
+Table 9,V-JEPA 2.1 ViT-L,R2 (official 128 test clips),128,0.666,0.6658506159089044,0.6658506159089044,0.0,exact
+Table 9,V-JEPA 2.1 ViT-L,95% CI low,128,0.545,0.5453092661879549,0.5453092661879549,0.0,exact
+Table 9,V-JEPA 2.1 ViT-L,95% CI high,128,0.744,0.7442208687433003,0.7442208687433003,0.0,exact
+Table 16,V-JEPA 2.1 ViT-L,overall R2 (official 768 test clips),768,0.964,0.9640217019336318,0.9640217019336318,0.0,exact
+Table 16,V-JEPA 2.1 ViT-L,scene-demeaned R2,768,0.746,0.7457301842950166,0.7457301842950166,0.0,exact
+Table 9,VideoMAEv2 ViT-g,R2 (official 128 test clips),128,0.681,0.6805778936803812,0.6805778936803812,0.0,exact
+Table 9,VideoMAEv2 ViT-g,95% CI low,128,0.587,0.586827783583015,0.586827783583015,0.0,exact
+Table 9,VideoMAEv2 ViT-g,95% CI high,128,0.757,0.7569166705431231,0.7569166705431231,0.0,exact
+Table 16,VideoMAEv2 ViT-g,overall R2 (official 768 test clips),768,0.97,0.9695925487250892,0.9695925487250892,0.0,exact
+Table 16,VideoMAEv2 ViT-g,scene-demeaned R2,768,0.778,0.777869749751261,0.777869749751261,0.0,exact
+Table 9,VideoPrism Large,R2 (official 128 test clips),128,0.672,0.6716697285920018,0.6716697285920018,0.0,exact
+Table 9,VideoPrism Large,95% CI low,128,0.571,0.5711437917602136,0.5711437917602136,0.0,exact
+Table 9,VideoPrism Large,95% CI high,128,0.748,0.7476740337348242,0.7476740337348242,0.0,exact
+Table 16,VideoPrism Large,overall R2 (official 768 test clips),768,0.958,0.9576442858207465,0.9576442858207465,0.0,exact
+Table 16,VideoPrism Large,scene-demeaned R2,768,0.712,0.7121586925428414,0.7121586925428414,0.0,exact
+Table 9,Qwen3-VL-8B (visual),R2 (official 128 test clips),128,0.652,0.6522148580040091,0.6522148580040091,0.0,exact
+Table 9,Qwen3-VL-8B (visual),95% CI low,128,0.567,0.5666800085931384,0.5666800085931384,0.0,exact
+Table 9,Qwen3-VL-8B (visual),95% CI high,128,0.724,0.7242691881460341,0.7242691881460341,0.0,exact
+Table 16,Qwen3-VL-8B (visual),overall R2 (official 768 test clips),768,0.939,0.9393149082016133,0.9393149082016133,0.0,exact
+Table 16,Qwen3-VL-8B (visual),scene-demeaned R2,768,0.614,0.6144951663692144,0.6144951663692144,0.0,exact
+Table 9,Scene mean (control),R2,128,0.0,0.00024288679911776967,,,exact
+Table 9,Simulator speed + scene (control),R2,128,0.721,0.7206617151638588,,,exact
+Table 16,Scene mean (control),overall R2,768,0.865,0.8654738330576144,,,exact
+Table 16,Scene mean (control),scene-demeaned R2,768,0.0,0.0,,,exact

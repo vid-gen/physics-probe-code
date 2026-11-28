@@ -1,0 +1,131 @@
+{
+ "area": "generative",
+ "device": "cpu",
+ "env": {
+  "conda_env": "cosmos_probe",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "image": [
+   1,
+   3,
+   1,
+   256,
+   256
+  ],
+  "latent": [
+   1,
+   16,
+   1,
+   32,
+   32
+  ],
+  "mode": "Text2World (condition/padding mask 0)",
+  "noise_seed": 1000,
+  "sigma": 0.42,
+  "text_embedding": [
+   1,
+   512,
+   100352
+  ],
+  "timestep": 0.42
+ },
+ "load": {
+  "components": {
+   "transformer": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_key_groups": {},
+    "allowed_unexpected_keys_count": 0,
+    "dropped_native_keys": 120,
+    "missing_keys": [],
+    "n_keys_in_checkpoint": 569,
+    "n_keys_in_model": 569,
+    "params_left_on_meta": [],
+    "strict_match": true,
+    "unexpected_keys": []
+   },
+   "vae": {
+    "allowed_missing_keys": [],
+    "allowed_unexpected_keys_count": 0,
+    "error_msgs": [],
+    "mismatched_keys": [],
+    "missing_keys": [],
+    "n_keys_in_checkpoint": null,
+    "strict_match": true,
+    "unexpected_keys": []
+   }
+  },
+  "strict_match": true
+ },
+ "model_key": "cosmos25_2b",
+ "n_params": {
+  "transformer": 2059174912,
+  "vae": 126892531
+ },
+ "outputs": {
+  "L14": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 160.0,
+   "mean": 0.15059038996696472,
+   "min": -82.0,
+   "shape": [
+    1,
+    2048,
+    16,
+    16
+   ],
+   "std": 6.193497180938721
+  },
+  "L28": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 1000.0,
+   "mean": -0.05751977860927582,
+   "min": -171.0,
+   "shape": [
+    1,
+    2048,
+    16,
+    16
+   ],
+   "std": 33.52891540527344
+  },
+  "L4": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 145.0,
+   "mean": 0.02410486526787281,
+   "min": -82.5,
+   "shape": [
+    1,
+    2048,
+    16,
+    16
+   ],
+   "std": 5.334571361541748
+  }
+ },
+ "seconds": 60.5,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:08:23Z",
+ "weights_found": [
+  {
+   "bytes": 4118575006,
+   "found": true,
+   "locator": "model_root:cache/modelscope/nv-community/Cosmos-Predict2.5-2B/base/post-trained/81edfebe-bd6a-4039-8c1d-737df1a790bf_ema_bf16.pt"
+  },
+  {
+   "bytes": 102762305,
+   "found": true,
+   "locator": "model_root:cache/modelscope/nv-community/Cosmos-Predict2.5-2B/robot/action-cond/cr1_empty_string_text_embeddings.pt"
+  },
+  {
+   "bytes": 507591892,
+   "found": true,
+   "locator": "model_root:cache/hf/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/vae/diffusion_pytorch_model.safetensors"
+  }
+ ]
+}

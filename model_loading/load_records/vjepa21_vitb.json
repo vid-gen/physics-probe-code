@@ -1,0 +1,119 @@
+{
+ "area": "video",
+ "device": "cpu",
+ "env": {
+  "conda_env": "vjepa_probe",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "desc": "uniform random RGB in [0,1], ImageNet-normalised; (B,C,T,H,W)",
+  "image_shape": [
+   1,
+   3,
+   1,
+   384,
+   384
+  ],
+  "video_shape": [
+   1,
+   3,
+   2,
+   384,
+   384
+  ]
+ },
+ "load": {
+  "checkpoint_key": "ema_encoder",
+  "checkpoint_top_keys": [
+   "batch_size",
+   "ema_encoder",
+   "encoder",
+   "epoch",
+   "loss",
+   "lr",
+   "opt",
+   "predictor",
+   "scaler",
+   "world_size"
+  ],
+  "loader": "app.vjepa_2_1 vit_base, strict=True, assign=True",
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 158,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "vjepa21_vitb",
+ "n_params": 86833152,
+ "outputs": {
+  "block_00": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 59.0,
+   "mean": -0.3246138393878937,
+   "min": -155.0,
+   "shape": [
+    1,
+    576,
+    768
+   ],
+   "std": 7.50299596786499
+  },
+  "block_06": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 30.375,
+   "mean": -0.16517095267772675,
+   "min": -189.0,
+   "shape": [
+    1,
+    576,
+    768
+   ],
+   "std": 3.547931432723999
+  },
+  "block_11": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 42.25,
+   "mean": -0.1636732816696167,
+   "min": -326.0,
+   "shape": [
+    1,
+    576,
+    768
+   ],
+   "std": 7.495151519775391
+  },
+  "encoder_output": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 7.625,
+   "mean": -0.028341157361865044,
+   "min": -26.5,
+   "shape": [
+    1,
+    576,
+    768
+   ],
+   "std": 1.120604395866394
+  },
+  "image_path_output": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 8.4375,
+   "mean": -0.02648080885410309,
+   "min": -26.625,
+   "shape": [
+    1,
+    576,
+    768
+   ],
+   "std": 1.112602949142456
+  }
+ },
+ "seconds": 5.3,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:00:48Z"
+}

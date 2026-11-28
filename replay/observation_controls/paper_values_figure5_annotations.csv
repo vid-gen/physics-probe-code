@@ -1,0 +1,49 @@
+model,column,condition,target,paper_annotation
+dinov3_vitl16,First Mass,static,mass_log10,8.53
+dinov3_vitl16,Last Mass,terminal,mass_log10,17.85
+dinov3_vitl16,First Speed,static,speed_mean,8.02
+dinov3_vitl16,Last Speed,terminal,speed_mean,13.27
+dinov3_vitl16,First Friction,static,friction,13.52
+dinov3_vitl16,Last Friction,terminal,friction,10.91
+dinov3_vitl16,Yaw Mass,yaw35,mass_log10,2.77
+dinov3_vitl16,New box Mass,box,mass_log10,2.87
+dinov3_vitl16,Cylinder Mass,cylinder,mass_log10,48.58
+vjepa21_vitl,First Mass,static,mass_log10,1.52
+vjepa21_vitl,Last Mass,terminal,mass_log10,1.11
+vjepa21_vitl,First Speed,static,speed_mean,6.82
+vjepa21_vitl,First Friction,static,friction,6.60
+vjepa21_vitl,Last Friction,terminal,friction,2.28
+vjepa21_vitl,Reverse Signed vx,reverse,vx,3.00
+vjepa21_vitl,Cylinder Mass,cylinder,mass_log10,1.50
+qwen3vl_8b_vis,First Mass,static,mass_log10,3.05
+qwen3vl_8b_vis,Last Mass,terminal,mass_log10,2.17
+qwen3vl_8b_vis,First Speed,static,speed_mean,18.60
+qwen3vl_8b_vis,Last Speed,terminal,speed_mean,5.67
+qwen3vl_8b_vis,First Friction,static,friction,21.68
+qwen3vl_8b_vis,Last Friction,terminal,friction,18.05
+vggt_1b,First Mass,static,mass_log10,6.54
+vggt_1b,Last Mass,terminal,mass_log10,21.21
+vggt_1b,First Speed,static,speed_mean,29.13
+vggt_1b,Last Speed,terminal,speed_mean,16.71
+vggt_1b,First Friction,static,friction,2.24
+vggt_1b,Last Friction,terminal,friction,8.61
+vggt_1b,Yaw Mass,yaw35,mass_log10,7.20
+vggt_1b,Yaw Speed,yaw35,speed_mean,1.85
+vggt_1b,New box Mass,box,mass_log10,28.35
+vggt_1b,Cylinder Mass,cylinder,mass_log10,30.83
+ltx25_22b,First Mass,static,mass_log10,1.74
+ltx25_22b,Last Mass,terminal,mass_log10,1.42
+ltx25_22b,First Speed,static,speed_mean,12.35
+ltx25_22b,Last Speed,terminal,speed_mean,10.43
+ltx25_22b,First Friction,static,friction,5.79
+ltx25_22b,Last Friction,terminal,friction,4.92
+ltx25_22b,Shuffle Speed,shuffle,speed_mean,1.44
+ltx25_22b,Reverse Signed vx,reverse,vx,2.06
+cosmos25_2b,First Mass,static,mass_log10,2.16
+cosmos25_2b,Last Mass,terminal,mass_log10,2.08
+cosmos25_2b,First Speed,static,speed_mean,11.94
+cosmos25_2b,Last Speed,terminal,speed_mean,11.16
+cosmos25_2b,First Friction,static,friction,11.67
+cosmos25_2b,Last Friction,terminal,friction,13.76
+cosmos25_2b,Reverse Signed vx,reverse,vx,2.59
+cosmos25_2b,Yaw Mass,yaw35,mass_log10,1.36

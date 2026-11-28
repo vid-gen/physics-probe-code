@@ -1,0 +1,580 @@
+{
+ "dinov3_vits16": {
+  "official_entry": "hf:facebook/dinov3-vits16-pretrain-lvd1689m",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vits16-pretrain-lvd1689m/snapshots/master/model.safetensors"
+  ],
+  "weights_note": "ModelScope mirror of the HF repo (branch master); config.json/preprocessor_config.json are read from the same directory",
+  "model_class": "transformers.AutoModel (DINOv3ViTModel)",
+  "num_layers": 12,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "input": {
+   "single_image": "white-letterboxed square, 256 px (ABO mass) / 512 px (ABO and PACO material)",
+   "genesis_video": "384 px frames, each frame encoded independently (batch 1)",
+   "intphys2": "not used in the paper",
+   "check_side": 256
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision) to the input side, /255, then ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "candidate blocks [3, 6, 9, 12] (1-based), selected on validation",
+   "layerwise_and_model_size": "every block output L01..L12; model-size figure uses the final block",
+   "definition": "model.norm(hidden_states[l]) patch tokens (CLS + 4 register tokens removed); CLS = normed token 0"
+  },
+  "check_layers": [
+   6,
+   12
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored",
+  "feature_code": [
+   "mass_probe/v2_fair/models/dinov3.py",
+   "mass_probe/features/dinov3_adapter.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py",
+   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
+   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "dinov3_vitb16": {
+  "official_entry": "hf:facebook/dinov3-vitb16-pretrain-lvd1689m",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vitb16-pretrain-lvd1689m/snapshots/master/model.safetensors"
+  ],
+  "weights_note": "ModelScope mirror of the HF repo (branch master); config.json/preprocessor_config.json are read from the same directory",
+  "model_class": "transformers.AutoModel (DINOv3ViTModel)",
+  "num_layers": 12,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "input": {
+   "single_image": "white-letterboxed square, 256 px (ABO mass) / 512 px (ABO and PACO material)",
+   "genesis_video": "384 px frames, each frame encoded independently (batch 1)",
+   "intphys2": "not used in the paper",
+   "check_side": 256
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision) to the input side, /255, then ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "candidate blocks [3, 6, 9, 12] (1-based), selected on validation",
+   "layerwise_and_model_size": "every block output L01..L12; model-size figure uses the final block",
+   "definition": "model.norm(hidden_states[l]) patch tokens (CLS + 4 register tokens removed); CLS = normed token 0"
+  },
+  "check_layers": [
+   6,
+   12
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored",
+  "feature_code": [
+   "mass_probe/v2_fair/models/dinov3.py",
+   "mass_probe/features/dinov3_adapter.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py",
+   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
+   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "dinov3_vitl16": {
+  "official_entry": "hf:facebook/dinov3-vitl16-pretrain-lvd1689m",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vitl16-pretrain-lvd1689m/snapshots/master/model.safetensors"
+  ],
+  "weights_note": "ModelScope mirror of the HF repo (branch master); config.json/preprocessor_config.json are read from the same directory",
+  "model_class": "transformers.AutoModel (DINOv3ViTModel)",
+  "num_layers": 24,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "input": {
+   "single_image": "white-letterboxed square, 256 px (ABO mass) / 512 px (ABO and PACO material)",
+   "genesis_video": "384 px frames, each frame encoded independently (batch 1)",
+   "intphys2": "384 px cache frames 0,2,...,62",
+   "check_side": 256
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision) to the input side, /255, then ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "candidate blocks [6, 12, 18, 24] (1-based), selected on validation",
+   "layerwise_and_model_size": "every block output L01..L24; model-size figure uses the final block",
+   "definition": "model.norm(hidden_states[l]) patch tokens (CLS + 4 register tokens removed); CLS = normed token 0"
+  },
+  "check_layers": [
+   12,
+   24
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored; IntPhys2: per-frame spatial mean and exact-area 4x4 grid means for cache frames 0,2,...,62 (32 temporal positions)",
+  "feature_code": [
+   "mass_probe/v2_fair/models/dinov3.py",
+   "mass_probe/features/dinov3_adapter.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py",
+   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
+   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py",
+   "mass_probe_scripts/intphys/T04/run_row.py",
+   "mass_probe/intphys/frame_io.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "dinov3_vith16plus": {
+  "official_entry": "hf:facebook/dinov3-vith16plus-pretrain-lvd1689m",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vith16plus-pretrain-lvd1689m/snapshots/master/model.safetensors"
+  ],
+  "weights_note": "ModelScope mirror of the HF repo (branch master); config.json/preprocessor_config.json are read from the same directory",
+  "model_class": "transformers.AutoModel (DINOv3ViTModel)",
+  "num_layers": 32,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "input": {
+   "single_image": "white-letterboxed square, 256 px (ABO mass) / 512 px (ABO and PACO material)",
+   "genesis_video": "384 px frames, each frame encoded independently (batch 1)",
+   "intphys2": "not used in the paper",
+   "check_side": 256
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision) to the input side, /255, then ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "candidate blocks [8, 16, 24, 32] (1-based), selected on validation",
+   "layerwise_and_model_size": "every block output L01..L32; model-size figure uses the final block",
+   "definition": "model.norm(hidden_states[l]) patch tokens (CLS + 4 register tokens removed); CLS = normed token 0"
+  },
+  "check_layers": [
+   16,
+   32
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored",
+  "feature_code": [
+   "mass_probe/v2_fair/models/dinov3.py",
+   "mass_probe/features/dinov3_adapter.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py",
+   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
+   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "dinov3_vit7b16": {
+  "official_entry": "hf:facebook/dinov3-vit7b16-pretrain-lvd1689m",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00001-of-00006.safetensors",
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00002-of-00006.safetensors",
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00003-of-00006.safetensors",
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00004-of-00006.safetensors",
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00005-of-00006.safetensors",
+   "model_root:cache/hf/modelscope/models/facebook--dinov3-vit7b16-pretrain-lvd1689m/snapshots/master/model-00006-of-00006.safetensors"
+  ],
+  "weights_note": "ModelScope mirror of the HF repo (branch master); config.json/preprocessor_config.json and model.safetensors.index.json are read from the same directory",
+  "model_class": "transformers.AutoModel (DINOv3ViTModel)",
+  "num_layers": 40,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "input": {
+   "single_image": "white-letterboxed square, 256 px (ABO mass) / 512 px (ABO and PACO material)",
+   "genesis_video": "384 px frames, each frame encoded independently (batch 1)",
+   "intphys2": "not used in the paper",
+   "check_side": 256
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision) to the input side, /255, then ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "candidate blocks [10, 20, 30, 40] (1-based), selected on validation",
+   "layerwise_and_model_size": "every block output L01..L40; model-size figure uses the final block",
+   "definition": "model.norm(hidden_states[l]) patch tokens (CLS + 4 register tokens removed); CLS = normed token 0"
+  },
+  "check_layers": [
+   20,
+   40
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored",
+  "feature_code": [
+   "mass_probe/v2_fair/models/dinov3.py",
+   "mass_probe/features/dinov3_adapter.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py",
+   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
+   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "mae_vitl16": {
+  "official_entry": "hf:facebook/vit-mae-large",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/facebook--vit-mae-large/snapshots/master/pytorch_model.bin"
+  ],
+  "weights_note": "ModelScope mirror (branch master); ViTMAEForPreTraining checkpoint, the decoder is not instantiated",
+  "model_class": "transformers.ViTMAEModel",
+  "num_layers": 24,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "allow_unexpected_prefixes": [
+   "decoder."
+  ],
+  "allow_unexpected_reason": "pre-training checkpoint contains the MAE decoder; only the encoder is used for features",
+  "input": {
+   "single_image": "white-letterboxed square, 256 px (ABO mass) / 512 px (material); mask_ratio=0, noise=arange (all patches, row-major), interpolate_pos_encoding=True",
+   "check_side": 256
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision), /255, ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "candidate blocks [6, 12, 18, 24], selected on validation",
+   "definition": "model.layernorm(hidden_states[l]) patch tokens; CLS removed"
+  },
+  "check_layers": [
+   12,
+   24
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage)",
+  "feature_code": [
+   "mass_probe/v2_fair/models/mae.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "siglip2_base_512": {
+  "official_entry": "hf:google/siglip2-base-patch16-512",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/google--siglip2-base-patch16-512/snapshots/master/model.safetensors"
+  ],
+  "weights_note": "ModelScope mirror (branch master); full SigLIP 2 checkpoint, only the vision tower is instantiated",
+  "model_class": "transformers.SiglipVisionModel",
+  "num_layers": 12,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "allow_unexpected_prefixes": [
+   "text_model.",
+   "logit_scale",
+   "logit_bias"
+  ],
+  "allow_unexpected_reason": "text tower and contrastive scalars are not used",
+  "input": {
+   "single_image": "white-letterboxed square, fixed 512 px for mass and material (32x32 grid)",
+   "check_side": 512
+  },
+  "preprocessing": {
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "resize": "uint8 bicubic + antialias (torchvision), /255, mean=std=0.5"
+  },
+  "layers": {
+   "property_tables": "candidate blocks [3, 6, 9, 12], selected on validation",
+   "definition": "encoder.layers[l-1] output passed through post_layernorm (same as last_hidden_state for the final block)"
+  },
+  "check_layers": [
+   6,
+   12
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage)",
+  "feature_code": [
+   "mass_probe/v2_fair/models/siglip2.py",
+   "mass_probe/v2_fair/models/_e_b_base.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "sam3": {
+  "official_entry": "hf:facebook/sam3",
+  "weights": [
+   "model_root:cache/hf/modelscope/models/facebook--sam3/snapshots/master/model.safetensors"
+  ],
+  "weights_note": "ModelScope mirror (branch master) of the gated HF repo; sha256 identical to HF facebook/sam3 at revision 3c879f39826c281e95690f02c7821c4de09afae7",
+  "model_class": "transformers.Sam3VisionModel (vision encoder only)",
+  "checkpoint_prefix": "detector_model.vision_encoder.",
+  "num_layers": 32,
+  "dtype": "float32 weights",
+  "autocast_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "allowed_missing_note": "rotary-embedding buffers (names containing 'rope' or 'inv_freq') are computed at init and ignored, as in the original code",
+  "input": {
+   "single_image": "white-letterboxed square, 1008 px (72x72 grid) for mass and material",
+   "genesis_video": "384 px frames upsampled to 1008, each frame independent",
+   "check_side": 1008
+  },
+  "preprocessing": {
+   "mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision), /255, mean=std=0.5"
+  },
+  "layers": {
+   "property_tables": "candidate backbone blocks [8, 16, 24, 32], selected on validation",
+   "definition": "backbone.layers[l-1] output (windowed blocks un-partitioned), no post-norm; FPN neck not used"
+  },
+  "check_layers": [
+   16,
+   32
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored",
+  "feature_code": [
+   "mass_probe/v2_fair/models/sam3.py",
+   "mass_probe/v2_fair/models/_e_b_base.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "transformers==5.15.1 (pip)"
+ },
+ "moge2_vitl": {
+  "official_entry": "hf:Ruicheng/moge-2-vitl",
+  "weights": [
+   "hf:Ruicheng/moge-2-vitl@39c4d5e957afe587e04eec59dc2bcc3be5ecd968:model.pt"
+  ],
+  "model_class": "moge.model.v2.MoGeModel (encoder.backbone = DINOv2 ViT-L/14)",
+  "num_layers": 24,
+  "dtype": "float32",
+  "autocast_dtype": null,
+  "output_dtype": "float32",
+  "input": {
+   "single_image": "white-letterboxed square, 252 px (ABO mass, 18x18) / 504 px (material)",
+   "genesis_video": "384 px frames resized to 378 px, each frame independent",
+   "check_side": 252
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "PIL bicubic to the input side, /255, ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "candidate backbone blocks [6, 12, 18, 24], selected on validation",
+   "definition": "encoder.backbone.get_intermediate_layers(n=[5,11,17,23], norm=True) patch tokens"
+  },
+  "check_layers": [
+   12,
+   24
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored",
+  "feature_code": [
+   "mass_probe/v2_fair/models/moge2.py",
+   "mass_probe/v2_fair/models/_e_b_base.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "https://github.com/microsoft/MoGe @ 74fbce054ebed49800de42d0ad0e83495065719a; utils3d==0.1.3, einops==0.8.2 (pip --no-deps --target)",
+  "env_vars": [
+   "MOGE_REPO",
+   "MOGE_PYLIB"
+  ]
+ },
+ "vggt_1b": {
+  "official_entry": "hf:facebook/VGGT-1B",
+  "weights": [
+   "hf:facebook/VGGT-1B@860abec7937da0a4c03c41d3c269c366e82abdf9:model.safetensors"
+  ],
+  "model_class": "vggt.models.aggregator.Aggregator(img_size=518, patch_size=14, embed_dim=1024); camera/depth/point/track heads not instantiated",
+  "checkpoint_prefix": "aggregator.",
+  "num_layers": 24,
+  "dtype": "float32",
+  "autocast_dtype": null,
+  "tf32": false,
+  "output_dtype": "float32",
+  "input": {
+   "single_image": "white-letterboxed square, 518 px (37x37 grid), one view per forward",
+   "genesis_video": "384 px frames upsampled to 518, each frame as an independent single view",
+   "intphys2": "384 px cache frames 0,2,...,62 upsampled to 518, one view per forward",
+   "check_side": 518
+  },
+  "preprocessing": {
+   "resize": "uint8 bilinear + antialias (torchvision), /255; RGB in [0,1] is fed directly, the Aggregator applies ImageNet normalization internally"
+  },
+  "layers": {
+   "property_tables": "enc (patch-encoder output) and aggregator block pairs [6, 12, 18, 24], selected on validation",
+   "layerwise": "enc + L1..L24",
+   "definition": "enc = DINOv2 patch encoder x_norm_patchtokens (1024-d); Lk = aggregator block-pair k output, concatenation of frame- and global-attention outputs (2048-d), first 5 special tokens removed, no final norm"
+  },
+  "check_layers": [
+   12,
+   24
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); Genesis: per-frame target-mask (exact-area coverage) weighted mean, averaged over the observed frames (ordered_target); global/delta pools also stored; IntPhys2: per-frame spatial mean and exact-area 4x4 grid means for cache frames 0,2,...,62 (32 temporal positions)",
+  "feature_code": [
+   "mass_probe/v2_fair/models/vggt.py",
+   "mass_probe/v2_fair/models/_e_b_base.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "mass_probe/v2_fair/common.py",
+   "mass_probe_scripts/genesis/ei2_core.py",
+   "mass_probe_scripts/genesis/extract_ei2.py",
+   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
+   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py",
+   "mass_probe_scripts/intphys/T04/run_row.py",
+   "mass_probe/intphys/frame_io.py",
+   "release_geometry_seg/code/r2_intphys/extract_t04.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "https://github.com/facebookresearch/vggt @ a288dd0f14786c93483e45524328726ab7b1b4ce",
+  "env_vars": [
+   "VGGT_REPO"
+  ]
+ },
+ "video_depth_anything_vitb": {
+  "official_entry": "hf:depth-anything/Video-Depth-Anything-Base",
+  "exact_revision": "7231d0c6e260f54f103eba5005d01f6efa4f43db",
+  "weights": [
+   "model_root:cache/hf/misc/video_depth_anything_base_7231d0c/video_depth_anything_vitb.pth"
+  ],
+  "weights_note": "video_depth_anything_vitb.pth from HF depth-anything/Video-Depth-Anything-Base at revision 7231d0c6e260f54f103eba5005d01f6efa4f43db, stored as a plain file below MODEL_ROOT",
+  "model_class": "video_depth_anything.video_depth.VideoDepthAnything(encoder='vitb', features=128, out_channels=[96,192,384,768], metric=False); streaming class video_depth_stream.VideoDepthAnything for native depth",
+  "dtype": "float32 weights",
+  "autocast_dtype": "float16 (CUDA autocast in the paper runs; the CPU load check runs fp32)",
+  "tf32": false,
+  "attention": "official PyTorch attention (no xformers)",
+  "input": {
+   "single_image": "white-letterboxed square, 504 px, each image as a length-1 video (T=1), batch 1",
+   "native_depth": "official transform (518 px short side, multiple of 14, OpenCV cubic), official infer_video_depth (32-frame windows) and streaming inference",
+   "check_side": 504
+  },
+  "preprocessing": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resize": "uint8 bilinear + antialias (torchvision) to 504, ImageNet mean/std"
+  },
+  "layers": {
+   "property_tables": "four temporal-module outputs of the DPT depth head (128 channels): post_motion0_layer3_rn, post_motion1_layer4_rn, post_motion2_path4, post_motion3_path3; selected on validation",
+   "native_depth": "depth head output (relative disparity)"
+  },
+  "check_layers": [
+   "post_motion0_layer3_rn",
+   "post_motion3_path3"
+  ],
+  "pooling": "object-masked pooling over the patch grid: ABO mass = mask-coverage-weighted mean; material = mean of cells with coverage >= 0.5 (fallback: cell(s) with the largest positive coverage); native depth: per-sequence disparity alignment (see evaluation code)",
+  "feature_code": [
+   "release_geometry_seg/code/vda/vda_gs.py",
+   "release_geometry_seg/code/R1/gs_vda_v2f.py",
+   "mass_probe_scripts/v2_fair/00_extract.py",
+   "release_geometry_seg/code/vda_native/vn_infer.py"
+  ],
+  "conda_env": "diffusion_encoder",
+  "third_party_code": "https://github.com/DepthAnything/Video-Depth-Anything @ 4f5ae23172ba60fd7bc11ef671cca678842c7072; einops==0.4.1, easydict (pip --target)",
+  "env_vars": [
+   "VDA_REPO",
+   "VDA_PYLIB"
+  ]
+ }
+}

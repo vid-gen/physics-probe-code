@@ -1,0 +1,89 @@
+{
+ "area": "video",
+ "device": "cpu",
+ "env": {
+  "conda_env": "vjepa_probe",
+  "cuda_available": false,
+  "python": "3.10.21",
+  "torch": "2.6.0+cu124"
+ },
+ "input": {
+  "desc": "uniform random RGB in [0,1], ImageNet-normalised; native 16x224",
+  "shape": [
+   1,
+   3,
+   16,
+   224,
+   224
+  ]
+ },
+ "load": {
+  "checkpoint_key": "module",
+  "checkpoint_top_keys": [
+   "module"
+  ],
+  "loader": "official modeling_finetune.vit_giant_patch14_224 strict=True, assign=True",
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 526,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "videomaev2_g",
+ "n_params": 1012611142,
+ "outputs": {
+  "block_00": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 76.0,
+   "mean": 0.09263599663972855,
+   "min": -47.25,
+   "shape": [
+    1,
+    2048,
+    1408
+   ],
+   "std": 7.495253086090088
+  },
+  "block_20": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 54.75,
+   "mean": 0.17471672594547272,
+   "min": -308.0,
+   "shape": [
+    1,
+    2048,
+    1408
+   ],
+   "std": 4.75529670715332
+  },
+  "block_39": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 93.0,
+   "mean": 0.6298080682754517,
+   "min": -1112.0,
+   "shape": [
+    1,
+    2048,
+    1408
+   ],
+   "std": 9.81680679321289
+  },
+  "forward_features": {
+   "dtype": "bfloat16",
+   "finite": true,
+   "max": 1.953125,
+   "mean": 0.002289428608492017,
+   "min": -2.046875,
+   "shape": [
+    1,
+    1408
+   ],
+   "std": 0.2977336347103119
+  }
+ },
+ "seconds": 20.0,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:01:18Z"
+}

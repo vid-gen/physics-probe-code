@@ -1,0 +1,50 @@
+{
+ "area": "video",
+ "device": "cpu",
+ "env": {
+  "conda_env": "videoprism_jax",
+  "cuda_available": false,
+  "python": "3.11.17",
+  "torch": "2.11.0+cu128"
+ },
+ "input": {
+  "desc": "uniform random RGB in [0,1], no normalisation, (B,T,H,W,C)",
+  "shape": [
+   1,
+   1,
+   396,
+   396,
+   3
+  ]
+ },
+ "jax_backend": "cpu",
+ "jax_version": "0.10.2",
+ "load": {
+  "loader": "videoprism.models.get_model + load_pretrained_weights(npz)",
+  "mismatched_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 40,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "videoprism_l",
+ "n_params": 353965056,
+ "outputs": {
+  "final_embeddings": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 12.561700820922852,
+   "mean": -0.016717227175831795,
+   "min": -19.55164337158203,
+   "shape": [
+    1,
+    484,
+    1024
+   ],
+   "std": 0.7251786589622498
+  }
+ },
+ "seconds": 44.8,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T17:59:14Z"
+}

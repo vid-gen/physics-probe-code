@@ -1,0 +1,323 @@
+{
+ "ckpt_id": "videomaev2_b",
+ "env": "vjepa_probe",
+ "spec": {
+  "ckpt_id": "videomaev2_b",
+  "family": "videomaev2",
+  "n_layers": 12,
+  "dim": 768,
+  "patch": 16,
+  "tubelet": 2,
+  "input_res": 384,
+  "content_res": 384,
+  "grid": [
+   24,
+   24
+  ],
+  "env": "vjepa_probe",
+  "layer_names": [
+   "blocks.0",
+   "blocks.1",
+   "blocks.2",
+   "blocks.3",
+   "blocks.4",
+   "blocks.5",
+   "blocks.6",
+   "blocks.7",
+   "blocks.8",
+   "blocks.9",
+   "blocks.10",
+   "blocks.11"
+  ],
+  "native_frames": 16,
+  "native_res": 224,
+  "dtype": "bfloat16",
+  "precision": "bf16 weights + bf16 autocast",
+  "hook": "encoder.blocks[i] forward output (before fc_norm / mean pooling)",
+  "normalization": "ImageNet mean/std in fp32 on RGB [0,1]",
+  "image_mode": "T==1: image repeated 16x (8 temporal token slices returned; caller may average)",
+  "weights": "<DATA_ROOT>/cache/venc_weights/videomaev2_b/distill/vit_b_k710_dl_from_giant.pth",
+  "source": "HF OpenGVLab/VideoMAE2@706cc172d65ebd4dedbee3f9c0183a93df9fa125 distill/vit_b_k710_dl_from_giant.pth",
+  "load_info": {
+   "loader": "official modeling_finetune.vit_base_patch16_224(img 224, 16 frames, 710 classes)",
+   "checkpoint_key": "module",
+   "top_keys": [
+    "module"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "attn_impl": "sdpa",
+   "pos": "native sinusoid 8x14x14 -> spatial bicubic, temporal linear"
+  }
+ },
+ "smoke_runs": [
+  {
+   "n": 3,
+   "frames": 32,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 384,
+    "encoded": 384,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     24,
+     24
+    ]
+   },
+   "layer_shapes": [
+    [
+     16,
+     24,
+     24,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 8.89,
+   "forward_seconds": [
+    0.69,
+    0.116,
+    0.073
+   ],
+   "forward_seconds_warm": 0.094,
+   "peak_gpu_gib": 0.6,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.69,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      38.26054000854492,
+      335.5498046875
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.116,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      37.09972381591797,
+      340.7594299316406
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.073,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      37.10177230834961,
+      388.63232421875
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:10:41"
+  },
+  {
+   "n": 3,
+   "frames": 64,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 384,
+    "encoded": 384,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     24,
+     24
+    ]
+   },
+   "layer_shapes": [
+    [
+     32,
+     24,
+     24,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 8.89,
+   "forward_seconds": [
+    0.426,
+    0.27,
+    0.234
+   ],
+   "forward_seconds_warm": 0.252,
+   "peak_gpu_gib": 0.99,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "dev_O1_s01_v1.npy",
+     "seconds": 0.426,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      36.11212921142578,
+      383.8670349121094
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v2.npy",
+     "seconds": 0.27,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      36.13869094848633,
+      381.2398986816406
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v3.npy",
+     "seconds": 0.234,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      36.1116828918457,
+      381.75982666015625
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:10:42"
+  },
+  {
+   "n": 3,
+   "frames": 16,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 256,
+    "encoded": 256,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     16,
+     16
+    ]
+   },
+   "layer_shapes": [
+    [
+     8,
+     16,
+     16,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 8.89,
+   "forward_seconds": [
+    0.051,
+    0.039,
+    0.041
+   ],
+   "forward_seconds_warm": 0.04,
+   "peak_gpu_gib": 0.29,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.051,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      39.421234130859375,
+      330.10614013671875
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.039,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      36.945953369140625,
+      360.7407531738281
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.041,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      37.60964584350586,
+      393.81640625
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:10:43"
+  },
+  {
+   "n": 3,
+   "frames": 1,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 256,
+    "encoded": 256,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     16,
+     16
+    ]
+   },
+   "layer_shapes": [
+    [
+     8,
+     16,
+     16,
+     768
+    ]
+   ],
+   "n_layers": 12,
+   "load_seconds": 8.89,
+   "forward_seconds": [
+    0.038,
+    0.041,
+    0.029
+   ],
+   "forward_seconds_warm": 0.035,
+   "peak_gpu_gib": 0.27,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.038,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      37.834468841552734,
+      389.4917297363281
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.041,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      37.6595573425293,
+      367.34075927734375
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.029,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      37.22478103637695,
+      376.402099609375
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:10:43"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eo pipefail
+source ~/miniforge3/etc/profile.d/conda.sh && conda activate diffusion_encoder
+cd ${DATA_ROOT}/paper_runs_20261108b_reverse_view/reverse_viewpoint/readout
+python -I v_tc.py --model vggt_1b --stage check

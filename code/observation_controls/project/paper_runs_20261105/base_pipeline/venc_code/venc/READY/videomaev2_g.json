@@ -1,0 +1,351 @@
+{
+ "ckpt_id": "videomaev2_g",
+ "env": "vjepa_probe",
+ "spec": {
+  "ckpt_id": "videomaev2_g",
+  "family": "videomaev2",
+  "n_layers": 40,
+  "dim": 1408,
+  "patch": 14,
+  "tubelet": 2,
+  "input_res": 392,
+  "content_res": 392,
+  "grid": [
+   28,
+   28
+  ],
+  "env": "vjepa_probe",
+  "layer_names": [
+   "blocks.0",
+   "blocks.1",
+   "blocks.2",
+   "blocks.3",
+   "blocks.4",
+   "blocks.5",
+   "blocks.6",
+   "blocks.7",
+   "blocks.8",
+   "blocks.9",
+   "blocks.10",
+   "blocks.11",
+   "blocks.12",
+   "blocks.13",
+   "blocks.14",
+   "blocks.15",
+   "blocks.16",
+   "blocks.17",
+   "blocks.18",
+   "blocks.19",
+   "blocks.20",
+   "blocks.21",
+   "blocks.22",
+   "blocks.23",
+   "blocks.24",
+   "blocks.25",
+   "blocks.26",
+   "blocks.27",
+   "blocks.28",
+   "blocks.29",
+   "blocks.30",
+   "blocks.31",
+   "blocks.32",
+   "blocks.33",
+   "blocks.34",
+   "blocks.35",
+   "blocks.36",
+   "blocks.37",
+   "blocks.38",
+   "blocks.39"
+  ],
+  "native_frames": 16,
+  "native_res": 224,
+  "dtype": "bfloat16",
+  "precision": "bf16 weights + bf16 autocast",
+  "hook": "encoder.blocks[i] forward output (before fc_norm / mean pooling)",
+  "normalization": "ImageNet mean/std in fp32 on RGB [0,1]",
+  "image_mode": "T==1: image repeated 16x (8 temporal token slices returned; caller may average)",
+  "weights": "<DATA_ROOT>/cache/venc_weights/videomaev2_g/mae-g/vit_g_hybrid_pt_1200e_k710_ft.pth",
+  "source": "HF OpenGVLab/VideoMAE2@706cc172d65ebd4dedbee3f9c0183a93df9fa125 mae-g/vit_g_hybrid_pt_1200e_k710_ft.pth",
+  "load_info": {
+   "loader": "official modeling_finetune.vit_giant_patch14_224(img 224, 16 frames, 710 classes)",
+   "checkpoint_key": "module",
+   "top_keys": [
+    "module"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "attn_impl": "sdpa",
+   "pos": "native sinusoid 8x16x16 -> spatial bicubic, temporal linear"
+  }
+ },
+ "smoke_runs": [
+  {
+   "n": 3,
+   "frames": 32,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 392,
+    "encoded": 392,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     28,
+     28
+    ]
+   },
+   "layer_shapes": [
+    [
+     16,
+     28,
+     28,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.57,
+   "forward_seconds": [
+    1.411,
+    0.908,
+    0.99
+   ],
+   "forward_seconds_warm": 0.949,
+   "peak_gpu_gib": 3.71,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 1.411,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      174.7541961669922,
+      217.91908264160156
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.908,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      155.54371643066406,
+      223.11578369140625
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.99,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      161.44630432128906,
+      221.92054748535156
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:11:15"
+  },
+  {
+   "n": 3,
+   "frames": 64,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 392,
+    "encoded": 392,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     28,
+     28
+    ]
+   },
+   "layer_shapes": [
+    [
+     32,
+     28,
+     28,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.57,
+   "forward_seconds": [
+    3.034,
+    2.618,
+    2.631
+   ],
+   "forward_seconds_warm": 2.625,
+   "peak_gpu_gib": 5.49,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "dev_O1_s01_v1.npy",
+     "seconds": 3.034,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      148.93972778320312,
+      226.28671264648438
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v2.npy",
+     "seconds": 2.618,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      149.08889770507812,
+      223.83082580566406
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v3.npy",
+     "seconds": 2.631,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      148.9180908203125,
+      223.63107299804688
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:11:25"
+  },
+  {
+   "n": 3,
+   "frames": 16,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 266,
+    "encoded": 266,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     19,
+     19
+    ]
+   },
+   "layer_shapes": [
+    [
+     8,
+     19,
+     19,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.57,
+   "forward_seconds": [
+    0.201,
+    0.126,
+    0.168
+   ],
+   "forward_seconds_warm": 0.147,
+   "peak_gpu_gib": 2.34,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.201,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      184.0794219970703,
+      216.18959045410156
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.126,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      163.70310974121094,
+      222.84288024902344
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.168,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      171.05062866210938,
+      226.46658325195312
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:11:27"
+  },
+  {
+   "n": 3,
+   "frames": 1,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 266,
+    "encoded": 266,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     19,
+     19
+    ]
+   },
+   "layer_shapes": [
+    [
+     8,
+     19,
+     19,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.57,
+   "forward_seconds": [
+    0.124,
+    0.13,
+    0.171
+   ],
+   "forward_seconds_warm": 0.151,
+   "peak_gpu_gib": 2.32,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.124,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      174.74513244628906,
+      229.78135681152344
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.13,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      169.60293579101562,
+      237.90281677246094
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.171,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      169.45384216308594,
+      225.05030822753906
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:11:29"
+  }
+ ]
+}

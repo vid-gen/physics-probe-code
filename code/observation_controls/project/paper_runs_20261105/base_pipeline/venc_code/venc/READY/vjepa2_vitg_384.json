@@ -1,0 +1,382 @@
+{
+ "ckpt_id": "vjepa2_vitg_384",
+ "env": "vjepa_probe",
+ "spec": {
+  "ckpt_id": "vjepa2_vitg_384",
+  "family": "vjepa2_hf",
+  "n_layers": 40,
+  "dim": 1408,
+  "patch": 16,
+  "tubelet": 2,
+  "input_res": 384,
+  "content_res": 384,
+  "grid": [
+   24,
+   24
+  ],
+  "env": "vjepa_probe",
+  "layer_names": [
+   "blocks.0",
+   "blocks.1",
+   "blocks.2",
+   "blocks.3",
+   "blocks.4",
+   "blocks.5",
+   "blocks.6",
+   "blocks.7",
+   "blocks.8",
+   "blocks.9",
+   "blocks.10",
+   "blocks.11",
+   "blocks.12",
+   "blocks.13",
+   "blocks.14",
+   "blocks.15",
+   "blocks.16",
+   "blocks.17",
+   "blocks.18",
+   "blocks.19",
+   "blocks.20",
+   "blocks.21",
+   "blocks.22",
+   "blocks.23",
+   "blocks.24",
+   "blocks.25",
+   "blocks.26",
+   "blocks.27",
+   "blocks.28",
+   "blocks.29",
+   "blocks.30",
+   "blocks.31",
+   "blocks.32",
+   "blocks.33",
+   "blocks.34",
+   "blocks.35",
+   "blocks.36",
+   "blocks.37",
+   "blocks.38",
+   "blocks.39"
+  ],
+  "native_frames": 64,
+  "native_res": 384,
+  "dtype": "bfloat16",
+  "precision": "bf16 weights + bf16 autocast",
+  "hook": "block forward output (residual stream, before final norm)",
+  "normalization": "ImageNet mean/std in fp32 on RGB [0,1]",
+  "image_mode": "T==1: image repeated 16x (8 temporal token slices returned; caller may average)",
+  "weights": "<DATA_ROOT>/cache/venc_weights/vjepa2_vitg_384",
+  "source": "HF facebook/vjepa2-vitg-fpc64-384@12ca91694b230e0d4b5b0078af6f4ae1d51e933d",
+  "load_info": {
+   "loader": "transformers VJEPA2Model.from_pretrained",
+   "config_grid": 24,
+   "rope": "HF config-grid ids; replaced by repo true-grid ids when grid != config grid"
+  }
+ },
+ "smoke_runs": [
+  {
+   "n": 3,
+   "frames": 32,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 384,
+    "encoded": 384,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     24,
+     24
+    ]
+   },
+   "layer_shapes": [
+    [
+     16,
+     24,
+     24,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.53,
+   "forward_seconds": [
+    0.636,
+    0.464,
+    0.467
+   ],
+   "forward_seconds_warm": 0.465,
+   "peak_gpu_gib": 3.27,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.636,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      550.2518310546875,
+      214.36187744140625
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.464,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      515.8453979492188,
+      203.72479248046875
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.467,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      531.4899291992188,
+      213.18704223632812
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:02:41"
+  },
+  {
+   "n": 3,
+   "frames": 64,
+   "res_requested": 384,
+   "geometry": {
+    "requested": 384,
+    "content": 384,
+    "encoded": 384,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     24,
+     24
+    ]
+   },
+   "layer_shapes": [
+    [
+     32,
+     24,
+     24,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.53,
+   "forward_seconds": [
+    0.429,
+    0.489,
+    0.481
+   ],
+   "forward_seconds_warm": 0.485,
+   "peak_gpu_gib": 4.63,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "dev_O1_s01_v1.npy",
+     "seconds": 0.429,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      520.0559692382812,
+      205.4691925048828
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v2.npy",
+     "seconds": 0.489,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      520.2401733398438,
+      206.22959899902344
+     ]
+    },
+    {
+     "clip": "dev_O1_s01_v3.npy",
+     "seconds": 0.481,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      520.0242919921875,
+      205.71371459960938
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:02:43"
+  },
+  {
+   "n": 3,
+   "frames": 16,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 256,
+    "encoded": 256,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     16,
+     16
+    ]
+   },
+   "layer_shapes": [
+    [
+     8,
+     16,
+     16,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.53,
+   "forward_seconds": [
+    0.442,
+    0.082,
+    0.079
+   ],
+   "forward_seconds_warm": 0.081,
+   "peak_gpu_gib": 2.22,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.442,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      569.036376953125,
+      215.6947479248047
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.082,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      523.4520263671875,
+      207.12353515625
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.079,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      543.1275634765625,
+      216.34869384765625
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:02:43"
+  },
+  {
+   "n": 3,
+   "frames": 1,
+   "res_requested": 256,
+   "geometry": {
+    "requested": 256,
+    "content": 256,
+    "encoded": 256,
+    "pad": [
+     0,
+     0
+    ],
+    "grid": [
+     16,
+     16
+    ]
+   },
+   "layer_shapes": [
+    [
+     8,
+     16,
+     16,
+     1408
+    ]
+   ],
+   "n_layers": 40,
+   "load_seconds": 20.53,
+   "forward_seconds": [
+    0.092,
+    0.077,
+    0.077
+   ],
+   "forward_seconds_warm": 0.077,
+   "peak_gpu_gib": 2.2,
+   "dtype": "bf16",
+   "clips": [
+    {
+     "clip": "100116.npy",
+     "seconds": 0.092,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      550.0667114257812,
+      211.91539001464844
+     ]
+    },
+    {
+     "clip": "10040.npy",
+     "seconds": 0.077,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      530.7474365234375,
+      209.58299255371094
+     ]
+    },
+    {
+     "clip": "10049.npy",
+     "seconds": 0.077,
+     "finite": true,
+     "mean_token_norm_first_last": [
+      543.0421142578125,
+      209.37379455566406
+     ]
+    }
+   ],
+   "gpu": "1",
+   "date": "2026-10-24 20:02:44"
+  }
+ ],
+ "old_adapter_alignment": {
+  "file": "<DATA_ROOT>/release_video_encoders/code/venc/align/vjepa2_vitg_384.json",
+  "clips": [
+   {
+    "path": "ssv2_32f",
+    "clip": "100116.npy",
+    "max_raw_rel_fro": 0.0,
+    "max_raw_rel_max": 0.0,
+    "bitwise": true,
+    "pooled_equal": true
+   },
+   {
+    "path": "ssv2_32f",
+    "clip": "10040.npy",
+    "max_raw_rel_fro": 0.0,
+    "max_raw_rel_max": 0.0,
+    "bitwise": true,
+    "pooled_equal": true
+   },
+   {
+    "path": "intphys_64f",
+    "clip": "dev_O1_s01_v1.npy",
+    "max_raw_rel_fro": 0.0,
+    "max_raw_rel_max": 0.0,
+    "bitwise": true,
+    "pooled_equal": true
+   },
+   {
+    "path": "intphys_64f",
+    "clip": "dev_O1_s01_v2.npy",
+    "max_raw_rel_fro": 0.0,
+    "max_raw_rel_max": 0.0,
+    "bitwise": true,
+    "pooled_equal": true
+   }
+  ]
+ }
+}

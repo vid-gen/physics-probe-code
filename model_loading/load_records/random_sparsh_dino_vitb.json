@@ -1,0 +1,49 @@
+{
+ "area": "tactile",
+ "device": "cpu",
+ "env": {
+  "conda_env": "touch_probe",
+  "cuda_available": false,
+  "python": "3.11.17",
+  "torch": "2.11.0+cu128"
+ },
+ "input": {
+  "shape": [
+   1,
+   6,
+   224,
+   224
+  ],
+  "values": "uniform[0,1) random, seed 0"
+ },
+ "load": {
+  "allowed_missing_keys": [],
+  "allowed_unexpected_keys": [],
+  "missing_keys": [],
+  "n_keys_in_checkpoint": 0,
+  "note": "random initialisation, seed 0; no weights loaded",
+  "reference_state_dict_max_abs_diff": 0.0,
+  "reference_state_dict_same_keys": true,
+  "strict_match": true,
+  "unexpected_keys": []
+ },
+ "model_key": "random_sparsh_dino_vitb",
+ "n_params": 86255616,
+ "outputs": {
+  "patch_mean_final": {
+   "dtype": "float32",
+   "finite": true,
+   "max": 2.332303524017334,
+   "mean": 3.725290298461914e-09,
+   "min": -2.6768887042999268,
+   "shape": [
+    1,
+    768
+   ],
+   "std": 0.8589643239974976
+  }
+ },
+ "seconds": 1.3,
+ "status": "ok",
+ "timestamp_utc": "2026-11-25T18:04:09Z"
+}

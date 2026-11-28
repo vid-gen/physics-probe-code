@@ -1,0 +1,671 @@
+{
+  "version": "20260923-three-encoders-matched32x384-v1",
+  "manifest_sha": "f43e6c45c50457dbcbab00f7dee6657f6101c67491cad9d7865dafa52b7f84f8",
+  "camera_manifest_sha": "7eef67e2ba289f3f5eb1cf2626094a346ec03adad0a7579daa8b31efd0b8aa6c",
+  "sources": {
+    "${OUTPUT_ROOT}/original_work/physics_bl_comparison_20260922/manifest.json": "f43e6c45c50457dbcbab00f7dee6657f6101c67491cad9d7865dafa52b7f84f8",
+    "${OUTPUT_ROOT}/original_work/physics_bl_comparison_20260922/protocol.json": "a234ed5141c15da5022b2b7524afaae184602d797e899dfa193fe872cdeba28d",
+    "${OUTPUT_ROOT}/original_work/physics_bl_comparison_20260922/interventions.py": "a0e0db4058a2f7000c00d3d1d998dc71cb0aad14245330393bd042688d5b55c6",
+    "${OUTPUT_ROOT}/original_work/physics_bl_comparison_20260922/experiment_common.py": "3d05a1966d64c7619bf2114638f00881021b65c07495f166c425cf5edb3ba3e9",
+    "${OUTPUT_ROOT}/original_work/physics_bl_comparison_20260922/extract_base.py": "429c50a5a6c70cd3ba8598b1c8ed3b9d58b757710db845ad21ca9f70ffe1cc8e",
+    "${OUTPUT_ROOT}/original_work/physics_camera_20260923/manifest.json": "7eef67e2ba289f3f5eb1cf2626094a346ec03adad0a7579daa8b31efd0b8aa6c",
+    "${OUTPUT_ROOT}/original_work/physics_camera_20260923/protocol.json": "ce57540db32b43c8f97d76706f0fce82b7bb18b73af9095ee53da15ea4d81ccf",
+    "${OUTPUT_ROOT}/original_work/physics_camera_20260923/evaluate.py": "45e569ed59947762943930da092722dbc74f940d0c9d91794e6f5793a7ebbb2d",
+    "${OUTPUT_ROOT}/original_work/physics_clearcontrast_20260918/readouts.py": "8b71fc1afbd20a698108872500595cd95d3389cb242f29e3393a645d4c39a179",
+    "${OUTPUT_ROOT}/original_work/physics_clearcontrast_20260918/probe_math.py": "4568ca9a0a243d59d8b68320cc9cf032b9b91cf6b28a5e402987b38ed2ebb5dd",
+    "${OUTPUT_ROOT}/original_work/physics_clearcontrast_20260918/feature_integrity.py": "20414fd19565a7f0051f0ec80b9ef6ee3cc93c1c0316fc06694393c0690964f9",
+    "${OUTPUT_ROOT}/original_work/genesis_physics_probe_20260828/scripts/experiment_20260910_native.py": "64a1a367f00c8ef36a416f31a3c56766dbe3f3afcb7829c5d1c75e643ce3dfaf",
+    "${OUTPUT_ROOT}/original_work/physics_extra_interventions_20260918/edit_math.py": "9990ae300f3270217f2fab3413fb2a822258212b378abd830a09c44ed1b0ae33",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/comparison_common.py": "d91c6df1215e817729009398ca573872423436db40679d380364d096af2760b2",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/evaluate_camera.py": "b52a6b2c66ff16c6853c670157e7b78562282ea2a5f0aa2c5b45d2a23c710b61",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/extract.py": "2f3f2b97d5180a19f8cbcf30ef0708f24e513bbf42010a03425428fa1b03ea2a",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/interventions.py": "fde97687a7a7e39b42eaed3d16a90526e8890f7799e80c92fa65a6426f1cf5cf",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/launch.py": "9fe8d8a6fc62ce8d477616966350956178ca64ca750dc89d81cb9cb143e5845e",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/position_adapter.py": "7af704323c84ac1a82566c2dc9f09509128a91d57f6b48567da9d247024d5701",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/prepare.py": "6cac87fe3883cadd8bd25af1a20fe278e0de43a695a8eff8629c116ea81a8cb2",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/report.py": "5b99e542cc7f9ad104fed1553897106695f885a90ff531733c5e33bf5962a0fe",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/run_pipeline.py": "e33d636b466275efdec490723cbac3d176098bbc8d9f27591ac30f7ecaa71e9a",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/test_methods.py": "f47607bf1ed9e104fc606c6255a637aa7b4006b1a6792c320bb1bc09e9042946",
+    "${OUTPUT_ROOT}/original_work/physics_allmodels_32x384_20260923/genesis_core/train.py": "b3d8d88fb6b02e48e1308f57fd64d808300f1aa80c5395c6865b9c2eb47ddb02",
+    "${DATA_ROOT}/original_projects/physics_videomaev2_20260923/third_party/VideoMAEv2/models/modeling_finetune.py": "d132c97369f25207e380e78c59294fd00b93d2f6aa0fb5c4ded19eff26a5a3cb",
+    "${DATA_ROOT}/original_projects/physics_videomaev2_20260923/third_party/VideoMAEv2/dataset/datasets.py": "a6df3d405ebf4d782c9dabebe1e1074399e0ac35079bb24d22945cd86457c947",
+    "${DATA_ROOT}/original_projects/physics_videomaev2_20260923/third_party/VideoMAEv2/run_class_finetuning.py": "eafa08ec1e989bda797532891883763dd3406512ac36228d80a1c62c905db9a1"
+  },
+  "models": {
+    "VideoMAEv2-B": [
+      12,
+      768
+    ],
+    "VJEPA-B": [
+      12,
+      768
+    ],
+    "VJEPA-L": [
+      24,
+      1024
+    ]
+  },
+  "checkpoints": {
+    "VideoMAEv2-B": {
+      "path": "${DATA_ROOT}/original_projects/physics_videomaev2_20260923/models/distill/vit_b_k710_dl_from_giant.pth",
+      "sha": "8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec"
+    },
+    "VJEPA-B": {
+      "path": "${DATA_ROOT}/original_projects/genesis_physics_probe_20260828/models/vjepa2_1_vitb_dist_vitG_384.pt",
+      "sha": "848a77c33cc9e6649ed2119c9bea1e2c569bcdab9539ff3e7c02ccc2959ddf4d"
+    },
+    "VJEPA-L": {
+      "path": "${DATA_ROOT}/original_projects/genesis_physics_probe_20260828/models/vjepa2_1_vitl_dist_vitG_384.pt",
+      "sha": "7ea9b7cb4a75d10644a8a8d42cff9e177b10dca8f02173f0eaf2b0bed82838c6"
+    }
+  },
+  "videomaev2_git": "29eab1e8a588d1b3ec0cdec7b03a86cca491b74b",
+  "videomaev2_provenance": "Official distill/vit_b_k710_dl_from_giant.pth; K710 distilled from action-finetuned giant; not pure SSL",
+  "frames": 32,
+  "size": 384,
+  "sampling": "rint(linspace(0,prefix_frames-1,32)); same physical time span",
+  "resize": "bilinear RGB with antialias; area coverage masks; no crop",
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "vjepa_position": "official RoPE interpolation; 64-frame layout at 384; keep only first 16*24*24 tokens before attention",
+  "videomaev2_position": "official source 16x224 table; bicubic space 14 to 24 then linear time 8 to 16; frozen input-adaptation, not native checkpoint size",
+  "seeds": [
+    91801,
+    91802,
+    91803
+  ],
+  "targets": {
+    "mass": [
+      "mass_log10",
+      "future_displacement"
+    ],
+    "force": [
+      "force",
+      "future_displacement"
+    ],
+    "friction": [
+      "friction",
+      "speed_mean",
+      "future_displacement"
+    ],
+    "gravity": [
+      "gravity",
+      "position_z",
+      "acceleration_z",
+      "future_drop",
+      "future_velocity_z"
+    ],
+    "rotation": [
+      "damping",
+      "omega_mean",
+      "omega_signed_mean",
+      "omega_terminal",
+      "future_omega",
+      "future_angle"
+    ],
+    "contact": [
+      "future_contact",
+      "future_displacement"
+    ],
+    "direction": [
+      "direction",
+      "speed_mean",
+      "future_displacement"
+    ],
+    "kinematics": [
+      "position_x",
+      "position_y",
+      "position_z",
+      "vx",
+      "vy",
+      "vz",
+      "speed_mean",
+      "speed_vector_mean",
+      "speed_horizontal",
+      "speed_vertical_abs",
+      "future_displacement",
+      "future_velocity_x",
+      "future_velocity_y",
+      "future_velocity_z"
+    ],
+    "acceleration": [
+      "acceleration_x",
+      "acceleration_y",
+      "acceleration_z",
+      "acceleration_mag",
+      "future_displacement"
+    ]
+  },
+  "counts": [
+    {
+      "task": "mass",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 56,
+          "groups": 14
+        },
+        "val": {
+          "videos": 20,
+          "groups": 5
+        },
+        "test": {
+          "videos": 24,
+          "groups": 6
+        }
+      }
+    },
+    {
+      "task": "mass",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 48,
+          "groups": 12
+        },
+        "val": {
+          "videos": 28,
+          "groups": 7
+        },
+        "test": {
+          "videos": 24,
+          "groups": 6
+        }
+      }
+    },
+    {
+      "task": "mass",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 48,
+          "groups": 12
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 20,
+          "groups": 5
+        }
+      }
+    },
+    {
+      "task": "force",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 60,
+          "groups": 15
+        },
+        "val": {
+          "videos": 28,
+          "groups": 7
+        },
+        "test": {
+          "videos": 28,
+          "groups": 7
+        }
+      }
+    },
+    {
+      "task": "force",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 60,
+          "groups": 15
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 24,
+          "groups": 6
+        }
+      }
+    },
+    {
+      "task": "force",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 56,
+          "groups": 14
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 28,
+          "groups": 7
+        }
+      }
+    },
+    {
+      "task": "friction",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "friction",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "friction",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "gravity",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "gravity",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "gravity",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "rotation",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 96,
+          "groups": 24
+        },
+        "val": {
+          "videos": 48,
+          "groups": 12
+        },
+        "test": {
+          "videos": 48,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "task": "rotation",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 96,
+          "groups": 24
+        },
+        "val": {
+          "videos": 48,
+          "groups": 12
+        },
+        "test": {
+          "videos": 48,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "task": "rotation",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 96,
+          "groups": 24
+        },
+        "val": {
+          "videos": 48,
+          "groups": 12
+        },
+        "test": {
+          "videos": 48,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "task": "contact",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 58,
+          "groups": 29
+        },
+        "val": {
+          "videos": 34,
+          "groups": 17
+        },
+        "test": {
+          "videos": 32,
+          "groups": 16
+        }
+      }
+    },
+    {
+      "task": "contact",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 66,
+          "groups": 33
+        },
+        "val": {
+          "videos": 30,
+          "groups": 15
+        },
+        "test": {
+          "videos": 28,
+          "groups": 14
+        }
+      }
+    },
+    {
+      "task": "contact",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 54,
+          "groups": 27
+        },
+        "val": {
+          "videos": 34,
+          "groups": 17
+        },
+        "test": {
+          "videos": 36,
+          "groups": 18
+        }
+      }
+    },
+    {
+      "task": "direction",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 128,
+          "groups": 32
+        }
+      }
+    },
+    {
+      "task": "direction",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 128,
+          "groups": 32
+        }
+      }
+    },
+    {
+      "task": "direction",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 128,
+          "groups": 32
+        }
+      }
+    },
+    {
+      "task": "kinematics",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 96,
+          "groups": 24
+        },
+        "val": {
+          "videos": 48,
+          "groups": 12
+        },
+        "test": {
+          "videos": 48,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "task": "kinematics",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 96,
+          "groups": 24
+        },
+        "val": {
+          "videos": 48,
+          "groups": 12
+        },
+        "test": {
+          "videos": 48,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "task": "kinematics",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 96,
+          "groups": 24
+        },
+        "val": {
+          "videos": 48,
+          "groups": 12
+        },
+        "test": {
+          "videos": 48,
+          "groups": 12
+        }
+      }
+    },
+    {
+      "task": "acceleration",
+      "seed": 91801,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "acceleration",
+      "seed": 91802,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    },
+    {
+      "task": "acceleration",
+      "seed": 91803,
+      "counts": {
+        "train": {
+          "videos": 64,
+          "groups": 16
+        },
+        "val": {
+          "videos": 32,
+          "groups": 8
+        },
+        "test": {
+          "videos": 32,
+          "groups": 8
+        }
+      }
+    }
+  ],
+  "views": [
+    "original",
+    "yaw35",
+    "elev15"
+  ],
+  "modes_original": [
+    "ordered",
+    "static",
+    "terminal",
+    "global"
+  ],
+  "modes_camera": [
+    "ordered",
+    "terminal",
+    "global"
+  ],
+  "pooling": "post-block pre-output-norm tokens: target coverage mean; global mean; direction late-minus-early",
+  "probe": "train-only standardization/PCA16; validation alpha then layer; train+val refit; all layers reported",
+  "alphas": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "bootstrap": 1000,
+  "model_selection": "no test-based tuning",
+  "crosscamera": "each model own newly locked original-view head; no refit or calibration on new views",
+  "edits": "same 9.22 rank1 LEACE, dev only, fixed future head; 100 random controls of each kind",
+  "comparison_limit": "Frozen pretrained systems differ in data, objective, distillation and positional encoding; not objective causal isolation",
+  "old_protocol_limit": "Old 16x224 and prior 32x384 scores kept; primary ranks use this fresh matched run only",
+  "exclusion": "No historical suspect splits; no new generation; no native future predictor or IntPhys2 claims"
+}

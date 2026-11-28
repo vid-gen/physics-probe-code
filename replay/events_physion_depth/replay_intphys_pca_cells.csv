@@ -1,0 +1,16 @@
+item,cell,n_samples,metric_paper,metric_replay,refit_abs_err,coord_refit_max_abs_err,status
+Figures 7-10,dinov3_vitl16_frame PC1 explained variance (%),1012,11.4,11.4,0.0,3e-06,exact
+Figures 7-10,dinov3_vitl16_frame PC2 explained variance (%),1012,7.2,7.2,0.0,3e-06,exact
+Figures 7-10,vjepa21_vitl PC1 explained variance (%),1012,10.1,10.1,0.0,4e-06,exact
+Figures 7-10,vjepa21_vitl PC2 explained variance (%),1012,8.4,8.4,0.0,4e-06,exact
+Figures 7-10,qwen3vl_8b_vis PC1 explained variance (%),1012,14.9,14.9,0.0,4e-06,exact
+Figures 7-10,qwen3vl_8b_vis PC2 explained variance (%),1012,8.8,8.8,0.0,4e-06,exact
+Figures 7-10,vggt_1b_frame PC1 explained variance (%),1012,14.1,14.1,0.0,4e-06,exact
+Figures 7-10,vggt_1b_frame PC2 explained variance (%),1012,9.9,9.9,0.0,4e-06,exact
+Figures 7-10,ltx25_22b PC1 explained variance (%),1012,7.4,7.4,0.0,3e-06,exact
+Figures 7-10,ltx25_22b PC2 explained variance (%),1012,5.1,5.1,0.0,3e-06,exact
+Figures 7-10,cosmos25_2b PC1 explained variance (%),1012,10.0,10.0,0.0,3e-06,exact
+Figures 7-10,cosmos25_2b PC2 explained variance (%),1012,6.3,6.3,0.0,3e-06,exact
+Appendix text,two PCs retain 12.5-24.0% (sum of displayed labels),1012,12.5-24.0,12.5-24.0,,,exact
+Appendix text,"best single-PC AUROC at most (argmax ('cosmos25_2b', 'immutability'))",,0.672,0.6716,,,exact
+Appendix text,best single-PC AUROC below 0.57 for DINOv3/Qwen3-VL/VGGT (max),,<0.57,0.556,,,exact

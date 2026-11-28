@@ -1,0 +1,51 @@
+{
+  "description": "Original released per-sample predictions and printed-value/source-summary references, copied byte-for-byte. No synthetic examples or score changes.",
+  "source_archive": "predictions-observation-controls-001.zip",
+  "files": {
+    "genesis_material_predictions.csv.gz": {
+      "source": "predictions/observation_controls/genesis_material_predictions.csv.gz"
+    },
+    "genesis_regression_predictions.csv.gz": {
+      "source": "predictions/observation_controls/genesis_regression_predictions.csv.gz"
+    },
+    "source_summary_values.csv": {
+      "source": "replay/observation_controls/source_summary_values.csv"
+    },
+    "paper_values_table19.csv": {
+      "source": "replay/observation_controls/paper_values_table19.csv"
+    },
+    "paper_values_figure5_annotations.csv": {
+      "source": "replay/observation_controls/paper_values_figure5_annotations.csv"
+    }
+  },
+  "expected": {
+    "source_cells": 966,
+    "table19": {
+      "exact": 648,
+      "rounding": 0,
+      "mismatch": 0
+    },
+    "figure5": {
+      "exact": 45,
+      "rounding": 3,
+      "mismatch": 0
+    },
+    "figure_known_rounding_keys": [
+      [
+        "qwen3vl_8b_vis",
+        "friction",
+        "static"
+      ],
+      [
+        "ltx25_22b",
+        "mass_log10",
+        "terminal"
+      ],
+      [
+        "cosmos25_2b",
+        "speed_mean",
+        "static"
+      ]
+    ]
+  }
+}

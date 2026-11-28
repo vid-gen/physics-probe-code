@@ -1,0 +1,101 @@
+{
+ "model": "dinov3_vitl16",
+ "device": "cpu",
+ "seed": "91801",
+ "episodes": [
+  "gmat_A_g005_metal_box_orig_camera_a",
+  "gmat_A_g005_wood_box_orig_camera_a",
+  "gmat_A_g005_plastic_box_orig_camera_a",
+  "gmat_A_g005_rubber_box_orig_camera_a",
+  "gmat_A_g005_glass_box_orig_camera_a",
+  "gmat_A_g005_stone_box_orig_camera_a",
+  "gmat_A_g008_metal_box_orig_camera_a",
+  "gmat_A_g008_wood_box_orig_camera_a",
+  "gmat_A_g008_plastic_box_orig_camera_a",
+  "gmat_A_g008_rubber_box_orig_camera_a",
+  "gmat_A_g008_glass_box_orig_camera_a",
+  "gmat_A_g008_stone_box_orig_camera_a"
+ ],
+ "results": [
+  {
+   "condition": "normal",
+   "setting": "original",
+   "readout": "mlp",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.027118682861328125
+  },
+  {
+   "condition": "normal",
+   "setting": "original",
+   "readout": "ridge",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.002228719783050115
+  },
+  {
+   "condition": "static",
+   "setting": "fixed",
+   "readout": "mlp",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.030418872833251953
+  },
+  {
+   "condition": "static",
+   "setting": "fixed",
+   "readout": "ridge",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.005143445150358333
+  },
+  {
+   "condition": "static",
+   "setting": "refit",
+   "readout": "mlp",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.039136290550231934
+  },
+  {
+   "condition": "static",
+   "setting": "refit",
+   "readout": "ridge",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.0036458210953240755
+  },
+  {
+   "condition": "terminal",
+   "setting": "fixed",
+   "readout": "mlp",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.07305526733398438
+  },
+  {
+   "condition": "terminal",
+   "setting": "fixed",
+   "readout": "ridge",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.006580677935244084
+  },
+  {
+   "condition": "terminal",
+   "setting": "refit",
+   "readout": "mlp",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.06931304931640625
+  },
+  {
+   "condition": "terminal",
+   "setting": "refit",
+   "readout": "ridge",
+   "n": 12,
+   "same_class": 12,
+   "max_abs_score_diff": 0.00501580747180419
+  }
+ ]
+}
