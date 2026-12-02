@@ -12,23 +12,33 @@
   <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts"><img src="../../assets/badges/huggingface.svg" alt="下载数据和训练好的读出头"></a>
 </p>
 
-[第一次运行](#first-run) · [复现表 5 的 DINOv3](#dinov3-future) · [查找其他实验](#experiment-index)
+[运行 CPU 示例](#first-run) · [复现表 5 的 DINOv3](#dinov3-future) · [查找其他实验](#experiment-index)
 
 </div>
 
 <p align="center"><a href="../../assets/introduction.pdf"><img src="../../assets/introduction.png" width="100%" alt="论文的物理任务、模型和实验概览"></a></p>
 
-在普通电脑上体验代码，可以先跑 CPU 示例。要复现论文里的结果，先选**表中的目标列和模型配置**。以表 5 的 DINOv3 为例，同一行里有 IntPhys2 事件判断、SSv2 碰撞识别和 Genesis 未来运动。下面的完整示例从视频开始复现其中的三个 Genesis 指标。
+## 获取代码
 
-<a id="first-run"></a>
-
-## 第一次运行
-
-在新电脑上安装 [Git](https://git-scm.com/downloads) 和 [Python 3.12](https://www.python.org/downloads/)。在准备存放项目的位置打开终端，依次执行下面两行。后续命令都从仓库根目录运行。
+安装 [Git](https://git-scm.com/downloads) 和 [Python 3.12](https://www.python.org/downloads/)，克隆仓库。后续命令都在仓库根目录执行。
 
 ```sh
 git clone https://github.com/vid-gen/physics-probe-code.git
 cd physics-probe-code
+```
+
+<a id="first-run"></a>
+
+## 运行 CPU 示例
+
+用训练好的 V-JEPA 2.1 读出头对仓库自带的 8 个样本做预测。按使用的终端选择下面一组命令。
+
+**Linux 或 macOS**
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python examples/native_readout.py --output-dir outputs/native
 ```
 
 **Windows PowerShell**
@@ -39,74 +49,87 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe examples/native_readout.py --output-dir outputs/native
 ```
 
-**Linux 或 macOS**
-
-```sh
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python examples/native_readout.py --output-dir outputs/native
-```
-
-终端显示 **PASSED: 8 predictions** 即表示示例通过。打开 `outputs/native/predictions.csv`，能看到四个摩擦场景和四个旋转场景的预测。这个例子使用仓库自带的 V-JEPA 2.1 预测 token 特征，实际执行训练好的读出头。
-
-要用 CPU 核对一张完整的论文表格，可以用同一个 Python 解释器运行 `examples/replay_observation_controls.py --output-dir outputs/observation`。程序从附带的逐样本预测重新计算指标。打开 `outputs/observation/summary.json` 查看表 19 的 648 项匹配结果，逐项明细在同目录的 `comparisons.csv`。图 5 有三处已记录的末位舍入差异。
+终端显示 **PASSED: 8 predictions** 后，打开 `outputs/native/predictions.csv`，查看四个摩擦场景和四个旋转场景的预测。要从仓库自带的测试预测复算表 19，请见[结果核对说明](../../VALIDATION.md#table-19)。
 
 <a id="dinov3-future"></a>
 
-## 完整示例 · 表 5 的 DINOv3 未来运动预测
+## 复现表 5 中 DINOv3 的未来运动预测
 
-**要复现的问题。** 只给定 Genesis 视频的观测片段，从 DINOv3 ViT-L/16 特征能多准确地预测未来位移、角速度和有符号累积转角？这个流程从原始视频提取 DINOv3 特征，对三个目标分别应用三个分组划分的固定读出头，最后计算各测试集上的 R²。
+表 5 的 DINOv3 ViT-L/16 行有三个 **Genesis** 指标。下面从每段视频的观测窗口提取特征，再用训练好的读出头预测未来位移、角速度和有符号累积转角。
 
-**1. 建立 GPU 环境。** 在仓库根目录操作。下面使用 Python 3.12 和支持 BF16 的 NVIDIA 显卡。Windows 用户运行第一组命令，Linux 用户运行第二组。
+### 1. 配置环境
 
-```powershell
-py -3.12 -m venv .venv-dino
-.\.venv-dino\Scripts\Activate.ps1
-```
+这条流程使用 Python 3.12 和支持 BF16 的 NVIDIA GPU。在仓库根目录创建并激活特征提取环境。
+
+**Linux**
 
 ```sh
 python3.12 -m venv .venv-dino
 source .venv-dino/bin/activate
 ```
 
-在刚激活的环境中运行下面三行。CUDA 13.0 这组安装命令已在 RTX 5090 上验证。如果你的显卡驱动需要其他 CUDA 版本，可在 [PyTorch 官方安装页](https://pytorch.org/get-started/locally/)选择对应的 torch 和 torchvision。
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv .venv-dino
+.\.venv-dino\Scripts\Activate.ps1
+```
+
+按操作系统和显卡驱动选择对应的 CUDA 版本，安装 PyTorch 和 torchvision。以 CUDA 13.0 为例，可运行下面的命令。[PyTorch 官方安装选项](https://pytorch.org/get-started/locally/)
 
 ```sh
 python -m pip install torch==2.12.1 torchvision==0.27.1 --index-url https://download.pytorch.org/whl/cu130
+```
+
+安装其余依赖，确认当前环境的 CUDA 和 BF16 检查均输出 `True`。
+
+```sh
 python -m pip install -r requirements-dinov3-future.txt
 python -c "import torch; print(torch.cuda.is_available(), torch.cuda.is_bf16_supported())"
 ```
 
-使用 GPU 时，两项都应输出 `True`。若 PowerShell 限制激活脚本，后续命令中的 `python` 和 `hf` 可分别写成 `.\.venv-dino\Scripts\python.exe` 和 `.\.venv-dino\Scripts\hf.exe`。
+### 2. 下载实验数据和读出头
 
-**2. 安装这项实验的数据。** 以下命令下载并解压两个 ZIP，共 **488.5 MB**。Genesis 主包里有视频、目标掩码、真值和测试划分，干预实验读出头包里有该实验共用的固定未来读出头。去掉 `--install` 可以先看文件名和体积。
+运行以下命令下载并解压两个 ZIP，共 **488.5 MB**。Genesis 主包提供视频、目标掩码、真值和分组划分。读出头包提供三个目标在三个划分上使用的九个固定读出头。
 
 ```sh
 python tools/prepare_experiment.py genesis-future --model dinov3_vitl16 --install
 ```
 
-**3. 下载冻结的 DINOv3 骨干。** 在 [DINOv3 ViT-L/16 官方模型页](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m)申请访问。获批后用同一账号登录，下载配置与权重，约 1.21 GB。命令使用模型清单中登记的等价权重版本。
+### 3. 下载 DINOv3 ViT-L/16
+
+在[官方模型页](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m)申请访问。获批后，用同一账号登录，下载模型配置和权重（约 1.21 GB）。
 
 ```sh
 hf auth login
 hf download facebook/dinov3-vitl16-pretrain-lvd1689m config.json model.safetensors --revision ea8dc2863c51be0a264bab82070e3e8836b02d51 --local-dir models/dinov3-vitl16
 ```
 
-**4. 运行并核对结果。** 三个目标在三个划分的测试集里合计涉及 164 段不同视频。中断后重新运行相同命令，可以复用已经提取的片段。
+### 4. 运行所选目标
+
+复现表 5 的全部三个指标，执行以下命令。
 
 ```sh
 python tools/reproduce_dinov3_future.py run --weights models/dinov3-vitl16 --device cuda
 ```
 
-| 在 `outputs/dinov3-future/` 打开 | 能看到什么 |
+只复现位移，执行以下命令。
+
+```sh
+python tools/reproduce_dinov3_future.py run --weights models/dinov3-vitl16 --device cuda --target displacement --output outputs/dino-displacement
+```
+
+单独复现角速度或累积转角时，将 `--target` 分别设为 `angular-velocity` 或 `rotation`，并为该目标指定输出目录。
+
+### 5. 查看结果
+
+三个目标的默认输出目录是 `outputs/dinov3-future/`，上面位移示例的输出目录是 `outputs/dino-displacement/`。
+
+| 文件 | 查看内容 |
 |---|---|
-| `metrics.csv` | 每个目标有三个划分的测试 R² 和一行 `mean`。论文表 5 的三项目标均值按位移、角速度、累积转角依次为 **0.535、0.058、0.104**。 |
-| `predictions.csv` | 每一行对应一个目标、一个测试划分和一段视频，包含真值与预测值。同一视频进入两个测试划分时会分别列出。 |
-| `features/` | 每段视频一个 DINOv3 特征文件。特征提取完成后，运行 `python tools/reproduce_dinov3_future.py score` 即可用 CPU 重新计算读出预测和指标。 |
-
-这套流程在 Windows、RTX 5090 上从头提取特征，生成 **356 条测试预测**。位移、角速度和累积转角的平均测试 R² 分别为 **0.534221、0.059733、0.105285**。原实验未舍入的对应均值为 **0.534700、0.058499、0.104060**，两次计算最大绝对差约为 **0.00124**。
-
-想先检查数据和模型是否能配合运行，可执行 `python tools/reproduce_dinov3_future.py extract --weights models/dinov3-vitl16 --device cuda --limit 1`。只关心位移，可在完整运行命令末尾加上 `--target displacement --output outputs/dino-displacement`，只提取位移任务的 44 个测试片段。三个目标名分别为 `displacement`、`angular-velocity` 和 `rotation`。
+| `metrics.csv` | 找到每个目标的 `mean` 行，将平均测试 R² 与表 5 对照。论文中的位移为 **0.535**，角速度为 **0.058**，有符号累积转角为 **0.104**。 |
+| `predictions.csv` | 按视频和测试划分查看预测值与真值。完整运行覆盖 **164 段不同视频**，共生成 **356 条逐目标、逐划分的预测**。 |
+| `features/` | 保存每段视频的特征。使用默认输出目录时，运行 `python tools/reproduce_dinov3_future.py score` 即可用已有特征重新评分。 |
 
 <a id="experiment-index"></a>
 
@@ -132,7 +155,7 @@ python tools/prepare_experiment.py intphys2 --model ltx25_22b
 
 其他模型使用各自的提取脚本。先在[模型清单](../../MODEL_SOURCES.csv)查找对应配置，`official_entry` 是官方模型来源，`exact_revision` 是权重版本，`conda_env` 是提取环境。按[环境说明](../../env/README.md)安装，再打开上表最后一列，查看工作目录、提取命令、读出或训练命令以及输出位置。包含大小写不同配置名的多模型压缩包需要解压到区分大小写的 Linux 文件系统。Genesis 原始输入随数据包发布，其他基准的媒体文件从各数据集原始来源获取。
 
-[数据包内容](../../ARTIFACTS.md) · [论文与代码对应关系](../../PAPER_RESULTS_MAP.md) · [Genesis 样本结构](../../GENESIS_DATA.md) · [需要重新拟合的组件](../../DELETED_MATERIALS_AND_REBUILD.md) · [验证记录](../../VALIDATION.md)
+[数据包内容](../../ARTIFACTS.md) · [论文与代码对应关系](../../PAPER_RESULTS_MAP.md) · [Genesis 样本结构](../../GENESIS_DATA.md) · [需要重新拟合的组件](../../DELETED_MATERIALS_AND_REBUILD.md) · [结果核对说明](../../VALIDATION.md)
 
 ## Acknowledgements
 

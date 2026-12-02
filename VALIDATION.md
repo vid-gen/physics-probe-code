@@ -1,45 +1,59 @@
-# Execution validation
+# Check your results
 
-## Bundled CPU examples
+## CPU readout example
 
-The examples were run in a fresh virtual environment with system site-packages disabled. The only runtime dependency was NumPy 2.5.3.
+Follow the [CPU setup](README.md#first-run) and open `outputs/native/predictions.csv`. Compare the eight predicted values with their references. Open `outputs/native/summary.json` for the maximum absolute difference and the pass status.
 
-Both examples and all 27 tests passed in independent Windows x86-64 environments using **Python 3.12.14** and **Python 3.14.7**, each with NumPy 2.5.3. Both environments passed `pip check`.
+<a id="table-19"></a>
 
-| Example | Result |
-|---|---|
-| `examples/native_readout.py` | Eight held-out predictions from the released friction/rotation heads; maximum absolute error 4.44e-16 against the saved predictions |
-| `examples/replay_observation_controls.py` | 966 source-summary comparisons with maximum error 0; all 648 Table 19 cells match; Figure 5 has 45 matching annotations and three documented last-digit differences |
+## Recalculate Table 19
 
-The input arrays and prediction records come from the released experiments. Their source paths and sample identities are documented under `examples/data/`. The native example's subset metrics describe its eight samples; paper metrics use the complete evaluation sets.
+From the repository root, run the observation-control example with the Python interpreter from the CPU environment.
 
-The tests cover the CPU examples, package selection, installation, and the DINOv3 fixed-head scoring protocol.
-Run `python -m unittest discover -s tests -v` from the repository root using the [CPU environment](README.md#first-run).
+**Linux or macOS**
 
-The GitHub Actions workflow targets Python 3.12 and 3.14 on Windows and Ubuntu. Hosted checks run after upload; the local environment above is the one tested during preparation.
+```sh
+.venv/bin/python examples/replay_observation_controls.py --output-dir outputs/observation
+```
 
-## DINOv3 future motion from raw Genesis observations
+**Windows PowerShell**
 
-The [Table 5 walkthrough](README.md#dinov3-future) was executed on Windows x86-64 with Python 3.12.14,
-an RTX 5090, torch 2.12.1+cu130, torchvision 0.27.1+cu130 and Transformers 5.15.1. The inputs were
-the main Genesis archive, the released future heads and the official DINOv3 ViT-L/16 backbone.
-Each target averages the R² of three separate test partitions. The evaluation processed 164 unique
-clips and produced 356 predictions across the three targets and partitions.
+```powershell
+.\.venv\Scripts\python.exe examples/replay_observation_controls.py --output-dir outputs/observation
+```
 
-| Target | Original run, before display rounding | Fresh extraction and scoring |
-|---|---:|---:|
-| Displacement | 0.534700 | 0.534221 |
-| Angular velocity | 0.058499 | 0.059733 |
-| Signed accumulated rotation | 0.104060 | 0.105285 |
+Open `outputs/observation/summary.json` and check the `table19` entry for 648 exact matches. Use `outputs/observation/comparisons.csv` to inspect a particular cell or Figure 5 annotation.
 
-Scoring the regenerated features again with NumPy on CPU reproduced all 356 predictions. The
-maximum absolute difference between the three original and newly extracted mean R² values was 0.00124
-when rounded up to five decimal places.
+## Compare the DINOv3 future predictions with Table 5
 
-## Other experimental workflows
+Run the [Genesis future-motion example](README.md#dinov3-future). In `outputs/dinov3-future/metrics.csv`, select the `mean` row for each target to compare its three-split mean test R² with the paper.
 
-The other full raw-input paths require the datasets, backbone checkpoints and model environments identified in their guides. The recorded checks below cover earlier CPU replays from saved experimental outputs. For newly generated features and predictions, follow the corresponding extraction and readout stages. Components that require refitting are listed in [rebuild guidance](DELETED_MATERIALS_AND_REBUILD.md).
+| Target in the CSV | Table 5 mean test R² |
+|---|---:|
+| `displacement` | 0.535 |
+| `angular-velocity` | 0.058 |
+| `rotation` | 0.104 |
 
-Earlier local CPU replays covered native interventions, Genesis summaries, observation controls, pooled interventions, IntPhys2, SSv2, future states, native depth, IntPhys2 PCA, audio/touch, Physion++, and the full-PACO supplement. Native intervention replay compared 29,592 predictions with maximum absolute error 7.99e-15. Full-PACO replay compared 174 metrics with maximum error 2.22e-16 against stored run metrics.
+To trace a result to individual videos, open `predictions.csv` in the same directory. Filter by target and split, then compare each episode's prediction with its ground truth.
 
-Display-rounding and float16-argmax differences remain documented alongside the corresponding results. The visual-property/layer/scale replay requires the case-sensitive full artifact tree. See [`replay/REPLAY_ERRORS.md`](replay/REPLAY_ERRORS.md) for archived experimenter replay records and remaining checks.
+## Check another paper result
+
+Find the table or figure, model and target in the [paper-to-code map](PAPER_RESULTS_MAP.md). Follow its [experiment guide](README.md#experiment-index) to generate the corresponding predictions and compute the reported metric.
+
+## Run the repository tests
+
+From the repository root, run dependency and unit checks with the same interpreter used for the CPU example.
+
+**Linux or macOS**
+
+```sh
+.venv/bin/python -m pip check
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
