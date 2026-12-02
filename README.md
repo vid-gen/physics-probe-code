@@ -7,8 +7,8 @@
 English | [简体中文](docs/i18n/README_zh.md)
 
 <p>
-  <img src="assets/badges/homepage.svg" alt="Homepage (forthcoming)">
-  <img src="assets/badges/arxiv.svg" alt="arXiv (forthcoming)">
+  <a href="https://vid-gen.github.io/physics-probe/"><img src="assets/badges/homepage.svg" alt="Project homepage"></a>
+  <img src="assets/badges/arxiv.svg" alt="Paper on arXiv">
   <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts"><img src="assets/badges/huggingface.svg" alt="Download the data and trained readouts"></a>
 </p>
 

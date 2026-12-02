@@ -7,8 +7,8 @@
 [English](../../README.md) | 简体中文
 
 <p>
-  <img src="../../assets/badges/homepage.svg" alt="项目主页（待发布）">
-  <img src="../../assets/badges/arxiv.svg" alt="arXiv（待发布）">
+  <a href="https://vid-gen.github.io/physics-probe/"><img src="../../assets/badges/homepage.svg" alt="项目主页"></a>
+  <img src="../../assets/badges/arxiv.svg" alt="arXiv 论文">
   <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts"><img src="../../assets/badges/huggingface.svg" alt="下载数据和训练好的读出头"></a>
 </p>
 
