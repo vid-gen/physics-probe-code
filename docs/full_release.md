@@ -9,10 +9,7 @@ properties (mass, material), physical states and dynamical parameters in simulat
 changes (temporal order, viewpoint, shape, material) and on targeted interventions in representation space.
 
 The GitHub repository contains the released project code, environment exports, result map, and replay/provenance documentation.
-Trained readouts, intervention editors, sample/split/pair manifests, predictions, and retained feature records are supplied in
-separate artifact ZIPs. Install these downloads into the repository root before replaying results; see [ARTIFACTS.md](../ARTIFACTS.md).
-Raw dataset media and third-party backbone checkpoints are excluded. Some original heads and material-MLP input scalers were
-never saved, and some values are checked against saved per-layer metrics rather than per-sample predictions.
+The [artifact guide](../ARTIFACTS.md) lists the available Genesis videos and states, split manifests, trained readouts and fitted editors. Choose the inputs for your experiment, then extract features with the official backbone and generate predictions. The two [bundled CPU examples](../README.md) include their own test inputs.
 
 The artifacts preserve distinct `vjepa21_vitg` and `vjepa21_vitG` paths. Extract and run them on a **case-sensitive Linux
 filesystem**; case-insensitive extraction can merge different models. A project license has not yet been supplied; see
@@ -27,12 +24,12 @@ filesystem**; case-insensitive extraction can merge different models. A project 
 | `model_loading/` | loading configurations, loading checks (`load_check.py`), and their records |
 | `env/` | exported conda environments (`environment.yml`, `requirements.txt`, `versions.json`) and an environment -> entry-point table (`env/README.md`) |
 | `code/<area>/` | source code of feature extraction, readout training, evaluation and plotting; `code/<area>/RUN_COMMANDS.md` gives the complete commands and the conda environment of every step |
-| `readouts/<area>/` | released readouts and selection logs; available scalers, PCA, class maps, thresholds, selected layers and hyper-parameters; Fixed and per-condition Refit readouts stored separately; missing components documented in `DELETED_MATERIALS_AND_REBUILD.md` |
+| `readouts/<area>/` | retained readouts and selected configuration records; available scalers, PCA, class maps, thresholds, selected layers and hyper-parameters; Fixed and per-condition Refit readouts stored separately; missing components documented in `DELETED_MATERIALS_AND_REBUILD.md` |
 | `editors/` | intervention editors: pooled LEACE erasers with their PCA16 coordinates, native V-JEPA 2.1-L object / background token maps, configurations |
 | `manifests/<area>/` | actual samples, splits and pairs used |
-| `predictions/<area>/` | per-sample predictions (sample id, ground truth, prediction or continuous score, split, condition) |
+| `predictions/<area>/` | historical layout for generated per-sample predictions (sample id, ground truth, prediction or score, split, condition) |
 | `replay/<area>/`, `replay/REPLAY_ERRORS.md` | small-sample replay scripts and error records (summary in `replay/REPLAY_ERRORS.md`) |
-| `supplement_full_paco_20261112/` | full-PACO supplementary run (VideoMAEv2 ViT-g, VideoPrism Large, LTX-2.5, MiniMax-H3), with its own code, manifests, released readouts, predictions, acceptance records and README; shares the external data/model requirements |
+| `supplement_full_paco_20261112/` | full-PACO supplementary run (VideoMAEv2 ViT-g, VideoPrism Large, LTX-2.5, MiniMax-H3), with code, manifests, retained readouts and a README; shares the external data/model requirements |
 | `DELETED_MATERIALS_AND_REBUILD.md` | materials that were deleted or never saved (features, some readout components) and how to rebuild them |
 | `RELEASE_MANIFEST.csv`, `ARCHIVES.csv` | file paths, archive assignments, and installation catalog |
 | `ARTIFACTS.md`, `LICENSE_STATUS.md` | artifact installation, provenance caveats, and unresolved project license status |
@@ -50,19 +47,6 @@ Areas (`<area>`):
 | full-PACO supplement | Table 2 (PACO material of four models, LTX-2.5 mass), Table 20 (LTX-2.5), Figures 2 and 3 (LTX-2.5 mass) | [`supplement_full_paco_20261112/code/RUN_COMMANDS.md`](../supplement_full_paco_20261112/code/RUN_COMMANDS.md) |
 | model provenance | Table 6 | `MODEL_SOURCES.md` |
 
-## Where to find each deliverable
-
-| # | Deliverable | Location |
-|---|---|---|
-| 1 | Paper results map (run directory, model configuration, data split, readout, prediction file for every table / figure with data) | `PAPER_RESULTS_MAP.csv`, `PAPER_RESULTS_MAP.md` |
-| 2 | Released project source and environment exports (feature extraction, training, evaluation, plotting; dependency versions and commands; external model code obtained separately) | `code/<area>/`, `code/<area>/RUN_COMMANDS.md`, `env/`. Specific files: `code/interventions_editors/edit_math.py`, `code/events_physion_depth/ssv2/readout/readout_ssv2.py`, `code/events_physion_depth/intphys/run_readout_v3.py` |
-| 3 | Released readouts and documented missing components (available preprocessing, heads, class maps, thresholds, selection and hyper-parameters; Fixed and Refit separately) | `readouts/<area>/`, `supplement_full_paco_20261112/readouts/`; missing components are listed in `DELETED_MATERIALS_AND_REBUILD.md` section 2 |
-| 4 | Intervention editors (LEACE, native V-JEPA object / background maps, fixed context / future readouts, donor pairs, oracle and control configurations) | `editors/`, `readouts/interventions_editors/`, `manifests/interventions_editors/` |
-| 5 | Sample, split and pair manifests (RealImpact manifest and splits: `manifests/audio_tactile/realimpact/manifest_realimpact_full.csv`, `splits_material.json`, `splits_distance.json`; RCT tactile sample index, material partitions and validation / test pair ids: `manifests/audio_tactile/rct/`) | `manifests/<area>/`, `supplement_full_paco_20261112/manifests/` |
-| 6 | Per-sample predictions (sample id, ground truth, prediction / score, split, condition) | `predictions/<area>/`, `supplement_full_paco_20261112/predictions/` |
-| 7 | Separate full-PACO supplementary package (VideoMAEv2, VideoPrism, LTX-2.5, MiniMax-H3: code, manifests, weights incl. MLP weights stored in `weights/` sub-folders of the readouts, predictions, acceptance records) | `supplement_full_paco_20261112/` |
-| 8 | Model sources, loading checks, replay scripts and error records, and rebuild instructions | `MODEL_SOURCES.*`, `model_loading/`, `replay/REPLAY_ERRORS.md`, `DELETED_MATERIALS_AND_REBUILD.md` |
-
 ## Environment and installation
 
 - Linux x86_64 with NVIDIA GPUs (the results were produced on H100 80 GB). Feature extraction needs one GPU per process; the
@@ -71,7 +55,7 @@ Areas (`<area>`):
 - Each step runs in one of the conda environments under `env/` (`env/README.md` lists which environment runs which entry point;
   `RUN_COMMANDS.md` repeats it per command). Create the environment from its `environment.yml`, or install its
   `requirements.txt` into the listed Python version. The CUDA-tagged PyTorch pins require the matching PyTorch wheel index:
-  for `vjepa_probe`, use `PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu124` for the pip phase, as in the quick start below.
+  for `vjepa_probe`, use `PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu124` for the pip phase, when creating that environment.
   Other environments can use different CUDA builds; check `env/README.md` and the environment's pins.
   Packages installed from official source repositories are listed with their repository and commit where recorded.
   Recreating these exported environments on a new machine has not been validated as part of packaging.
@@ -84,13 +68,12 @@ Areas (`<area>`):
   `MODEL_SOURCES.csv` and follow the area's `RUN_COMMANDS.md` and `model_loading/README.md` setup. Some extraction wrappers
   expect a local third-party module path in addition to an environment variable; the full-PACO VideoMAEv2 replay records its
   missing `modeling_finetune.py` dependency in `replay/REPLAY_ERRORS.md`.
-- CPU replay from the assembled artifacts does not require raw media or backbone downloads. Feature extraction, applying heads
-  to new inputs, and rebuilding missing heads/scalers do require the corresponding data, model weights, and external code.
+- For a CPU-only installation, run the [bundled examples](../README.md). Historical replay scripts consume predictions, intermediate features or metrics in the layout of the original runs; use the corresponding experiment guide to regenerate these files.
 
 ## Environment variables
 
 The pipelines use the following root variables (Python reads them with `os.environ.get`, shell scripts with `${VAR}`).
-Set them for feature extraction, training, and data regeneration; Level-1 replay uses the assembled release files:
+Set them for feature extraction, training, and data regeneration:
 
 | Variable | Points to |
 |---|---|
@@ -123,46 +106,11 @@ Other upper-case variables read by the scripts (thread counts, memory caps, queu
 Some output column names, log messages and the folder names of the original data packages are in Chinese, following the
 original implementation; they are kept unchanged so that the code runs against the original data layout.
 
-## Quick start: install artifacts and replay a paper number
-
-Use a case-sensitive Linux filesystem. The code checkout alone does not contain the readouts and predictions needed for replay.
-Place the supplied artifact ZIPs in one download directory, then install them from the repository root:
-
-```bash
-cd /path/to/repository
-python tools/install_artifacts.py --archive-dir /path/to/downloads --root .
-
-PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu124 \
-  conda env create -n vjepa_probe -f env/vjepa_probe/environment.yml
-conda activate vjepa_probe
-```
-
-The environment pins `torch==2.6.0+cu124` and `torchvision==0.21.0+cu124`; the PyTorch index above supplies those wheels.
-The following Level-1 example recomputes Figure 5 and Table 19 from the released predictions on CPU. It needs no backbone
-checkpoint or dataset media. Other replays may use saved per-layer metrics where per-sample predictions were not retained.
-
-Replay scripts rewrite result/error records in place. Preserve the original download and run in a disposable copy of the
-**assembled** release (about 41 GB if the filesystem cannot share copied file data):
-
-```bash
-replay_copy=$(mktemp -d "${TMPDIR:-/tmp}/physics-replay.XXXXXX")
-cp -a --reflink=auto . "$replay_copy/release"
-cd "$replay_copy/release/replay/observation_controls"
-OMP_NUM_THREADS=4 python replay_level1.py
-```
-
-Each `replay/<area>/README.md` lists its scripts, environment, outputs, and comparison with the paper.
-`replay/REPLAY_ERRORS.md` summarises the archived CPU/GPU replay results and pending checks.
-
 ## Data
 
-Dataset media (images, videos, audio, tactile recordings, depth maps) are not redistributed. The release contains the
-manifests, splits, pairings, labels and the generation code and parameters of the synthetic datasets. Obtain the public
-datasets from their official sources (ABO, PACO, RealImpact, RCT, IntPhys2 / IntPhys 2019, Something-Something v2, Physion++,
-Bonn RGB-D Dynamic, TUM RGB-D) under their licences, and regenerate the Genesis videos with the released generation code
-(`code/genesis_states_dynamics/data_generation/`, supplementary packages under `code/observation_controls/` and
-`code/interventions_editors/decorrelated_supplement/`). Place the data under `DATA_ROOT` as described in each
-`RUN_COMMANDS.md`.
+The five Genesis archives provide the main videos and states, changed viewpoints, new shapes, material controls and decorrelated friction. Use the [artifact guide](../ARTIFACTS.md) to identify the inputs for the selected experiment. The sample index gives each clip's scenario, split and repository-relative path. Simulation scripts in `code/genesis_states_dynamics/data_generation/`, `code/observation_controls/` and `code/interventions_editors/decorrelated_supplement/` are available for optional regeneration.
+
+Obtain the other benchmark inputs (ABO, PACO, RealImpact, RCT, IntPhys2 / IntPhys 2019, Something-Something v2, Physion++, Bonn RGB-D Dynamic and TUM RGB-D) from their official sources. The area guides above describe their expected data layouts.
 
 ## Models and licences
 
@@ -176,18 +124,16 @@ Use of each third-party model is subject to its own terms. Project license statu
 
 ## Known limitations
 
-- Most intermediate features were deleted. Exceptions include the released IntPhys2 pooled features, LEACE PCA16 coordinates,
-  and native V-JEPA pooled feature records. New-input use requires extracting the relevant features.
+- Full experiments regenerate intermediate features, per-example predictions and reports. The CPU examples carry their own small inference inputs or test predictions.
 - Missing original readouts include candidate-layer single-image ridge/LDA heads for SigLIP 2, MAE, FLUX and DINOv3 S/B/H+/7B;
-  the MiniMax-H3 mass ridge head; nonselected PACO LDA block heads; and all material-MLP input scalers. Some directories therefore
-  contain selection logs only. Later final-block DINOv3 mass heads are supplied, and mass MLP heads include their scalers.
+  the MiniMax-H3 mass ridge head; nonselected PACO LDA block heads; and all material-MLP input scalers. Check the file manifest for each retained component. Later final-block DINOv3 mass heads are supplied, and mass MLP heads include their scalers.
   Rebuild instructions and expected agreement are in `DELETED_MATERIALS_AND_REBUILD.md`.
-- Some layerwise per-sample predictions were never saved; their metrics are supplied instead. Audio class probabilities were
+- Some layerwise per-sample predictions were never saved; see the results map for the corresponding score record. Audio class probabilities were
   stored in float16, so near-tied argmax replay can differ from the full-precision run summaries.
 - Some GPU replays (re-extracting features for a few samples) are still pending; their commands are in
   `replay/REPLAY_ERRORS.md`.
 - The original plotting scripts of several figures were not found; reconstructed plotting scripts that redraw the figures
-  from the released plotting data are provided and marked as such.
+  from the figure's required inputs are provided and marked as such.
 - Known differences between the paper and the released results (an LTX-2.5 material point and curves that use an earlier
   instance set, a different layer-selection rule for the LTX-2.5 row of Table 2, a retained ratio computed from rounded scores,
   three last-digit differences in Figure 5, rounded wording in the text, and the description of the WoW-1 conditioning

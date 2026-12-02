@@ -75,16 +75,16 @@ cd $OUTPUT_ROOT/audio_encoder
 7. Selection of pool / layer (validation metric, ties -> shallower layer, then mean pooling) and all table values:
    `code/audio_tactile/audio/final/build_final.py` (original table builder; CPU, numpy + pandas). It reads the per-run results of
    all candidates and writes `selected_configs.csv`, the per-table csv files and an internal summary table (Chinese labels,
-   kept as in the original). Run on the released selection logs:
+   kept as in the original). The paper configurations are listed in `readouts/audio_tactile/audio/selected_configs_paper.csv`. After steps 1–6, make the two generated experiment trees available to the builder. From the repository root:
+
    ```bash
-   mkdir -p $OUTPUT_ROOT/audio_release/extracted/audio_encoder/outputs $OUTPUT_ROOT/audio_release/work/audio_encoder/outputs
-   ln -s $PWD/readouts/audio_tactile/audio/selection_logs/ri_probe     $OUTPUT_ROOT/audio_release/extracted/audio_encoder/outputs/ri_probe
-   ln -s $PWD/readouts/audio_tactile/audio/selection_logs/ri_probe_new $OUTPUT_ROOT/audio_release/work/audio_encoder/outputs/ri_probe_new
-   BUILD_FINAL_OUT=$OUTPUT_ROOT/audio_release/final python -I code/audio_tactile/audio/final/build_final.py
+   mkdir -p "$OUTPUT_ROOT/audio_release/extracted/audio_encoder/outputs" "$OUTPUT_ROOT/audio_release/work/audio_encoder/outputs"
+   ln -s "$OUTPUT_ROOT/audio_encoder/outputs/ri_probe" "$OUTPUT_ROOT/audio_release/extracted/audio_encoder/outputs/ri_probe"
+   ln -s "$OUTPUT_ROOT/audio_encoder/outputs/ri_probe_new" "$OUTPUT_ROOT/audio_release/work/audio_encoder/outputs/ri_probe_new"
+   BUILD_FINAL_OUT="$OUTPUT_ROOT/audio_release/final" python -I code/audio_tactile/audio/final/build_final.py
    ```
-   Checked: on the released logs it regenerates `selected_configs.csv` and every table csv identical to the original outputs
-   (172 selected cells, all status ok); the paper rows are listed in `readouts/audio_tactile/audio/selected_configs_paper.csv`.
-   `replay/audio_tactile/replay_level1.py` recomputes the paper values from the released predictions.
+
+   The archived `replay/audio_tactile/replay_level1.py` requires generated predictions assembled in its expected layout. See the [artifact guide](../../ARTIFACTS.md) for the available heads, thresholds and manifests.
 
 ## B. Tactile (conda envs `touch_probe` (Python 3.11, torch 2.11.0+cu128), `touch_tvl` (TVL), `touch_anytouch` (UniTouch, AnyTouch))
 
@@ -129,4 +129,4 @@ Stage labels used by the code: S1 = main grid (Sparsh family, TVL), S2 = additio
    AdamW lr 1e-3, weight decay 1e-4, up to 50 epochs, epoch chosen by validation AUROC, training seed 0. Pixel baseline:
    per-fold PCA to 768 dims fitted on training-material frames (`engine/feat_transform.py`, saved as `xform_fold*.pt`).
 4. Table values: pooled AUROC over the 5 test folds of partition 0 at press level (`rows_metrics.csv`, level `seq`);
-   recomputed by `replay/audio_tactile/replay_level1.py`.
+   use your generated predictions for the historical aggregation in `replay/audio_tactile/replay_level1.py`.

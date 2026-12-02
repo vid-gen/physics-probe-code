@@ -7,11 +7,30 @@ any environment with numpy/matplotlib.
 ## Environment variables
 | variable | meaning |
 |---|---|
-| `DATA_ROOT` | data root. `DATA_ROOT/genesis_main/` = Genesis main controlled package (`data/<task>/<episode_id>/video.npz` = the package's data folder (01), `locked_manifest.json` = the locked manifest in the package's index folder (04); override with `GENESIS_MAIN_ROOT`). `DATA_ROOT/genesis_decorrelated/data/` = decorrelated supplement videos (data folder (01); override the root with `GENESIS_DECORRELATED_ROOT`); its labels and manifest are released in `manifests/interventions_editors/decorrelated_supplement/` (`labels_decorrelated.csv`, `manifest_decorrelated.json`; override with `GENESIS_DECORRELATED_LABELS` / `GENESIS_DECORRELATED_MANIFEST`). Videos are not part of this release. |
+| `DATA_ROOT` | Local data root. The archived loader resolves the main clips via `GENESIS_MAIN_ROOT/data/<task>/<episode_id>/video.npz` and reads `GENESIS_MAIN_ROOT/locked_manifest.json`. For the decorrelated condition it uses `GENESIS_DECORRELATED_ROOT/data/` and `manifests/interventions_editors/decorrelated_supplement/{labels_decorrelated.csv,manifest_decorrelated.json}`. |
 | `MODEL_ROOT` | `MODEL_ROOT/cache/venc_weights/vjepa21_vitl/vjepa2_1_vitl_dist_vitG_384.pt` (see MODEL_SOURCES, row vjepa21_vitl); official code checkout at `MODEL_ROOT/third_party/vjepa2` or `VJEPA2_REPO`. |
 | `OUTPUT_ROOT` | token features (`features/genesis/vjepa21_vitl_native_tokens/`) and results (`results/native_vjepa21_interventions/`, `results/native_dose_controls/`). |
 | `GENESIS_EDIT_LABELS` | label table of the main set (default `<release>/manifests/interventions_editors/labels_genesis_v1.csv`, shared with the pooled-feature interventions). |
 | `PROBE_MATH_DIR` | directory with the Genesis protocol `probe_math.py` (only for the numpy cross-check in `heads.py`). |
+
+Install the original friction and rotation inputs with `python tools/prepare_experiment.py native-edits --install`. For decorrelated friction, use `native-edits-decorrelated`. After installing the relevant scene, create the corresponding aliases once on Linux, from the repository root:
+
+```bash
+# Main friction and rotation
+raw_main="$PWD/data/genesis/Genesis_受控实验对应包_20261009"
+export GENESIS_MAIN_ROOT="$PWD/outputs/native_inputs/main"
+mkdir -p "$GENESIS_MAIN_ROOT"
+ln -s "$raw_main/01_数据" "$GENESIS_MAIN_ROOT/data"
+ln -s "$raw_main/04_索引与验收/原始锁定清单.json" "$GENESIS_MAIN_ROOT/locked_manifest.json"
+
+# Decorrelated friction
+raw_decorrelated="$PWD/data/genesis/Genesis_P1-4去相关补充包_20261106"
+export GENESIS_DECORRELATED_ROOT="$PWD/outputs/native_inputs/decorrelated"
+mkdir -p "$GENESIS_DECORRELATED_ROOT"
+ln -s "$raw_decorrelated/01_数据" "$GENESIS_DECORRELATED_ROOT/data"
+```
+
+The two conditions use separate video archives. For the full Table 22 comparison, install both selections. The [artifact guide](../../../ARTIFACTS.md) lists the raw input archives and retained readouts/editors.
 
 ```
 source <conda>/etc/profile.d/conda.sh && conda activate vjepa_probe

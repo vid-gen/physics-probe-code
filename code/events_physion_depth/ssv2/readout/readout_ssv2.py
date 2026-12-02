@@ -243,6 +243,74 @@ def evaluate_set(records, split, probs, thresholds, args):
     return result
 
 
+def validate_released_selection(selected, metadata, store, args):
+    """Check a released head against regenerated features and saved thresholds."""
+    if metadata.get('row') != args.row or metadata.get('head') != args.head:
+        raise ValueError('Released selection model/head differs from requested row/head')
+    if store.metadata.get('row') != args.row:
+        raise ValueError('Feature metadata row differs from requested model')
+    if tuple(metadata['feature_shape']) != tuple(store.shape):
+        raise ValueError('Feature shape differs from released selection')
+    for key in ('layer', 'sigma', 'num_queries', 'C'):
+        if key in metadata['selection'] and selected.get(key) != metadata['selection'][key]:
+            raise ValueError(f'Checkpoint/selection JSON mismatch: {key}')
+    if not 0 <= selected['layer'] < store.shape[0] or not 0 <= selected['sigma'] < store.shape[1]:
+        raise ValueError('Selected layer/sigma is outside regenerated feature dimensions')
+    expected = 1 if args.head == 'R0' else len(args.seeds)
+    if len(selected['states']) != expected:
+        raise ValueError('Released weight count differs from requested seed count')
+    if args.head != 'R0' and metadata['configuration']['seeds'] != list(args.seeds):
+        raise ValueError('Requested seeds differ from released seed order')
+    if args.head == 'R0':
+        state = selected['states'][0]
+        dim = store.shape[3]
+        if any(np.asarray(state[k]).shape != (dim,) for k in ('scaler_mean', 'scaler_scale')):
+            raise ValueError('Released scaler dimension differs from feature dimension')
+        if np.asarray(state['coef']).shape != (1, dim):
+            raise ValueError('Released logistic coefficient dimension differs from features')
+    thresholds = list(metadata['thresholds']['per_seed']) + [metadata['thresholds']['ensemble']]
+    if len(thresholds) != expected + 1 or not np.isfinite(np.asarray(thresholds, dtype=float)).all():
+        raise ValueError('Released thresholds must be finite and match the weight count')
+    return thresholds
+
+
+def reuse_selected_head(args, records, store):
+    """Regenerate predictions from released weights and their fixed dev thresholds."""
+    source = args.selected_root / args.row
+    metadata = json.loads((source / f'{args.head}_selection.json').read_text())
+    saved = torch.load(source / f'{args.head}_selection.pt', map_location='cpu', weights_only=False)
+    selected = saved['selected']
+    thresholds = validate_released_selection(selected, metadata, store, args)
+    outdir = args.results_root / args.row
+    suffix = '_reused_dev_only' if args.dev_only else '_reused'
+    output = outdir / f'{args.head}{suffix}.json'
+    if output.exists():
+        raise FileExistsError(f'{output} already exists; choose a new results root')
+    result = {'row': args.row, 'head': args.head, 'mode': 'reuse_selected',
+              'selection': metadata['selection'], 'thresholds': metadata['thresholds'],
+              'threshold_source': 'released development-set thresholds',
+              'feature_shape': store.shape}
+    for split in (('dev',) if args.dev_only else ('dev', 'test')):
+        store.allow_test = split == 'test'
+        try:
+            x = load_features(store, selected['layer'], selected['sigma'], split, args.head)
+            probabilities = []
+            for state in selected['states']:
+                if args.head == 'R0':
+                    model = LogisticModel.from_state_dict(state, device=args.device)
+                    probabilities.append(model.predict_proba(x))
+                else:
+                    model = make_head(args.head, store.shape[3], store.shape[2], selected['num_queries']).to(args.device)
+                    model.load_state_dict(state, strict=True)
+                    probabilities.append(predict(model, x, args.device, args.batch_size))
+            result[split] = evaluate_set(records, split, probabilities, thresholds, args)
+            del x
+        finally:
+            store.allow_test = False
+    atomic_json(output, result)
+    print(f'Wrote {output}', flush=True)
+
+
 def run_head(args, records, store, signature):
     head = args.head
     access_start = len(store.load_log)
@@ -342,10 +410,15 @@ def parse_args(argv=None):
     p.add_argument('--bootstrap-seed', type=int, default=20261018)
     p.add_argument('--no-cache', action='store_true')
     p.add_argument('--no-summary', action='store_true', help='Leave the audited summary to its dedicated generator')
+    p.add_argument('--reuse-selected', action='store_true', help='Evaluate released heads with saved thresholds on regenerated features')
+    p.add_argument('--selected-root', type=Path, help='Installed readouts/events_physion_depth/ssv2 directory')
     a = p.parse_args(argv)
     if not 1 <= a.epochs <= 200 or a.patience < 1 or a.batch_size < 1 or a.n_boot < 1:
         p.error('epochs must be 1..200; patience/batch-size/n-boot positive')
     if a.available_only and not a.dev_only: p.error('--available-only requires --dev-only')
+    if a.reuse_selected and a.selected_root is None: p.error('--reuse-selected requires --selected-root')
+    if a.selected_root is not None and not a.reuse_selected: p.error('--selected-root requires --reuse-selected')
+    if a.reuse_selected and a.available_only: p.error('--reuse-selected requires the complete evaluation split')
     if len(set(a.seeds)) != 3: p.error('Use three distinct seeds')
     if Path(a.row).name != a.row or a.row in ('.', '..'): p.error('row must be a filename component')
     a.feature_dir = a.feature_dir or ROOT / 'features' / a.row
@@ -370,12 +443,15 @@ def main(argv=None):
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / 'readout.pid').write_text(str(os.getpid()) + '\n')
     store = FeatureStore(args.feature_dir, outdir / 'cache', records, allow_test=False, use_cache=not args.no_cache)
-    signature = fingerprint(args, records, store)
+    signature = None if args.reuse_selected else fingerprint(args, records, store)
     heads = ('R0', 'R1', 'R3')
     for head in heads[heads.index(args.head):] if args.run_remaining else (args.head,):
         args.head = head
         store.allow_test = False
-        run_head(args, records, store, signature)
+        if args.reuse_selected:
+            reuse_selected_head(args, records, store)
+        else:
+            run_head(args, records, store, signature)
 
 
 if __name__ == '__main__':

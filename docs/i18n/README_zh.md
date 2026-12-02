@@ -2,141 +2,137 @@
 
 # What Do Foundation Models Know About Physics?
 
-**基础模型了解多少物理？——冻结表征中的物理信息、观测依赖与预测依赖。**
+**基础模型了解多少物理？从冻结表征中读出物理量，并检验模型如何利用这些信息预测未来。**
 
 [English](../../README.md) | 简体中文
 
 <p>
-  <img src="../../assets/badges/homepage.svg" alt="Homepage — 链接待补">
-  <img src="../../assets/badges/arxiv.svg" alt="arXiv — 链接待补">
-  <img src="../../assets/badges/huggingface.svg" alt="Hugging Face — 链接待补">
+  <img src="../../assets/badges/homepage.svg" alt="项目主页（待发布）">
+  <img src="../../assets/badges/arxiv.svg" alt="arXiv（待发布）">
+  <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts"><img src="../../assets/badges/huggingface.svg" alt="下载数据和训练好的读出头"></a>
 </p>
 
-项目主页、论文和实验产物的链接将在发布时补充。
-
-[快速开始](#快速开始) · [实验入口](#实验入口) · [数据与模型](#数据与模型) · [文档](#文档)
+[第一次运行](#first-run) · [复现表 5 的 DINOv3](#dinov3-future) · [查找其他实验](#experiment-index)
 
 </div>
 
-本仓库提供论文 *What Do Foundation Models Know About Physics?* 的特征提取、读出器训练、评估与表征编辑代码，以及用于复算论文结果的实验记录。
+<p align="center"><a href="../../assets/introduction.pdf"><img src="../../assets/introduction.png" width="100%" alt="论文的物理任务、模型和实验概览"></a></p>
 
-<p align="center">
-  <a href="../../assets/introduction.pdf">
-    <img src="../../assets/introduction.png" width="100%" alt="模型家族与物理任务总览：物理信息的读出、迁移与使用。">
-  </a>
-</p>
+在普通电脑上体验代码，可以先跑 CPU 示例。要复现论文里的结果，先选**表中的目标列和模型配置**。以表 5 的 DINOv3 为例，同一行里有 IntPhys2 事件判断、SSv2 碰撞识别和 Genesis 未来运动。下面的完整示例从视频开始复现其中的三个 Genesis 指标。
 
-我们围绕四个问题展开研究：
+<a id="first-run"></a>
 
-- **哪些物理信息可以被读出？** 从冻结特征中恢复物体属性、物理状态和动力学参数。
-- **哪些观测信息起作用？** 改变时间顺序、视角、形状和材质，对比固定读出器与重新拟合的读出器。
-- **哪些信息支持事件判断与未来状态预测？** 评估物理一致性、碰撞、未来运动和原生深度输出。
-- **编辑表征会改变预测吗？** 删除或交换与物理变量关联的表征成分，观察固定读出器和原生预测的变化。
+## 第一次运行
 
-## 快速开始
+在新电脑上安装 [Git](https://git-scm.com/downloads) 和 [Python 3.12](https://www.python.org/downloads/)。在准备存放项目的位置打开终端，依次执行下面两行。后续命令都从仓库根目录运行。
 
-两个示例可使用 **Python 3.12–3.14 和 NumPy 在 CPU 上运行**，所需输入文件已随仓库提供。
-
-```bash
+```sh
 git clone https://github.com/vid-gen/physics-probe-code.git
 cd physics-probe-code
 ```
 
-### Linux / macOS
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-demo.txt
-.venv/bin/python examples/native_readout.py --output-dir outputs/native
-.venv/bin/python examples/replay_observation_controls.py --output-dir outputs/observation
-```
-
-### Windows PowerShell
+**Windows PowerShell**
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe examples/native_readout.py --output-dir outputs/native
-.\.venv\Scripts\python.exe examples/replay_observation_controls.py --output-dir outputs/observation
 ```
 
-| 示例 | 运行内容 | 输出 |
-|---|---|---|
-| 原生预测读出器 | 将已训练的摩擦和旋转读出器应用于八个测试样本的保存特征 | 预测值与对比摘要 |
-| 观测控制结果复算 | 从已发布的逐样本预测重新计算回归与分类指标 | 表19和图5的数值对比 |
+**Linux 或 macOS**
 
-两个示例均将 CSV/JSON 结果写入 `outputs/`，并报告数值对比是否通过。
-预期结果为八个读出预测通过对比、表19的648个单元一致。图5保留三处已记录的末位显示差异，详情见[运行验证结果](../../VALIDATION.md)。
-
-第一个示例运行保存特征之后的读出阶段；第二个示例从保存的预测复算指标。原始输入的特征提取和原生预测器推理，请使用下面的实验指南。
-
-运行示例测试：
-
-```bash
-# Linux / macOS
-.venv/bin/python -m unittest discover -s tests -v
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python examples/native_readout.py --output-dir outputs/native
 ```
+
+终端显示 **PASSED: 8 predictions** 即表示示例通过。打开 `outputs/native/predictions.csv`，能看到四个摩擦场景和四个旋转场景的预测。这个例子使用仓库自带的 V-JEPA 2.1 预测 token 特征，实际执行训练好的读出头。
+
+要用 CPU 核对一张完整的论文表格，可以用同一个 Python 解释器运行 `examples/replay_observation_controls.py --output-dir outputs/observation`。程序从附带的逐样本预测重新计算指标。打开 `outputs/observation/summary.json` 查看表 19 的 648 项匹配结果，逐项明细在同目录的 `comparisons.csv`。图 5 有三处已记录的末位舍入差异。
+
+<a id="dinov3-future"></a>
+
+## 完整示例 · 表 5 的 DINOv3 未来运动预测
+
+**要复现的问题。** 只给定 Genesis 视频的观测片段，从 DINOv3 ViT-L/16 特征能多准确地预测未来位移、角速度和有符号累积转角？这个流程从原始视频提取 DINOv3 特征，对三个目标分别应用三个分组划分的固定读出头，最后计算各测试集上的 R²。
+
+**1. 建立 GPU 环境。** 在仓库根目录操作。下面使用 Python 3.12 和支持 BF16 的 NVIDIA 显卡。Windows 用户运行第一组命令，Linux 用户运行第二组。
 
 ```powershell
-# Windows PowerShell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+py -3.12 -m venv .venv-dino
+.\.venv-dino\Scripts\Activate.ps1
 ```
 
-本地已在 Windows、Python 3.14.7 和 NumPy 2.5.3 环境中运行。仓库提供的 GitHub Actions 流程还配置了 Windows、Ubuntu 以及 Python 3.12、3.14 的检查任务。
+```sh
+python3.12 -m venv .venv-dino
+source .venv-dino/bin/activate
+```
 
-## 实验入口
+在刚激活的环境中运行下面三行。CUDA 13.0 这组安装命令已在 RTX 5090 上验证。如果你的显卡驱动需要其他 CUDA 版本，可在 [PyTorch 官方安装页](https://pytorch.org/get-started/locally/)选择对应的 torch 和 torchvision。
 
-各实验模块提供相应环境与逐步运行命令。完整的特征提取和训练使用 [`env/`](../../env/README.md) 中记录的 Linux/GPU 环境。
+```sh
+python -m pip install torch==2.12.1 torchvision==0.27.1 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install -r requirements-dinov3-future.txt
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.is_bf16_supported())"
+```
 
-| 实验模块 | 主要任务 | 指南 |
+使用 GPU 时，两项都应输出 `True`。若 PowerShell 限制激活脚本，后续命令中的 `python` 和 `hf` 可分别写成 `.\.venv-dino\Scripts\python.exe` 和 `.\.venv-dino\Scripts\hf.exe`。
+
+**2. 安装这项实验的数据。** 以下命令下载并解压两个 ZIP，共 **488.5 MB**。Genesis 主包里有视频、目标掩码、真值和测试划分，干预实验读出头包里有该实验共用的固定未来读出头。去掉 `--install` 可以先看文件名和体积。
+
+```sh
+python tools/prepare_experiment.py genesis-future --model dinov3_vitl16 --install
+```
+
+**3. 下载冻结的 DINOv3 骨干。** 在 [DINOv3 ViT-L/16 官方模型页](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m)申请访问。获批后用同一账号登录，下载配置与权重，约 1.21 GB。命令使用模型清单中登记的等价权重版本。
+
+```sh
+hf auth login
+hf download facebook/dinov3-vitl16-pretrain-lvd1689m config.json model.safetensors --revision ea8dc2863c51be0a264bab82070e3e8836b02d51 --local-dir models/dinov3-vitl16
+```
+
+**4. 运行并核对结果。** 三个目标在三个划分的测试集里合计涉及 164 段不同视频。中断后重新运行相同命令，可以复用已经提取的片段。
+
+```sh
+python tools/reproduce_dinov3_future.py run --weights models/dinov3-vitl16 --device cuda
+```
+
+| 在 `outputs/dinov3-future/` 打开 | 能看到什么 |
+|---|---|
+| `metrics.csv` | 每个目标有三个划分的测试 R² 和一行 `mean`。论文表 5 的三项目标均值按位移、角速度、累积转角依次为 **0.535、0.058、0.104**。 |
+| `predictions.csv` | 每一行对应一个目标、一个测试划分和一段视频，包含真值与预测值。同一视频进入两个测试划分时会分别列出。 |
+| `features/` | 每段视频一个 DINOv3 特征文件。特征提取完成后，运行 `python tools/reproduce_dinov3_future.py score` 即可用 CPU 重新计算读出预测和指标。 |
+
+这套流程在 Windows、RTX 5090 上从头提取特征，生成 **356 条测试预测**。位移、角速度和累积转角的平均测试 R² 分别为 **0.534221、0.059733、0.105285**。原实验未舍入的对应均值为 **0.534700、0.058499、0.104060**，两次计算最大绝对差约为 **0.00124**。
+
+想先检查数据和模型是否能配合运行，可执行 `python tools/reproduce_dinov3_future.py extract --weights models/dinov3-vitl16 --device cuda --limit 1`。只关心位移，可在完整运行命令末尾加上 `--target displacement --output outputs/dino-displacement`，只提取位移任务的 44 个测试片段。三个目标名分别为 `displacement`、`angular-velocity` 和 `rotation`。
+
+<a id="experiment-index"></a>
+
+## 按论文问题查找其他实验
+
+先用下表找到任务名。以下第一行列出 Genesis 状态实验实际提供的模型，第二行列出复现 LTX-2.5 的 IntPhys2 实验需要下载的分包。在第二行末尾加 `--install` 即可下载并解压。在线下载需要 `huggingface_hub`，可用 `python -m pip install huggingface_hub` 安装。已有 ZIP 时，用 `--archive-dir <文件夹>` 指定存放位置。
+
+```sh
+python tools/prepare_experiment.py genesis-states
+python tools/prepare_experiment.py intphys2 --model ltx25_22b
+```
+
+| 我想复现什么 | 输入数据和下载任务名 | 脚本与命令 |
 |---|---|---|
-| 视觉属性与读出设计 | 质量、材质、特征层深度、模型规模、线性与 MLP 读出器 | [运行命令](../../code/visual_properties_layers_scale/RUN_COMMANDS.md) |
-| 物理状态与动力学 | Genesis 状态、速度、运动方向与物理参数 | [运行命令](../../code/genesis_states_dynamics/RUN_COMMANDS.md) |
-| 音频与触觉 | RealImpact 音频及 RCT 触觉读出 | [运行命令](../../code/audio_tactile/RUN_COMMANDS.md) |
-| 事件、未来状态与深度 | IntPhys2、碰撞识别、Physion++、未来运动及原生深度 | [运行命令](../../code/events_physion_depth/RUN_COMMANDS.md) |
-| 观测控制 | 时间、视角、形状和材质变化；固定与重新拟合的读出器 | [运行命令](../../code/observation_controls/RUN_COMMANDS.md) |
-| 表征干预 | 池化特征删除/交换与原生 V-JEPA 2.1 干预 | [池化特征](../../code/interventions_editors/RUN_COMMANDS.md) · [原生预测器](../../code/interventions_editors/native/RUN_COMMANDS_native.md) |
-| Full-PACO 补充实验 | VideoMAEv2、VideoPrism、LTX-2.5 与 MiniMax-H3 | [运行命令](../../supplement_full_paco_20261112/code/RUN_COMMANDS.md) |
+| 表 2 的物体质量或材质 | ABO / PACO。按论文与代码对应表定位选中的读出头。原始属性和全层实验分别选 `single-image`、`property-layers`。补充实验中，材质选 `full-paco`，LTX 表 2 的质量选 `abo-mass-unified`，其逐层质量选 `abo-mass-layers` | [视觉属性读出](../../code/visual_properties_layers_scale/RUN_COMMANDS.md) · [完整 PACO 配置](../../supplement_full_paco_20261112/code/RUN_COMMANDS.md) |
+| 表 3、14 的已观测状态与物理参数，表 15 的运动方向 | Genesis，分别选 `genesis-states` 或 `genesis-direction` | [按模型提取特征和拟合读出头](../../code/genesis_states_dynamics/RUN_COMMANDS.md) |
+| 表 4 的听觉或触觉 | RealImpact / RCT，`audio-touch` | [听觉与触觉流程](../../code/audio_tactile/RUN_COMMANDS.md) |
+| 表 5 的事件判断、碰撞识别或未来运动 | IntPhys2 对应 `intphys2`，SSv2 对应 `collision`，Genesis 对应 `genesis-future` | [指南第 1–2 节为事件，第 3 节为未来运动](../../code/events_physion_depth/RUN_COMMANDS.md) |
+| 图 5、表 19 的观测变化 | Genesis，按条件选 `temporal-controls`、`viewpoint-controls`、`shape-controls`、`material-controls` | [固定读出与重新拟合](../../code/observation_controls/RUN_COMMANDS.md) |
+| 图 3–4 的层深与模型规模 | 按目标用 ABO、PACO 或 Genesis。Genesis 摩擦轨迹选 `genesis-friction-scale` | [层深与模型规模](../../code/visual_properties_layers_scale/RUN_COMMANDS.md) |
+| 图 6、表 21–22 的特征删除或交换 | Genesis，按实验选 `pooled-edits`、`native-edits` 或 `native-edits-decorrelated` | [固定未来读出](../../code/interventions_editors/RUN_COMMANDS.md) · [V-JEPA 原生预测器](../../code/interventions_editors/native/RUN_COMMANDS_native.md) |
+| Physion++ 质量或速率，原生视频深度 | Physion++ 选 `physion`，Bonn / TUM RGB-D 选 `native-depth` | [Physion++](../../code/events_physion_depth/RUN_COMMANDS.md) · [原生深度](../../code/events_physion_depth/depth/RUN_COMMANDS_depth.md) |
 
-## 数据与模型
+其他模型使用各自的提取脚本。先在[模型清单](../../MODEL_SOURCES.csv)查找对应配置，`official_entry` 是官方模型来源，`exact_revision` 是权重版本，`conda_env` 是提取环境。按[环境说明](../../env/README.md)安装，再打开上表最后一列，查看工作目录、提取命令、读出或训练命令以及输出位置。包含大小写不同配置名的多模型压缩包需要解压到区分大小写的 Linux 文件系统。Genesis 原始输入随数据包发布，其他基准的媒体文件从各数据集原始来源获取。
 
-代码仓库包含小型 CPU 示例。**配套实验产物 ZIP** 提供完整实验所需的已训练读出器、编辑器、预测、样本/划分清单和保留的特征记录。请按[安装说明](../../ARTIFACTS.md) 将它们放入仓库目录。
-
-完整产物使用 `vitg` 和 `vitG` 两种不同模型路径，需要**区分大小写的 Linux 文件系统**。两个 CPU 示例可以独立运行。
-
-对新输入进行推理或重新训练时：
-
-1. 按对应实验指南准备数据集及划分。
-2. 从官方来源获取基础模型，并采用[模型来源文档](../../MODEL_SOURCES.md) 中记录的配置。
-3. 安装该实验的环境，提取特征，再运行读出器或干预命令。
-
-原始数据媒体和第三方基础模型权重需单独获取。配套产物的公开下载托管正在准备中。已提供的权重，以及未保存的读出器或预处理组件的重建方法，见[重建说明](../../DELETED_MATERIALS_AND_REBUILD.md)。
-
-## 仓库结构
-
-```text
-physics-probe-code/
-├── examples/             # 小型 CPU 示例及其输入数据
-├── code/                 # 特征提取、训练、评估与绘图
-├── env/                  # 实验环境记录
-├── model_loading/        # 基础模型配置与加载器
-├── readouts/             # 已训练读出器与配置选择记录
-├── editors/              # 表征编辑参数
-├── predictions/          # 预测与保留的特征记录
-├── manifests/            # 样本、划分、配对与数据生成设置
-├── replay/               # 实验结果复算脚本
-└── supplement_full_paco_20261112/
-```
-
-实验产物目录由配套 ZIP 填充。
-
-## 文档
-
-- [完整实验设置](../full_release.md)：环境、路径、数据准备与复算命令。
-- [论文结果映射](../../PAPER_RESULTS_MAP.md)：论文结果及对应实验记录。
-- [模型来源](../../MODEL_SOURCES.md)：基础模型配置、源码仓库、版本与使用条款。
-- [运行验证结果](../../VALIDATION.md)：本地执行过的命令与数值对比。
-- [重建说明](../../DELETED_MATERIALS_AND_REBUILD.md)：已删除的中间特征及未保存的组件。
+[数据包内容](../../ARTIFACTS.md) · [论文与代码对应关系](../../PAPER_RESULTS_MAP.md) · [Genesis 样本结构](../../GENESIS_DATA.md) · [需要重新拟合的组件](../../DELETED_MATERIALS_AND_REBUILD.md) · [验证记录](../../VALIDATION.md)
 
 ## Acknowledgements
 

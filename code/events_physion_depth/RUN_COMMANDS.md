@@ -109,14 +109,29 @@ python readout/readout_ssv2.py --row cosmos25_2b_post --head R0 --run-remaining 
 Fixed settings (defaults of `readout_ssv2.py`): training seeds 20261015/16/17, C grid 1e-3..10 for R0, AdamW lr 1e-3, wd 1e-2,
 batch 32, up to 200 epochs, dev-AUROC patience 20, 1,000 bootstrap draws with seed 20261018. Table 5 uses the R3 (attention) ensemble test AUROC.
 
+To evaluate the released Table 5 head on regenerated SSv2 features, install the archives selected by `python tools/prepare_experiment.py collision --model dinov3_vitl16_frame --install`. Run from the repository root with the `diffusion_encoder` environment and set `feature_dir` to the directory produced by the extractor:
+
+```bash
+feature_dir="$OUTPUT_ROOT/features/ssv2/dinov3_vitl16_frame"
+python code/events_physion_depth/ssv2/readout/readout_ssv2.py \
+    --row dinov3_vitl16_frame --head R3 --reuse-selected \
+    --selected-root readouts/events_physion_depth/ssv2 \
+    --feature-dir "$feature_dir" --splits manifests/events_physion_depth/ssv2/splits.csv \
+    --results-root "$OUTPUT_ROOT/results/ssv2_reused" --no-cache
+```
+
+The weights and per-seed/ensemble thresholds come from the selected `R3_selection.pt` and `R3_selection.json`. The result file is `$OUTPUT_ROOT/results/ssv2_reused/dinov3_vitl16_frame/R3_reused.json`.
+
 ## 3. Genesis future states (Table 5 Disp. / Ang. / Rot.)
 
-The fixed future readouts (standardized features -> PCA16 -> ridge; layer and alpha selected on validation) and their per-video
-predictions are delivered with the intervention material in `readouts/interventions_editors/fixed_future_heads/`; the training code is in
-`code/interventions_editors` and `code/genesis_states_dynamics/rerun_pipeline/readout`. This area only replays the 18 cells:
-`python replay/events_physion_depth/replay_genesis_future.py`.
+Disp. measures future displacement in the mass scene. Ang. and Rot. measure future angular velocity and signed accumulated rotation in the rotation scene. Each reported value averages held-out test R² across the grouped splits 91801, 91802 and 91803.
 
-## 4. Replay (CPU)
+For the DINOv3 ViT-L/16 row, follow the [repository README](../../README.md) from installation through extraction and scoring. Install `raw-genesis-main-001.zip` for the trajectories, target values and grouped splits, and `readouts-interventions-editors-001.zip` for the fitted future heads. The extraction step uses the official DINOv3 checkpoint. To retrain the heads from extracted features, see [fixed future readout training](../interventions_editors/RUN_COMMANDS.md).
+
+## 4. Archived CPU aggregations
+
+Use these after regenerating predictions and assembling them in the locations read by each replay script. The IntPhys2 PCA replay also consumes pooled features. For example, the historical Genesis replay expects the per-video `future_head_predictions_all_rows.npz` file for each model, scene, target and split in `readouts/interventions_editors/fixed_future_heads/`. Downloaded head weights alone supply no per-video scores. For a self-contained CPU example, follow the [README](../../README.md).
+
 ```bash
 conda activate diffusion_encoder
 python replay/events_physion_depth/replay_intphys.py         # Table 5 IntPhys2 + Table 18 (48 cells)
@@ -156,7 +171,7 @@ python $C/readout_physionpp.py --ckpt vjepa2_vitl_256 --device cuda   # -> $OUTP
 # 4. label-only controls (CPU)
 python $C/physion_controls.py --trials $DATA_ROOT/physionpp/meta/trials.parquet
 
-# 5. paper numbers from released predictions (CPU)
+# 5. Optional archived aggregation, after preparing the generated predictions at its expected paths (CPU)
 python replay/events_physion_depth/physion/replay_physion_level1.py
 ```
 Table 9 = `readout.json` -> `logmass` -> `ridge/best` -> `test_official` (`r2`, `r2_ci`); Table 16 = `speed` -> `ridge/best` ->
@@ -183,5 +198,5 @@ for v_s in bonn_lit:{balloon2,crowd2,crowd3,person_tracking,synchronous} bonn_fu
 done
 python $C/vn_aggregate_core.py --csv $VN_OUT/summary.csv --means $VN_OUT/dataset_means.csv
 python $C/test_vn.py                                   # CPU unit test
-python replay/events_physion_depth/depth/replay_depth_level1.py   # paper numbers from the released per-sequence/per-frame metrics
+python replay/events_physion_depth/depth/replay_depth_level1.py   # optional archived aggregation, after preparing the generated per-sequence/per-frame metrics
 ```

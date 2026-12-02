@@ -1,46 +1,46 @@
-# Experimental artifacts
+# Download data for one experiment
 
-The [CPU examples](README.md#quick-start) include their input records. For the full experiments, install the companion artifact ZIPs into the repository tree.
+The public [artifact release](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/84f95c6052575059138b615a61b519210086d81b) contains 18 independently downloadable archives. A checkout of this repository includes the matching catalogs. The package selector uses that same release revision.
 
-## Contents
+## Start with the paper task
 
-| Content | Installed path |
+Run from the repository root. The first command lists tasks. The second lists the exact model configurations with future-state heads. The third previews the two packages for DINOv3 ViT-L/16.
+
+```sh
+python tools/prepare_experiment.py
+python tools/prepare_experiment.py genesis-future
+python tools/prepare_experiment.py genesis-future --model dinov3_vitl16
+```
+
+For Table 5 Genesis future states the main ZIP supplies videos, masks, labels and test assignments. Its `metadata/genesis_main_manifest.csv` supplies all three targets. The second ZIP supplies the fixed heads. Together they occupy 488.5 MB compressed. The [complete example](README.md#dinov3-future) covers the separate backbone download and inference.
+
+| Selected ZIP | Why this run needs it |
 |---|---|
-| Trained readouts and configuration-selection records | `readouts/` |
-| Intervention editors and retained reduced coordinates | `editors/` |
-| Predictions, metrics, and retained features | `predictions/` |
-| Samples, splits, pairings, and generation settings | `manifests/` |
-| Full-PACO supplementary artifacts | `supplement_full_paco_20261112/` |
+| `raw-genesis-main-001.zip` | Original observations, ground truth and the three grouped partitions |
+| `readouts-interventions-editors-001.zip` | Nine DINOv3 future heads used in both future prediction and intervention experiments |
 
-The archives contain experiment outputs and metadata. Obtain raw dataset media and third-party backbone checkpoints separately, following [model sources](MODEL_SOURCES.md) and each area's `RUN_COMMANDS.md`.
+## Install the files
 
-Public download hosting is being prepared. These instructions use the companion ZIPs distributed with the repository.
-
-## Installation
-
-Use a **case-sensitive Linux filesystem**: `vjepa21_vitg` and `vjepa21_vitG` identify different architectures and must remain separate paths.
-
-Place the companion ZIPs in a download directory, then run from the repository root:
-
-```bash
-python tools/install_artifacts.py --archive-dir /path/to/downloads --root .
+```sh
+python -m pip install huggingface_hub
+python tools/prepare_experiment.py genesis-future --model dinov3_vitl16 --install
 ```
 
-Archive members already use repository-relative paths. The installer places them into the corresponding directories. Preserve the full-PACO folder name and the model/readout hierarchy.
+ZIPs go to `artifacts_download/` by default. Installation preserves the published directory structure under the repository root. If you already have the ZIPs, add `--archive-dir <folder>` to reuse them. The low-level installer also accepts individual files, for example `python tools/install_artifacts.py --archive-dir artifacts_download --archive raw-genesis-main-001.zip`. Supply a separate `--archive` for each selected file.
 
-To install one archive:
+## Find the inputs for other tasks
 
-```bash
-python tools/install_artifacts.py --archive-dir /path/to/downloads --root . \
-  --archive editors-native-vjepa21-001.zip
-```
+The [experiment index](README.md#experiment-index) maps paper items to package selectors and execution guides. Each package may contain several models. The tool lists only the ZIP parts needed for the selected configuration. For example, LTX-2.5 IntPhys2 spans event parts 001 and 002, and Qwen3-VL IntPhys2 spans 002 and 003. Some multi-model packages contain names distinguished by case, including ViT-g and ViT-G. Install those on a case-sensitive filesystem. In WSL, keep the checkout in the Linux home directory.
 
-Archive names and contents are listed in `ARCHIVES.csv` and `RELEASE_MANIFEST.csv`.
+| Where to look | What it tells you |
+|---|---|
+| [Model packages](MODEL_PACKAGES.csv) | Which ZIP parts contain a model's trained components for a task |
+| [File manifest](RELEASE_MANIFEST.csv) | Exact paths of files inside each ZIP |
+| [Archive sizes](ARCHIVES.csv) | Compressed and unpacked sizes |
+| [Dataset viewer](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts) | Purpose of each ZIP and when to download it |
+| [Genesis data layout](GENESIS_DATA.md) | How to open RGB observations, masks, states and split metadata |
+| [Model sources](MODEL_SOURCES.csv) | Official pretrained weight source, revision, input specification and model environment |
 
-## Run an experiment
+Genesis has five raw-data packages. Select the main package for the nine original scenarios (1,332 clips). Viewpoint and new-shape controls each add 840 clips. Material controls use their own 1,440-clip package with an original-condition baseline. Native predictor interventions on decorrelated friction use the 128-clip decorrelated package. The selector includes `manifests-001.zip` for workflows that use the separate split, pairing or configuration records.
 
-For complete setup, follow the [full experiment guide](docs/full_release.md). Each area's `RUN_COMMANDS.md` identifies the appropriate environment, input paths, and commands.
-
-Some archived replay scripts write their comparison reports in place. Run those scripts in a working copy if you want to preserve the supplied reports. The two bundled examples accept separate output directories.
-
-Several original readout heads and material-MLP preprocessing parameters were never saved. [Rebuild guidance](DELETED_MATERIALS_AND_REBUILD.md) lists the affected tasks and the features needed to rebuild them. See [license status](LICENSE_STATUS.md) for project and third-party terms.
+For ABO, PACO, IntPhys2, Something-Something v2, Physion++, RealImpact, RCT, Bonn and TUM RGB-D, prepare the media from the dataset's own source. Use the selected experiment guide for the required paths and sample IDs. Features, per-episode predictions and metrics are generated during the full runs. The two small CPU examples carry their own inputs. See [reproduction details](REPRODUCE.md) for task-specific preprocessing and components that require retraining.

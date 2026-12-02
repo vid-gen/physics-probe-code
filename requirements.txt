@@ -1,0 +1,2 @@
+# CPU quick start (Python 3.12–3.14).
+-r requirements-demo.txt

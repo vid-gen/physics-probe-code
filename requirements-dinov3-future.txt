@@ -1,0 +1,7 @@
+# Install a matching torch / torchvision pair for your GPU first if using CUDA.
+# These two packages and Transformers are needed only for raw-video feature extraction.
+torch>=2.6,<3
+torchvision>=0.21,<1
+transformers==5.15.1
+huggingface_hub==1.33.0
+numpy>=1.26,<3

@@ -107,7 +107,9 @@ Every task can also be run by hand (`bash code/tasks/<task>.sh` with `CUDA_VISIB
 * Mass: ridge on standardised features (exact GPU fp64 solution), alpha in 1e-6...1e6 on validation MAE (ties -> larger alpha);
   random split + 49 leave-one-category-out folds; MLP: 2 hidden layers, L1 loss, 3 seeds averaged, 10 fold-shard ensemble.
 
-## 4. Replay
+## 4. Replay after regenerating predictions
+
+The CPU script below reads `predictions/` in the original full-PACO experiment layout. Extract features and generate these predictions first. Use the [artifact guide](../../ARTIFACTS.md) to identify the required model-specific readout archives.
 ```bash
 python replay/replay_level1.py                       # CPU, minutes: recompute all reported numbers from predictions/
 SUPP_ROOT=$PWD sbatch replay/replay_level3_videomae.sh   # GPU, ~10 min: re-extract 12 images and re-score with released heads

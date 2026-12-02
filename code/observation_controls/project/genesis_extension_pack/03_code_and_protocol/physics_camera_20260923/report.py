@@ -89,7 +89,7 @@ def main():
       '当前只改变两个机位，场景为简化Genesis对象。目标池化使用真值分割作为特权定位，所以结果不是完全无监督的目标发现。重复末帧可用运动后形成的位置线索，不能一概称为作弊，也不能把其高分当作运动历史必需的证据。',
       '本轮不重新做删除／交换，不把原机位的编辑结论移植到新视角；也不扩展原生关系预测器或新物体，因此这些项继续留白。','',
       '## 八、文件与技术记录','',
-      '代码目录：`C:\\<agent>\\Work\\physics_camera_20260923`。`prepare.py`锁清单与头；`render.py`只重放；`extract.py`冻结编码；`evaluate.py`应用已有头；`report.py`复算审计。新数据在 Ubuntu `/home/<original_author>/physical_ai/projects/physics_camera_20260923`，不覆盖旧数据。',
+      '代码位于本报告对应的 `physics_camera_20260923/` 目录。`prepare.py`准备清单与读出头；`render.py`重放轨迹；`extract.py`提取冻结特征；`evaluate.py`应用读出头；`report.py`汇总结果。',
       '先后发现并修正CUDA库进程路径缺失，以及未指定相机up导致累计滚转。后者在模型评分前由原机位像素核对发现；固定世界竖直方向后重新生成。没有放宽任何验收门槛。',
       '详尽数值：`results/comparison.json`；每项原始预测：`results/predictions`；来源与完整性：`results/final_audit.json`。']
     (ROOT/'新机位结果_中文.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')

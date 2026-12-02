@@ -1,9 +1,10 @@
 # Paper results map
 
 `PAPER_RESULTS_MAP.csv` links every printed number of the final paper (tables, plotted values, and numbers quoted in the text)
-to the run that produced it, the model configuration, the data split, the readout, the released readout and prediction files,
-and the code entry point. This file summarises the map per table / figure and lists the known differences between the paper and
-the released results.
+to the run that produced it, the model configuration, the data split, the readout, the recorded output paths,
+and the code entry point. To rerun a cell, first match its paper item, target and model. Use the [experiment index](README.md#experiment-index)
+for the executable workflow and [package selector](ARTIFACTS.md) for its inputs. The prediction paths identify outputs of the original runs.
+The [file manifest](RELEASE_MANIFEST.csv) lists the files distributed in the current artifact release.
 
 Item numbers follow the compiled paper: Tables 1-23 and Figures 1-11 are numbered continuously through the appendix.
 

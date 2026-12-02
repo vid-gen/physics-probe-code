@@ -9,6 +9,9 @@ venv/
 .DS_Store
 Thumbs.db
 artifacts_download/
+/data/genesis/
+/models/dinov3-vitl16/
+/.venv-dino/
 outputs/
 logs/
 *.pt

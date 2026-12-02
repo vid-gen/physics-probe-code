@@ -3,6 +3,8 @@
 All commands below are the ones executed for the paper (exported verbatim, sanitised, in `executed_task_scripts/`, one file per
 queued task: 520 scripts). This file groups them by stage. Paths are relative to `project/`, which mirrors the original project layout.
 
+For feature extraction, select the main, viewpoint, new-shape or material Genesis inputs for your condition in the [artifact guide](../../ARTIFACTS.md). The original render commands below are optional when you use the released videos. The ready-to-run CPU replay is in section 5.
+
 ## Environment and paths
 - `DATA_ROOT`: the project root. In the original runs code, data packages and run outputs lived side by side under one root. To rerun,
   create a root that contains (a) the contents of `project/` (code), (b) the Genesis data packages under the names used here
@@ -75,8 +77,7 @@ python -I v_summary.py                                           # run by tasks/
 ```
 The camera renders themselves come from `project/genesis_extension_pack/03_code_and_protocol/physics_camera_20260923`
 (prepare.py -> render.py, protocol.json; pose replay of the saved simulator states).
-These archived scripts read `DATA_ROOT` (and `CJK_FONT` for plot fonts); `manifest.json` in that folder keeps the original absolute
-`episode_dir`/`l_feature` paths as a record, so rewrite their `/home/<original_author>/physical_ai/projects/` prefix to `$DATA_ROOT/` before running `render.py` or `check_smoke.py`.
+These archived renderers read `DATA_ROOT` (and optionally `CJK_FONT` for plot fonts). For re-rendering, resolve each `episode_dir` and `l_feature` to its local location before running `render.py` or `check_smoke.py`.
 
 ## 4. Synthetic materials (run folder `paper_runs_20261109_genesis_material`, data package `genesis_material_pack`)
 ```
@@ -93,9 +94,12 @@ python -I m_baselines.py ; python -I m_summary.py                 # pixel / moti
 python -I m_sens.py --model <model> --cond cylinder --exclude-groups 4,6,12,15,22,23,28,38,41,43,47 --self-check   # robustness check (not in the paper)
 ```
 
-## 5. From released files to the paper numbers (CPU, seconds)
+## 5. Recalculate Table 19 and Figure 5 (CPU)
+
+From the repository root, run the bundled example:
+
+```bash
+python examples/replay_observation_controls.py --output-dir outputs/observation_demo
 ```
-python R/replay/observation_controls/replay_level1.py          # Table 19 + Figure 5 annotations from the released predictions
-python R/code/observation_controls/figures/plot_figure5.py     # reconstructed plotting script -> figure5_data.csv + PNG
-```
-The original Figure 5 plotting script was not found; `figures/plot_figure5.py` is a reconstructed plotting script.
+
+`summary.json` and `comparisons.csv` report the recomputed results. The inputs are bundled with this example. The reconstructed plotting script `figures/plot_figure5.py` separately expects prediction files under `predictions/observation_controls/`.
