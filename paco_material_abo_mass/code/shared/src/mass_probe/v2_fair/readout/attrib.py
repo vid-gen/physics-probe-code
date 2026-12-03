@@ -29,24 +29,17 @@ import numpy as np
 from .stores import parse_key
 
 V1_MASS_BACKEND = {m: "sklearn" for m in (
-    "dinov2_vitl14", "dinov3_vits16", "dinov3_vitb16", "dinov3_vitl16", "dinov3_vith16plus", "dinov3_vit7b16",
-    "siglip2_base_512", "siglip2_so400m_512", "siglip2_so400m_naflex", "qwen25vl_7b_vision", "sam_vith", "sam3",
-    "moge2_vitl", "mae_vitl16", "sd15_unet", "sd21_unet", "dit_xl2")}
-V1_MASS_BACKEND.update({m: "gpu" for m in ("vggt_1b", "flux_schnell", "sit_xl2", "sit_xl2_repa", "sd35_medium",
-                                           "wan21_1p3b")})
-
-DDPM_SCHEDULE = {"sd15_unet": ("scaled_linear", 0.00085, 0.012), "sd21_unet": ("scaled_linear", 0.00085, 0.012),
-                 "dit_xl2": ("linear", 1e-4, 0.02)}
-
-
-def ddpm_sigma_eq(t: int, kind: str, b0: float, b1: float, n: int = 1000) -> float:
-    if t <= 0:
-        return 0.0
-    betas = (np.linspace(b0 ** 0.5, b1 ** 0.5, n) ** 2) if kind == "scaled_linear" else np.linspace(b0, b1, n)
-    abar = np.cumprod(1.0 - betas)[int(t)]
-    snr = abar / (1.0 - abar)
-    return float(1.0 / (1.0 + np.sqrt(snr)))
-
+    "dinov3_vits16",
+    "dinov3_vitb16",
+    "dinov3_vitl16",
+    "dinov3_vith16plus",
+    "dinov3_vit7b16",
+    "siglip2_base_512",
+    "sam3",
+    "moge2_vitl",
+    "mae_vitl16",
+)}
+V1_MASS_BACKEND.update({m: "gpu" for m in ("vggt_1b", "flux_schnell")})
 
 def _pos_norm(p: str) -> str:
     m = re.fullmatch(r"([A-Za-z]+)0*(\d+)", p)
@@ -66,12 +59,8 @@ def v1_equivalent_key(model: str, v1_key: str, v2_keys: Sequence[str]) -> Tuple[
         noiseless = [c for c in same if c[2] == 0.0]
         return (noiseless[0][0], "same layer") if noiseless else (None, "no noiseless key")
     if unit1 == "t":
-        if model in DDPM_SCHEDULE:
-            sig = ddpm_sigma_eq(int(t1), *DDPM_SCHEDULE[model])
-            how = f"DDPM t={int(t1)} → σ_eq={sig:.3f}"
-        else:
-            sig = t1 / 1000.0
-            how = f"σ=t/1000={sig:.3f}"
+        sig = t1 / 1000.0
+        how = f"σ=t/1000={sig:.3f}"
     else:
         sig, how = t1, f"σ={t1:.3f}"
     best = min(same, key=lambda c: (abs(c[2] - sig), c[2]))

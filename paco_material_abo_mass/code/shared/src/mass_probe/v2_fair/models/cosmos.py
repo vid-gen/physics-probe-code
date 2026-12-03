@@ -1,15 +1,8 @@
-"""Cosmos-Predict2.5-2B single-frame (T=1) Text2World mode (protocol v2_fair).
+"""Single-frame features from the post-trained Cosmos-Predict2.5-2B in Text2World mode.
 
-Same v2_fair noise / geometry protocol as ``wan.py`` (the wan21_1p3b row, :class:`noise.NoisyLatentExtractor`):
-input (x01-0.5)/0.5; Wan2.1 VAE fp32 posterior mean, per-channel normalised -> latent [16,1,S/8,S/8]; the sigma grid
-is used directly, x_sigma = (1-sigma) x0 + sigma eps, K=4 seeds 1000..1003 (for sigma>0, one internal B*K batched
-forward, then averaged over K), sigma=0 is a single noiseless forward.
-The model layer wraps v1 :class:`mass_probe.features.cosmos_backbone.CosmosFeatureExtractor` (imported and reused
-as-is, = the v1 world-model single-frame and spins rows): post-trained checkpoint 81edfebe, Text2World
-(condition/padding mask all 0), empty-prompt Cosmos-Reason1 embedding, network timestep = sigma (v1
-cosmos_timestep), transformer bf16 + bf16 autocast; positions L4/L7/L14/L21/L28 (hooking the output of
-transformer_blocks[d-1]); patch (1,2,2) -> token grid stride 16 (same as wan).
-"""
+The Wan2.1 VAE encodes the frame in fp32. The adapter runs the transformer with
+an empty prompt, zero condition mask and the selected flow-noise level.
+At positive noise levels it averages the maps from four fixed seeds."""
 
 from __future__ import annotations
 

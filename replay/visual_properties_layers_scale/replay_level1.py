@@ -144,8 +144,9 @@ for k, (r_, rho, n) in corr.items():
 import glob
 la = pd.read_csv(os.path.join(ROOT, 'predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv'))
 errs, n = [], 0
-for d in sorted(glob.glob(os.path.join(ROOT, 'predictions/visual_properties_layers_scale/layerwise/*/abo_mass_ridge_all_layers'))):
-    m = d.split(os.sep)[-2]
+layer_models = ('cosmos25_2b', 'dinov3_vitl16', 'ltx25_22b', 'qwen3vl_8b_vis', 'vggt_1b', 'vjepa21_vitl')
+for m in layer_models:
+    d = os.path.join(ROOT, "predictions/visual_properties_layers_scale/layerwise", m, "abo_mass_ridge_all_layers")
     for f in sorted(glob.glob(d + '/*.parquet')):
         k = os.path.basename(f)[:-8]; x = pd.read_parquet(f); x = x[x.protocol == 'in_domain_test']
         v = (x.pred_log2 - x.gt_log2).abs().mean()

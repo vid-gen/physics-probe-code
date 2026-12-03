@@ -31,22 +31,16 @@ N_CLIPS = 1432
 
 CKPTS = {
     "vjepa2_vitl_256": dict(L=24, D=1024, wgb=1.3,  pgb=0.6, env="vjepa_probe"),
-    "vjepa2_vith_256": dict(L=32, D=1280, wgb=2.6,  pgb=1.3, env="vjepa_probe"),
     "vjepa2_vitg_256": dict(L=40, D=1408, wgb=4.1,  pgb=2.1, env="vjepa_probe"),
-    "vjepa2_vitg_384": dict(L=40, D=1408, wgb=4.1,  pgb=2.1, env="vjepa_probe"),
     "vjepa21_vitb":    dict(L=12, D=768,  wgb=1.7,  pgb=0.2, env="vjepa_probe"),
     "vjepa21_vitl":    dict(L=24, D=1024, wgb=5.2,  pgb=0.6, env="vjepa_probe"),
     "vjepa21_vitg":    dict(L=40, D=1408, wgb=16.9, pgb=2.1, env="vjepa_probe"),
     "vjepa21_vitG":    dict(L=48, D=1664, wgb=30.2, pgb=4.0, env="vjepa_probe"),
-    "videomaev2_b":    dict(L=12, D=768,  wgb=0.2,  pgb=0.2, env="vjepa_probe"),
     "videomaev2_g":    dict(L=40, D=1408, wgb=2.1,  pgb=2.0, env="vjepa_probe"),
-    "videoprism_b":    dict(L=16, D=768,  wgb=0.5,  pgb=0.3, env="videoprism_jax"),
     "videoprism_l":    dict(L=28, D=1024, wgb=1.5,  pgb=0.7, env="videoprism_jax"),
-    "qwen3vl_2b_vis":  dict(L=24, D=1024, wgb=0.8,  pgb=0.8, env="vjepa_probe"),
-    "qwen3vl_4b_vis":  dict(L=24, D=1024, wgb=0.8,  pgb=0.8, env="vjepa_probe"),
     "qwen3vl_8b_vis":  dict(L=27, D=1152, wgb=1.2,  pgb=1.2, env="vjepa_probe"),
 }
-OLD_ROWS = ("vjepa2_vitg_384", "vjepa21_vitG")
+OLD_ROWS = ('vjepa21_vitG',)
 TAIL = ("vjepa21_vitg",)
 
 

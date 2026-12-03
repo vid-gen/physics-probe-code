@@ -7,12 +7,12 @@ Sources (combinable):
 Each model's valid = logical AND of the valid flags over the keys of its validity_position (stores.MaterialStore; with --min-hard k use n_hard >= k instead).
 
 Eligibility (invalid_union.union_eligibility): material input side >= --min-side (default 500: includes 504/512/518/1008/1024),
-and that are not sensitivity rows marked ranked=False / exclude_from_invalid_union (the naflex-256 material row). Ineligible models only have their invalid counts recorded and do not enter the union.
+and that are not sensitivity rows marked ranked=False / exclude_from_invalid_union. Ineligible models only have their invalid counts recorded and do not enter the union.
 Also records the union size under the "literal >=512" convention (excluding the 504-side models) for reference.
 
 --expect-models: models that should enter the union (comma-separated, or auto = every ranked material model in the registry with side >= min-side).
 --status auto: final if every candidate key of every expected model's material store is DONE with complete rows, otherwise provisional (the missing ones are listed in missing_models).
-Output: --out (main = data/manifests/material_invalid_union_v2.json; >=4 hard-cell sensitivity = material_invalid_union_v2_valid4.json).
+Output: choose a separate file under your run directory with --out.
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
+from mass_probe.v2_fair.paper_models import PROPERTY_MODELS, V1_PROPERTY_MODELS
 from mass_probe.v2_fair.readout.config import FEATURES_V2, INVALID_UNION_PATH, UNION_MIN_SIDE, V2_TASK_DIRS
 from mass_probe.v2_fair.readout.invalid_union import build_union, union_eligibility, write_union
 from mass_probe.v2_fair.readout.material import load_canon
@@ -62,10 +63,16 @@ def main() -> int:
     ap.add_argument("--min-side", type=int, default=UNION_MIN_SIDE, help="minimum material input side of a union source")
     ap.add_argument("--exclude-models", default="", help="additional models to exclude (comma-separated)")
     ap.add_argument("--expect-models", default="", help="comma-separated / auto; used to decide final")
-    ap.add_argument("--out", default=str(INVALID_UNION_PATH))
+    ap.add_argument("--out", type=Path, required=True, help="destination for the diagnostic mask")
     ap.add_argument("--status", default="auto", help="auto / final / provisional / other custom value")
     ap.add_argument("--note", default="")
     args = ap.parse_args()
+    release_paths = {
+        INVALID_UNION_PATH.resolve(),
+        INVALID_UNION_PATH.with_name("material_invalid_union_v2_valid4.json").resolve(),
+    }
+    if args.out.resolve() in release_paths:
+        ap.error("--out points to a released evaluation mask. Choose a file in your run directory.")
     per_ds = {}
     excl = set(filter(None, args.exclude_models.split(",")))
     all_missing: Dict[str, List[str]] = {}
@@ -78,7 +85,7 @@ def main() -> int:
             base = Path(root) / V2_TASK_DIRS[ds]
             if not base.is_dir():
                 continue
-            for d in sorted(p for p in base.iterdir() if p.is_dir() and not p.name.startswith(("_", "."))):
+            for d in sorted(p for p in base.iterdir() if p.is_dir() and p.name in PROPERTY_MODELS):
                 try:
                     st = MaterialStore.open(d.name, ds, d, canon, allow_partial=True, min_hard=args.min_hard)
                 except FileNotFoundError:
@@ -106,7 +113,7 @@ def main() -> int:
         v1_models = args.v1_models.split(",") if args.v1_models and args.v1_models != "all" else []
         if args.v1_models == "all":
             v1_models = sorted(p.name for p in (REPO / f"features/material_pair/{ds}").iterdir()
-                               if (p / "features.npz").is_file())
+                               if p.name in V1_PROPERTY_MODELS and (p / "features.npz").is_file())
         for m in v1_models:
             d = REPO / f"features/material_pair/{ds}/{m}"
             st = MaterialStore.open(m, ds, d, canon)

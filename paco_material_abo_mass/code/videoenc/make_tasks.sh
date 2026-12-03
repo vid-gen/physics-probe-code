@@ -5,7 +5,7 @@ case "$OUTPUT_ROOT" in /*) ;; *) echo 'refuse: OUTPUT_ROOT must be absolute'; ex
 OUTPUT_ROOT=$(realpath -e -- "$OUTPUT_ROOT") || exit 8
 [ -d "$OUTPUT_ROOT" ] && [ "$OUTPUT_ROOT" != / ] || { echo 'refuse: invalid OUTPUT_ROOT'; exit 8; }
 D=${OUTPUT_ROOT}; V=$D/videoenc; VC=${SUPP_CODE}/videoenc; O=$V/tasks; mkdir -p "$O"
-U4=${PROBE_REPO}/data/manifests/material_invalid_union_v2_valid4.json
+U4=${MATERIAL_MASK_DIR}/material_invalid_union_v2_valid4.json
 for M in videomaev2_g videoprism_l; do
   case $M in videomaev2_g) K=L10,L20,L30,L40; LAST=L40; NL=40; CH=10;; videoprism_l) K=L07,L14,L21,L28; LAST=L28; NL=28; CH=7;; esac
   F=$D/features/$M; R=$D/results/paco_full_$M; RP=$D/results/paco_repro_$M

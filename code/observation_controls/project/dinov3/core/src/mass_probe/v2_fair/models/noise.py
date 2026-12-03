@@ -1,32 +1,8 @@
-"""扩散/流/视频组的噪声协议（协议 v2_fair §1.5）。
+"""Noise levels for mass and material probing and their equivalent DiT timesteps.
 
-本文件不是模型模块（``SPECS`` 为空，registry 不会注册任何模型），只提供：
-
-1. 统一等 SNR σ 网格（质量 / 材质）与种子；
-2. DDPM 模型（sd15/sd21 = scaled_linear，dit = linear）把 σ 映射到**各自日程**下等 SNR 的整数 t；
-3. 加噪公式（流匹配 ``x_σ = (1-σ)x0 + σε``；DDPM ``x_t = √ᾱ_t x0 + √(1-ᾱ_t) ε``）与固定噪声（与 v1 逐位相同）；
-4. :class:`NoisyLatentExtractor`：包住 v1 的特征提取器（只 import 复用，不改 v1 文件），实现
-   ``extract(x01, sigma=None, seed=None) -> {position: [B, gh, gw, C]}``（common.Extractor 协议）。
-
-等 SNR 的定义（与 v1 flow 批 ``results/flow_probe/summary/snr_conversion_meta.json`` 相同）::
-
-    流匹配 SNR(σ) = ((1-σ)/σ)^2         DDPM SNR(t) = ᾱ_t / (1-ᾱ_t)
-    σ_eq(t) = 1 / (1 + √SNR(t))          （DDPM 的 t 对应的"等价流 σ"）
-
-DDPM 的 σ→t：在 t ∈ {0..999} 上取 |σ_eq(t) - σ| 最小的**整数** t（模型训练时只见过整数 t；
-ᾱ 用模型自带 scheduler 的 float32 ``alphas_cumprod``，与 v1 加噪逐位一致）。结果（见 :func:`equal_snr_table`）::
-
-    σ        0     .150   .255   .420   .671
-    DiT t    0      50    100    200    400   （= v1 DiT 网格，|Δσ| ≤ 3.3e-4）
-    SD  t    0      32     99    261    568   （v1 SD 用 0/50/100/200/400，非等 SNR；|Δσ| ≤ 3.4e-4）
-
-流匹配模型（flux/sit/repa/sd35/wan）直接用 σ；送入网络的时间沿用 v1 各 backbone 的约定（key 整数 t=1000σ）：
-FLUX ``timestep=σ``（diffusers 内部 ×1000）；SD3.5 / Wan ``timestep=1000σ``；SiT ``t=1-σ``；REPA ``t=σ``。
-
-种子：σ>0 时 K=4，seed = 1000..1003；每个 seed 用独立 CPU ``torch.Generator().manual_seed(seed)`` 按 latent 形状
-``(1, *latent_shape)`` 抽 ``randn``（= v1 ``noise()`` 第 k 个样本，按形状缓存 → 同形状的所有图共用这 4 个噪声，与 v1 相同）。
-σ=0 时单次无噪前向（K=1）。
-"""
+The flow noise grid uses the signal-to-noise ratios of DiT timesteps 0, 50,
+100, 200 and 400 for mass. Material uses the first four levels. Features at a
+positive noise level are averaged over four fixed seeds."""
 
 from __future__ import annotations
 
@@ -50,11 +26,7 @@ NOISE_SEEDS: Tuple[int, ...] = (1000, 1001, 1002, 1003)
 NOISE_K: int = 4
 NUM_TRAIN_TIMESTEPS: int = 1000
 
-DDPM_SCHEDULES: Dict[str, Tuple[str, float, float]] = {
-    "sd_scaled_linear": ("scaled_linear", 0.00085, 0.012),
-    "dit_linear": ("linear", 0.0001, 0.02),
-}
-MODEL_SCHEDULE: Dict[str, str] = {"sd15_unet": "sd_scaled_linear", "sd21_unet": "sd_scaled_linear", "dit_xl2": "dit_linear"}
+DDPM_SCHEDULES = {"dit_linear": (0.0001, 0.02)}
 
 
 def snr_from_sigma(sigma: float) -> float:
@@ -69,18 +41,9 @@ def sigma_from_snr(snr: float) -> float:
 
 
 def ddpm_alphas_cumprod(schedule: str, num_train_timesteps: int = NUM_TRAIN_TIMESTEPS) -> torch.Tensor:
-    """与 diffusers ``DDPMScheduler`` 完全相同的 float32 ``alphas_cumprod``（[T]）。
-
-    diffusers 0.40 scheduling_ddpm.py：linear = ``torch.linspace(b0, b1, T, dtype=float32)``；
-    scaled_linear = ``torch.linspace(b0**0.5, b1**0.5, T, dtype=float32) ** 2``；``cumprod(1 - betas)``。
-    """
-    kind, b0, b1 = DDPM_SCHEDULES[schedule]
-    if kind == "linear":
-        betas = torch.linspace(b0, b1, num_train_timesteps, dtype=torch.float32)
-    elif kind == "scaled_linear":
-        betas = torch.linspace(b0**0.5, b1**0.5, num_train_timesteps, dtype=torch.float32) ** 2
-    else:
-        raise ValueError(kind)
+    """Cumulative signal power under the linear DiT reference schedule."""
+    b0, b1 = DDPM_SCHEDULES[schedule]
+    betas = torch.linspace(b0, b1, num_train_timesteps, dtype=torch.float32)
     return torch.cumprod(1.0 - betas, dim=0)
 
 
@@ -112,7 +75,7 @@ def ddpm_t_for_sigma_fractional(sigma: float, alphas_cumprod: torch.Tensor) -> f
 
 
 def equal_snr_table(sigmas: Sequence[float] = SIGMA_GRID_MASS) -> List[Dict[str, Any]]:
-    """等 SNR 映射表（写进 S0 报告与 store meta）：每个 σ 一行，含两种 DDPM 日程的整数 t 与残差。"""
+    """Match each flow noise level to the reference DiT noise schedule."""
     rows = []
     acs = {k: ddpm_alphas_cumprod(k) for k in DDPM_SCHEDULES}
     for s in sigmas:
@@ -166,7 +129,6 @@ class NoisyLatentExtractor:
         ``self.v1``      v1 提取器（提供 ``encode(x_m11)``、``_forward(x_in, t)``、``add_noise(x0, eps, t)``、``describe()``）；
         ``self.kind``    "flow" 或 "ddpm"；
         ``self.positions``  候选位置（= spec.positions）。
-    可覆盖 :meth:`_v1_for_side`（DiT 按输入边长换 256/512 权重）。
 
     ``extract(x01, sigma=None, seed=None)``：
         * x01 ``[B,3,S,S]`` ∈ [0,1] → ``(x-0.5)/0.5`` ∈ [-1,1]（= v1 build_rgb_transform mean=std=0.5）；
@@ -300,7 +262,7 @@ class NoisyLatentExtractor:
     def set_compute_precision(self, mode: str) -> None:
         """``"bf16_autocast"``（v1 设定）或 ``"fp32_tf32off"``（关 autocast；matmul/cuDNN 的 TF32 只在本 Extractor 计算期间关闭）。
 
-        fp32_tf32off 只对 fp32 权重的模型有意义（sd/dit/sit/repa）；bf16 权重的模型（flux/sd35/wan）关 autocast 仍是 bf16 计算。
+        With bf16 weights, arithmetic still uses bf16 when autocast is disabled.
         """
         import torch as _t
 

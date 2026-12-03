@@ -24,18 +24,33 @@ A = ROOT / "baseline_runs/results"
 NEW = {"videomaev2_g": D / "results/paco_full_videomaev2_g", "videoprism_l": D / "results/paco_full_videoprism_l"}
 UU = (0, 1, 2)
 NAME = {
-    "dinov2_vitl14": "DINOv2 ViT-L/14", "dinov3_vits16": "DINOv3 ViT-S/16", "dinov3_vitb16": "DINOv3 ViT-B/16", "dinov3_vitl16": "DINOv3 ViT-L/16",
-    "dinov3_vith16plus": "DINOv3 ViT-H+/16", "dinov3_vit7b16": "DINOv3 ViT-7B/16", "mae_vitl16": "MAE ViT-L/16",
-    "siglip2_base_512": "SigLIP2 Base (fixed 512 input)", "siglip2_so400m_512": "SigLIP2 So400m (fixed 512 input)",
-    "siglip2_so400m_naflex1024": "SigLIP2 So400m (variable resolution)", "qwen25vl_7b_vision": "Qwen2.5-VL-7B vision encoder",
-    "dit_xl2": "DiT-XL/2", "sit_xl2": "SiT-XL/2", "sit_xl2_repa": "SiT-XL/2 + REPA", "flux_schnell": "FLUX.1-schnell", "sd15_unet": "Stable Diffusion 1.5",
-    "sd21_unet": "Stable Diffusion 2.1", "sd35_medium": "Stable Diffusion 3.5 Medium", "wan21_1p3b": "Wan2.1 1.3B", "wow_1p3b": "WoW-1-Wan-1.3B",
-    "cosmos25_2b": "Cosmos-Predict2.5-2B (post-trained)", "sdvae_latent": "SD VAE latent", "sd35vae_latent": "SD3.5 VAE latent",
-    "vggt_1b": "VGGT-1B", "sam3": "SAM3", "sam_vith": "SAM ViT-H", "moge2_vitl": "MoGe-2 ViT-L",
-    "vjepa21_vitb": "V-JEPA 2.1 ViT-B", "vjepa21_vitl": "V-JEPA 2.1 ViT-L", "vjepa21_vitg": "V-JEPA 2.1 ViT-g", "vjepa21_vitG": "V-JEPA 2.1 ViT-G",
-    "qwen3vl_8b_vis": "Qwen3-VL-8B vision tower (before merger)", "ltx25_22b": "LTX-2.5 (old subset)", "minimax_h3": "MiniMax-H3 (old subset)",
-    "siglip2_so400m_naflex": "SigLIP2 So400m (variable resolution, 256 low-resolution input)",
-    "videomaev2_g": "VideoMAEv2 ViT-g (this run, full set)", "videoprism_l": "VideoPrism Large (this run, full set)"}
+    "dinov3_vits16": "DINOv3 ViT-S/16",
+    "dinov3_vitb16": "DINOv3 ViT-B/16",
+    "dinov3_vitl16": "DINOv3 ViT-L/16",
+    "dinov3_vith16plus": "DINOv3 ViT-H+/16",
+    "dinov3_vit7b16": "DINOv3 ViT-7B/16",
+    "mae_vitl16": "MAE ViT-L/16",
+    "siglip2_base_512": "SigLIP2 Base (fixed 512 input)",
+    "flux_schnell": "FLUX.1-schnell",
+    "wow_1p3b": "WoW-1-Wan-1.3B",
+    "cosmos25_2b": "Cosmos-Predict2.5-2B (post-trained)",
+    "vggt_1b": "VGGT-1B",
+    "sam3": "SAM3",
+    "moge2_vitl": "MoGe-2 ViT-L",
+    "vjepa21_vitb": "V-JEPA 2.1 ViT-B",
+    "vjepa21_vitl": "V-JEPA 2.1 ViT-L",
+    "vjepa21_vitg": "V-JEPA 2.1 ViT-g",
+    "vjepa21_vitG": "V-JEPA 2.1 ViT-G",
+    "qwen3vl_8b_vis": "Qwen3-VL-8B vision tower (before merger)",
+    "ltx25_22b": "LTX-2.5 (old subset)",
+    "minimax_h3": "MiniMax-H3 (old subset)",
+    "videomaev2_g": "VideoMAEv2 ViT-g (this run, full set)",
+    "videoprism_l": "VideoPrism Large (this run, full set)",
+    "video_depth_anything_vitb": "Video Depth Anything-B",
+    "vda_b": "Video Depth Anything-B",
+    "vjepa2_vitl_256": "V-JEPA 2 ViT-L",
+    "vjepa2_vitg_256": "V-JEPA 2 ViT-g (256)",
+}
 REF_PAIRS = None
 
 
@@ -84,7 +99,7 @@ def main():
     for root, src in srcs:
         for d in sorted(root.iterdir()):
             m = d.name
-            if m in seen or m in NEW or m.endswith("_rand") or m.startswith("pixel") or not (d / "summary.json").is_file():
+            if m not in NAME or m in seen or m in NEW or not (d / "summary.json").is_file():
                 continue
             r = summ(d)
             if r["pair_set_differs"]:
@@ -111,7 +126,9 @@ def main():
            f"Rows not included because their test pair counts differ from the main leaderboard: {excl}.",
            "The two rows of this run: previously 17 / 21 small objects were additionally dropped because no cell of this model's grid was more than half covered; this run uses the highest-coverage cell for these instances, so instances and pairs are identical to the main leaderboard entry by entry."])
     t4 = pd.read_csv(ROOT / "release_image_encoders/final_csv/表4_材质_最后一层.csv", encoding="utf-8-sig")
-    t4 = t4[(t4["数据集"] == "PACO") & ~t4["模型"].str.contains("256 低分辨率")].copy()
+    image_labels = {label for key, label in NAME.items() if key.startswith(("dinov3_", "mae_"))}
+    image_labels.add("SigLIP2 Base（固定 512 输入）")
+    t4 = t4[(t4["数据集"] == "PACO") & t4["模型"].isin(image_labels)].copy()
     ren = {c: c.replace("已见材质", "seen").replace("未见材质", "unseen").replace("同品类配对", "same_cat").replace("余弦相似度", "cosine")
            .replace("逻辑回归", "logreg").replace("线性判别分析", "LDA").replace("神经网络", "MLP").replace("模型", "model").replace("层", "layer")
            for c in t4.columns}
@@ -129,10 +146,10 @@ def main():
         add.append(r)
     t2 = add_ranks(pd.concat([t4, pd.DataFrame(add)], ignore_index=True), COLS).sort_values("unseen·LDA", ascending=False)
     write(t2, out, "T2_last_layer", "Supplementary Table T2  PACO pairwise material judgement · last layer (image-encoder Table 4 protocol) · balanced accuracy and rank",
-          ["Image-encoder rows are taken from image-encoder Table 4 in release_image_encoders/final_csv (three decimals; ranks computed on the three-decimal values); the 256 low-resolution reference row, whose pairs differ, is excluded.",
+          ["Image-encoder rows use the three-decimal scores from the last-layer material table.",
            "Test pairs are the same as the main leaderboard (seen 13893 / unseen 11658 / same category 9686)."])
     hb = pd.read_csv(ROOT / "paper_runs_20261106_layerwise/results/H_best.csv")
-    hb = hb[(hb.task == "paco_material") & (hb.model != "ltx25_22b")]
+    hb = hb[(hb.task == "paco_material") & hb.model.isin(NAME) & (hb.model != "ltx25_22b")]
     rows = []
     for m, g in hb.groupby("model", sort=False):
         r = {"model": NAME.get(m, m), "source": "layer-wise probing (2026-11-06)"}
@@ -153,7 +170,7 @@ def main():
           ["Reference rows from paper_runs_20261106_layerwise/results/H_best.csv (LTX-2.5 not included: its pair set differs); sorted by seen·MLP (the layer-wise section focuses on seen materials)."])
     rows = []
     for d in sorted((FROZEN / "valid4/material/paco").iterdir()):
-        if not (d / "summary.json").is_file():
+        if d.name not in NAME or not (d / "summary.json").is_file():
             continue
         s = json.loads((d / "summary.json").read_text())
         rows.append({"model": NAME.get(d.name, d.name), "selected layer": s["selected_key"], "seen·LDA": s["S1_R3_bacc"], "unseen·LDA": s["S2uu_R3_mean"],
@@ -175,7 +192,7 @@ def main():
           ["† The two rows of this run keep the rule unchanged, without fallback: on top of the main-table sensitivity drop set (%d instances), this model's own invalid instances are additionally dropped (VideoMAEv2 %s, VideoPrism %s); "
            "their test pair counts are given in a column, differ from the main table, and are not ranked." % (n4["videomaev2_g"]["n_drop_union"], n4["videomaev2_g"]["n_extra_dropped_own_invalid"],
                                               n4["videoprism_l"]["n_extra_dropped_own_invalid"]),
-           "Main-table rows whose pair set differs from the main table (variable resolution with 256 input, LTX-2.5, MiniMax-H3) are not ranked either."])
+           "Ranks use models evaluated on the shared pair set."])
     print("wrote", out)
 
 

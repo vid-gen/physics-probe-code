@@ -24,28 +24,17 @@ POOLS = ("target", "global", "delta")
 MODES = ("ordered", "static", "terminal", "shuffle", "reverse")
 EXECUTOR = "imgenc"
 
-ORDER = ["dinov3_vits16", "dinov3_vitb16", "dinov2_vitl14", "mae_vitl16", "siglip2_base_512", "siglip2_so400m_512",
-         "siglip2_so400m_naflex", "sam_vith", "sam3", "moge2_vitl", "vggt_1b", "dinov3_vitl16", "dinov3_vith16plus",
-         "qwen25vl_7b_vision", "dinov3_vit7b16"]
-
 GEOM = {
     "dinov3_vits16": dict(side=384),
     "dinov3_vitb16": dict(side=384),
+    "sam3": dict(side=1008),
+    "moge2_vitl": dict(side=378, spec_override=dict(input_side=378, material_side=None)),
+    "vggt_1b": dict(side=518),
     "dinov3_vitl16": dict(side=384),
     "dinov3_vith16plus": dict(side=384),
     "dinov3_vit7b16": dict(side=384),
-    "mae_vitl16": dict(side=384),
-    "dinov2_vitl14": dict(side=378),
-    "moge2_vitl": dict(side=378, spec_override=dict(input_side=378, material_side=None)),
-    "qwen25vl_7b_vision": dict(side=392, spec_override=dict(input_side=392, material_side=None)),
-    "siglip2_so400m_naflex": dict(side=384, spec_override=dict(input_side=384, material_side=None),
-                                  extra_override=dict(max_num_patches=576)),
-    "siglip2_base_512": dict(side=512),
-    "siglip2_so400m_512": dict(side=512),
-    "sam_vith": dict(side=1024),
-    "sam3": dict(side=1008),
-    "vggt_1b": dict(side=518),
 }
+ORDER = list(GEOM)
 
 
 def row_name(model: str) -> str:
@@ -58,10 +47,6 @@ def get_spec(model: str):
     spec = registry.get_spec(model)
     g = GEOM[model]
     kw = dict(g.get("spec_override", {}))
-    if "extra_override" in g:
-        ex = dict(spec.extra)
-        ex.update(g["extra_override"])
-        kw["extra"] = ex
     if kw:
         spec = dataclasses.replace(spec, **kw)
     return spec
@@ -195,7 +180,7 @@ def protocol(model: str, spec, ext, group: str, modes, weights: dict) -> dict:
     g = GEOM[model]
     return dict(
         model=row_name(model), registry_model=model, executor=EXECUTOR, group=group,
-        plan="genesis_plan v1.1 §8.1 B2（协议同 §2.6 sd21_frame），无 σ", modes=list(modes),
+        plan="Framewise Genesis features without added noise", modes=list(modes),
         layout="sampled32（每帧独立 batch=1 前向；唯一帧前向一次，5 个 mode 由同一组逐帧特征组合）",
         input_side=g["side"], resize=spec.resize_name(), spec_override=g.get("spec_override", {}),
         extra_override=g.get("extra_override", {}), positions=list(spec.positions), precision=spec.precision,

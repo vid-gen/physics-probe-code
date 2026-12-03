@@ -108,7 +108,7 @@ def pool_tokens(z, w, delta_split=None, valid=None) -> dict[str, np.ndarray]:
 
 
 def pool_framewise(z, w2d, valid=None) -> dict[str, np.ndarray]:
-    """逐帧模型（sd21_frame，计划 §2.6）备选口径：z (T,H',W',D)，w2d (T,H',W') 每帧空间覆盖率。
+    """逐帧模型备选口径：z (T,H',W',D)，w2d (T,H',W') 每帧空间覆盖率。
     target = 各帧 target 的时间平均；global = 所有 token 均值；delta = 后 T/2 帧 target 均值 − 前 T/2 帧。
     注：若把 T 帧当作 tubelet=1 的时空网格直接用 pool_tokens，则是基线的 Σw 加权口径；两者择一由提特征步骤记日志。"""
     import torch

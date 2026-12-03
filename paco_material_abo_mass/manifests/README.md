@@ -6,10 +6,10 @@ All instance identifiers are `<image_id>_<ann_id>` of PACO (COCO image id, PACO 
 | File | Content |
 |---|---|
 | `probe_repo_data/manifests/material_pair_paco.parquet` | PACO experiment manifest, 41,249 object/part instances with material label, split (`split_s1`), held-out-material fold (`fold_s2`), bounding box, relative image/mask path (`/legacy_project_root/data/PACO/...` = `${DATA_ROOT}/data/PACO/...`) |
-| `probe_repo_data/manifests/material_invalid_union_v2.json` | shared exclusion set: 688 instances dropped for every model (mask-read failures and instances invalid on the eligible models' grids), with reasons |
-| `probe_repo_data/manifests/material_invalid_union_v2_valid4.json` | exclusion set of the ">= 4 hard cells" sensitivity table (7,306 instances; not used in the paper) |
+| [material_invalid_union_v2.json](../../code/visual_properties_layers_scale/probe_repo/data/manifests/material_invalid_union_v2.json) | shared exclusion set: 688 instances dropped for every model (mask-read failures and instances invalid on the eligible models' grids), with reasons |
+| [material_invalid_union_v2_valid4.json](../../code/visual_properties_layers_scale/probe_repo/data/manifests/material_invalid_union_v2_valid4.json) | exclusion set of the ">= 4 hard cells" sensitivity table (7,306 instances; not used in the paper) |
 | `canon/features/material_pair/paco/vitl16/index.parquet` | canonical instance order (row order of every feature store and read-out) |
-| `paco_common/reference_lists_main/` | lists taken from the DINOv3 ViT-L/16 / MAE ViT-L/16 results: `instances_kept.txt` (40,561 = 41,249 - 688), `instances_used.txt` (37,158 instances that enter at least one pair), `pairs_all.tsv` (261,657 train/validation/test pairs: split, subset, instance a, instance b, label) |
+| `paco_common/reference_lists_main/` | lists taken from the DINOv3 ViT-L/16 / MAE ViT-L/16 results: `instances_kept.txt` (40,561 = 41,249 - 688), `instances_used.txt` (37,158 instances used in pairs or R3 training), `pairs_all.tsv` (261,657 train/validation/test pairs: split, subset, instance a, instance b, label) |
 | `paco_common/reference_lists_sensitivity_min4/` | same for the sensitivity table |
 | `paco_common/reference_coverage_dinov3_vitl16/` | mask coverage of every instance on the DINOv3 ViT-L/16 grid (512 input, 32x32) |
 

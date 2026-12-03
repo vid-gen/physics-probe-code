@@ -9,10 +9,16 @@ import pandas as pd
 from .metrics import METRICS,evaluate_repeated,paired_repeated,paired_metric_difference,holm,metric_difference_repeated,stratified_paired_samples
 
 ROOT=Path(os.environ.get('OUTPUT_ROOT', '.'))
-H1_VIDEOS=('vjepa2_vitg_384','vjepa21_vitG')
-H2_PAIRS=(('cosmos25_2b_act','cosmos25_2b'),
-          ('cosmos25_2b_policy','cosmos25_2b'),
-          ('wow_1p3b','wan21_1p3b'),('wow_1p3b_i2v','wan21_1p3b'))
+H1_VIDEOS = ('vjepa21_vitG',)
+INTPHYS_PAPER_ROWS = frozenset({
+    "cosmos25_2b",
+    "dinov3_vitl16_frame",
+    "ltx25_22b",
+    "qwen3vl_8b_vis",
+    "vggt_1b_frame",
+    "vjepa21_vitl",
+})
+HOLM_FAMILY_SIZE = 6
 
 def _ci_only(result):
     """Exploratory model differences expose CI, never significance fields."""
@@ -58,7 +64,7 @@ def build_tables(root=ROOT,n_boot=2000,device='cuda'):
     root=Path(root);base=root/'diffusion_encoder/results/intphys_v3'; dest=base/'summary';dest.mkdir(parents=True,exist_ok=True)
     frames=[]; pending=[]
     for folder in sorted(base.iterdir()):
-        if not folder.is_dir() or folder.name=='summary': continue
+        if not folder.is_dir() or folder.name not in INTPHYS_PAPER_ROWS: continue
         marker=folder/'metrics.json'
         if not marker.exists():
             if (folder/'incomplete.json').exists():pending.append(folder.name)
@@ -94,7 +100,7 @@ def build_tables(root=ROOT,n_boot=2000,device='cuda'):
     table[table.control.astype(str).str.upper().str.startswith('LOCO')].to_csv(dest/'table_loco.csv',index=False)
     hypotheses=assess_hypotheses(data,table,n_boot,device)
     feature_root=root/'features/intphys'
-    expected=sorted(p.name for p in feature_root.iterdir() if p.is_dir()) if feature_root.exists() else []
+    expected=sorted(row for row in INTPHYS_PAPER_ROWS if (feature_root / row).is_dir())
     completed_rows=sorted(data.row.unique().tolist()) if len(data) else []
     pending=sorted(set(pending)|(set(expected)-set(completed_rows)))
     hypotheses['pending_rows']=pending
@@ -109,7 +115,7 @@ def build_tables(root=ROOT,n_boot=2000,device='cuda'):
     return {'summary_dir':str(dest),'main_entries':len(table[table.control=='main']),'pending_rows':pending}
 
 def assess_hypotheses(data,table,n_boot=2000,device='cuda'):
-    decisions={f'H{i}':{'status':'pending','reason':'the required complete OOF predictions or controls are not yet available'} for i in range(1,9)}
+    decisions={f'H{i}':{'status':'pending','reason':'the required complete OOF predictions or controls are not yet available'} for i in (1,3,4,5,6,7,8)}
     out={'primary_head':'R2-LSE','n_boot':n_boot,'decisions':decisions,'comparisons':[],
          'seed_matching_policy':{'main_and_sigma_comparisons':'identical seed sets; main retains seeds 0/1/2',
                                  'main_vs_C3_or_LOCO':'restrict main to the control seed set (section14: seed0); paired validation remains strict'},
@@ -143,7 +149,7 @@ def assess_hypotheses(data,table,n_boot=2000,device='cuda'):
     scores={r:evaluate_repeated(subset(r),n_boot=0,device=device)['auroc'] for r in names}
     imgs=[r for r in names if r.endswith('_frame')]
     best_image=max(imgs,key=scores.get) if imgs else None
-    family=[('H1',a,best_image) for a in H1_VIDEOS]+[('H2',a,b) for a,b in H2_PAIRS]
+    family=[('H1',a,best_image) for a in H1_VIDEOS]
     family_keys={frozenset((a,b)) for _,a,b in family if b is not None}
     for a,b in combinations(names,2):
         registered=frozenset((a,b)) in family_keys
@@ -151,11 +157,12 @@ def assess_hypotheses(data,table,n_boot=2000,device='cuda'):
         z.update(model_a=a,model_b=b);pairs.append(z)
     lookup={frozenset((z['model_a'],z['model_b'])):z for z in pairs}
     slots=[lookup.get(frozenset((a,b))) if b is not None else None for _,a,b in family]
-    adj=holm([z['p_value'] if z is not None else 1. for z in slots])
+    p_values = [z['p_value'] if z is not None else 1. for z in slots]
+    adj = holm(p_values + [1.] * (HOLM_FAMILY_SIZE - len(p_values)))
     for z,p in zip(slots,adj):
         if z is not None:z['p_holm']=p
     out['comparisons']=pairs
-    out['holm_family']={'size':6,'available':sum(z is not None for z in slots),
+    out['holm_family']={'size':HOLM_FAMILY_SIZE,'available':sum(z is not None for z in slots),
         'tests':[{'hypothesis':h,'model_a':a,'model_b':b,'available':z is not None}
                  for (h,a,b),z in zip(family,slots)],
         'missing_test_policy':'p=1 placeholder; fixed six-test family',
@@ -179,15 +186,7 @@ def assess_hypotheses(data,table,n_boot=2000,device='cuda'):
                 item.pop('reason',None)
             h1.append(item)
         selected=next(z for z in h1 if z['video']==max(vj,key=scores.get))
-        decisions['H1']={**selected,'tests':h1,'selection_note':'summary keeps the row with the highest OOF mean in the preregistered V-JEPA set; each of the two V-JEPA rows is tested against the best per-frame row among all *_frame rows; Holm correction jointly over the two H1 and four H2 tests; main-model differences keep three seeds, the C3 drop matches control seed 0 only'}
-    h2=[]
-    for variant,base in H2_PAIRS:
-        z=pair(variant,base)
-        if z:
-            equivalent=z['lo90']>-.03 and z['hi90']<.03
-            status='equivalent' if equivalent else ('superior' if z['delta']>=.03 and z['lo']>0 and z['p_holm']<.05 else 'inconclusive')
-            h2.append({'variant':variant,'base':base,'status':status,'comparison':z,'test':'TOST via 90% paired bootstrap CI, equivalence bounds ±.03'})
-    if h2:decisions['H2']={'status':'supported' if len(h2)==4 and all(z['status']=='equivalent' for z in h2) else ('not_supported' if any(z['status']=='superior' for z in h2) else 'pending'),'tests':h2}
+        decisions['H1']={**selected,'tests':h1,'selection_note':'V-JEPA is compared with the best per-frame primary row, preserving the prespecified six-test Holm family. The C3 drop uses control seed 0.'}
     h3=[]
     for r in names:
         a,b,c=subset(r,'H3_sigma_t0'),subset(r,'H3_sigma_t255'),subset(r,'H3_sigma_t671')
@@ -251,7 +250,7 @@ def _write_readme(dest,n,pending):
 
 协议（§14）：冻结5折group划分。每个外层训练折内，先以R0在内层4折筛选全部层×σ×池化（global/grid4），保留前三个组合；再以R2-LSE在这三个组合上选择hidden {{128,256}}×dropout {{0.3,0.5}}，内层选择只用一个seed。R1、R2-topk、R2b、R3继承该外层训练折选出的组合和超参。主结果保留外层seed 0/1/2，对照与LOCO仅seed0；主结果与C3/LOCO配对时仅使用主结果seed0，并在hypotheses.json记录matched_seeds，模型之间与固定σ之间比较仍保留全部三seed。LOCO/C9在各自外层训练折内选择；预处理、epoch和Youden阈值仅在训练折内确定，不共享外层测试标签选模型。主指标AUROC，主头R2；R0/R1/R2-topk/R2b/R3并列。所有logit正方向是不可能，严格VOE以合理性分数-logit计算，随机1/6；其余排序指标随机1/2。CI整组bootstrap 2000次，模型差异配对bootstrap与Holm。
 
-模型间 Holm 仅覆盖六项预注册比较：V-JEPA2/2.1 各自与全部 *_frame 行中最佳逐帧行、Cosmos act/policy 各自与 Cosmos base、WoW/wow_i2v 各自与 Wan base。缺失比较以 p=1 占位，固定六项族；其余模型两两差仅报告估计与配对 CI，不报告 p 或显著性。最佳逐帧行按主头三 seed OOF 均值选取；原有对照与 σ 假设统计保持协议。
+模型间 Holm 校正沿用预注册的六项比较。此处计算 V-JEPA 与最佳逐帧模型的比较，其余检验以 p=1 占位。其余模型两两差仅报告估计与配对 CI，不报告 p 或显著性。最佳逐帧行按主头三 seed OOF 均值选取；原有对照与 σ 假设统计保持协议。
 
 时序：R2输入拼接每帧特征与相邻帧差分Δh_t=h_t−h_(t−1)，首帧差分补0；C3先打乱输入序列，再重算差分。R3使用可学习的时间位置编码；R1保持无时序的mean/max/std聚合。
 

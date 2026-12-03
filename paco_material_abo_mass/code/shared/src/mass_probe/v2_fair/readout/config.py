@@ -39,10 +39,10 @@ C_GRID: Tuple[float, ...] = tuple(V1_C_GRID)
 MATERIAL_MIN_HARD = 1
 MATERIAL_MIN_HARD_SENS = 4
 UNION_MIN_SIDE = 500
-MATERIAL_UNRANKED_DEFAULT = frozenset({"siglip2_so400m_naflex"})
-UNION_EXCLUDE_DEFAULT = frozenset({"siglip2_so400m_naflex"})
+MATERIAL_UNRANKED_DEFAULT = frozenset()
+UNION_EXCLUDE_DEFAULT = frozenset()
 MASS_UNRANKED_DEFAULT: frozenset = frozenset()
-PARAMS_OVERRIDE = {"dit_xl2": (675.1, "v1 table: 749.8 (incl. VAE etc.); v2 counts only the denoising network, same convention as sit")}
+PARAMS_OVERRIDE = {}
 R3_PCA_DIM: int = int(V1_R3_PCA_DIM)
 MATERIAL_FEATURE_PREFIX = "meanpool_norm_"
 
@@ -53,7 +53,10 @@ CI_LEVEL = 0.95
 FEATURES_V2 = REPO / "features/v2_fair"
 RESULTS_V2 = REPO / "results/v2_fair"
 TABLES_V2 = DIFF_ENC / "summary_tables/v2"
-INVALID_UNION_PATH = REPO / "data/manifests/material_invalid_union_v2.json"
+MATERIAL_MASK_DIR = Path(os.environ.get(
+    "MATERIAL_MASK_DIR", REPO.parents[2] / "code/visual_properties_layers_scale/probe_repo/data/manifests"
+))
+INVALID_UNION_PATH = MATERIAL_MASK_DIR / "material_invalid_union_v2.json"
 V1_LEADERBOARDS = {
     "mass": REPO / "results/flow_probe/summary/leaderboard_mass_with_flow.csv",
     "abo": REPO / "results/flow_probe/summary/leaderboard_material_abo_with_flow.csv",

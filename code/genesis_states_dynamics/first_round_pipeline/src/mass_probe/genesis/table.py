@@ -12,15 +12,9 @@ from .store import RESULT_ROOT, feature_key
 
 I2_CSV = ROOT / 'diffusion_encoder/plans/survey/genesis/I2_baseline_results.csv'
 MODEL_FULL = {
-    'wan21_1p3b': ('Wan2.1-T2V-1.3B', 'Wan2.1-1.3B'),
-    'wan21_1p3b_256_17f': ('Wan2.1-T2V-1.3B-256px-17f', 'Wan2.1-1.3B-256-17f'),
     'wow_1p3b': ('WoW-1-Wan-1.3B-2M-mask0', 'WoW-1.3B-mask0'),
-    'wow_1p3b_i2v': ('WoW-1-Wan-1.3B-2M-i2v_self', 'WoW-1.3B-i2v'),
     'cosmos25_2b': ('Cosmos-Predict2.5-2B-post-trained', 'Cosmos2.5-2B-post'),
-    'cosmos25_2b_pre': ('Cosmos-Predict2.5-2B-pre-trained', 'Cosmos2.5-2B-pre'),
     'vjepa21_vitG': ('V-JEPA2.1-ViT-G', 'VJEPA2.1-G'),
-    'vjepa2_vitg_384': ('V-JEPA2-ViT-g-fpc64-384', 'VJEPA2-g384'),
-    'sd21_frame': ('SD2.1-base-framewise', 'SD2.1-frame'),
 }
 COLS = ['model', 'model_short', 'task', 'label', 'input_condition', 'readout', 'split_seed', 'metric_name', 'value', 'ci_low',
         'ci_high', 'ci_type', 'is_primary', 'delta_vs_ref', 'delta_ci_low', 'delta_ci_high', 'ref_condition', 'layer', 'alpha',

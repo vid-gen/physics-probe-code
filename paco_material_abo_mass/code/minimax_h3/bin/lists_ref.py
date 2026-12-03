@@ -25,14 +25,20 @@ from mass_probe.v2_fair.readout import material as MT
 from mass_probe.v2_fair.readout.invalid_union import load_drop_keys
 from lists_common import _sha_lines, dump_lists
 
-MODELS = ["dinov3_vitl16", "mae_vitl16", "dinov3_vits16", "dinov3_vitb16", "dinov3_vith16plus", "dinov3_vit7b16",
-          "dinov2_vitl14", "wan21_1p3b"]
+MODELS = [
+    "dinov3_vitl16",
+    "mae_vitl16",
+    "dinov3_vits16",
+    "dinov3_vitb16",
+    "dinov3_vith16plus",
+    "dinov3_vit7b16",
+]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--union", default=str(REPO / "data/manifests/material_invalid_union_v2.json"))
+    ap.add_argument("--union", default=str(CFG.INVALID_UNION_PATH))
     ap.add_argument("--results", default=str(REPO / "results/v2_fair"))
     a = ap.parse_args()
     out = Path(a.out)

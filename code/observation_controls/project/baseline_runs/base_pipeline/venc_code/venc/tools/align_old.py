@@ -1,11 +1,10 @@
 """Align venc V-JEPA rows with the old IntPhys/SSv2 adapters (read-only import; vjepa_probe env).
 
-python tools/align_old.py --row vjepa2_vitg_384|vjepa21_vitG --n 2
+python tools/align_old.py --row vjepa21_vitG --n 2
 For each clip: (a) SSv2 path: 32 frames (frames32 cache) through ssv2 vjepa_adapter.Adapter.extract;
 (b) IntPhys path: 64 frames (65-frame cache) through intphys frame_io.VJEPAEncoder.encode.
 Raw per-layer tokens of the old forward are captured with extra hooks on the old blocks; compared with
 venc forward_layers on the same frames. Also compares the stored pooled features (feat_global / feat_grid4 fp16).
-Old weights path for vjepa2_vitg_384 is redirected in-memory to ROOT/cache/venc_weights (old HF cache was deleted).
 """
 from __future__ import annotations
 
@@ -39,15 +38,12 @@ def rel(a: torch.Tensor, b: torch.Tensor):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--row', required=True)
+    ap.add_argument('--row', choices=['vjepa21_vitG'], required=True)
     ap.add_argument('--n', type=int, default=2)
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
     from mass_probe.intphys import frame_io
     from mass_probe.intphys.video_io import pool_grid4, pool_time
-    vg = frame_io._genesis_module('vjepa')
-    if a.row == 'vjepa2_vitg_384':
-        vg.SPECS['vjepa2_vitg_384']['weights'] = ROOT / 'cache/venc_weights/vjepa2_vitg_384'
     import vjepa_adapter as ssv2_adapter
     from venc import load_encoder
 

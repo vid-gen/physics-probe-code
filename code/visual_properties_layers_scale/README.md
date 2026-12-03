@@ -6,7 +6,7 @@ Full commands per paper item: `RUN_COMMANDS.md`. Figures and tables (reconstruct
 | directory | contents |
 |---|---|
 | `probe_repo/src/mass_probe/` | shared probing library: v2_fair single-image protocol (`v2_fair/common.py`, model adapters in `v2_fair/models/`, readouts in `v2_fair/readout/`: ridge for ABO mass, paired LDA/cosine/logistic for ABO/PACO material, bootstrap CIs, head saving), manifests (`data/`, `material_pair/`), probes, Genesis store helpers (`genesis/`) |
-| `probe_repo/scripts/` | manifest builders (06, 07, 23, 24), `v2_fair/00_extract.py` (feature extraction), `v2_fair/e_r_run_readout.py` (readouts), `v2_fair/e_r_build_invalid_union.py` (material drop set), LTX-2.5 / MiniMax-H3 cores (`h3_ltx25/`), single-frame driver for WoW-1 and Cosmos (`v2_fair_drivers/generative/`) |
+| `probe_repo/scripts/` | manifest builders (06, 07, 23, 24), `v2_fair/00_extract.py` (feature extraction), `v2_fair/e_r_run_readout.py` (readouts), `v2_fair/e_r_build_invalid_union.py` (optional material-mask diagnostic), LTX-2.5 / MiniMax-H3 cores (`h3_ltx25/`), single-frame driver for WoW-1 and Cosmos (`v2_fair_drivers/generative/`) |
 | `probe_repo/venc_code/venc/` | video-encoder loaders (V-JEPA 2.1, VideoMAEv2, VideoPrism, Qwen3-VL vision tower) |
 | `probe_repo/vda/` | Video Depth Anything-B wrapper (`vda_gs.py`), its v2_fair adapter (`gs_vda_v2f.py`) and readout wrapper; the official Video-Depth-Anything repository (commit 4f5ae23) is not shipped, set `VDA_REPO` |
 | `probe_repo/env_setup/` | weight-file manifests used by the Genesis per-frame extractors |

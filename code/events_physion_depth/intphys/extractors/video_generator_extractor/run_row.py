@@ -26,15 +26,8 @@ for p in [REPO / 'src', REPO / 'scripts/genesis/ew', REPO / 'scripts/genesis/ev'
     sys.path.insert(0, str(p))
 
 ROWS = {
-    'wan21_1p3b': ('wan_adapter', 'spins_wan', 30, 1536),
-    'wanvae_latent': ('wan_adapter', 'spins_wan', 1, 16),
     'wow_1p3b': ('wan_adapter', 'wow_probe', 30, 1536),
-    'wow_1p3b_i2v': ('wan_adapter', 'wow_probe', 30, 1536),
     'cosmos25_2b': ('cosmos_adapter', 'cosmos_probe', 28, 2048),
-    'cosmos25_2b_pre': ('cosmos_adapter', 'cosmos_probe', 28, 2048),
-    'cosmos25_2b_act': ('cosmos_adapter', 'cosmos_probe', 28, 2048),
-    'cosmos25_2b_policy': ('cosmos_adapter', 'cosmos_probe', 28, 2048),
-    'cogvideox_2b': ('cog_adapter', 'cogvx_probe', 30, 1920),
 }
 STOP = False
 
@@ -108,14 +101,13 @@ def main():
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     module, env, count, dim = ROWS[args.row]
-    vae = args.row == 'wanvae_latent'
-    layers = ['vae.latent'] if vae else [f'blocks.{i}' for i in range(count)]
-    sigmas = ['t0'] if vae else ['t0', 't255', 't671']
+    layers = [f'blocks.{i}' for i in range(count)]
+    sigmas = ['t0', 't255', 't671']
     proto, digest = protocol(args.row, layers, sigmas)
     print(json.dumps(dict(event='START', row=args.row, shard=args.shard, clips=len(rows),
                           protocol_hash=digest, protocol=proto, pid=os.getpid(), env=env)), flush=True)
     out = args.output_root/args.row/args.group
-    pending = [r for r in rows if not complete(out/(r['clip_id']+'.npz'), digest, layers, sigmas, dim, vae)]
+    pending = [r for r in rows if not complete(out/(r['clip_id']+'.npz'), digest, layers, sigmas, dim)]
     if args.check_only:
         summaries = []
         for r in rows:
@@ -161,8 +153,8 @@ def main():
             arrays = adapter.extract(x)
             torch.cuda.synchronize()
             compute_seconds = time.perf_counter()-compute_start
-            validate(arrays, layers, sigmas, dim, vae)
-            means = arrays['surprise'].mean(axis=(1,2)).tolist() if not vae else None
+            validate(arrays, layers, sigmas, dim)
+            means = arrays['surprise'].mean(axis=(1,2)).tolist()
             measurement = dict(compute_seconds=compute_seconds, seconds_before_write=time.perf_counter()-start,
                                load_seconds=load_seconds, peak_allocated_GiB=torch.cuda.max_memory_allocated()/2**30,
                                peak_reserved_GiB=torch.cuda.max_memory_reserved()/2**30,
@@ -174,7 +166,7 @@ def main():
                         pooling_version=proto['pooling_version'], dtype='float16', source_indices=source_indices,
                         cache_indices=list(range(65)), clip_id=r['clip_id'], dataset=r['dataset'],
                         manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
-                        surprise_valid_sigmas=[] if vae else ['t255','t671'], noise_seeds=[1000,1001,1002,1003],
+                        surprise_valid_sigmas=['t255','t671'], noise_seeds=[1000,1001,1002,1003],
                         model_description=description, measurement=measurement,
                         **surprise_metadata(args.row, description))
             atomic_save(out/(r['clip_id']+'.npz'), arrays, meta)

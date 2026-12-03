@@ -23,6 +23,8 @@ card, sharing the queue directory `$OUTPUT_ROOT/queue`.
 Exact package versions of these environments are listed in the main package (`env/`).
 
 ## 0. Setup
+
+Sourcing `code/env.sh` sets `MATERIAL_MASK_DIR` to the released ABO/PACO masks under `code/visual_properties_layers_scale/probe_repo/data/manifests/` in the repository root. All models use its main mask for the paper comparison and its `valid4` mask for the four-hard-patch sensitivity analysis.
 ```bash
 export DATA_ROOT=/path/to/data          # data/PACO/{images,masks,annotations}, data/ABO_derived/mass136_dataset, cache/venc_weights (video-encoder checkpoints)
 export MODEL_ROOT=/path/to/hf_cache     # hub/models--Lightricks--LTX-2.5, hub/models--MiniMaxAI--MiniMax-H3, ...

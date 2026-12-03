@@ -23,18 +23,10 @@ MIRROR = os.environ.get('HF_ENDPOINT', 'https://hf-mirror.com')
 HF = {
     'vjepa2_vitl_256': ('facebook/vjepa2-vitl-fpc64-256', 'b3c1679b7c34d3255ef3547f27c7b226aefab26f',
                         ['config.json', 'model.safetensors', 'video_preprocessor_config.json']),
-    'vjepa2_vith_256': ('facebook/vjepa2-vith-fpc64-256', 'b5eac8703e3efdc1547fbb6ddfbeb133dc0bdee5',
-                        ['config.json', 'model.safetensors', 'video_preprocessor_config.json']),
     'vjepa2_vitg_256': ('facebook/vjepa2-vitg-fpc64-256', '875c192b7b704b87d1e1d99345769632dd5f739a',
                         ['config.json', 'model.safetensors', 'video_preprocessor_config.json']),
-    'vjepa2_vitg_384': ('facebook/vjepa2-vitg-fpc64-384', '12ca91694b230e0d4b5b0078af6f4ae1d51e933d',
-                        ['config.json', 'model.safetensors', 'video_preprocessor_config.json']),
-    'videomaev2_b': ('OpenGVLab/VideoMAE2', '706cc172d65ebd4dedbee3f9c0183a93df9fa125',
-                     ['distill/vit_b_k710_dl_from_giant.pth']),
     'videomaev2_g': ('OpenGVLab/VideoMAE2', '706cc172d65ebd4dedbee3f9c0183a93df9fa125',
                      ['mae-g/vit_g_hybrid_pt_1200e_k710_ft.pth']),
-    'videoprism_b': ('google/videoprism-base-f16r288', 'be719a406d563b66f0ac969e7c94bab8e997c81a',
-                     ['flax_base_f16r288_repeated.npz', 'README.md']),
     'videoprism_l': ('google/videoprism-large-f8r288', '8e5ab1916e7930896d38f67f4afb92642b316986',
                      ['flax_large_f8r288_repeated.npz', 'README.md']),
 }
@@ -44,8 +36,6 @@ FBAI = {
     'vjepa21_vitg': 'https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitg_384.pt',
 }
 QWEN = {
-    'qwen3vl_2b_vis': ('Qwen/Qwen3-VL-2B-Instruct', '89644892e4d85e24eaac8bacfd4f463576704203'),
-    'qwen3vl_4b_vis': ('Qwen/Qwen3-VL-4B-Instruct', 'ebb281ec70b05090aa6165b016eac8ec08e71b17'),
     'qwen3vl_8b_vis': ('Qwen/Qwen3-VL-8B-Instruct', '0c351dd01ed87e9c1b53cbc748cba10e6187ff3b'),
 }
 QWEN_SMALL = ['config.json', 'preprocessor_config.json', 'video_preprocessor_config.json']

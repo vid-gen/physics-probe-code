@@ -1,19 +1,8 @@
-"""LTX-2.5 22B dev (non-distilled) video stream, single-frame (T=1) mode (protocol v2_fair).
+"""Single-frame video-stream features from the LTX-2.5 22B dev checkpoint.
 
-Same noise protocol as the wan21_1p3b row (:class:`noise.NoisyLatentExtractor`): the sigma grid is used directly,
-x_sigma = (1-sigma) x0 + sigma eps, K=4 seeds 1000..1003 (for sigma>0, one internal B*K batched forward, then the
-feature maps are averaged over K), sigma=0 is a single noiseless forward; input (x01-0.5)/0.5 in [-1,1].
-Only the model layer differs: single frame -> LTX VAE (fp32, per-channel normalised posterior mean, 8x temporal /
-32x spatial) -> latent [128,1,S/32,S/32] -> video-stream-only 22B transformer (bf16, official VideoLatentTools
-positions + first-frame keyframes_mask, cached empty-prompt context, audio=None) -> video tokens output by
-``transformer_blocks[d-1]`` (before norm_out).
-Candidate positions are aligned to wan's L6..L30/30 by relative depth: L10/L19/L29/L38/L48 (48 layers). The token
-grid is 32x (256 -> 8x8, 512 -> 16x16; wan is 16x), recorded as a declared deviation.
-
-The model core is in ``scripts/h3_ltx25/ltx/ltx25_core.py`` (the heavy dependency ltx_core is only imported inside
-build(); this module only does lightweight top-level imports, so ``registry.list_models()`` in other envs is
-unaffected). env: ltx25_probe.
-"""
+The fp32 VAE encodes RGB at 32-pixel spatial stride. The adapter taps five
+video transformer blocks (L10, L19, L29, L38 and L48) with an empty prompt
+and the selected flow-noise level. The shared LTX core is under scripts/h3_ltx25."""
 
 from __future__ import annotations
 

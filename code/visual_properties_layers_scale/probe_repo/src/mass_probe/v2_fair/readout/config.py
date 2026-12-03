@@ -39,10 +39,10 @@ C_GRID: Tuple[float, ...] = tuple(V1_C_GRID)
 MATERIAL_MIN_HARD = 1
 MATERIAL_MIN_HARD_SENS = 4
 UNION_MIN_SIDE = 500
-MATERIAL_UNRANKED_DEFAULT = frozenset({"siglip2_so400m_naflex"})
-UNION_EXCLUDE_DEFAULT = frozenset({"siglip2_so400m_naflex"})
+MATERIAL_UNRANKED_DEFAULT = frozenset()
+UNION_EXCLUDE_DEFAULT = frozenset()
 MASS_UNRANKED_DEFAULT: frozenset = frozenset()
-PARAMS_OVERRIDE = {"dit_xl2": (675.1, "v1 table: 749.8 (incl. VAE etc.); v2 counts only the denoising network, same convention as sit")}
+PARAMS_OVERRIDE = {}
 R3_PCA_DIM: int = int(V1_R3_PCA_DIM)
 MATERIAL_FEATURE_PREFIX = "meanpool_norm_"
 

@@ -1,27 +1,16 @@
 {
  "step": "Genesis Cosmos weight check",
- "model": "cosmos25_2b (post-trained 81edfebe) / cosmos25_2b_pre (pre-trained d20b7120) ; batch 2: cosmos25_2b_act (robot/action-cond 38c6c645) / cosmos25_2b_policy (robot/policy/libero)",
+ "model": "cosmos25_2b (Cosmos-Predict2.5-2B, post-trained)",
  "repo_id": "nv-community/Cosmos-Predict2.5-2B (modelscope mirror of HF nvidia/Cosmos-Predict2.5-2B, which is gated=auto)",
  "revision": "master",
  "license": "NVIDIA Open Model License (model card README.md; research use OK)",
  "local_dir": "<DATA_ROOT>/cache/modelscope/nv-community/Cosmos-Predict2.5-2B",
- "download_script": "dinov3/core/scripts/genesis/cosmos_extractor/dl_cosmos_genesis.py",
  "reused_local_vae": "<MODEL_ROOT>/modelscope/models/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master/vae (env_setup/weights_manifest_wan.json) ; vae/{config.json,diffusion_pytorch_model.safetensors} sha256 re-verified == weights_manifest_wan.json",
- "note": "only the 4 needed files (+README.md, configuration.json) re-downloaded (previous round deleted them, cleanup_20261007 §1); every file: size + sha256 == modelscope API Sha256 == previous env_setup/weights_manifest_cosmos.json (BAD: []). pre_act/act/policy not downloaded (U4). | batch 2 (2026-10-12 20:53:11): act + policy downloaded by scripts/genesis/cosmos_extractor/dl_cosmos_genesis_batch2.py; size + sha256 == API == previous manifest (BAD: []).",
+ "note": "The post-trained encoder uses the shared tokenizer and the empty-prompt embedding.",
  "created": "2026-10-12 16:28:54",
- "n_files": 8,
- "total_bytes": 17219850010,
+ "n_files": 5,
+ "total_bytes": 4728971835,
  "files": {
-  "base/pre-trained/d20b7120-df3e-4911-919d-db6e08bad31c_ema_bf16.pt": {
-   "size": 4118584042,
-   "sha256": "3d7686b12088be24a05854f348158203393977f1ddd2a22e242de87b8918bed5",
-   "sha256_modelscope_api": "3d7686b12088be24a05854f348158203393977f1ddd2a22e242de87b8918bed5",
-   "ok_vs_api": true,
-   "prev_manifest_sha256": "3d7686b12088be24a05854f348158203393977f1ddd2a22e242de87b8918bed5",
-   "same_as_prev_manifest": true,
-   "role": "cosmos25_2b_pre (plan 7.2; official default 2B/pre-trained, ...rectified_flow_only_resume2 iter 23000 = init of robot/policy)",
-   "url": "https://modelscope.cn/api/v1/models/nv-community/Cosmos-Predict2.5-2B/repo?Revision=master&FilePath=base/pre-trained/d20b7120-df3e-4911-919d-db6e08bad31c_ema_bf16.pt"
-  },
   "base/post-trained/81edfebe-bd6a-4039-8c1d-737df1a790bf_ema_bf16.pt": {
    "size": 4118575006,
    "sha256": "565bbb2c9645737327983f4461e4d32627bba465b0a8dc26447edea144e1ff47",
@@ -49,7 +38,7 @@
    "ok_vs_api": true,
    "prev_manifest_sha256": "d1e5d8c335dff55f266d9ca5fc2579874e7115e84a50e48f5494f16ea42fe3a3",
    "same_as_prev_manifest": true,
-   "role": "empty-prompt Cosmos-Reason1 text embedding [1,512,100352] bf16, shared by all 4 rows",
+   "role": "empty-prompt Cosmos-Reason1 text embedding [1,512,100352] bf16 for post-trained Cosmos",
    "url": "https://modelscope.cn/api/v1/models/nv-community/Cosmos-Predict2.5-2B/repo?Revision=master&FilePath=robot/action-cond/cr1_empty_string_text_embeddings.pt"
   },
   "README.md": {
@@ -71,28 +60,6 @@
    "same_as_prev_manifest": true,
    "role": "modelscope meta",
    "url": "https://modelscope.cn/api/v1/models/nv-community/Cosmos-Predict2.5-2B/repo?Revision=master&FilePath=configuration.json"
-  },
-  "robot/action-cond/38c6c645-7d41-4560-8eeb-6f4ddc0e6574_ema_bf16.pt": {
-   "size": 4253761926,
-   "sha256": "b2e993cea3e242bc72288612488fe91770a1c073c98c3fec6d610411ffc30646",
-   "sha256_modelscope_api": "b2e993cea3e242bc72288612488fe91770a1c073c98c3fec6d610411ffc30646",
-   "ok_vs_api": true,
-   "prev_manifest_sha256": "b2e993cea3e242bc72288612488fe91770a1c073c98c3fec6d610411ffc30646",
-   "same_as_prev_manifest": true,
-   "role": "cosmos25_2b_act (bridge 13frame 256x320 action-chunk conditioned)",
-   "url": "https://modelscope.cn/api/v1/models/nv-community/Cosmos-Predict2.5-2B/repo?Revision=master&FilePath=robot/action-cond/38c6c645-7d41-4560-8eeb-6f4ddc0e6574_ema_bf16.pt",
-   "batch": "2 (plan §8)"
-  },
-  "robot/policy/libero/model.pt": {
-   "size": 4118532207,
-   "sha256": "39e22531a48d3787b9b2265d54f0300f290a4ed53069a31cd92a87736011d1a2",
-   "sha256_modelscope_api": "39e22531a48d3787b9b2265d54f0300f290a4ed53069a31cd92a87736011d1a2",
-   "ok_vs_api": true,
-   "prev_manifest_sha256": "39e22531a48d3787b9b2265d54f0300f290a4ed53069a31cd92a87736011d1a2",
-   "same_as_prev_manifest": true,
-   "role": "cosmos25_2b_policy (Cosmos-Policy LIBERO, cosmos_predict2p5_2b_480p_libero)",
-   "url": "https://modelscope.cn/api/v1/models/nv-community/Cosmos-Predict2.5-2B/repo?Revision=master&FilePath=robot/policy/libero/model.pt",
-   "batch": "2 (plan §8)"
   }
  }
 }

@@ -37,7 +37,11 @@ Layer-wise results keep their original names (`paper_runs_20261106_layerwise/res
 the DINOv3 size-series summary is written to `temporal_and_shape_controls/results/dinov3_scale_abo_mass` (original directory name was a
 Chinese name meaning "DINOv3 scale, ABO mass").
 
-## 0. Data manifests (inputs of everything below)
+## 0. Released evaluation samples
+
+Use the two material masks in `$PROBE_REPO/data/manifests/` for the paper results. `material_invalid_union_v2.json` fixes the main ABO and PACO sample sets. `material_invalid_union_v2_valid4.json` fixes the sensitivity sample sets that require at least four hard patches. The readout commands below use these files directly for every model.
+
+### Optional manifest preparation from source data
 
 ```bash
 # ABO apparent-mass manifest (mass136): audit + de-duplicated, leak-free manifest with category-held-out folds
@@ -49,15 +53,17 @@ python scripts/07_build_abo_manifest.py --raw ${DATA_ROOT}/data/ABO_derived/mass
 python scripts/23_material_pair_build_abo.py --stage all
 # PACO-LVIS material pairs (inventory -> select -> download -> masks -> pairs -> audit -> selfcheck)
 python scripts/24_material_pair_build_paco.py --stage all
-# global material drop set (union of instances invalid for any eligible model) and the >=4-hard-patch sensitivity variant
-python scripts/v2_fair/e_r_build_invalid_union.py --v2-root ${OUTPUT_ROOT}/probe_repo_features/v2_fair --expect-models auto \
-    --status auto --out data/manifests/material_invalid_union_v2.json
-python scripts/v2_fair/e_r_build_invalid_union.py --v2-root ${OUTPUT_ROOT}/probe_repo_features/v2_fair --expect-models auto \
-    --status auto --min-hard 4 --out data/manifests/material_invalid_union_v2_valid4.json
 ```
 The mass136 image set itself (`data/ABO_derived/mass136_dataset`, `_manifest.csv`) and the ABO material census used helper code from an
 earlier project (`my_code`: labels, SAM3 segmenter, `build_mass136_dataset`) that is not part of this release ("not recovered"); the
 released manifests in `R/manifests/visual_properties_layers_scale/` are the outputs.
+
+For a separate diagnostic on locally extracted models, write the computed mask to your run directory.
+
+```bash
+python scripts/v2_fair/e_r_build_invalid_union.py --v2-root "${OUTPUT_ROOT}/probe_repo_features/v2_fair" \
+    --expect-models auto --out "${OUTPUT_ROOT}/diagnostics/material_mask.json"
+```
 
 ## 1. Table 2 / Table 10: single-image ABO mass (ridge) and ABO/PACO material (LDA), 4 candidate layers
 
@@ -79,8 +85,7 @@ python scripts/v2_fair/e_r_run_readout.py --tasks paco  --models <...> --union d
 python scripts/v2_fair/e_r_run_readout.py --tasks abo,paco --models <...> --union data/manifests/material_invalid_union_v2_valid4.json \
     --min-hard 4 --final-readouts R3 --out-root ${OUTPUT_ROOT}/probe_repo_results/v2_fair/valid4
 ```
-(The original orchestration was a scheduler that issued exactly these commands in this order: mass readout, drop set, material
-readouts, >=4 sensitivity.)
+
 
 ### 1b. WoW-1 and Cosmos-Predict2.5 (post-trained), single frame
 ```bash

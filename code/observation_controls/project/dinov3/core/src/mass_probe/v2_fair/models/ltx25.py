@@ -1,16 +1,8 @@
-"""LTX-2.5 22B dev（非蒸馏）视频流单帧（T=1）模式（协议 v2_fair；计划 h3_ltx25_plan_v1.0 §3/§9）。
+"""Single-frame video-stream features from the LTX-2.5 22B dev checkpoint.
 
-与 wan21_1p3b 行同一套噪声协议（:class:`noise.NoisyLatentExtractor`）：σ 网格直接用，x_σ=(1-σ)x0+σε，K=4 种子
-1000..1003（σ>0 内部 B·K 批前向后对特征图取 K 平均），σ=0 单次无噪前向；输入 (x01-0.5)/0.5 ∈ [-1,1]。
-只换模型层：单帧 → LTX VAE（fp32，按通道归一化 posterior mean，8× 时间 / 32× 空间）→ latent [128,1,S/32,S/32]
-→ 只建视频流的 22B transformer（bf16，官方 VideoLatentTools 位置 + 首帧 keyframes_mask，空 prompt 缓存上下文，
-audio=None）→ ``transformer_blocks[d-1]`` 输出的视频 token（norm_out 之前）。
-候选位置按相对深度对齐 wan 的 L6..L30/30：L10/L19/L29/L38/L48（48 层）。token 网格 32×（256 → 8×8，512 → 16×16，
-wan 为 16×）记入偏差声明。
-
-模型核心在 ``scripts/h3_ltx25/ltx/ltx25_core.py``（重依赖 ltx_core 只在 build() 里 import；本模块顶层只做轻量 import，
-其它 env 里 ``registry.list_models()`` 不受影响）。env：ltx25_probe。
-"""
+The fp32 VAE encodes RGB at 32-pixel spatial stride. The adapter taps five
+video transformer blocks (L10, L19, L29, L38 and L48) with an empty prompt
+and the selected flow-noise level. The shared LTX core is under scripts/h3_ltx25."""
 
 from __future__ import annotations
 

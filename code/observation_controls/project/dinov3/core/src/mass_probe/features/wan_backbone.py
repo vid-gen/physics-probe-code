@@ -1,54 +1,4 @@
-"""Frozen Wan2.1-T2V-1.3B (video DiT) single-frame feature adapter for the mass / material probes.
-
-Plan: ``$ROOT/diffusion_encoder/plans/video_plan_v1.0.txt`` section 1 (fixed
-representation definition).  Public API identical to
-:class:`mass_probe.features.diffusion_backbone.DiffusionFeatureExtractor`
-(``encode / decode / noise / add_noise / features_from_latents / extract /
-feature_dims / positions / describe / close / weights_dir / noise_seeds /
-num_parameters``), structure copied from :mod:`mass_probe.features.flux_backbone`.
-
-Model: ``Wan-AI/Wan2.1-T2V-1.3B-Diffusers`` (Apache-2.0, not gated; loaded from the
-modelscope mirror of the same name, diffusers layout).  ``WanTransformer3DModel``:
-30 ``WanTransformerBlock`` (self-attn with 3D RoPE -> cross-attn to umT5 -> FFN),
-hidden 1536, patch ``(1, 2, 2)``.  ``AutoencoderKLWan``: causal 3D VAE, 16 latent
-channels, /8 spatial, /4 temporal with the first frame compressed alone.
-
-Representation (diffusers 0.40 conventions; file:line evidence in the execution log)
------------------------------------------------------------------------------------
-Single frame, T2V mode (T = 1):
-``image in [-1, 1]`` ``[B,3,H,W]`` -> video ``[B,3,1,H,W]`` -> Wan-VAE encoder (fp32)
-posterior **mean** (``AutoencoderKLWan._encode``: chunk 0 = ``x[:, :, :1]`` alone,
-so 1 frame -> 1 latent frame ``[16, 1, H/8, W/8]``) -> per-channel normalisation
-``x0 = (mean - latents_mean) / latents_std`` (as ``pipeline_wan_i2v`` /
-``pipeline_wan_video2video`` encode; inverse in ``pipeline_wan`` decode)
--> flow-matching forward ``x_sigma = (1 - sigma) x0 + sigma eps`` (=
-``UniPCMultistepScheduler.add_noise`` with ``use_flow_sigmas``), **no** flow_shift
--> **one** transformer forward with ``timestep = 1000 * sigma`` (the pipeline
-passes ``scheduler.timesteps = sigmas * num_train_timesteps``; ``WanTransformer3DModel``
-feeds it to ``Timesteps`` unscaled) and the empty-prompt umT5 embedding (no CFG,
-no default negative prompt) -> block outputs captured by forward hooks.
-
-Store keys keep the shared ``<pos>_t<t>`` scheme with ``sigma = t / 1000``; the
-grid (equal-SNR to DiT's linear-beta schedule, same as the flow batch) is
-``t in {0, 150, 255, 420, 671}`` (mass) / ``{150, 255, 420}`` (material).  For
-``t > 0`` the K = 4 fixed noise draws (seed 1000 + k, CPU generator on the latent
-shape ``[16, 1, h, w]``) are averaged; ``t = 0`` is a single noiseless forward.
-
-Empty prompt (= ``WanPipeline._get_t5_prompt_embeds("")``, max_sequence_length 512):
-``prompt_clean("")`` -> tokenizer padding ``max_length`` 512 + attention mask ->
-``UMT5EncoderModel(ids, mask).last_hidden_state`` -> keep the first
-``seq_len = mask.sum()`` rows (1 for "", the ``</s>`` token) and zero-pad to 512 ->
-``[1, 512, 4096]``; computed once, text encoder released.
-
-Layer positions (1-based depths): ``L6 / L12 / L18 / L24 / L30`` = output of
-``blocks[d - 1]`` (``[B, F*gh*gw, 1536]``, before ``norm_out``).  Token order is
-``patch_embedding`` (Conv3d stride (1,2,2)) ``.flatten(2).transpose(1, 2)`` i.e.
-frame-major, then row, then column; with ``F = 1`` the tokens are row-major on
-``(H/16, W/16)`` and are reshaped back to ``[B, 1536, H/16, W/16]`` float32.
-
-``diffusers`` / ``transformers`` are imported lazily (inside the extractor) so
-importing this module works without them (pure helpers are unit-tested).
-"""
+"""Shared Wan architecture, latent geometry and noise utilities used by the WoW, Cosmos and LTX adapters."""
 
 from __future__ import annotations
 
@@ -76,7 +26,6 @@ __all__ = [
     "WAN_MATERIAL_TIMESTEPS",
     "WAN_PIXEL_STRIDE",
     "WAN_POSITIONS",
-    "WAN_SPECS",
     "WAN_T5_MAX_SEQUENCE_LENGTH",
     "WanFeatureExtractor",
     "WanModelSpec",
@@ -107,10 +56,7 @@ _WAN13 = f"{_MS_DIR}/Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/master"
 
 @dataclass(frozen=True)
 class WanModelSpec:
-    """Static description of the Wan encoder (same attributes as ``DiffusionModelSpec``).
-
-    ``mass_image_size``: letterbox side of the ABO mass store (256 main, 512 sensitivity).
-    """
+    """Configuration fields shared by Wan-based feature extractors."""
 
     name: str
     display: str
@@ -130,13 +76,6 @@ class WanModelSpec:
     @property
     def family(self) -> str:
         return "diffusion"
-
-
-_REPO = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers (modelscope mirror, same name; Apache-2.0)"
-WAN_SPECS: dict[str, WanModelSpec] = {
-    "wan21_1p3b": WanModelSpec("wan21_1p3b", "wan21_1p3b", "wan", _REPO, _WAN13, _WAN13, 1418.9, 256),
-    "wan21_1p3b_512": WanModelSpec("wan21_1p3b_512", "wan21_1p3b_512", "wan", _REPO, _WAN13, _WAN13, 1418.9, 512),
-}
 
 
 def wan_sigma(t: int) -> float:
@@ -193,7 +132,7 @@ class WanFeatureExtractor:
     """Single frame -> Wan-VAE -> flow noise to ``sigma = t/1000`` -> one Wan DiT forward -> hooked block outputs.
 
     Args:
-        spec: ``WAN_SPECS[...]``.
+        spec: architecture and weights for the WoW extractor.
         task: ``"mass"`` or ``"material"`` (same weights; recorded only).
         device: torch device string.
         autocast_dtype: transformer autocast dtype (plan: bf16; weights loaded in bf16).

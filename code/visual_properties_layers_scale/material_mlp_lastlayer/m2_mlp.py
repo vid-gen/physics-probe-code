@@ -7,7 +7,7 @@ configs/hypotheses_material_pair_mlp_head.yaml and scripts/58_material_pair_mlp_
   average the val cosine over the 3 seeds of each combination -> highest val AUROC (ties: smaller h, larger p, larger wd);
   threshold = select_threshold(val_y, 3-seed mean val score); test score = 3-seed mean cosine of that combination, scored once.
 Differences from the earlier script 58 (v2 port): features = last-layer meanpool of the unified v2 pipeline; pairs / drop set / R3 training instances = v2 context
-(material_invalid_union_v2.json; naflex-256 additionally removes its own invalid instances); R4 training instances = v2 r3_rows (drop set already removed);
+(material_invalid_union_v2.json); R4 training instances = v2 r3_rows (drop set already removed);
 preprocessing = row L2 -> StandardScaler (fit on training instances only; computed here with torch fp64 on GPU, equivalent to sklearn ddof=0, zero variance set to 1).
 
 usage:

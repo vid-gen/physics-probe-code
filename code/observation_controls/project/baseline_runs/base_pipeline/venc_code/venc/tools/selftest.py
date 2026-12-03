@@ -1,7 +1,7 @@
 """venc self-tests (vjepa_probe env, GPU). python tools/selftest.py <test> ; writes align/selftest_<test>.json
 
   videomae_pos   : generalised adapt_position == Genesis position_adapter.adapt_position (patch 16, 32x384 and 64x384)
-  videomae_attn  : VideoMAEv2-B sdpa vs untouched official attention, per-layer rel error (32x384, 1 SSv2 clip)
+  videomae_attn  : VideoMAEv2-g sdpa vs untouched official attention, per-layer rel error on one 32-frame SSv2 clip
   vjepa2_rope    : HF V-JEPA 2-L-256 at 256: repo true-grid RoPE ids == HF config-grid ids (bitwise)
   qwen_pack      : venc Qwen packing == Qwen3VLVideoProcessor(do_resize/do_rescale off) (bitwise), 384 and 256
 """
@@ -58,7 +58,7 @@ def t_videomae_attn():
     grids = {}
     for impl in ('official', 'sdpa'):
         os.environ['VENC_VIDEOMAE_ATTN'] = impl
-        enc = load_encoder('videomaev2_b', 'cuda')
+        enc = load_encoder('videomaev2_g', 'cuda')
         torch.cuda.reset_peak_memory_stats()
         grids[impl] = [g.float().cpu() for g in enc.forward_layers(x)]
         res[f'peak_gib_{impl}'] = torch.cuda.max_memory_allocated() / 2**30
@@ -96,7 +96,7 @@ def t_vjepa2_rope():
 def t_qwen_pack():
     from transformers.models.qwen3_vl.video_processing_qwen3_vl import Qwen3VLVideoProcessor
     from venc import load_encoder
-    enc = load_encoder('qwen3vl_2b_vis', 'cuda')
+    enc = load_encoder('qwen3vl_8b_vis', 'cuda')
     vp = json.loads((Path(enc.static['weights']) / 'video_preprocessor_config.json').read_text())
     proc = Qwen3VLVideoProcessor(**vp)
     out = {}

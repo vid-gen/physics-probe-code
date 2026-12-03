@@ -30,12 +30,12 @@ from .stores import instance_key_cols, ranked_for_task
 def union_eligibility(model: str, info: Dict[str, Any], ds: str, min_side: int = UNION_MIN_SIDE) -> Tuple[bool, str]:
     """The global drop set is defined only by ranked material stores whose grid is at the ">= 512 side" level.
 
-    Excluded: spec.extra.exclude_from_invalid_union=True; names in UNION_EXCLUDE_DEFAULT (the naflex-256 material row);
+    Excluded: spec.extra.exclude_from_invalid_union=True; names in UNION_EXCLUDE_DEFAULT;
     material ranked=False (sensitivity rows); material input side < min_side. Returns (included, reason)."""
     if info.get("exclude_from_invalid_union") is True:
         return False, "spec.extra.exclude_from_invalid_union=True"
     if model in UNION_EXCLUDE_DEFAULT:
-        return False, "UNION_EXCLUDE_DEFAULT (naflex-256 material sensitivity row)"
+        return False, "UNION_EXCLUDE_DEFAULT"
     if ranked_for_task(info, ds) is False:
         return False, "ranked=False (sensitivity row)"
     side = info.get("input_side")

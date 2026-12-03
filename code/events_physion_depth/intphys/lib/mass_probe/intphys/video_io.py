@@ -17,16 +17,11 @@ POOL_VERSION = 'time-spatial-mean_grid4-rowmajor_fp32-kmean-v1'
 
 def surprise_metadata(row, description):
     """Native raw loss is unchanged; disclose the exact x0-MSE conversion."""
-    if row == 'wanvae_latent':
-        return {'surprise_parameterization': None, 'surprise_x0_mse_factors': []}
-    cog = row == 'cogvideox_2b'
-    factors = ([0.0] + [1.0-description['sigma_to_t'][s]['abar'] for s in ('t255','t671')]
-               if cog else [0.0, 0.255**2, 0.671**2])
-    return dict(surprise_parameterization='ddpm_v_prediction' if cog else 'flow_velocity',
-                surprise_target='sqrt(abar)*epsilon-sqrt(1-abar)*x0' if cog else 'epsilon-x0',
+    return dict(surprise_parameterization='flow_velocity',
+                surprise_target='epsilon-x0',
                 surprise_reduction='mean squared error over C,H,W per seed and latent frame',
-                surprise_x0_mse_factors=factors,
-                surprise_x0_mse_formula='(1-abar)*raw_v_mse' if cog else 'sigma^2*raw_velocity_mse',
+                surprise_x0_mse_factors=[0.0, 0.255**2, 0.671**2],
+                surprise_x0_mse_formula='sigma^2*raw_velocity_mse',
                 surprise_t0='zero placeholder, not measured; exclude from analysis')
 
 

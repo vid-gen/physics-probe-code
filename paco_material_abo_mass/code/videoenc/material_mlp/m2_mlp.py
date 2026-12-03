@@ -8,7 +8,7 @@ selection rule are also the same as in script 58:
   per combination, the val cosine averaged over the 3 seeds -> highest val AUROC wins (ties: smaller h, larger p, larger wd);
   threshold = select_threshold(val_y, 3-seed mean val score); test score = 3-seed mean cosine of that combination, scored once.
 Differences from the old script 58 (v2 version): features = last-layer meanpool of the unified v2 pipeline; pairs / drop set /
-R3 training instances = v2 context (material_invalid_union_v2.json; naflex-256 additionally drops its own invalid instances);
+R3 training instances = v2 context (material_invalid_union_v2.json);
 R4 training instances = v2 r3_rows (drop set already removed); preprocessing = row L2 -> StandardScaler (fitted on training
 instances only; computed here with torch fp64 on GPU, equivalent to sklearn ddof=0, zero variance -> 1).
 

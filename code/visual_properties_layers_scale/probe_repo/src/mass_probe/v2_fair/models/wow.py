@@ -1,16 +1,9 @@
-"""WoW-1-Wan-1.3B single-frame (T=1) mode (protocol v2_fair; new file added 2026-11-02, no existing file modified).
+"""Single-frame WoW-1-Wan-1.3B features for mass and material probing.
 
-Exactly the same v2_fair protocol as ``wan.py`` (wan21_1p3b row): wraps v1
-:class:`mass_probe.features.wow_backbone.WowFeatureExtractor` (imported for reuse only; it inherits WanFeatureExtractor),
-single frame -> causal Wan-VAE fp32 posterior mean with per-channel normalisation -> latent [16,1,S/8,S/8]; transformer bf16 + bf16 autocast;
-empty prompt umT5, no CFG; positions L6/L12/L18/L24/L30; sigma grid used directly, x_sigma=(1-sigma)x0+sigma*eps, timestep=1000*sigma, K=4 seeds 1000..1003
-(for sigma>0, a B*K batch forward then the feature maps are averaged over K, = v1).
-
-The only difference from wan: the WoW transformer input has 36 channels = cat([x_sigma(16), y(20)]), y = v1 ``condition_y`` (wow_1p3b main row
-y_mode=mask0: all-zero mask + the official steady-state padding latent, same definition as the v1 world-model single-frame and spins rows).
-:class:`noise.NoisyLatentExtractor` calls ``v1._forward(lat, t)`` directly (16 channels), so ``_maps_at_t`` is overridden here;
-the logic is line-by-line identical to the base class, only y is concatenated before ``_forward`` (= v1 ``WowFeatureExtractor.features_from_latents``).
-"""
+The 36 input channels combine the noisy 16-channel latent from the Wan VAE
+with four zero mask channels and the 16-channel padding latent. The block hooks
+record L6, L12, L18, L24 and L30. At positive noise levels the adapter
+averages the maps across four seeds."""
 
 from __future__ import annotations
 

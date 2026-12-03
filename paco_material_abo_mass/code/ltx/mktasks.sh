@@ -35,7 +35,7 @@ done
 mk 20 ro_v2f_paco_valid4 1 any 60 $P8 "$PEXT" \
   'mkview view_v2f paco_material $(v2fkeys paco) || exit 1' \
   '# >= 4 hard patches sensitivity table: original rule, NO fallback; same frozen readout command as the earlier >= 4 hard patches run' \
-  'readout paco $FEAT/view_v2f $RES/v2f_paco_valid4 $RES/v2f_paco_valid4/heads/frozen_R3 --union $C/data/manifests/material_invalid_union_v2_valid4.json --min-hard 4 --final-readouts R3 || exit 1' \
+  'readout paco $FEAT/view_v2f $RES/v2f_paco_valid4 $RES/v2f_paco_valid4/heads/frozen_R3 --union ${MATERIAL_MASK_DIR}/material_invalid_union_v2_valid4.json --min-hard 4 --final-readouts R3 || exit 1' \
   'act diffusion_encoder; python $LC/compare.py paco_v2f_valid4'
 SH=""; for i in $(seq 0 9); do
   mk 21 mlp_v1mass_s${i}of10 1 any 12 ltx25_ro_v2f_mass \

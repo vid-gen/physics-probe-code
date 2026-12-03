@@ -35,10 +35,15 @@ _ST._restrict = lambda keys, cand, allow_partial: (list(keys), [])
 for _ds, _p in CANON.items():
     MT.MATERIAL_CANON_INDEX[_ds] = str(_p)
 
-ORDER = ["dinov3_vitl16", "qwen25vl_7b_vision",
-         "dinov3_vits16", "dinov3_vitb16", "siglip2_base_512", "mae_vitl16", "dinov2_vitl14",
-         "siglip2_so400m_naflex", "siglip2_so400m_512", "siglip2_so400m_naflex1024",
-         "dinov3_vith16plus", "dinov3_vit7b16"]
+ORDER = [
+    "dinov3_vitl16",
+    "dinov3_vits16",
+    "dinov3_vitb16",
+    "siglip2_base_512",
+    "mae_vitl16",
+    "dinov3_vith16plus",
+    "dinov3_vit7b16",
+]
 DATASETS = ("abo", "paco")
 SPLITS = MT.SPLITS
 

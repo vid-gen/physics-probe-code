@@ -7,7 +7,7 @@ from mass_probe.intphys.video_io import pool_time, pool_grid4
 
 class Adapter:
     def __init__(self,row,device='cuda',frames=32):
-        assert row in ('vjepa21_vitG','vjepa2_vitg_384')
+        assert row == 'vjepa21_vitG'
         assert frames == 32
         self.row,self.frames = row,frames
         self.device = torch.device(device)

@@ -1,13 +1,8 @@
-"""Cosmos-Predict2.5-2B 单帧（T=1）Text2World 模式（协议 v2_fair；2026-11-02 新增文件，不改任何已有文件）。
+"""Single-frame features from the post-trained Cosmos-Predict2.5-2B in Text2World mode.
 
-与 ``wan.py``（wan21_1p3b 行）同一套 v2_fair 噪声/几何协议（:class:`noise.NoisyLatentExtractor`）：
-输入 (x01-0.5)/0.5；Wan2.1 VAE fp32 posterior mean 按通道归一 → latent [16,1,S/8,S/8]；σ 网格直接用，
-x_σ=(1-σ)x0+σε，K=4 种子 1000..1003（σ>0 内部 B·K 批前向后取 K 平均），σ=0 单次无噪前向。
-模型层包住 v1 :class:`mass_probe.features.cosmos_backbone.CosmosFeatureExtractor`（只 import 复用，= v1 世界模型轮
-单帧与 spins 行）：后训练检查点 81edfebe，Text2World（condition/padding mask 全 0），空 prompt Cosmos-Reason1 嵌入，
-网络 timestep = σ（v1 cosmos_timestep），transformer bf16 + bf16 autocast；位置 L4/L7/L14/L21/L28（hook
-transformer_blocks[d-1] 输出）；patch (1,2,2) → token 网格 stride 16（与 wan 相同）。
-"""
+The Wan2.1 VAE encodes the frame in fp32. The adapter runs the transformer with
+an empty prompt, zero condition mask and the selected flow-noise level.
+At positive noise levels it averages the maps from four fixed seeds."""
 
 from __future__ import annotations
 

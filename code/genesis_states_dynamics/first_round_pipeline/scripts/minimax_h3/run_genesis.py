@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-""" Genesis driver for minimax_h3 (template: scripts/genesis/wan_wow/run_ew.py, row wan21_1p3b; only the model layer differs).
+""" Genesis driver for minimax_h3.
 
 Shared Genesis pipeline, unchanged (mass_probe.genesis.{data,pool,store}): manifest (1,332 episodes), visible prefix
 (33 frames; gravity 17), layout "native" (data.native_indices), data.prepare at 384, mask_weights / pool_tokens

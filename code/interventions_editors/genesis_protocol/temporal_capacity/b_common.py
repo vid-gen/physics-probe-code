@@ -30,20 +30,22 @@ def grouped_subsets(rows, seed):
     return {str(f): ordered[:min(len(ordered), max(2, int(np.ceil(f*len(ordered)))))] for f in FRACTIONS}
 
 def check_protocol():
-    G.check_protocol()
+    core = G.check_protocol()
     p = read(ROOT/'protocol.json')
-    assert p['core_protocol_sha'] == sha(G.ROOT/'protocol.json')
+    assert p['core_protocol_sha'] in {sha(G.ROOT/'protocol.json'), core.get('archive_protocol_sha')}
     return p
 
 def feature_path(row, model): return DATA/'features'/model/(row['episode_id']+'.npz')
 
 def array(rows, model, mode):
     pool = 'delta' if rows[0]['task']=='direction' else 'target'
-    fingerprint = sha(ROOT/'protocol.json'); values=[]
+    protocol = ROOT/'protocol.json'
+    fingerprints = {sha(protocol), read(protocol).get('archive_protocol_sha')}
+    values=[]
     for row in rows:
         with np.load(feature_path(row,model),allow_pickle=False) as d:
             assert str(d['episode_id']) == row['episode_id']
-            assert str(d['protocol_sha']) == fingerprint
+            assert str(d['protocol_sha']) in fingerprints
             assert np.array_equal(d[mode+'_source_indices'],indices(row['prefix_frames'],mode))
             v=d[mode+'_'+pool]; assert v.shape==MODELS[model] and np.isfinite(v).all()
             values.append(v)

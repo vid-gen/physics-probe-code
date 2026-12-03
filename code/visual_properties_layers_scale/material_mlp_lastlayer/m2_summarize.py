@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Summarise the material MLP run: $M/summary/material_lastlayer_mlp.csv (dataset, model, layer, split, readout, balanced_accuracy, n_pairs),
 per-model merged metrics.csv / hyperparams_per_split.csv, pilot vs. old R4 comparison pilot_vs_old_R4.csv, progress progress.txt.
-Can be run at any time (summarises finished units only); returns 0 when all 24 (dataset, model) x 6 splits are done and all feature checks passed, else 1.
+Summarises finished runs. Returns 0 when all configured model and dataset combinations have completed all six splits and passed feature checks.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ OUT = mlib.M / "summary"
 DSN = {"abo": "ABO", "paco": "PACO"}
 SPLIT_CN = [("S1", "seen materials"), ("S2uu", "unseen materials"), ("S3", "same-category pairs")]
 RO_CN = {"R4": "MLP", "R0": "cosine", "R1": "logistic regression", "R3": "LDA"}
-OLD_NAME = {"dinov3_vitl16": "vitl16", "qwen25vl_7b_vision": "qwen25vl_7b_vision"}
+OLD_NAME = {"dinov3_vitl16": "vitl16"}
 
 
 def rows_from(sm, ds, model, key, ro):

@@ -1,12 +1,6 @@
-"""Parameterised ABO spins read-out (v1 ``scripts/81_run_abo_spins_readout.py`` without its hard-coding).
+"""Fit the ABO spins readout using the supplied model, positions and single-frame reference.
 
-v1 81 fixed ``MODEL = "wan21_1p3b"``, ``POSITIONS = (L6..L30)``, ``SINGLE_FRAME_DIR`` (wan mass136 board) and parsed
-``sigma = int(layer.rpartition("_t")[2])`` (ValueError for image-model layer names such as ``L24``).  Here the model,
-positions, single-frame reference and key parsing are arguments; everything else (split, LOCO >= 10 folds,
-in520 subset, ridge, alpha grid, selection rule, fingerprint, output layout) is the v1 code: the per-key fit is the
-unchanged library :func:`mass_probe.experiments.abo_spins_readout.run_spins_key`, the ranking is
-``rank_val_selection`` and the frame join is ``build_readout_frame``.  The loop below is a line-by-line copy of
-v1 81 ``main`` with the four hard-coded names replaced.
+The split, ridge grid and validation rule are shared across encoders.
 """
 
 from __future__ import annotations

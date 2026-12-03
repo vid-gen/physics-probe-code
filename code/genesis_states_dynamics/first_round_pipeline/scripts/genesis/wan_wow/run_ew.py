@@ -1,14 +1,9 @@
-"""the pipeline Genesis extraction driver (wan21_1p3b / wan21_1p3b_256_17f / wow_1p3b / wow_1p3b_i2v).
+"""Extract Genesis features with WoW-1-Wan-1.3B.
 
-Data reading / index layout / mask weights / pooling / storage / pause-resume = the pipeline shared pipeline
-(mass_probe.genesis.{data,pool,store}); this file only wires the the pipeline model adapter (wan_genesis.py) to it.
-
-Usage (S1 E0, ordered, all 5 sigma):
-  python run_ew.py --row wan21_1p3b --group e0 --modes ordered
-S1 E1/E2 (selected sigma per task from logs/genesis/selected_sigma.json, all 30 layers):
-  python run_ew.py --row wan21_1p3b --group e12 --modes static,terminal,shuffle,reverse --sigma selected
-Idempotent per episode (store.is_done: episode_id / video_sha / protocol_sha / keys); SIGTERM/SIGINT ->
-finish the current episode, then exit.
+Ordered clips and all noise levels:
+  python run_ew.py --row wow_1p3b --group e0 --modes ordered
+Observation controls with the noise levels selected per task:
+  python run_ew.py --row wow_1p3b --group e12 --modes static,terminal,shuffle,reverse --sigma selected
 """
 from __future__ import annotations
 
@@ -43,11 +38,6 @@ def sha(p) -> str:
 
 
 def checkpoint_info(row: str) -> dict:
-    if MODEL_ROWS[row]["kind"] == "wan":
-        man = json.loads((C / "env_setup/weights_manifest_wan.json").read_text())
-        files = {k: v["sha256"] for k, v in man["files"].items() if k.startswith(("transformer/", "vae/"))}
-        return dict(source="Wan-AI/Wan2.1-T2V-1.3B-Diffusers (modelscope, master)", local_dir=man["local_dir"],
-                    sha256_from_manifest=files, verified_this_round="logs/genesis/wanwow/sha_wan_result.json all_match")
     man = json.loads((C / "env_setup/weights_manifest_wow.json").read_text())
     vae = json.loads((C / "env_setup/weights_manifest_wan.json").read_text())
     return dict(source="X-Humanoid/WoW-1-Wan-1.3B-2M@2a35e8dd WoW_video_dit.pt -> converted diffusers (in_channels 36)",
@@ -59,9 +49,6 @@ def checkpoint_info(row: str) -> dict:
 
 
 def layout_of(row: str, layout_arg: str | None) -> tuple[str, int]:
-    cfg = MODEL_ROWS[row]
-    if cfg["frames"] == 17:
-        return "sampled", 17
     return (layout_arg or "native"), 32
 
 
@@ -151,27 +138,12 @@ def update_resume_block(text_block: str) -> bool:
 
 
 def combined_resume_block(task_name: str, done: int, total: int) -> str:
-    """Resume block covering both the pipeline chains (e0 and e12) with per-row npz counts."""
-    L = (os.environ.get('OUTPUT_ROOT', '<OUTPUT_ROOT>') + "/first_round_logs/logs/genesis")
-    lines = []
-    for g, rows in (("e0", list(MODEL_ROWS)), ("e12", ["wan21_1p3b", "wow_1p3b", "wow_1p3b_i2v"])):
-        parts = []
-        for r in rows:
-            d = S.feature_dir(r, g)
-            nn = sum(1 for p in d.iterdir() if p.name.endswith(".npz")) if d.is_dir() else 0
-            parts.append(f"{r} {nn}/1332")
-        lines.append(f"{g}: " + "，".join(parts))
-    return (f"**恢复命令（wanwow，自动更新 {time.strftime('%Y-%m-%d %H:%M:%S')}；写入者 {task_name} {done}/{total}）**\n"
-            + "\n".join(f"- 进度 {x}" for x in lines) + "\n"
-            + "- env：wan 行 ~/miniforge3/envs/spins_wan，WoW 行 ~/miniforge3/envs/wow_probe；GPU：CUDA_VISIBLE_DEVICES=0（链脚本内已设）\n"
-            + "```bash\n"
-            + f"# 先确认没在跑：cat {L}/pids/stage_W_s1_e0_chain.pid {L}/pids/stage_W_s1_e12_chain.pid | xargs -r ps -p\n"
-            + f"nohup {L}/wanwow/run_s1_e0.sh > {L}/stage_W_s1_e0_chain.log 2>&1 & echo $! > {L}/pids/stage_W_s1_e0_chain.pid\n"
-            + f"nohup {L}/wanwow/run_s1_e12.sh > {L}/stage_W_s1_e12_chain.log 2>&1 & echo $! > {L}/pids/stage_W_s1_e12_chain.pid   # 自动等 selected_sigma.json\n"
-            + "# WoW 两行（wow_1p3b、wow_1p3b_i2v 的 e0+e12）在 Slurm <node> 1 卡（job <id> 起）：cd <slurm_dir>/genesis_ew && sbatch genesis_ew_wow.slurm（幂等；先 squeue -u $USER 确认无同名作业；--time 须保证 10-13 03:00 前结束）\n"
-            + "# 本机 GPU 0 只跑 wan21_1p3b e12；不要在本机跑 WoW 行（避免两处并发写同一 episode）；run_s1_wow_local.sh 仅作备用\n"
-            + f"# 暂停：scancel <WoW jobid>；本机 kill -TERM $(cat {L}/pids/stage_W_s1_e12_chain.pid)（完成当前 episode 后退出；幂等续跑）\n"
-            + "```")
+    lines = [f"{task_name}: {done}/{total} episodes complete."]
+    for group in ("e0", "e12"):
+        directory = S.feature_dir("wow_1p3b", group)
+        completed = sum(1 for _ in directory.glob("*.npz"))
+        lines.append(f"- WoW {group}: {completed} feature files")
+    return "\n".join(lines)
 
 
 def main():
@@ -188,8 +160,6 @@ def main():
     torch.set_num_threads(4)
     modes = args.modes.split(",")
     layout, n = layout_of(args.row, args.layout)
-    if layout == "sampled":
-        assert modes == ["ordered"], "256_17f row: ordered only (plan U10)"
     task_name = args.task_name or f"{args.row}_{args.group}"
     S.write_pid("wanwow", task_name)
     stop = S.StopFlag()

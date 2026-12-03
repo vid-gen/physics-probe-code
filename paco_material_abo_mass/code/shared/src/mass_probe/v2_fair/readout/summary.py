@@ -14,22 +14,9 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from ..paper_models import PROPERTY_MODELS
 from .ci import TIE_RULE, DyadicFoldBootstrap, mass_mae_ci, mass_paired_diff_ci
 from .config import BOOT_REPS, BOOT_SEED, S2_UU_FOLDS, V1_LEADERBOARDS
-
-V1_ALIASES = {
-    "mass": {"siglip2_so400m_naflex": "siglip2_so400m_naflex256"},
-    "material": {"qwen25vl_7b_vision": "qwen2.5-vl-7b-vision", "siglip2_so400m_naflex1024": "siglip2_so400m_naflex",
-                 "siglip2_so400m_naflex": None},
-}
-V1_NOTES = {
-    "material": {
-        "siglip2_so400m_naflex1024": "main material naflex row (naflex-1024); the v1 material naflex row is this configuration",
-        "siglip2_so400m_naflex": "material sensitivity row (naflex-256, 16x16 grid, unranked, not in the global drop set, different pair set); no v1 row",
-    },
-    "mass": {"siglip2_so400m_naflex": "main mass naflex row (naflex-256)"},
-}
-
 
 def _read_json(p: Path) -> Dict[str, Any]:
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
@@ -43,16 +30,10 @@ def _v1_lookup(kind: str) -> Dict[str, Dict[str, Any]]:
     return {str(r["encoder"]): r.to_dict() for _, r in df.iterrows()}
 
 
-def _v1_row(v1: Dict[str, Dict[str, Any]], model: str, task: str) -> Optional[Dict[str, Any]]:
-    al = V1_ALIASES["mass" if task == "mass" else "material"]
-    name = al[model] if model in al else model
-    return None if name is None else v1.get(name)
-
-
 def _v1_params(model: str) -> float:
     """Parameter count in the v1 leaderboard (for the "differs from v1" note)."""
     for kind in ("mass", "paco", "abo"):
-        r = _v1_row(_v1_lookup(kind), model, kind)
+        r = _v1_lookup(kind).get(model)
         if r is not None and r.get("params_M") == r.get("params_M"):
             return float(r["params_M"])
     return float("nan")
@@ -97,7 +78,7 @@ def mass_leaderboard(results_root: Path, n_reps: int = BOOT_REPS, seed: int = BO
     root = results_root / "mass136"
     v1 = _v1_lookup("mass")
     rows, errs = [], {}
-    for d in sorted(p for p in root.glob("*") if (p / "DONE").is_file()) if root.is_dir() else []:
+    for d in sorted(p for p in root.glob("*") if p.name in PROPERTY_MODELS and (p / "DONE").is_file()) if root.is_dir() else []:
         model = d.name
         sel = _read_json(d / "selected.json")
         info = _read_json(d / "model_info.json")
@@ -105,7 +86,7 @@ def mass_leaderboard(results_root: Path, n_reps: int = BOOT_REPS, seed: int = BO
         pred = pd.read_parquet(d / "keys" / key / "predictions_per_image.parquet")
         rec: Dict[str, Any] = {"model": model, "selected_key": key, "n_candidates": sel["n_candidates"],
                                "val_mae_log2": sel["selected_val"], "dataset": "mass136 single frame"}
-        rec.update(_meta_fields({**info, "model": model}, _v1_row(v1, model, "mass"), "mass"))
+        rec.update(_meta_fields({**info, "model": model}, v1.get(model), "mass"))
         for proto, tag in (("loco", "loco"), ("in_domain_test", "in_domain")):
             p = pred[pred.protocol == proto].sort_values("row_id", kind="stable")
             if p.empty:
@@ -145,10 +126,10 @@ def mass_leaderboard(results_root: Path, n_reps: int = BOOT_REPS, seed: int = BO
         j = df.index[df.model == b][0]
         df.loc[j, ["diff_vs_prev", "diff_ci95_low", "diff_ci95_high"]] = [dci.point, dci.lo, dci.hi]
         df.loc[j, "tie_with_prev"] = dci.contains(0.0)
-    df["v1_rank"] = [(_v1_row(v1, m, "mass") or {}).get("rank", np.nan) for m in df.model]
-    df["v1_key"] = [(_v1_row(v1, m, "mass") or {}).get("layer", "") for m in df.model]
-    df["v1_loco_mae_log2"] = [(_v1_row(v1, m, "mass") or {}).get("loco_mae_log2", np.nan) for m in df.model]
-    df["v1_note"] = [V1_NOTES["mass"].get(m, "") for m in df.model]
+    df["v1_rank"] = [(v1.get(m) or {}).get("rank", np.nan) for m in df.model]
+    df["v1_key"] = [(v1.get(m) or {}).get("layer", "") for m in df.model]
+    df["v1_loco_mae_log2"] = [(v1.get(m) or {}).get("loco_mae_log2", np.nan) for m in df.model]
+    df["v1_note"] = ""
     return df
 
 
@@ -162,7 +143,7 @@ def material_leaderboard(results_root: Path, ds: str, n_reps: int = BOOT_REPS, s
     root = results_root / "material" / ds
     v1 = _v1_lookup(ds)
     rows, preds = [], {}
-    for d in sorted(p for p in root.glob("*") if (p / "DONE").is_file()) if root.is_dir() else []:
+    for d in sorted(p for p in root.glob("*") if p.name in PROPERTY_MODELS and (p / "DONE").is_file()) if root.is_dir() else []:
         model = d.name
         sel = _read_json(d / "selected.json")
         summ = _read_json(d / "summary.json")
@@ -170,7 +151,7 @@ def material_leaderboard(results_root: Path, ds: str, n_reps: int = BOOT_REPS, s
         rec = {"model": model, "selected_key": sel["selected_key"], "n_candidates": sel["n_candidates"],
                "val_bacc_R3_S2_mean": sel["selected_val"], "mode": summ.get("mode")}
         rec.update({k: v for k, v in summ.items() if k.startswith(("S2uu_", "S1_", "S3_", "n_pairs"))})
-        rec.update(_meta_fields({**info, "model": model}, _v1_row(v1, model, "material"), ds))
+        rec.update(_meta_fields({**info, "model": model}, v1.get(model), ds))
         rec.update({"union_status": summ.get("union_status"), "union_sha256": summ.get("union_sha256"),
                     "min_hard": summ.get("min_hard", 1), "pair_set_differs": bool(summ.get("pair_set_differs", False)),
                     "n_extra_dropped_own_invalid": summ.get("n_extra_dropped_own_invalid", 0),
@@ -227,10 +208,10 @@ def material_leaderboard(results_root: Path, ds: str, n_reps: int = BOOT_REPS, s
         df.loc[j, ["diff_vs_prev", "diff_ci95_low", "diff_ci95_high"]] = [
             float(df.loc[df.model == a, "S2uu_R3_mean"].iloc[0] - df.loc[j, "S2uu_R3_mean"]), lo, hi]
         df.loc[j, "tie_with_prev"] = bool(np.isfinite(lo) and lo <= 0.0 <= hi)
-    df["v1_rank"] = [(_v1_row(v1, m, "material") or {}).get("rank", np.nan) for m in df.model]
-    df["v1_key"] = [(_v1_row(v1, m, "material") or {}).get("layer", "") for m in df.model]
-    df["v1_S2uu_R3_mean"] = [(_v1_row(v1, m, "material") or {}).get("S2uu_R3_mean", np.nan) for m in df.model]
-    df["v1_note"] = [V1_NOTES["material"].get(m, "") for m in df.model]
+    df["v1_rank"] = [(v1.get(m) or {}).get("rank", np.nan) for m in df.model]
+    df["v1_key"] = [(v1.get(m) or {}).get("layer", "") for m in df.model]
+    df["v1_S2uu_R3_mean"] = [(v1.get(m) or {}).get("S2uu_R3_mean", np.nan) for m in df.model]
+    df["v1_note"] = ""
     return df
 
 
@@ -341,7 +322,6 @@ MAT_HEAD = [
     "  (2) invalid instances: an instance with fewer than {MIN_HARD} hard patches (occupancy >= 0.5) on a model's validity grid (stride-16 level) is invalid; global drop set = union of the invalid instances of all ranked models with grids at the >= 512 side level",
     "     (>= 500: 504/512/518/1008/1024) + data defects ({UNION_FILE}),",
     "     all ranked models drop the same set of pairs (also removed from R3 training instances), no more mean or zero-vector filling -> the test pairs of all main-leaderboard models are identical pair by pair;",
-    "     the naflex-256 material row (16x16 grid) is a sensitivity row: unranked, not in the union, its own invalid pairs are additionally dropped (note 'different pair set'); main naflex material row = naflex-1024;",
     "  (3) images and geometry: whole image, letterboxed keeping the aspect ratio to each model's native side (diffusion/flow 512, image models native; see the 'input side' column), centroid square cropping removed;",
     "  (4) pooling: the v1 _siglip_object_weights rule, unified across all models;",
     "  (5) candidate keys: image encoders {L/4, L/2, 3L/4, L} (vggt {L6, L12, L18, L24, enc}); diffusion/flow/video = 5 positions x equal-SNR σ {0, .150, .255, .420};",
@@ -552,7 +532,7 @@ def heat_long(results_root: Path) -> pd.DataFrame:
         base = results_root / ("mass136" if task == "mass" else f"material/{task}")
         if not base.is_dir():
             continue
-        for d in sorted(p for p in base.iterdir() if (p / "DONE").is_file()):
+        for d in sorted(p for p in base.iterdir() if p.name in PROPERTY_MODELS and (p / "DONE").is_file()):
             sel = _read_json(d / "selected.json")
             for c in sel.get("candidates", []):
                 pos, noise, unit = parse_key(str(c["key"]))

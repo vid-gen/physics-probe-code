@@ -1,6 +1,6 @@
 """(Original non-English docstring omitted in the public release.)"""
 from comparison_common import *
-import subprocess
+import json
 
 def main():
     assert read(PARENT / 'job_state.json')['status'] in ('complete','completed')
@@ -26,18 +26,14 @@ def main():
         CAMERA/'protocol.json', CAMERA/'evaluate.py', C.SOURCE/'readouts.py', C.SOURCE/'probe_math.py',
         C.SOURCE/'feature_integrity.py', C.CORE, WORK/'physics_extra_interventions_20260918/edit_math.py']
     source_paths += list(ROOT.glob('*.py'))
-    source_paths += [REPO/'models/modeling_finetune.py', REPO/'dataset/datasets.py', REPO/'run_class_finetuning.py']
-    protocol = dict(version='20260923-three-encoders-matched32x384-v1',
+    protocol = dict(version='vjepa-matched32x384-v1',
         manifest_sha=sha(ROOT/'manifest.json'), camera_manifest_sha=sha(ROOT/'camera_manifest.json'),
         sources={str(p):sha(p) for p in source_paths}, models=MODELS,
         checkpoints={m:dict(path=str(checkpoint(m)),sha=sha(checkpoint(m))) for m in MODELS},
-        videomaev2_git=subprocess.check_output(['git','-C',str(REPO),'rev-parse','HEAD'],text=True).strip(),
-        videomaev2_provenance='Official distill/vit_b_k710_dl_from_giant.pth; K710 distilled from action-finetuned giant; not pure SSL',
         frames=FRAMES, size=SIZE, sampling='rint(linspace(0,prefix_frames-1,32)); same physical time span',
         resize='bilinear RGB with antialias; area coverage masks; no crop',
         normalization=dict(mean=[.485,.456,.406],std=[.229,.224,.225]),
         vjepa_position='official RoPE interpolation; 64-frame layout at 384; keep only first 16*24*24 tokens before attention',
-        videomaev2_position='official source 16x224 table; bicubic space 14 to 24 then linear time 8 to 16; frozen input-adaptation, not native checkpoint size',
         seeds=SEEDS, targets=R.TARGETS, counts=counts, views=VIEWS,
         modes_original=['ordered','static','terminal','global'], modes_camera=['ordered','terminal','global'],
         pooling='post-block pre-output-norm tokens: target coverage mean; global mean; direction late-minus-early',
@@ -49,8 +45,21 @@ def main():
         old_protocol_limit='Old 16x224 and prior 32x384 scores kept; primary ranks use this fresh matched run only',
         exclusion='No historical suspect splits; no new generation; no native future predictor or IntPhys2 claims')
     p = ROOT / 'protocol.json'
-    if p.exists(): assert read(p) == protocol, '协议改变；不得与旧缓存混用'
-    else: dump(p, protocol)
+    if p.exists():
+        saved = read(p)
+        if 'archive_protocol_sha' in saved:
+            # The public snapshot retains the settings and checkpoint identities of the paper models.
+            # Source and checkpoint paths describe the original extraction environment.
+            current = {k: v for k, v in protocol.items() if k not in ('sources', 'checkpoints')}
+            current = json.loads(json.dumps(current))
+            assert all(saved[k] == v for k, v in current.items())
+            assert {m: v['sha'] for m, v in saved['checkpoints'].items()} == {
+                m: v['sha'] for m, v in protocol['checkpoints'].items()
+            }
+        else:
+            assert saved == protocol
+    else:
+        dump(p, protocol)
     dump(ROOT/'results/preflight.json',dict(status='passed',videos=len(rows),camera_trajectories=len(cams),
         new_camera_videos=2*len(cams),targets=sum(map(len,R.TARGETS.values())),counts=counts))
     print(read(ROOT/'results/preflight.json'),flush=True)

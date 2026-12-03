@@ -31,15 +31,9 @@ for p in [C/'src', C/'scripts/genesis/ew', C/'scripts/genesis/ev', C/'scripts/ge
     sys.path.insert(0, str(p))
 sys.path.insert(0, str(HERE))
 ROWS = {
-    'wan21_1p3b': ('wan_adapter', 'spins_wan', 33, 30, 1536),
-    'wan21_14b': ('wan14_adapter', 'spins_wan', 33, 40, 5120),
     'wow_1p3b_mask0': ('wan_adapter', 'wow_probe', 33, 30, 1536),
-    'wow_1p3b_i2v': ('wan_adapter', 'wow_probe', 33, 30, 1536),
     'cosmos25_2b_post': ('cosmos_adapter', 'cosmos_probe', 33, 28, 2048),
-    'cogvx_2b': ('cog_adapter', 'cogvx_probe', 33, 30, 1920),
-    'wanvae_latent': ('wan_adapter', 'spins_wan', 33, 1, 16),
     'vjepa21_vitG': ('vjepa_adapter', 'vjepa_probe', 32, 48, 1664),
-    'vjepa2_vitg_384': ('vjepa_adapter', 'vjepa_probe', 32, 40, 1408),
     'ltx25_22b': ('ltx_ssv2_adapter', 'ltx25_probe', 33, 48, 4096),
 }
 STOP = False
@@ -55,8 +49,8 @@ def emit(event, **kw):
 
 def protocol(row):
     module, env, frames, count, dim = ROWS[row]
-    diffusion = frames == 33 and row != 'wanvae_latent'
-    layers = ['vae.latent'] if row == 'wanvae_latent' else [f'blocks.{i}' for i in range(count)]
+    diffusion = frames == 33
+    layers = [f'blocks.{i}' for i in range(count)]
     sigmas = ['t255', 't671'] if diffusion else []
     proto = dict(version='ssv2-F1-v1', row=row, input_frames=frames,
                  input_shape=[frames, 3, 384, 384], cache_shape=[frames,384,384,3],

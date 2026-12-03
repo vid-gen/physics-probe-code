@@ -33,7 +33,6 @@ ROWS = [
     ("DINOv3 ViT-L/16", "dinov3_vitl16", FROZEN, ""),
     ("MAE ViT-L/16", "mae_vitl16", FROZEN, ""),
     ("SigLIP 2 Base (512)", "siglip2_base_512", FROZEN, ""),
-    ("Qwen2.5-VL-7B (visual)", "qwen25vl_7b_vision", FROZEN, ""),
     ("FLUX.1-schnell", "flux_schnell", FROZEN, ""),
     ("LTX-2.5 (video)", "ltx25_22b", FROZEN, "coarse 16x16 material grid: own pair subset, unranked"),
     ("WoW-1-Wan-1.3B", "wow_1p3b", W5, ""),

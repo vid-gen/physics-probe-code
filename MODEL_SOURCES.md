@@ -578,7 +578,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### SPARSH-DINO ViT-S (`sparsh_dino_vits`)
 
-- **Used in:** Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** dino_vitsmall.safetensors
 - **Sizes (bytes):** 87593104
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -590,11 +590,11 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Wrapper / patch:** adapter release_tactile_encoders/work/src/touch_probe/encoders.py; load check model_loading/loaders/tactile.py
 - **Third-party code:** https://github.com/facebookresearch/sparsh@fee6a05a97330eca014b59c71ac41596fe3974a7
 - **Environment:** touch_probe
-- **Notes:** Revision recorded in HF download metadata. Uses backbone-only safetensors and tactile_ssl vit_small(img_size=224, in_chans=6, sinusoidal positional embeddings, one register token), with strict loading. This configuration is supplementary to the main-text tactile table.
+- **Notes:** Revision recorded in HF download metadata. Uses backbone-only safetensors and tactile_ssl vit_small(img_size=224, in_chans=6, sinusoidal positional embeddings, one register token), with strict loading.
 
 ### SPARSH-DINO ViT-B (`sparsh_dino_vitb`)
 
-- **Used in:** Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** dino_vitbase.safetensors
 - **Sizes (bytes):** 345040040
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -606,11 +606,11 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Wrapper / patch:** adapter release_tactile_encoders/work/src/touch_probe/encoders.py; load check model_loading/loaders/tactile.py
 - **Third-party code:** https://github.com/facebookresearch/sparsh@fee6a05a97330eca014b59c71ac41596fe3974a7
 - **Environment:** touch_probe
-- **Notes:** Revision recorded in HF download metadata. Uses tactile_ssl vit_base(img_size=224, in_chans=6, sinusoidal positional embeddings, one register token), with strict loading. This configuration is supplementary to the main-text tactile table.
+- **Notes:** Revision recorded in HF download metadata. Uses tactile_ssl vit_base(img_size=224, in_chans=6, sinusoidal positional embeddings, one register token), with strict loading.
 
 ### SPARSH-DINOv2 ViT-B (`sparsh_dinov2_vitb`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** dinov2_vitbase.safetensors
 - **Sizes (bytes):** 345043192
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -626,7 +626,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### SPARSH-MAE ViT-B (`sparsh_mae_vitb`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** mae_vitbase.safetensors
 - **Sizes (bytes):** 345036880
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -642,7 +642,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### SPARSH-IJEPA ViT-B (`sparsh_ijepa_vitb`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** ijepa_vitbase.safetensors
 - **Sizes (bytes):** 345040040
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -658,7 +658,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### SPARSH-VJEPA ViT-B (`sparsh_vjepa_vitb`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** vjepa_vitbase.safetensors
 - **Sizes (bytes):** 345040040
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -674,7 +674,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### TVL ViT-B (`tvl_vitb`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** tvl_enc_vitb.pth
 - **Sizes (bytes):** 1036856361
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -690,7 +690,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### UniTouch ViT-L/14 (`unitouch_vitl14`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** last_new.ckpt
 - **Sizes (bytes):** 8462658340
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -706,7 +706,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### AnyTouch ViT-L/14 (`anytouch_vitl14`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** checkpoint.pth
 - **Sizes (bytes):** 3057041568
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -722,7 +722,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### T3-Large (`t3_large`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** digit.pth;trunk.pth
 - **Sizes (bytes):** 306294418;453507058
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -738,7 +738,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Image DINOv2 ViT-B/14 (`dinov2_vitb14_tactile`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 346345912
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -754,7 +754,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Image MAE ViT-B/16 (`mae_vitb16_tactile`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 447670680
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -770,7 +770,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Image I-JEPA ViT-H/14 (`ijepa_vith14_tactile`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 2523108984
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -786,7 +786,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### V-JEPA 1 ViT-L/16 (`vjepa1_vitl16_tactile`)
 
-- **Used in:** Table properties_tactile (tactile material readouts, main text); Appendix Table properties_tactile_full (cosine and projection readouts); Table app_audio_tactile_models
+- **Used in:** Table 3 (RCT tactile material readouts with cosine similarity and contrastive linear projection); Table 7 (encoder configuration)
 - **Weight files:** vitl16.pth.tar
 - **Sizes (bytes):** 5143105394
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
@@ -802,7 +802,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Random SPARSH-DINO ViT-B (`random_sparsh_dino_vitb`)
 
-- **Used in:** Table app_audio_tactile_models (tactile baselines; no result row found in the paper result tables)
+- **Used in:** Table 7 (RCT tactile material control with random initialization at seed 0)
 - **Dtype:** float32 (inference in fp32, TF32 disabled)
 - **Input:** same as SPARSH-DINO ViT-B: frames k and k-2, background-subtracted, tensor 1x6x224x224
 - **Preprocessing:** background-subtracted current frame k and frame k-2 (clip((frame-bg)/255+0.5,0,1)), each rotated 90 deg clockwise to portrait 480x640, PIL Resize to 224x224 (antialias), ToTensor in [0,1], concatenated to 6 channels; no mean/std normalisation

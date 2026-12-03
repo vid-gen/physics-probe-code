@@ -2,8 +2,7 @@
 """Checks for the generative-model single-frame chain (CPU, read-only).
 
 sf-store  --root R --model M [--smoke]   v2_fair single-frame stores: every candidate key of the 3 tasks done, row counts
-                                          (2049 / 3183 / 41249, or the smoke limit), arrays finite, dims; compares with the
-                                          frozen wan21_1p3b store layout (same arrays / index columns).
+                                          (2049 / 3183 / 41249, or the smoke limit), arrays finite, dims; compares array and index fields with a second available paper backbone.
 spins     --root F --model M             merged spins stores (after 92): 5 reps x 5 layers, 6934 rows, finite, dim.
 """
 from __future__ import annotations
@@ -51,11 +50,13 @@ def cmd_sf_store(a) -> int:
             rep[f"{task}/{k}"] = {"rows": n, "shapes": shapes}
         if not a.smoke:
             ref = C / "features/v2_fair"
-            if (ref / task / "wan21_1p3b").is_dir():
-                ra, ri, _ = Cm.load_store(ref, task, "wan21_1p3b", "L12_s0.255" if task == "mass136" else "L12_s0.150")
+            other = "cosmos25_2b" if a.model == "wow_1p3b" else "wow_1p3b"
+            if (ref / task / other).is_dir() and keys:
+                ref_key = registry.get_spec(other).keys_for(task)[0]
+                ra, ri, _ = Cm.load_store(ref, task, other, ref_key)
                 ma, mi, _ = Cm.load_store(a.root, task, a.model, keys[0])
                 if sorted(ra) != sorted(ma) or list(ri.columns) != list(mi.columns):
-                    bad.append(f"{task}: layout differs from wan21_1p3b")
+                    bad.append(f"{task}: layout differs from {other}")
     first = {k: v for i, (k, v) in enumerate(rep.items()) if i < 3}
     print(json.dumps({"model": a.model, "root": str(a.root), "n_keys": len(rep), "examples": first, "problems": bad},
                      indent=1, default=str))
@@ -74,7 +75,7 @@ def cmd_spins(a) -> int:
             m = json.loads(md.read_text())
             rep[f"{rp}/{lay.name}"] = {k: m.get(k) for k in ("n_rows", "num_rows", "embed_dim", "representations")
                                        if k in m}
-    exp_reps = {"wow_1p3b_i2v": 2}.get(a.model, 5)
+    exp_reps = 5
     if len(reps) != exp_reps:
         bad.append(f"reps {reps} (expected {exp_reps})")
     if len(rep) != exp_reps * 5:

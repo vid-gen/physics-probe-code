@@ -1,67 +1,4 @@
-"""Frozen NVIDIA Cosmos-Predict2.5-2B (video world-model DiT) single-frame adapter.
-
-Plan: ``$ROOT/diffusion_encoder/plans/world_model_plan_v1.0.txt`` section 1.2.
-Baseline protocol (must be identical): ``plans/video_plan_v1.0.txt`` /
-:mod:`mass_probe.features.wan_backbone` (``wan21_1p3b``): same Wan2.1 VAE, latent
-normalisation, single frame T = 1, flow-matching sigma grid, K = 4 CPU-generator seeds,
-bf16 DiT + bf16 autocast, fp32 VAE, hooks on block outputs.  Public API identical to
-:class:`~mass_probe.features.wan_backbone.WanFeatureExtractor`.
-
-Weights (modelscope ``nv-community/Cosmos-Predict2.5-2B``, NVIDIA Open Model License;
-``env_setup/weights_manifest_cosmos.json``): native imaginaire checkpoints (``net.*`` keys,
-bf16), one per row:
-
-* ``cosmos25_2b``        base/post-trained/81edfebe-..._ema_bf16.pt   (official default "2B/post-trained")
-* ``cosmos25_2b_pre``    base/pre-trained/d20b7120-..._ema_bf16.pt     (official default "2B/pre-trained"; plan 7.2)
-* ``cosmos25_2b_pre_act`` base/pre-trained/308eb96c-.../model_ema_bf16.pt (init of robot/action-cond; plan 7.2)
-* ``cosmos25_2b_act``    robot/action-cond/38c6c645-..._ema_bf16.pt   (+ 2 action-embedder MLPs)
-* ``cosmos25_2b_policy`` robot/policy/libero/model.pt                 (Cosmos-Policy, same DiT)
-
-Code path (plan 1.2 option (a)): diffusers 0.40 ``CosmosTransformer3DModel`` with the
-"Cosmos-2.5-Predict-Base-2B" config and the key renaming of the official diffusers
-conversion script ``scripts/convert_cosmos_to_diffusers.py`` (v0.40.0; copied to
-``logs/wm1/cos/upstream/``), applied in memory (:func:`convert_native_state_dict`), then
-``load_state_dict(strict=True)``: missing = unexpected = 0 for every row.  Keys dropped
-exactly as the convert script does are non-parameter bookkeeping only (training counters,
-RoPE ``pos_embedder.{seq,dim_*_range}`` buffers that diffusers recomputes, Transformer-Engine
-``_extra_state``).  The action-cond row's ``action_embedder_B_D / _B_3D`` MLPs are loaded
-strictly into :class:`ActionChunkEmbedder` (native
-``ActionChunkConditionedMinimalV1LVGDiT``); see "null action" below.
-
-Representation (file:line evidence in the execution log)
-------------------------------------------------------------------------------
-``image in [-1, 1]`` -> video ``[B,3,1,H,W]`` -> Wan2.1 VAE (``tokenizer.pth`` is byte-identical
-to Wan2.1_VAE.pth; the local diffusers ``AutoencoderKLWan`` of Wan2.1-T2V-1.3B-Diffusers is
-reused, fp32) posterior mean -> ``(z - latents_mean) / latents_std`` (same 16-d constants as the
-native ``Wan2pt1VAEInterface``; ``load_mean_std=False`` -> no extra image normalisation) ->
-``x_sigma = (1 - sigma) x0 + sigma eps`` (native ``RectifiedFlow.get_interpolation``) -> **one**
-transformer forward in Text2World mode (no conditioning frame: condition-mask channel = 0,
-padding-mask channel = 0, ``fps=None``) with **timestep input = sigma** (native: discrete
-timestep ``1000 sigma`` times ``net.timestep_scale = 0.001``; the EDM-trained pre-trained ckpt
-uses ``RectifiedFlowScaling`` ``c_noise = t = sigma``; diffusers pipeline passes ``sigma``),
-**no shift** (``shift=5`` only shapes the training/sampling distribution of sigma) and the
-empty-prompt Cosmos-Reason1 embedding ``cr1_empty_string_text_embeddings.pt``
-``[1, 512, 100352]`` (projected inside the DiT by ``crossattn_proj`` 100352 -> 1024), no CFG.
-
-Store keys ``<pos>_t<t>`` with ``sigma = t / 1000``: mass ``t in {0,150,255,420,671}``,
-material ``{150,255,420}``; ``t > 0`` averages K = 4 fixed noise draws, ``t = 0`` is one
-noiseless forward (identical to wan_backbone).
-
-Layer positions (1-based): ``L4 / L7 / L14 / L21 / L28`` = output of
-``transformer_blocks[d - 1]`` (``[B, T*gh*gw, 2048]``, before ``norm_out``).  Token order:
-``CosmosPatchEmbed`` reshapes ``[B,C,T,H,W]`` to ``(T, H/2, W/2)`` row-major then
-``flatten(1, 3)`` -> frame-major, row-major, same as Wan -> ``wan_tokens_to_map``.
-
-Null action (``cosmos25_2b_act``): the native ``ActionChunkConditionedMinimalV1LVGDiT.forward``
-embeds the actions of latent frames 1..T-1 and prepends a hard-coded **zero** embedding for
-latent frame 0 (``torch.zeros_like(action_emb[:, :1])``); the sum is added to the timestep
-embedding and the AdaLN-LoRA input.  With a single latent frame (T = 1) the action embedding is
-exactly zero for every action input, so the forward equals the base DiT forward with the
-action-cond weights.  ``cosmos25_2b_policy``: Cosmos-Policy writes actions / proprio / value as
-latent frames of the same DiT (no extra heads); only the single image frame is fed.
-
-``diffusers`` is imported lazily (pure helpers are unit-tested without it).
-"""
+"""Feature extraction from the post-trained Cosmos-Predict2.5-2B checkpoint in Text2World mode."""
 
 from __future__ import annotations
 
@@ -91,7 +28,6 @@ __all__ = [
     "COSMOS_POSITIONS",
     "COSMOS_SPECS",
     "COSMOS_TRANSFORMER_CONFIG",
-    "ActionChunkEmbedder",
     "CosmosFeatureExtractor",
     "CosmosModelSpec",
     "convert_native_state_dict",
@@ -208,18 +144,7 @@ COSMOS_SPECS: dict[str, CosmosModelSpec] = {
     "cosmos25_2b": CosmosModelSpec(
         "cosmos25_2b", "cosmos25_2b", "cosmos", _REPO, _COSMOS_DIR, _COSMOS_DIR,
         "base/post-trained/81edfebe-bd6a-4039-8c1d-737df1a790bf_ema_bf16.pt", "base", 2059.2),
-    "cosmos25_2b_pre": CosmosModelSpec(
-        "cosmos25_2b_pre", "cosmos25_2b_pre", "cosmos", _REPO, _COSMOS_DIR, _COSMOS_DIR,
-        "base/pre-trained/d20b7120-df3e-4911-919d-db6e08bad31c_ema_bf16.pt", "base", 2059.2),
-    "cosmos25_2b_pre_act": CosmosModelSpec(
-        "cosmos25_2b_pre_act", "cosmos25_2b_pre_act", "cosmos", _REPO, _COSMOS_DIR, _COSMOS_DIR,
-        "base/pre-trained/308eb96c-c4c0-4a06-9cc1-103a43beff28/model_ema_bf16.pt", "base", 2059.2),
-    "cosmos25_2b_act": CosmosModelSpec(
-        "cosmos25_2b_act", "cosmos25_2b_act", "cosmos", _REPO, _COSMOS_DIR, _COSMOS_DIR,
-        "robot/action-cond/38c6c645-7d41-4560-8eeb-6f4ddc0e6574_ema_bf16.pt", "action_cond", 2059.2),
-    "cosmos25_2b_policy": CosmosModelSpec(
-        "cosmos25_2b_policy", "cosmos25_2b_policy", "cosmos", _REPO, _COSMOS_DIR, _COSMOS_DIR,
-        "robot/policy/libero/model.pt", "policy", 2059.2),
+
 }
 
 
@@ -269,51 +194,6 @@ def convert_native_state_dict(native: dict[str, torch.Tensor]) -> tuple[
         dit[new] = value
         old2new[key] = new
     return dit, action, sorted(dropped), old2new
-
-
-class _Mlp(nn.Module):
-    """= native ``Mlp`` (action_conditioned_minimal_v1_lvg_dit.py): fc1 -> GELU(tanh) -> fc2 (drop 0)."""
-
-    def __init__(self, d_in: int, d_hidden: int, d_out: int) -> None:
-        super().__init__()
-        self.fc1 = nn.Linear(d_in, d_hidden)
-        self.activation = nn.GELU(approximate="tanh")
-        self.fc2 = nn.Linear(d_hidden, d_out)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.fc2(self.activation(self.fc1(x)))
-
-
-class ActionChunkEmbedder(nn.Module):
-    """Action embedders of the native ``ActionChunkConditionedMinimalV1LVGDiT`` (bridge 256x320 row).
-
-    ``action_dim = 7``, 4 actions per latent frame (``temporal_compression_ratio``) -> input 28,
-    hidden ``4 * 2048``, outputs 2048 (added to the timestep embedding) and 3 x 2048 (added to the
-    AdaLN-LoRA input).  :meth:`frame_embeddings` reproduces the native forward: per-latent-frame
-    embeddings for frames 1..T-1 and a hard-coded zero row for latent frame 0.
-    """
-
-    def __init__(self, action_dim: int = 7, per_latent_frame: int = 4, model_channels: int = 2048) -> None:
-        super().__init__()
-        self.action_dim = action_dim
-        self.per_latent_frame = per_latent_frame
-        d_in = action_dim * per_latent_frame
-        self.action_embedder_B_D = _Mlp(d_in, model_channels * 4, model_channels)
-        self.action_embedder_B_3D = _Mlp(d_in, model_channels * 4, model_channels * 3)
-
-    def frame_embeddings(self, action: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        """``action [B, n_actions, action_dim]`` (``n_actions = 4 (T-1)``) -> ``([B,T,D], [B,T,3D])``.
-
-        Native: ``rearrange(action, "b t d -> b 1 (t d)")`` -> ``"b 1 (t d) -> b t d"`` with
-        ``t = n_actions // 4``; MLPs; ``cat([zeros_like(emb[:, :1]), emb], 1)``.
-        """
-        b, n, d = action.shape
-        a = action.reshape(b, n // self.per_latent_frame, self.per_latent_frame * d)
-        e_d = self.action_embedder_B_D(a)
-        e_3d = self.action_embedder_B_3D(a)
-        z_d = torch.zeros(b, 1, e_d.shape[-1], dtype=e_d.dtype, device=e_d.device)
-        z_3d = torch.zeros(b, 1, e_3d.shape[-1], dtype=e_3d.dtype, device=e_3d.device)
-        return torch.cat([z_d, e_d], 1), torch.cat([z_3d, e_3d], 1)
 
 
 class CosmosFeatureExtractor:
@@ -394,14 +274,8 @@ class CosmosFeatureExtractor:
         if meta_left:
             raise RuntimeError(f"parameters left on meta device: {meta_left[:5]}")
         tr = tr.to(self.device, dtype=self.weight_dtype).eval().requires_grad_(False)
-        act = None
-        act_res = None
         if action_sd:
-            act = ActionChunkEmbedder()
-            act_res = act.load_state_dict(action_sd, strict=True)
-            act = act.to(self.device, dtype=self.weight_dtype).eval().requires_grad_(False)
-        elif self.spec.variant == "action_cond":
-            raise RuntimeError("action-cond checkpoint without action_embedder keys")
+            raise ValueError("Unexpected action-conditioning parameters in the Text2World checkpoint")
         report = {
             "ckpt": str(path),
             "n_native_keys": len(native),
@@ -412,15 +286,13 @@ class CosmosFeatureExtractor:
             "strict_load_result": {"missing_keys": list(res.missing_keys), "unexpected_keys": list(res.unexpected_keys)},
             "dropped_non_parameter_keys": dropped,
             "n_dropped": len(dropped),
-            "action_embedder_keys": sorted(action_sd),
-            "action_embedder_strict_load": (None if act_res is None else
-                                            {"missing_keys": list(act_res.missing_keys),
-                                             "unexpected_keys": list(act_res.unexpected_keys)}),
+            "action_embedder_keys": [],
+            "action_embedder_strict_load": None,
             "dit_dtypes": sorted({str(v.dtype) for v in dit_sd.values()}),
             "n_renamed": sum(1 for k, v in old2new.items() if k.removeprefix("net.") != v),
         }
         del native
-        return tr, act, report
+        return tr, None, report
 
     def _make_hook(self, name: str):
         def hook(_module, _inputs, output):
@@ -458,8 +330,7 @@ class CosmosFeatureExtractor:
             "conditioning": ("empty prompt: cr1_empty_string_text_embeddings.pt [1,512,100352] (Cosmos-Reason1 full-concat, "
                              "per-layer normalised), crossattn_proj inside the DiT; no CFG; condition-mask channel 0 "
                              "(Text2World, no conditioning frame); padding-mask channel 0; fps None"),
-            "action": ("action_cond: frame-0 action embedding is the native hard-coded zero pad -> no contribution at T=1"
-                       if self.spec.variant == "action_cond" else "none"),
+            "action": "none",
             "frames": "single frame T=1 -> 1 latent frame (causal Wan VAE)",
             "latent": "(Wan VAE posterior mean - latents_mean) / latents_std per channel (fp32 encode)",
             "tokens": "patch (1,2,2) -> (H/16, W/16) row-major (CosmosPatchEmbed reshape + flatten(1,3), frame-major)",
@@ -588,7 +459,7 @@ COSMOS_NATIVE_VIDEO_NOTE = ("native base-2B training: 720p, 16 fps, state_t=24 l
 class CosmosVideoFeatureExtractor(CosmosFeatureExtractor):
     """Multi-frame (``T = 1 + 4k``, e.g. 17) Cosmos-Predict2.5-2B variant: one DiT forward over the whole clip.
 
-    ``[B,3,T,H,W]`` -> causal Wan2.1 VAE (identical weights to ``wan21_1p3b``) ``[B,16,F,h,w]``
+    ``[B,3,T,H,W]`` -> causal Wan2.1 VAE ``[B,16,F,h,w]``
     (``F = 1 + (T-1)//4``; 17 -> 5) -> flow noise to ``sigma = t/1000`` on **all** latent frames
     (Text2World: no conditioning frame; condition-mask channel 0 on every frame) with the
     frame-sequential K = 4 seeds of :func:`wan_backbone.frame_sequential_noise` (latent frame 0
@@ -651,7 +522,7 @@ class CosmosVideoFeatureExtractor(CosmosFeatureExtractor):
                        "(Text2World: all latent frames noised, condition mask 0)"),
             "tokens": "patch (1,2,2) -> (F, H/16, W/16) frame-major then row-major -> map [B, 2048, F, H/16, W/16]",
             "video_noise": ("frame-sequential: per seed one CPU generator, latent frames drawn in order as "
-                            "randn((1,16,1,h,w)); frame 0 == single-frame noise (= wan21_1p3b)"),
+                            "randn((1,16,1,h,w)); frame 0 == single-frame noise"),
             "rope": ("diffusers CosmosRotaryPosEmbed with fps=None: temporal position = latent-frame index "
                      "0..F-1 (native rope_enable_fps_modulation=False); rope_scale (1,3,3)"),
             "timestep_layout": "[n] (same sigma for every latent frame)",

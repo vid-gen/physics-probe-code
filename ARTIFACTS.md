@@ -1,6 +1,6 @@
 # Download data for one experiment
 
-The public [artifact release](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/84f95c6052575059138b615a61b519210086d81b) contains 18 independently downloadable archives. A checkout of this repository includes the matching catalogs. The package selector uses that same release revision.
+The public [artifact release](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) contains 18 independently downloadable archives. The package selector downloads from a single dataset commit and reports its ID. To repeat a download, pass that ID to `tools/prepare_experiment.py` with `--revision` and use the matching repository catalogs.
 
 ## Start with the paper task
 

@@ -17,10 +17,14 @@ REL = Path(os.environ.get("INTPHYS_REFERENCE_RESULTS", str(V)))
 HEADS = ["R0", "R1", "R2-LSE", "R2-topk", "R2b", "R3"]
 ANCHOR = {"ltx25_22b": 0.707, "vjepa21_vitl": 0.666, "cosmos25_2b": 0.716, "dinov3_vitl16_frame": 0.506,
           "qwen3vl_8b_vis": 0.519, "vggt_1b_frame": 0.519}
-ITEM = {"main_models": ["dinov3_vitl16_frame", "vjepa21_vitl", "qwen3vl_8b_vis", "vggt_1b_frame", "ltx25_22b", "cosmos25_2b"],
-        "random_init": ["dinov3_vitl16_frame_randinit", "vjepa21_vitl_randinit", "vggt_1b_frame_randinit"],
-        "extra_rows": ["mae_vitl16_frame", "siglip2_base_512_frame", "siglip2_so400m_512_frame", "siglip2_so400m_naflex_frame",
-                 "qwen25vl_7b_vision_frame", "flux_schnell_frame"]}
+ITEM = {
+    'main_models': ['dinov3_vitl16_frame', 'vjepa21_vitl', 'qwen3vl_8b_vis',
+         'vggt_1b_frame', 'ltx25_22b', 'cosmos25_2b'],
+    'random_init': ['dinov3_vitl16_frame_randinit', 'vjepa21_vitl_randinit',
+         'vggt_1b_frame_randinit'],
+    'extra_rows': ['mae_vitl16_frame', 'siglip2_base_512_frame',
+         'flux_schnell_frame'],
+}
 
 
 def row_numbers(d):

@@ -2,7 +2,7 @@
 """Write queue tasks for the full Genesis extraction (one model load per task; merged main+camera+shape list).
 
   50_genesis_all_<ckpt>_extract[_partK].task        gpu=1, shard K/n of every dataset list
-  50_genesis_main_<ckpt>_reprocheck.task            gpu=0, after all parts (7 ckpts with old locked heads)
+  50_genesis_main_<ckpt>_reprocheck.task            gpu=0, after all parts (reference checkpoints with old locked heads)
 Resource numbers come from the GPU smoke logs (logs/smoke_<ckpt>.log): mean s/sample per dataset (shared, time-sliced
 GPUs), peak torch/JAX memory, max RSS. Usage: python make_tasks.py [--dry] [--part-hours 2.0] [--ckpts a,b]
 """
@@ -23,8 +23,7 @@ from venc.registry import CKPTS
 
 PENDING = VE / 'queue' / 'tasks_pending'
 COUNTS = {'main': 1332, 'camera': 2664, 'shape': 320}
-REPRO = ['vjepa21_vitG', 'vjepa2_vitg_384', 'vjepa21_vitb', 'vjepa21_vitl', 'videomaev2_b', 'videoprism_b',
-         'qwen3vl_8b_vis']
+REPRO = ['vjepa21_vitG', 'vjepa21_vitb', 'vjepa21_vitl', 'qwen3vl_8b_vis']
 
 
 def smoke_stats(ckpt):

@@ -8,8 +8,7 @@ SSv2 vjepa_adapter.py, both built on the Genesis V-JEPA extractor):
   * HF: embeddings(x[B,T,C,H,W]) then `layer(h, position_mask=None)[0]` per layer (as frame_io.py L203-206).
     HF RoPE derives (frame,row,col) from the config grid (crop/patch); when the encoded grid differs from the
     config grid (e.g. -256 checkpoints at 384) get_position_ids is replaced by the repo true-grid rule (same patch
-    as the earlier feature adapter `_true_grid_position_ids`); unpatched when grids match, so the
-    vjepa2_vitg_384 path is the old code path.
+    as the earlier feature adapter `_true_grid_position_ids`); the original position IDs are retained when grids match.
   * 2.1: constructor kwargs = Genesis native core construct_encoder (img 384, num_frames 64, tubelet 2, rope,
     interpolate_rope, modality_embedding, n_output_distillation=1), strict load with assign; checkpoint key
     ema_encoder (B/L distilled students) or target_encoder (g/G), keys stripped of module./backbone.

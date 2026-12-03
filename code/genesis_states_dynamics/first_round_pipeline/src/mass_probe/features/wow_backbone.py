@@ -1,60 +1,4 @@
-"""Frozen WoW-1-Wan-1.3B-2M (robot-interaction post-trained Wan2.1-1.3B) single-frame adapter.
-
-Plan: ``$ROOT/diffusion_encoder/plans/world_model_plan_v1.0.txt`` section 1.1 (the pipeline).
-Baseline protocol (must be identical): ``plans/video_plan_v1.0.txt`` /
-:mod:`mass_probe.features.wan_backbone` (``wan21_1p3b``).
-
-Weights: HF ``X-Humanoid/WoW-1-Wan-1.3B-2M`` (MIT model card; the repo's LICENSE.txt is
-the Apache-2.0 text copied from Wan2.1), revision ``2a35e8dd9c17e83fa7eabcb15d79bf26da9cdb17``.
-The repo holds two DiT files:
-
-* ``diffusion_pytorch_model.safetensors`` -- official-Wan key layout, fp32; its LFS sha256
-  ``96b6b242...7e8f`` is byte-identical to ``Wan-AI/Wan2.1-T2V-1.3B``'s file (the
-  *base* T2V model, loaded first by the WoW demo);
-* ``WoW_video_dit.pt`` -- DeepSpeed (ZeRO-2) checkpoint, bf16, 825 DiT tensors at the
-  top level (same names as the official layout, ``module`` holds the same tensors with a
-  ``pipe.dit.`` prefix), loaded by the WoW demo with ``load_state_dict(strict=False)`` over
-  the base model.  It is the T2V-1.3B architecture **plus a 36-channel patch embedding**
-  (``[1536, 36, 1, 2, 2]``: 16 noisy-latent + 4 mask + 16 condition-latent channels);
-  there is **no** ``img_emb`` / ``k_img`` / ``v_img`` (no CLIP image branch).
-
-WoW image conditioning (DiffSynth-based ``wan-simple`` code, third_party/wow-world-model,
-commit 08b0105; line numbers in the execution log): ``demo/wan_infer_demo_1.3B_i2v.py``
-expands ``patch_embedding`` to 36 input channels (:59-82), loads ``WoW_video_dit.pt``
-(:125-137) and sets ``has_image_input = True``; ``pipelines/wan_video.py`` ``encode_image``
-(:207-231) builds ``y = cat([mask(4ch), VAE latent of (image, zero frames)(16ch)])`` and
-``model_fn_wan_video`` (:566-570) concatenates ``x = cat([x, y], 1)``; the CLIP feature is
-only used ``if hasattr(dit, 'img_emb')`` -- absent here, so CLIP is never used.
-
-Loading path (plan 1.1 option (b)): the official-layout state dict is renamed to the
-diffusers ``WanTransformer3DModel`` layout (:func:`convert_wan_official_to_diffusers`),
-written once to ``$ROOT/cache/hf/converted/<name>/transformer`` (config = the Wan2.1-T2V-1.3B
-diffusers config with ``in_channels`` taken from the patch-embedding weight,
-``out_channels = 16``); ``vae / scheduler / tokenizer / text_encoder`` of that directory
-are symlinks to the Wan2.1-T2V-1.3B-Diffusers snapshot used by ``wan21_1p3b``.  The
-extractor is :class:`~mass_probe.features.wan_backbone.WanFeatureExtractor` unchanged
-(same VAE, latent normalisation, sigma grid, timestep = 1000 sigma, K = 4 seeds, empty
-umT5 prompt, bf16 autocast, hooks on ``blocks[d-1]``) -- only the transformer input gets
-the ``y`` channels appended (``y_mode``), exactly as ``model_fn_wan_video`` does.
-
-``y_mode`` (single frame T = 1; rows fixed by plan section 7.1, 2026-10-06):
-  ``none``      -- no y (16-channel T2V transformer; used for the S0 equivalence check on the
-                  official-layout baseline file).
-  ``i2v_self``  -- WoW native i2v with the image itself as the first frame: mask = 1 on all 4
-                  mask channels, condition latent = the (normalised) clean latent of the image.
-  ``zeros``     -- y = 0 (20 channels): no image information in the condition channels.
-  ``mask0_gray``-- mask = 0, condition latent = single-frame VAE latent of an all-zero ([-1,1]
-                  space, i.e. mid-gray) image (S0 candidate only).
-  ``mask0``     -- **main row wow_1p3b**: mask = 0 + the official Wan I2V padding latent of a
-                  frame-to-be-generated.  Official padding = zero pixels in [-1,1] (mid-gray, not
-                  black; Wan2.1 wan/image2video.py:181 + :240-248, diffusers pipeline_wan_i2v.py:429-430,
-                  WoW wan_video.py:219) encoded as part of the video by the causal VAE; the padding
-                  latent depends on the chunk index and on the causal context, so the steady-state
-                  pending-frame latent is used: latent frame 20 (the last one) of
-                  ``VAE(zeros[1, 3, 81, H, W])`` (81 = default frame_num of Wan2.1 I2V and of the WoW
-                  demo).  Image-independent (S0c: the image leaks into pending latent k via the
-                  causal cache with relative size 0.54 / 0.19 / 0.06 / 0.026 for k = 1..4).
-"""
+"""WoW-1-Wan-1.3B features with a zero mask and a fixed, image-independent padding latent."""
 
 from __future__ import annotations
 
@@ -93,7 +37,7 @@ WOW_SNAPSHOT = hf_snapshot("models--X-Humanoid--WoW-1-Wan-1.3B-2M", WOW_REVISION
 WOW_PT = f"{WOW_SNAPSHOT}/WoW_video_dit.pt"
 WOW_SAFETENSORS = f"{WOW_SNAPSHOT}/diffusion_pytorch_model.safetensors"
 CONVERTED_ROOT = PROJECT_ROOT / "cache" / "hf" / "converted"
-WOW_Y_MODES: tuple[str, ...] = ("none", "i2v_self", "zeros", "mask0_gray", "mask0")
+WOW_Y_MODES: tuple[str, ...] = ("mask0",)
 WOW_PAD_FRAMES = 81
 WOW_MASK_CHANNELS = 4
 
@@ -225,7 +169,7 @@ class WowModelSpec:
     weights_dir_material: str
     approx_params_m: float
     mass_image_size: int = 256
-    y_mode: str = "i2v_self"
+    y_mode: str = "mask0"
     source_file: str = ""
     fp16_variant: bool = False
     hidden_dim: int = 1536
@@ -240,19 +184,10 @@ class WowModelSpec:
 
 
 _WOW_DIR = str(CONVERTED_ROOT / "wow_1p3b_2m_ptdit_diffusers")
-_BASE_DIR = str(CONVERTED_ROOT / "wan21_t2v_1p3b_official_safetensors_diffusers")
 _WOW_REPO = f"{WOW_REPO_ID}@{WOW_REVISION[:7]} WoW_video_dit.pt (DeepSpeed bf16) -> diffusers WanTransformer3DModel(in_channels=36)"
-_BASE_REPO = (f"{WOW_REPO_ID}@{WOW_REVISION[:7]} diffusion_pytorch_model.safetensors "
-              "(= Wan-AI/Wan2.1-T2V-1.3B, identical sha256) -> diffusers WanTransformer3DModel")
 WOW_SPECS: dict[str, WowModelSpec] = {
     "wow_1p3b": WowModelSpec("wow_1p3b", "wow_1p3b", "wow", _WOW_REPO, _WOW_DIR, _WOW_DIR, 1419.1, 256,
                              "mask0", WOW_PT),
-    "wow_1p3b_i2v": WowModelSpec("wow_1p3b_i2v", "wow_1p3b_i2v", "wow", _WOW_REPO, _WOW_DIR, _WOW_DIR, 1419.1, 256,
-                                 "i2v_self", WOW_PT),
-    "wow_1p3b_noimg": WowModelSpec("wow_1p3b_noimg", "wow_1p3b_noimg", "wow", _WOW_REPO, _WOW_DIR, _WOW_DIR,
-                                   1419.1, 256, "zeros", WOW_PT),
-    "wan21_1p3b_viaconv": WowModelSpec("wan21_1p3b_viaconv", "wan21_1p3b_viaconv", "wow", _BASE_REPO, _BASE_DIR,
-                                       _BASE_DIR, 1418.9, 256, "none", WOW_SAFETENSORS),
 }
 
 
@@ -262,33 +197,18 @@ def build_condition_y(latents: torch.Tensor, y_mode: str, gray_latent: torch.Ten
     Order = ``cat([mask(4), latent(16)])`` (``wan_video.py`` encode_image :219-227); for a
     single frame the 4 mask channels are the first pixel frame repeated 4x.
     """
-    if y_mode == "none":
-        return None
+    if y_mode != "mask0" or gray_latent is None:
+        raise ValueError("Expected the unconditioned padding latent")
     b, c, f, h, w = latents.shape
     if f != 1:
         raise ValueError("WoW adapter is single-frame (F = 1)")
-    if y_mode == "i2v_self":
-        mask = torch.ones(b, WOW_MASK_CHANNELS, f, h, w, dtype=latents.dtype, device=latents.device)
-        lat = latents
-    elif y_mode == "zeros":
-        mask = torch.zeros(b, WOW_MASK_CHANNELS, f, h, w, dtype=latents.dtype, device=latents.device)
-        lat = torch.zeros_like(latents)
-    elif y_mode in ("mask0_gray", "mask0"):
-        if gray_latent is None:
-            raise ValueError(f"{y_mode} needs a padding latent")
-        mask = torch.zeros(b, WOW_MASK_CHANNELS, f, h, w, dtype=latents.dtype, device=latents.device)
-        lat = gray_latent.to(latents).expand(b, c, f, h, w)
-    else:
-        raise ValueError(f"unknown y_mode {y_mode!r}")
+    mask = torch.zeros(b, WOW_MASK_CHANNELS, f, h, w, dtype=latents.dtype, device=latents.device)
+    lat = gray_latent.to(latents).expand(b, c, f, h, w)
     return torch.cat([mask, lat], dim=1)
 
 
 class WowFeatureExtractor(WanFeatureExtractor):
-    """:class:`WanFeatureExtractor` on the converted WoW transformer, with WoW's ``y`` channels appended.
-
-    Everything except the transformer input channels is inherited unchanged; with
-    ``y_mode == "none"`` this *is* the ``wan21_1p3b`` code path.
-    """
+    """Append the WoW conditioning channels to the Wan transformer input."""
 
     def __init__(
         self,
@@ -313,20 +233,11 @@ class WowFeatureExtractor(WanFeatureExtractor):
         if self.y_mode not in WOW_Y_MODES:
             raise ValueError(f"unknown y_mode {self.y_mode!r}")
         self.in_channels = int(self.denoiser.config.in_channels)
-        need = 16 if self.y_mode == "none" else 16 + WOW_MASK_CHANNELS + 16
+        need = 16 + WOW_MASK_CHANNELS + 16
         if self.in_channels != need:
             raise ValueError(f"y_mode {self.y_mode!r} needs in_channels={need}, transformer has {self.in_channels}")
-        self._gray_cache: dict[tuple[int, int], torch.Tensor] = {}
         self._pad_cache: dict[tuple[int, int], torch.Tensor] = {}
         self.pad_convergence: dict[str, float] = {}
-
-    def gray_latent(self, h_lat: int, w_lat: int) -> torch.Tensor:
-        """Normalised latent ``[1,16,1,h,w]`` of an all-zero ([-1,1]) image of size ``(8h, 8w)`` (cached)."""
-        key = (int(h_lat), int(w_lat))
-        if key not in self._gray_cache:
-            img = torch.zeros(1, 3, 8 * key[0], 8 * key[1], device=self.device)
-            self._gray_cache[key] = self.encode(img)
-        return self._gray_cache[key]
 
     def pad_latent(self, h_lat: int, w_lat: int) -> torch.Tensor:
         """Official pending-frame padding latent ``[1,16,1,h,w]`` (y_mode ``mask0``, plan 7.1; cached per size).
@@ -345,11 +256,7 @@ class WowFeatureExtractor(WanFeatureExtractor):
         return self._pad_cache[key]
 
     def condition_y(self, latents: torch.Tensor) -> torch.Tensor | None:
-        pad = None
-        if self.y_mode == "mask0_gray":
-            pad = self.gray_latent(latents.shape[-2], latents.shape[-1])
-        elif self.y_mode == "mask0":
-            pad = self.pad_latent(latents.shape[-2], latents.shape[-1])
+        pad = self.pad_latent(latents.shape[-2], latents.shape[-1])
         return build_condition_y(latents, self.y_mode, pad)
 
     @torch.no_grad()
@@ -385,14 +292,7 @@ class WowFeatureExtractor(WanFeatureExtractor):
             "source_file": self.spec.source_file,
             "transformer_in_channels": self.in_channels,
             "y_mode": self.y_mode,
-            "y_definition": {
-                "none": "no condition channels (16-ch T2V transformer)",
-                "i2v_self": "y = cat([ones(4), x0]) : WoW encode_image with the image itself as frame 0 (T=1)",
-                "zeros": "y = zeros(20)",
-                "mask0_gray": "y = cat([zeros(4), latent(all-zero [-1,1] image)])",
-                "mask0": ("y = cat([zeros(4), pad]) with pad = last latent frame of VAE(all-zero [-1,1] clip of "
-                          f"{WOW_PAD_FRAMES} frames): official Wan I2V padding of a pending frame (steady state)"),
-            }[self.y_mode],
+            "y_definition": "Zero mask and padding latent from the unconditional clip",
             "clip_image_branch": "absent in WoW_video_dit.pt (no img_emb/k_img/v_img) -> CLIP unused",
             "pad_convergence_last_vs_prev_latent_frame_rel": dict(self.pad_convergence),
             "conversion": "official Wan key layout -> diffusers WanTransformer3DModel (wow_backbone.convert_wan_official_to_diffusers)",
@@ -406,7 +306,7 @@ from mass_probe.features.wan_backbone import (
     wan_latent_num_frames,
 )
 
-WOW_VIDEO_Y_MODES: tuple[str, ...] = ("none", "mask0", "i2v_self", "zeros")
+WOW_VIDEO_Y_MODES = WOW_Y_MODES
 
 
 def official_i2v_mask(batch: int, num_frames: int, h_lat: int, w_lat: int, first_frame_known: bool,
@@ -429,50 +329,15 @@ def official_i2v_mask(batch: int, num_frames: int, h_lat: int, w_lat: int, first
 
 
 class WowVideoFeatureExtractor(WowFeatureExtractor, WanVideoFeatureExtractor):
-    """WoW on a ``T = 1 + 4k`` clip: one DiT forward over all latent frames with WoW's ``y`` channels.
-
-    MRO = WowVideo -> WowFeature -> WanVideo -> WanFeature: single-frame methods (``extract`` /
-    ``features_from_latents``) are those of :class:`WowFeatureExtractor` (identical to the single-frame
-    ``wow_1p3b`` rows); clip methods use :class:`WanVideoFeatureExtractor`'s causal VAE encode,
-    frame-sequential K = 4 noise (latent frame 0 noise == single-frame noise) and token reshape.
-
-    ``y`` of a clip (``[B, 20, F, h, w]`` = ``cat([mask(4), cond latent(16)])``):
-
-    * ``mask0`` (plan 1.1, wow_1p3b): every latent frame is a frame-to-be-generated -> mask 0 everywhere,
-      cond latent = the steady-state official padding latent :meth:`pad_latent` on **every** latent frame
-      (the single-frame ``mask0`` definition applied per latent frame; latent frame 0's y equals the
-      single-frame y bit for bit).
-    * ``i2v_self`` (plan 1.2, wow_1p3b_i2v): WoW I2V with the clip's frame 0 as the conditioning image:
-      mask = :func:`official_i2v_mask` (1 on latent frame 0), cond latent = clean normalised latent of
-      frame 0 on latent frame 0 and the steady-state :meth:`pad_latent` on latent frames 1.. (review
-      definition sync; the official code -- diffusers ``pipeline_wan_i2v.py`` :429-430, :450-459; WoW
-      ``wan_video.py`` :217, :225-227 -- encodes ``cat([frame 0, zeros x (T-1)])`` jointly instead).
-      As in the official pipelines (diffusers :419 ``latents = randn`` for all frames and :769
-      ``cat([latents, condition])``; WoW ``wan_video.py`` :390-399 and training
-      ``train_wan_i2v_1.3b.py`` :376-378 ``add_noise`` on all latent frames) **all** latent frames of
-      ``x`` are noised to the same sigma; the clean frame-0 information enters only through ``y``.
-    * ``zeros``: y = 0; ``none``: 16-channel transformer (no y).
-    """
+    """Extract clip features with a zero conditioning mask on every latent frame."""
 
     @torch.no_grad()
     def video_condition_y(self, video_m11: torch.Tensor, latents: torch.Tensor) -> torch.Tensor | None:
         """``y [B, 20, F, h, w]`` for a clip (see class docstring); ``latents`` = normalised clip latents."""
-        if self.y_mode == "none":
-            return None
         b, c, f, h, w = latents.shape
         t = int(video_m11.shape[2])
-        if self.y_mode == "mask0":
-            mask = official_i2v_mask(b, t, h, w, False, latents.device, latents.dtype)
-            lat = self.pad_latent(h, w).to(latents).expand(b, c, f, h, w)
-        elif self.y_mode == "i2v_self":
-            mask = official_i2v_mask(b, t, h, w, True, latents.device, latents.dtype)
-            pad = self.pad_latent(h, w).to(latents).expand(b, c, f - 1, h, w)
-            lat = torch.cat([latents[:, :, :1], pad], dim=2)
-        elif self.y_mode == "zeros":
-            mask = torch.zeros(b, WOW_MASK_CHANNELS, f, h, w, dtype=latents.dtype, device=latents.device)
-            lat = torch.zeros_like(latents)
-        else:
-            raise ValueError(f"y_mode {self.y_mode!r} not supported on the video path ({WOW_VIDEO_Y_MODES})")
+        mask = official_i2v_mask(b, t, h, w, False, latents.device, latents.dtype)
+        lat = self.pad_latent(h, w).to(latents).expand(b, c, f, h, w)
         if tuple(mask.shape) != (b, WOW_MASK_CHANNELS, f, h, w):
             raise ValueError(f"mask shape {tuple(mask.shape)} != {(b, WOW_MASK_CHANNELS, f, h, w)}")
         return torch.cat([mask, lat], dim=1)
@@ -502,7 +367,7 @@ class WowVideoFeatureExtractor(WowFeatureExtractor, WanVideoFeatureExtractor):
 
     @torch.no_grad()
     def features_from_video_latents(self, latents: torch.Tensor, timesteps: Sequence[int]) -> dict[str, torch.Tensor]:
-        """y built from the latents alone (no y mode needs the pixels: i2v_self uses latent frame 0)."""
+        """Build the fixed conditioning channels for a latent video."""
         b, _c, f = latents.shape[:3]
         dummy = torch.zeros(b, 3, 1 + WAN_VAE_TEMPORAL_STRIDE * (f - 1), 1, 1, device=latents.device)
         return self.features_from_video_latents_y(latents, self.video_condition_y(dummy, latents), timesteps)
@@ -525,12 +390,6 @@ class WowVideoFeatureExtractor(WowFeatureExtractor, WanVideoFeatureExtractor):
             "video_noise": ("frame-sequential: per seed one CPU generator, latent frames drawn in order as "
                             "randn((1,16,1,h,w)); frame 0 == single-frame noise; ALL latent frames noised "
                             "to the same sigma (official Wan2.1/WoW I2V: no clean first-frame latent in x)"),
-            "video_y_definition": {
-                "mask0": "y = cat([official_i2v_mask(first_frame_known=False)=0, pad_latent on every latent frame])",
-                "i2v_self": ("y = cat([official_i2v_mask(first_frame_known=True) (1 on latent frame 0), "
-                             "cat_f[clean latent of frame 0, pad_latent on latent frames 1..]]) (review sync; "
-                             "official joint encode of cat[frame0, zeros] not used)"),
-                "zeros": "y = 0", "none": "no y",
-            }.get(self.y_mode, "n/a"),
+            "video_y_definition": "Zero mask and fixed padding latent on every latent frame",
         })
         return d

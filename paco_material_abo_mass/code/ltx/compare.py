@@ -20,7 +20,7 @@ V = ROOT / "diffusion_encoder/summary_tables/v_next/results_v2_fair"
 DV2 = Path(os.environ["PROBE_REPO"]) / "results/v2_fair"
 T1 = ROOT / "baseline_runs/results"
 LW = ROOT / "paper_runs_20261106_layerwise/results"
-UNION = Path(os.environ["PROBE_REPO"]) / "data/manifests/material_invalid_union_v2.json"
+UNION = Path(os.environ["MATERIAL_MASK_DIR"]) / "material_invalid_union_v2.json"
 CANON = Path(os.environ.get("CANON_ROOT", os.path.join(os.environ["DATA_ROOT"], "canon"))) / "features/material_pair/paco/vitl16/index.parquet"
 COV = RUN / "ltx/checks/coverage/paco_ltx_coverage.parquet"
 TOL = 1e-6
@@ -210,7 +210,7 @@ def paco_v2f_valid4(_v):
                    "dinov3_vitl16": pair_sig(DV2 / "valid4/material/paco/dinov3_vitl16/predictions.parquet"),
                    "mae_vitl16": pair_sig(DV2 / "valid4/material/paco/mae_vitl16/predictions.parquet")}}
     from mass_probe.v2_fair.readout.invalid_union import load_drop_keys
-    drop4, _h = load_drop_keys(Path(os.environ["PROBE_REPO"]) / "data/manifests/material_invalid_union_v2_valid4.json", "paco")
+    drop4, _h = load_drop_keys(Path(os.environ["MATERIAL_MASK_DIR"]) / "material_invalid_union_v2_valid4.json", "paco")
     n_can = len(pd.read_parquet(CANON))
     r["n_instances"] = {"dinov3_mae": n_can - len(drop4), "ltx": n_can - len(drop4) - sn["n_extra_dropped_own_invalid"]}
     r["PASS"] = (r["candidates"]["ok"] and r["metrics_final"]["ok"] and r["test_predictions"]["ok"]

@@ -1,12 +1,8 @@
-"""Apply the existing name-based fallback rule of the siglip2_so400m_naflex row unchanged to the two new rows
-(no existing file is modified; the two name sets are only extended inside this process).
+"""Apply the subset protocol to LTX-2.5 and MiniMax-H3 material readouts.
 
-Existing rule (read-only references):
-  config.py:62  MATERIAL_UNRANKED_DEFAULT = frozenset({"siglip2_so400m_naflex"})   -> summary.is_ranked (summary.py:62-71): not ranked on material
-  config.py:63  UNION_EXCLUDE_DEFAULT     = frozenset({"siglip2_so400m_naflex"})   -> invalid_union.union_eligibility (invalid_union.py:28-46): not added to the global drop set
-  pipeline.py:155-169  not in the union and has its own invalid instances -> its own invalid instances are removed on top of the frozen drop set (pair_set_differs=True, 'different pair set')
-  summary.py:185-186 / 192-212  rows with pair_set_differs are never ranked and are bootstrapped separately on their own pair set
-The mass leaderboard is unaffected (the naflex mass row has ranked=True; MASS_UNRANKED_DEFAULT is unchanged)."""
+Remove each model's invalid instances from the fixed evaluation set. Report
+scores on its resulting pair set separately from the shared-set ranking.
+"""
 NEW_ROWS = frozenset({"ltx25_22b", "minimax_h3"})
 
 

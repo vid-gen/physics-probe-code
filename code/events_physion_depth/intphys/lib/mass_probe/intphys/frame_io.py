@@ -21,27 +21,29 @@ os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 sys.dont_write_bytecode = True
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 REPO = Path(os.environ.get("PROBE_REPO", str(Path(__file__).resolve().parents[3])))
-VJEPA_ROWS = ("vjepa21_vitG", "vjepa2_vitg_384")
+VJEPA_ROWS = ('vjepa21_vitG',)
 IMAGE_MODELS = (
-    "dinov3_vits16", "dinov3_vitb16", "dinov2_vitl14", "mae_vitl16",
-    "siglip2_base_512", "siglip2_so400m_512", "siglip2_so400m_naflex",
-    "sam_vith", "sam3", "moge2_vitl", "vggt_1b", "dinov3_vitl16",
-    "dinov3_vith16plus", "qwen25vl_7b_vision", "dinov3_vit7b16",
+    'dinov3_vits16', 'dinov3_vitb16', 'mae_vitl16', 'siglip2_base_512', 'sam3',
+    'moge2_vitl', 'vggt_1b', 'dinov3_vitl16', 'dinov3_vith16plus', 'dinov3_vit7b16',
 )
 ROWS = VJEPA_ROWS + tuple(f"{name}_frame" for name in IMAGE_MODELS)
 FIRST_BATCH = VJEPA_ROWS + (
-    "dinov3_vitl16_frame", "siglip2_so400m_512_frame", "vggt_1b_frame",
+    "dinov3_vitl16_frame", "vggt_1b_frame",
 )
 POOL_VERSION = "spatial-fp32-mean_grid4-exact-area-rowmajor-v1"
 POOLING_VERSION = POOL_VERSION
 IMAGE_INDICES = tuple(range(0, 64, 2))
 IMAGE_DIMS = {
-    "dinov3_vits16": 384, "dinov3_vitb16": 768, "dinov3_vitl16": 1024,
-    "dinov3_vith16plus": 1280, "dinov3_vit7b16": 4096,
-    "dinov2_vitl14": 1024, "mae_vitl16": 1024,
-    "siglip2_base_512": 768, "siglip2_so400m_512": 1152,
-    "siglip2_so400m_naflex": 1152, "sam_vith": 1280, "sam3": 1024,
-    "moge2_vitl": 1024, "vggt_1b": 2048, "qwen25vl_7b_vision": 1280,
+    'dinov3_vits16': 384,
+    'dinov3_vitb16': 768,
+    'dinov3_vitl16': 1024,
+    'dinov3_vith16plus': 1280,
+    'dinov3_vit7b16': 4096,
+    'mae_vitl16': 1024,
+    'siglip2_base_512': 768,
+    'sam3': 1024,
+    'moge2_vitl': 1024,
+    'vggt_1b': 2048,
 }
 
 
@@ -91,7 +93,7 @@ def _area_matrix(n: int) -> torch.Tensor:
 def pool_grid4(z: torch.Tensor) -> torch.Tensor:
     """THWD -> T,16,D: exact-area 4x4 spatial means in row-major order.
 
-    This definition also covers 27x27 (DINOv2/MoGe), 37x37 (VGGT) and other
+    This definition also covers 27x27 (MoGe), 37x37 (VGGT) and other
     grids not divisible by four. The mean of the 16 cells equals pool_time.
     """
     if z.ndim != 4 or min(z.shape) < 1:

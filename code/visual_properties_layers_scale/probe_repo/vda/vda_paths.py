@@ -22,7 +22,7 @@ V2_OLD = C / "results/v2_fair"
 CANON = {ds: Path(os.environ.get("CANON_ROOT", str(ROOT / "canon"))) / f"features/material_pair/{ds}/vitl16/index.parquet" for ds in ("abo", "paco")}
 CANON_SHA256 = {"abo": "48630b2a5191c9db81b876768ca71b757188e2ccf4033b37c71e41b4a752ad6e",
                 "paco": "7b2b7193c38e62e4e7f884b39f32fb6eba4b9877ed82107b4b12cfa582c51c2c"}
-OLD_ROWS = ("moge2_vitl", "vggt_1b", "sam_vith", "sam3")
+OLD_ROWS = ("moge2_vitl", "vggt_1b", "sam3")
 NEW_ROWS = ("vda_b",)
 
 for p in (str(C / "src"), str(R1C)):

@@ -1,20 +1,8 @@
-"""第二批图像编码器逐帧行（计划 v1.1 §8.1 B2，协议同 §2.6 sd21_frame；无 σ）。
+"""Extract framewise Genesis features at the native input size of each encoder.
 
-模型侧：一律 mass_probe.v2_fair.registry 的提取器（models/<family>.py）原样调用，不改模型代码；
-  归一化 / 层位（spec.positions，全部候选层）/ 精度 / RGB 插值（spec.resize）沿用 v2_fair。
-输入边长（GEOM）：Genesis 帧原生 384 方形，letterbox 为恒等。
-  * patch 能整除 384 且无固定分辨率要求的模型直接 384（DINOv3 ×5、MAE、NaFlex）；
-  * patch 14 的模型取最接近 384 的合法边长（DINOv2/MoGe-2 378=27×14；Qwen 须 28 的倍数 → 392=28×14）；
-  * 固定分辨率模型沿用 v2_fair 边长（SAM ViT-H 1024、SigLIP2-512 512、SAM3 1008、VGGT 518），即 384 帧上采样到模型原生分辨率。
-  无补边（全部是缩放），因此没有 padding token 需要排除。
-逐帧独立前向：每个唯一源帧单独 batch=1 前向（特征只依赖该帧本身，与同批其他帧无关），
-  所以 static/terminal（首帧/末观察帧）与 ordered 中同一帧的特征逐位相同，一次前向即可得到 5 个 mode。
-掩码权重：每帧 384 掩码（data.prepare，384 恒等）按"精确面积重叠"平均到 token 网格（w 为覆盖率，不二值化）；
-  384 能被网格整除时与 pool.mask_weights(m,(g,g),time_groups_uniform(T,1)) 相同（S0 核对）。
-池化：pool.pool_framewise（与 sd21_frame 同口径）：target = 各帧掩码加权均值的时间平均；global = 全部 token 均值；
-  delta = 后 16 帧 target 均值 − 前 16 帧。static/terminal = 单帧重复 32 次（delta≡0）。
-  shuffle/reverse：帧多重集合与 ordered 相同 → target/global 直接复用 ordered（恒等），delta 按置换后的序列真实计算。
-各位置维度不同时（VGGT enc 1024 / L* 2048）补零到最大维度（同 sd21_frame 补零做法）。
+Average object-mask-weighted patch tokens over the observation window for target features.
+Global pooling averages all tokens. Delta pooling subtracts the first-half target mean
+from the second-half mean. Static and terminal controls repeat one observed frame.
 """
 from __future__ import annotations
 
@@ -41,9 +29,18 @@ POOLS = ("target", "global", "delta")
 MODES = ("ordered", "static", "terminal", "shuffle", "reverse")
 EXECUTOR = "E-I2"
 
-ORDER = ["dinov3_vits16", "dinov3_vitb16", "dinov2_vitl14", "mae_vitl16", "siglip2_base_512", "siglip2_so400m_512",
-         "siglip2_so400m_naflex", "sam_vith", "sam3", "moge2_vitl", "vggt_1b", "dinov3_vitl16", "dinov3_vith16plus",
-         "qwen25vl_7b_vision", "dinov3_vit7b16"]
+ORDER = [
+    "dinov3_vits16",
+    "dinov3_vitb16",
+    "mae_vitl16",
+    "siglip2_base_512",
+    "sam3",
+    "moge2_vitl",
+    "vggt_1b",
+    "dinov3_vitl16",
+    "dinov3_vith16plus",
+    "dinov3_vit7b16",
+]
 
 GEOM = {
     "dinov3_vits16": dict(side=384),
@@ -52,14 +49,8 @@ GEOM = {
     "dinov3_vith16plus": dict(side=384),
     "dinov3_vit7b16": dict(side=384),
     "mae_vitl16": dict(side=384),
-    "dinov2_vitl14": dict(side=378),
     "moge2_vitl": dict(side=378, spec_override=dict(input_side=378, material_side=None)),
-    "qwen25vl_7b_vision": dict(side=392, spec_override=dict(input_side=392, material_side=None)),
-    "siglip2_so400m_naflex": dict(side=384, spec_override=dict(input_side=384, material_side=None),
-                                  extra_override=dict(max_num_patches=576)),
     "siglip2_base_512": dict(side=512),
-    "siglip2_so400m_512": dict(side=512),
-    "sam_vith": dict(side=1024),
     "sam3": dict(side=1008),
     "vggt_1b": dict(side=518),
 }
@@ -213,7 +204,7 @@ def protocol(model: str, spec, ext, group: str, modes, weights: dict) -> dict:
     g = GEOM[model]
     return dict(
         model=row_name(model), registry_model=model, executor=EXECUTOR, group=group,
-        plan="genesis_plan v1.1 §8.1 B2（协议同 §2.6 sd21_frame），无 σ", modes=list(modes),
+        plan="Framewise Genesis features without added noise", modes=list(modes),
         layout="sampled32（每帧独立 batch=1 前向；唯一帧前向一次，5 个 mode 由同一组逐帧特征组合）",
         input_side=g["side"], resize=spec.resize_name(), spec_override=g.get("spec_override", {}),
         extra_override=g.get("extra_override", {}), positions=list(spec.positions), precision=spec.precision,

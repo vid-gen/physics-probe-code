@@ -1,8 +1,7 @@
 """MiniMax-H3 (H3-Base-FL2VA, diffusers root checkpoint) probe encoder shared by every board.
 
 Plan: diffusion_encoder/plans/h3_ltx25_plan_v1.0.txt §3 / §9; S0 evidence: h3_ltx25_probe/tasks/S0-H3/report.md.
-Only the model layer differs from the wan21_1p3b rows; data, frames, sigma grid, seeds, pooling and stores are the
-boards' own (the drivers import them).
+Each evaluation driver supplies its data, frames, noise levels, seeds, pooling and feature stores.
 
 Model side (all frozen by review §9):
   * weights: diffusers root ``transformer/`` (t2va/fl2va partition) bf16 (+ the fp32 modules diffusers keeps in fp32),

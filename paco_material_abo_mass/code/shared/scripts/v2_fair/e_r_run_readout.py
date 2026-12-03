@@ -19,6 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
+from mass_probe.v2_fair.paper_models import PROPERTY_MODELS, V1_PROPERTY_MODELS
 from mass_probe.v2_fair.readout import material as MT
 from mass_probe.v2_fair.readout.config import FEATURES_V2, INVALID_UNION_PATH, RESULTS_V2, V2_TASK_DIRS
 from mass_probe.v2_fair.readout.invalid_union import load_drop_keys
@@ -36,7 +37,8 @@ def discover(layout: str, features_root: Path, task: str):
     base = model_dir(layout, features_root, task, "_").parent
     if not base.is_dir():
         return []
-    return sorted(p.name for p in base.iterdir() if p.is_dir() and not p.name.startswith(("_", ".")))
+    names = V1_PROPERTY_MODELS if layout == "v1" else PROPERTY_MODELS
+    return sorted(p.name for p in base.iterdir() if p.name in names and p.is_dir())
 
 
 def main() -> int:

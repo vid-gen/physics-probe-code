@@ -1,7 +1,7 @@
 """venc: shared frozen video-encoder adapter layer (video plan v1.0, section 4).
 
     from venc import load_encoder
-    enc = load_encoder('vjepa2_vitg_384', device='cuda', dtype=torch.bfloat16)
+    enc = load_encoder('vjepa2_vitg_256', device='cuda', dtype=torch.bfloat16)
     grids = enc.forward_layers(frames_uint8, layers=None, input_res=384)   # list of (T', h, w, D)
 
 Import with $PROBE_REPO/venc_code on sys.path (sys.path.insert(0, os.path.join(os.environ['PROBE_REPO'], 'venc_code'))).

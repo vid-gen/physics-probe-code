@@ -354,7 +354,7 @@ manifests/visual_properties_layers_scale/genesis_friction_samples_and_splits.csv
 manifests/visual_properties_layers_scale/paco_ltx25_layerwise_own_subset_test_instances.csv,83642,artifacts,manifests-001.zip
 manifests/visual_properties_layers_scale/paco_ltx25_layerwise_own_subset_test_pairs.csv,3316021,artifacts,manifests-001.zip
 paco_material_abo_mass/code/shared/data/manifests/abo_mass136.parquet,500188,artifacts,manifests-001.zip
-paco_material_abo_mass/code/shared/data/manifests/material_invalid_union_v2.json,478430,artifacts,manifests-001.zip
+paco_material_abo_mass/code/shared/data/manifests/material_invalid_union_v2.json,286643,artifacts,manifests-001.zip
 paco_material_abo_mass/code/shared/data/manifests/material_pair_paco.parquet,1380571,artifacts,manifests-001.zip
 paco_material_abo_mass/code/shared/scripts/h3_ltx25/h3/weights_manifest.json,21639,artifacts,manifests-001.zip
 paco_material_abo_mass/manifests/canon/features/material_pair/paco/vitl16/index.parquet,1717048,artifacts,manifests-001.zip
@@ -364,7 +364,7 @@ paco_material_abo_mass/manifests/ltx25/paco_instances_used_40561.csv,1299989,art
 paco_material_abo_mass/manifests/minimax_h3/lists_main/pairs_all.tsv,11926640,artifacts,manifests-001.zip
 paco_material_abo_mass/manifests/paco_common/reference_lists_main/pairs_all.tsv,11926640,artifacts,manifests-001.zip
 paco_material_abo_mass/manifests/probe_repo_data/manifests/abo_mass136.parquet,500188,artifacts,manifests-001.zip
-paco_material_abo_mass/manifests/probe_repo_data/manifests/material_invalid_union_v2.json,478430,artifacts,manifests-001.zip
+paco_material_abo_mass/manifests/probe_repo_data/manifests/material_invalid_union_v2.json,286643,artifacts,manifests-001.zip
 paco_material_abo_mass/manifests/probe_repo_data/manifests/material_pair_paco.parquet,1380571,artifacts,manifests-001.zip
 data/genesis/Genesis_P1-4去相关补充包_20261106/01_数据/friction/p14_friction_g000_b0_camera_a_blue/episode_complete.json,542,artifacts,raw-genesis-decorrelated-friction-001.zip
 data/genesis/Genesis_P1-4去相关补充包_20261106/01_数据/friction/p14_friction_g000_b0_camera_a_blue/physics_complete.json,1025,artifacts,raw-genesis-decorrelated-friction-001.zip

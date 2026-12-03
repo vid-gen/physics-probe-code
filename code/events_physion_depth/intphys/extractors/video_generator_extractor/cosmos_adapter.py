@@ -13,7 +13,7 @@ from mass_probe.intphys.video_io import pool_grid4, pool_time
 from mass_probe.v2_fair.models.noise import NOISE_SEEDS, flow_noisy
 
 
-MODEL_ROWS = ("cosmos25_2b", "cosmos25_2b_pre", "cosmos25_2b_act", "cosmos25_2b_policy")
+MODEL_ROWS = ('cosmos25_2b',)
 TIMESTEPS = (0, 255, 671)
 INPUT_SHAPE = (65, 3, 384, 384)
 LATENT_SHAPE = (1, 16, 17, 48, 48)
@@ -135,11 +135,6 @@ class Adapter:
             surprise_t0="four zero placeholders per latent frame; not measured; exclude t0 from surprise evaluation",
             adapter_version="T03-v1",
         )
-        if self.row == "cosmos25_2b_act":
-            description["action"] = (
-                "Genesis velocity path unchanged: action MLP weights strictly loaded but action_embedder is not called; "
-                "no action input or additional action conditioning for the video clip"
-            )
         return description
 
     def close(self) -> None:

@@ -9,10 +9,10 @@ if pgrep -f "m2_mlp.py worker" >/dev/null || pgrep -f extract_lane.sh >/dev/null
 rm -rf locks EXTRACT_ALL_DONE
 NW1=${NW1:-3}; NW2=${NW2:-3}
 echo "[$(date +%T)] chain started pid=$$ host=$(hostname)"
-$MS/extract_lane.sh A qwen25vl_7b_vision dinov3_vits16 dinov3_vitb16 siglip2_base_512 mae_vitl16 dinov2_vitl14 \
+$MS/extract_lane.sh A dinov3_vits16 dinov3_vitb16 siglip2_base_512 mae_vitl16 \
     --wait-file $M/logs/LANE_B_DONE dinov3_vit7b16 > logs/lane_A.log 2>&1 &
 pA=$!
-$MS/extract_lane.sh B dinov3_vitl16 siglip2_so400m_naflex siglip2_so400m_512 siglip2_so400m_naflex1024 dinov3_vith16plus \
+$MS/extract_lane.sh B dinov3_vitl16 dinov3_vith16plus \
     > logs/lane_B.log 2>&1 &
 pB=$!
 : > logs/workers.pids

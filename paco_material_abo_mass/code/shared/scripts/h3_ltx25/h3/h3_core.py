@@ -1,8 +1,7 @@
 """MiniMax-H3 (H3-Base-FL2VA, diffusers root checkpoint) probe encoder shared by every board.
 
 Protocol: H3 / LTX-2.5 probe plan v1.0, sections 3 and 9; checkpoint provenance in weights_manifest.json (this directory).
-Only the model layer differs from the wan21_1p3b rows; data, frames, sigma grid, seeds, pooling and stores are the
-boards' own (the drivers import them).
+Each evaluation driver supplies its data, frames, noise levels, seeds, pooling and feature stores.
 
 Model side (all fixed by the protocol, section 9):
   * weights: diffusers root ``transformer/`` (t2va/fl2va partition) bf16 (+ the fp32 modules diffusers keeps in fp32),

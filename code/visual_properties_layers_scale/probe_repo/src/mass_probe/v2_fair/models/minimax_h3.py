@@ -1,16 +1,7 @@
-"""MiniMax-H3 (H3-Base-FL2VA, 33 B single-stream video+audio DiT) single-frame (T=1) row (protocol v2_fair).
+"""Single-frame video features from the MiniMax-H3 H3-Base-FL2VA checkpoint.
 
-Same task tables, letterbox geometry, sides (mass 256 /
-material 512), sigma grid, K = 4 seeds 1000..1003, pooling and stores as the ``wan21_1p3b`` row (models/wan.py); only
-the model layer differs.  The shared encoder lives in ``scripts/h3_ltx25/h3/h3_core.py`` (imported lazily in
-``build`` so that ``registry.list_models()`` stays light):
-
-single frame -> spatial-only key-frame VAE encode (official T = 1 path, 1 latent frame), fp32 posterior mean,
-per-channel (z - mean) / std; pixels ImageNet-normalised; transformer bf16 weights (diffusers fp32-kept modules),
-no autocast; 0 text rows (empty prompt), audio rows = fixed-seed randn at t_a = 0; network time t = 1 - sigma
-(no shift); x_sigma = (1 - sigma) x0 + sigma eps; positions L10/L20/L30/L40/L50 (= wan's L6..L30 at the same
-relative depths 0.2..1.0 of 50 blocks); token grid side/32 (8x8 at 256, 16x16 at 512; wan: side/16).
-"""
+The mass and material adapters use the shared probing noise grid and report
+features from the model's video token stream."""
 
 from __future__ import annotations
 

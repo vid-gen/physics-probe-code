@@ -12,7 +12,7 @@ torch.set_num_threads(1)
 from mass_probe.v2_fair import common as C
 
 ROOT = Path(os.environ.get("MASS_PROBE_ROOT", os.environ.get("DATA_ROOT", "")))
-UNION = Path(os.environ["PROBE_REPO"]) / "data/manifests/material_invalid_union_v2.json"
+UNION = Path(os.environ["MATERIAL_MASK_DIR"]) / "material_invalid_union_v2.json"
 G = {}
 
 def work(gi):

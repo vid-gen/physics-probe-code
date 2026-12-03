@@ -37,7 +37,7 @@ MANIFEST_W = os.path.join(os.environ.get("PROBE_REPO", ""), "env_setup/weights_m
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, choices=["cosmos25_2b", "cosmos25_2b_pre", "cosmos25_2b_act", "cosmos25_2b_policy"])
+    ap.add_argument("--model", required=True, choices=["cosmos25_2b"])
     ap.add_argument("--group", default="e0")
     ap.add_argument("--modes", default="ordered")
     ap.add_argument("--sigmas", default="all", help="'all' | 'selected' | comma list of t-keys")

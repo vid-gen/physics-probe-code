@@ -1,4 +1,4 @@
-"""VideoPrism capture parity (videoprism_jax env). python tools/vp_selftest.py <videoprism_b|videoprism_l>
+"""VideoPrism capture parity (videoprism_jax env). python tools/vp_selftest.py videoprism_l
   * embeddings from the capturing scan == untouched official model.apply (bitwise), bf16
   * temporal_ln(last temporal layer) == official embeddings; spatial_ln(last spatial layer) == official spatial_features
   * dtype / dlpack path of the returned grids

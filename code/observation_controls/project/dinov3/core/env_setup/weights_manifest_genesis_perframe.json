@@ -47,21 +47,6 @@
    "reference_manifest": "weights_manifest_v2_fair_E-B.json",
    "all_match": true
   },
-  "dinov2_vitl14": {
-   "files": {
-    "<DATA_ROOT>/cache/torch/hub/checkpoints/dinov2_vitl14_pretrain.pth": {
-     "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
-     "bytes": 1217586395,
-     "reference_sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
-     "reference_bytes": 1217586395,
-     "match": true
-    }
-   },
-   "checked": "2026-10-12 20:51:59",
-   "source": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth (= torch.hub dinov2_vitl14, LVD-142M) via dl.fbaipublicfiles.com (torch.hub URL)",
-   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
-   "all_match": true
-  },
   "mae_vitl16": {
    "files": {
     "<MODEL_ROOT>/modelscope/models/facebook--vit-mae-large/snapshots/master/pytorch_model.bin": {
@@ -90,51 +75,6 @@
    "checked": "2026-10-12 21:14:29",
    "source": "modelscope google/siglip2-base-patch16-512 (master)",
    "reference_manifest": "weights_manifest_v2_fair_E-B.json",
-   "all_match": true
-  },
-  "siglip2_so400m_512": {
-   "files": {
-    "<MODEL_ROOT>/modelscope/models/google--siglip2-so400m-patch16-512/snapshots/master/model.safetensors": {
-     "sha256": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
-     "bytes": 4546331880,
-     "reference_sha256": "a621bd212e1b3329b428595f9693217e19587afe826adf3e5c241a16392e8973",
-     "reference_bytes": 4546331880,
-     "match": true
-    }
-   },
-   "checked": "2026-10-12 21:14:31",
-   "source": "modelscope google/siglip2-so400m-patch16-512 (master)",
-   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
-   "all_match": true
-  },
-  "siglip2_so400m_naflex": {
-   "files": {
-    "<MODEL_ROOT>/modelscope/models/google--siglip2-so400m-patch16-naflex/snapshots/master/model.safetensors": {
-     "sha256": "11a61a2068800d5f4f35cb041c1fea25de86ce87725e4c97a9ed046d0b22c076",
-     "bytes": 4542792928,
-     "reference_sha256": "11a61a2068800d5f4f35cb041c1fea25de86ce87725e4c97a9ed046d0b22c076",
-     "reference_bytes": 4542792928,
-     "match": true
-    }
-   },
-   "checked": "2026-10-12 21:14:36",
-   "source": "modelscope google/siglip2-so400m-patch16-naflex (master)",
-   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
-   "all_match": true
-  },
-  "sam_vith": {
-   "files": {
-    "<MODEL_ROOT>/modelscope/models/facebook--sam-vit-huge/snapshots/master/model.safetensors": {
-     "sha256": "edfb0462392541fca9af44ff039bfb32dbd0c939997f3abb77a26e23af7afd7c",
-     "bytes": 2564432288,
-     "reference_sha256": "edfb0462392541fca9af44ff039bfb32dbd0c939997f3abb77a26e23af7afd7c",
-     "reference_bytes": 2564432288,
-     "match": true
-    }
-   },
-   "checked": "2026-10-12 21:14:41",
-   "source": "facebook/sam-vit-huge via modelscope",
-   "reference_manifest": "weights_manifest_v2_fair_E-A.json",
    "all_match": true
   },
   "moge2_vitl": {
@@ -195,21 +135,6 @@
    "checked": "2026-10-12 21:14:51",
    "source": "facebook/dinov3-vith16plus-pretrain-lvd1689m via modelscope",
    "reference_manifest": "weights_manifest_v2_fair_E-A.json",
-   "all_match": true
-  },
-  "qwen25vl_7b_vision": {
-   "files": {
-    "<MODEL_ROOT>/modelscope/models/Qwen--Qwen2.5-VL-7B-Instruct/snapshots/master/model-00001-of-00005.safetensors": {
-     "sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
-     "bytes": 3900233256,
-     "reference_sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
-     "reference_bytes": 3900233256,
-     "match": true
-    }
-   },
-   "checked": "2026-10-12 21:14:54",
-   "source": "modelscope Qwen/Qwen2.5-VL-7B-Instruct (master)",
-   "reference_manifest": "weights_manifest_v2_fair_E-B.json",
    "all_match": true
   },
   "dinov3_vit7b16": {

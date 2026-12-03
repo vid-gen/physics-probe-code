@@ -5,7 +5,7 @@
     rows = samples('main')                                  # canonical order, labels/splits included
     X, ids = load_features('main', 'vjepa21_vitG', layer=27)  # (N, D) float32, ordered_target, all samples
     X, ids = load_features('main', 'vjepa21_vitG', None, mode='ordered', pool='delta')   # (N, L, D)
-    X, ids = load_features('camera', 'videoprism_b', 'temporal_02', sample_ids=[...])
+    X, ids = load_features('camera', 'videoprism_l', 'temporal_02', sample_ids=[...])
 See README.md for the full interface.
 """
 from __future__ import annotations

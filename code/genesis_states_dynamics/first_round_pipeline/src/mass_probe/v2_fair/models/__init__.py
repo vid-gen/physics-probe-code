@@ -1,1 +1,1 @@
-"""(Original non-English docstring omitted in the public release.)"""
+"""Model adapters for the frozen backbones used by this pipeline."""

@@ -1,6 +1,6 @@
 """VideoPrism (official JAX/flax google-deepmind/videoprism @0f9f868) adapter; env videoprism_jax only.
 
-Protocol (Genesis physics_videoprism_b_20260930/*/protocol.json): official RGB in [0,1] (no normalisation),
+VideoPrism input protocol: official RGB in [0,1] (no normalisation),
 content resized to 384 then zero-padded (RGB01 value 0) 6 px each edge to 396 (patch 18 -> 22x22), fprop bf16,
 jax_default_matmul_precision='highest'. Temporal / spatial position tables: the official FactorizedEncoder
 interpolates them itself (jax.image.resize bilinear) when T != pos_emb_shape[0] (16 for B, 8 for L) or the patch

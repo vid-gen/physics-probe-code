@@ -124,7 +124,7 @@ def run_material_model(model: str, ds: str, model_dir: Path, out_root: Path, ctx
     """``union_head``: the file header returned by load_drop_keys (status / sha256); if a completed result used another
     version of the drop set (different sha) -> the old directory is moved to _superseded/ and rerun (provisional -> final).
     ``min_hard``: material valid threshold (None = store valid column = >= 1).
-    Models not in the global drop set (the naflex-256 material sensitivity row): their own invalid instances are removed
+    Models not in the global drop set: their own invalid instances are removed
     additionally (affects only their own row, labelled "different pair set")."""
     from .invalid_union import union_eligibility
 
@@ -158,7 +158,7 @@ def run_material_model(model: str, ds: str, model_dir: Path, out_root: Path, ctx
         keys = [k if ds == "abo" else (int(k[0]), int(k[1])) for k in keys]
         miss = [k for k in keys if k not in drop_keys]
         if miss and eligible:
-            raise RuntimeError(f"[{ds} {model}] {len(miss)} instances invalid for this model are not in the global drop set (rebuild the union first): {miss[:3]}")
+            raise RuntimeError(f"[{ds} {model}] {len(miss)} instances invalid for this model fall outside the supplied material mask. Check the feature store, material threshold and mask: {miss[:3]}")
         if miss:
             pair_set_differs, n_extra = True, len(miss)
             ctx = MT.build_material_context(ds, mode="v2", drop_keys=set(drop_keys) | set(miss))

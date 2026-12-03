@@ -6,23 +6,9 @@ import torch.nn.functional as F
 
 def load_encoder(model):
     core = load_module('matched_native_core', C.CORE)
-    if model == 'VideoMAEv2-B':
-        official = load_module('matched_official_videomaev2', REPO/'models/modeling_finetune.py')
-        with core.empty_parameters():
-            encoder = official.vit_base_patch16_224(img_size=224, all_frames=16,
-                tubelet_size=2, num_classes=710, use_mean_pooling=True)
-        payload = torch.load(WEIGHT, map_location='cpu', weights_only=True, mmap=True)
-        encoder.load_state_dict(payload['module'], strict=True, assign=True)
-        from position_adapter import adapt_position
-        encoder.pos_embed = adapt_position(encoder.pos_embed, FRAMES, SIZE)
-        encoder.patch_embed.img_size = (SIZE, SIZE)
-        encoder.patch_embed.num_patches = TOKENS
-        del payload
-        encoder.eval().requires_grad_(False).to('cuda',dtype=torch.bfloat16)
-    else:
-        base = load_module('matched_old_encoder_loader', PARENT/'extract_base.py')
-        encoder = base.load_encoder(model[-1],core)
-        assert encoder.handle_nonsquare_inputs and encoder.use_rope
+    base = load_module('matched_old_encoder_loader', PARENT/'extract_base.py')
+    encoder = base.load_encoder(model[-1],core)
+    assert encoder.handle_nonsquare_inputs and encoder.use_rope
     assert len(encoder.blocks) == MODELS[model][0]
     assert not any(p.requires_grad for p in encoder.parameters())
     return encoder, core
@@ -56,17 +42,14 @@ def encode(encoder, core, model, rgb, mask, hidden_noise=False):
     handles = [b.register_forward_hook(hook) for b in encoder.blocks]
     try:
         with torch.autocast('cuda',dtype=torch.bfloat16):
-            if model == 'VideoMAEv2-B':
-                encoder.forward_features(x)
-            else:
-                full = torch.zeros((1,3,64,SIZE,SIZE),device=x.device,dtype=x.dtype)
-                full[:,:,:FRAMES] = x
-                if hidden_noise:
-                    generator = torch.Generator(device='cuda').manual_seed(923)
-                    full[:,:,FRAMES:] = torch.randn(full[:,:,FRAMES:].shape,device='cuda',generator=generator)
-                visible,_ = core.make_masks(prefix=FRAMES,frames=64,resolution=SIZE,device='cuda')
-                assert visible.shape == (1,TOKENS)
-                encoder(full,masks=[visible])
+            full = torch.zeros((1,3,64,SIZE,SIZE),device=x.device,dtype=x.dtype)
+            full[:,:,:FRAMES] = x
+            if hidden_noise:
+                generator = torch.Generator(device='cuda').manual_seed(923)
+                full[:,:,FRAMES:] = torch.randn(full[:,:,FRAMES:].shape,device='cuda',generator=generator)
+            visible,_ = core.make_masks(prefix=FRAMES,frames=64,resolution=SIZE,device='cuda')
+            assert visible.shape == (1,TOKENS)
+            encoder(full,masks=[visible])
     finally:
         for h in handles: h.remove()
     result = {k:np.stack(v) for k,v in values.items()}

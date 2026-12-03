@@ -17,10 +17,20 @@ ROOT = Path(os.environ["DATA_ROOT"])
 sys.path.insert(0, str(Path(os.environ["PROBE_REPO"]) / "src"))
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 os.environ.setdefault("MASS_PROBE_ROOT", str(ROOT))
+from mass_probe.v2_fair.paper_models import PROPERTY_MODELS
 import compare as K
 RES = K.RES; OUT = RES / "supp_tables"; OUT.mkdir(parents=True, exist_ok=True)
 VN = K.V
 SKIP = {"ltx25_22b", "minimax_h3"}
+LAYER_MODELS = {"dinov3_vitl16", "vjepa21_vitl", "qwen3vl_8b_vis", "vggt_1b", "cosmos25_2b", "ltx25_22b"}
+
+
+def property_directories(root: Path, *, keyed: bool = False):
+    """Find paper models in a result tree, including mass runs named model__layer."""
+    for directory in sorted(root.iterdir()):
+        model = directory.name.split("__", 1)[0] if keyed else directory.name
+        if directory.is_dir() and model in PROPERTY_MODELS:
+            yield directory
 
 
 def link(dst: Path, src: Path):
@@ -33,9 +43,7 @@ def link(dst: Path, src: Path):
 def build_root():
     R = OUT / "results_v2_fair"
     for sub in ("mass136", "material/abo", "material/paco", "valid4/material/abo", "valid4/material/paco"):
-        for p in sorted((VN / sub).iterdir()):
-            if not p.is_dir():
-                continue
+        for p in property_directories(VN / sub):
             if p.name in SKIP and not (sub == "mass136" and p.name == "minimax_h3"):
                 continue
             link(R / sub / p.name, p.resolve())
@@ -81,13 +89,13 @@ def part_b():
         rows.append({"model": name, "source": source, "seen_S1_bacc": s["seen_S1"], "unseen_S2uu_bacc": s["unseen_S2uu_mean"],
                      "same_category_S3_bacc": s["same_category_S3"], "pair_records": sig})
     rel = ROOT / "release_image_encoders/material_mlp/mlp/paco"
-    for d in sorted(rel.iterdir()):
+    for d in property_directories(rel):
         sp = sorted(d.glob("S*/metrics.csv"))
         if sp:
             add(d.name, sp, sorted(d.glob("S*/predictions.parquet")), "release_image_encoders/material_mlp (last layer)")
     a = K.T1 / "A_material_mlp/paco"
     have = {r["model"] for r in rows}
-    for d in sorted(a.iterdir()):
+    for d in property_directories(a):
         if d.name in have or d.name == "ltx25_22b":
             continue
         sf = K.T1 / f"A_v2f/material/paco/{d.name}/selected.json"
@@ -109,7 +117,7 @@ def part_b():
     df.loc[m, "rank_seen"] = df.loc[m, "seen_S1_bacc"].rank(ascending=False, method="min")
     df.sort_values(["same_pairs_as_main_board", "unseen_S2uu_bacc"], ascending=[False, False]).to_csv(OUT / "B_paco_material_mlp_ranking.csv", index=False)
     mr = []
-    for d in sorted((K.T1 / "A_mass_mlp").iterdir()):
+    for d in property_directories(K.T1 / "A_mass_mlp", keyed=True):
         if d.name.startswith("ltx25_22b") or not (d / "a_summary.json").is_file():
             continue
         j = json.loads((d / "a_summary.json").read_text()); mr.append({"model": d.name, "source": "baseline_runs A_mass_mlp", **{k: j[k] for k in ("mlp_best_in_domain_mae_log2", "mlp_best_loco_mae_log2")}})
@@ -123,7 +131,7 @@ def part_b():
 
 def part_c():
     hb = pd.read_csv(ROOT / "paper_runs_20261106_layerwise/results/H_best.csv")
-    hb = hb[hb.model != "ltx25_22b"].assign(source="paper_runs_20261106_layerwise")
+    hb = hb[hb.model.isin(LAYER_MODELS - {"ltx25_22b"})].assign(source="paper_runs_20261106_layerwise")
     new = []
     for name, task in (("lw_mass", "abo_mass"), ("lw_paco_full", "paco_material")):
         f = RES / name / f"results/{task}/ltx25_22b/layerwise.json"

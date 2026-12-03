@@ -7,14 +7,23 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STAGED = HERE / 'tasks_staged'
 ENV = 'source ~/miniforge3/etc/profile.d/conda.sh && conda activate diffusion_encoder'
-ALL15 = ['vjepa2_vitl_256', 'vjepa2_vith_256', 'vjepa2_vitg_256', 'vjepa2_vitg_384', 'vjepa21_vitb', 'vjepa21_vitl',
-         'vjepa21_vitg', 'vjepa21_vitG', 'videomaev2_b', 'videomaev2_g', 'videoprism_b', 'videoprism_l',
-         'qwen3vl_2b_vis', 'qwen3vl_4b_vis', 'qwen3vl_8b_vis']
-OLD_ROWS = ['videomaev2_b', 'vjepa21_vitb', 'vjepa21_vitl', 'videoprism_b', 'qwen3vl_8b_vis', 'vjepa21_vitG', 'vjepa2_vitg_384']
+CHECKPOINTS = [
+    'vjepa2_vitl_256', 'vjepa2_vitg_256', 'vjepa21_vitb', 'vjepa21_vitl',
+    'vjepa21_vitg', 'vjepa21_vitG', 'videomaev2_g', 'videoprism_l', 'qwen3vl_8b_vis',
+]
+OLD_ROWS = ['vjepa21_vitb', 'vjepa21_vitl', 'qwen3vl_8b_vis', 'vjepa21_vitG']
 ALIGN = ['vjepa21_vitb', 'vjepa21_vitG']
-LAYERS = {'vjepa2_vitl_256': 24, 'vjepa2_vith_256': 32, 'vjepa2_vitg_256': 40, 'vjepa2_vitg_384': 40, 'vjepa21_vitb': 12,
-          'vjepa21_vitl': 24, 'vjepa21_vitg': 40, 'vjepa21_vitG': 48, 'videomaev2_b': 12, 'videomaev2_g': 40,
-          'videoprism_b': 16, 'videoprism_l': 28, 'qwen3vl_2b_vis': 24, 'qwen3vl_4b_vis': 24, 'qwen3vl_8b_vis': 27}
+LAYERS = {
+    'vjepa2_vitl_256': 24,
+    'vjepa2_vitg_256': 40,
+    'vjepa21_vitb': 12,
+    'vjepa21_vitl': 24,
+    'vjepa21_vitg': 40,
+    'vjepa21_vitG': 48,
+    'videomaev2_g': 40,
+    'videoprism_l': 28,
+    'qwen3vl_8b_vis': 27,
+}
 
 
 def name(ck, part):
@@ -35,7 +44,7 @@ def write(fname, text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ckpts', default=','.join(ALL15))
+    ap.add_argument('--ckpts', default=','.join(CHECKPOINTS))
     a = ap.parse_args()
     allnames = []
     for ck in a.ckpts.split(','):
@@ -61,11 +70,11 @@ def main():
                 f'# gpu=0 ram_gb=8 threads=4 after={name(ck, "main")},{name(ck, "mlp")} pool=any est_h=0.2',
                 f'python repro.py --ckpt {ck} --part main'))
             allnames.append(name(ck, 'repro'))
-    if a.ckpts == ','.join(ALL15):
-        cams = ' && '.join(f'python repro.py --ckpt {c} --part camera' for c in ['videomaev2_b', 'vjepa21_vitb', 'vjepa21_vitl'])
+    if a.ckpts == ','.join(CHECKPOINTS):
+        cams = ' && '.join(f'python repro.py --ckpt {c} --part camera' for c in ['vjepa21_vitb', 'vjepa21_vitl'])
         write('61_genesis_readout_summarize', task(
             f'# gpu=0 ram_gb=8 threads=4 after={",".join(allnames)} pool=any est_h=0.3',
-            f'{cams}\npython repro.py --ckpt videomaev2_b --part shape\npython summarize.py'))
+            f'{cams}\npython summarize.py'))
     print('staged', len(list(STAGED.glob('*.task'))), 'tasks in', STAGED)
 
 

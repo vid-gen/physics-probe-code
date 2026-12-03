@@ -5,7 +5,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent
-S0_ROWS = ('vjepa21_vitG', 'cosmos25_2b', 'dinov3_vitl16_frame', 'cosmos25_2b_policy')
+S0_ROWS = ('vjepa21_vitG', 'cosmos25_2b', 'dinov3_vitl16_frame')
 HEADS = ('R0', 'R1', 'R2-LSE', 'R2b', 'R3')
 def protocol_defaults(root=ROOT):
     import ast

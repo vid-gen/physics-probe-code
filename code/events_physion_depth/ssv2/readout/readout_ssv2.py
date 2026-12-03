@@ -21,8 +21,10 @@ from heads import MomentMLP, QueryAttention
 from numerics import LogisticModel, auroc, evaluate, youden_threshold
 
 ROOT = Path(__file__).resolve().parents[2]
-ROWS = ('wan21_1p3b', 'wow_1p3b_mask0', 'wow_1p3b_i2v', 'cosmos25_2b_post',
-        'cogvx_2b', 'wanvae_latent', 'vjepa21_vitG', 'vjepa2_vitg_384')
+ROWS = (
+    'dinov3_vitl16_frame', 'vjepa21_vitl', 'qwen3vl_8b_vis', 'vggt_1b_frame',
+    'ltx25_22b', 'cosmos25_2b_post', 'wow_1p3b_mask0', 'vjepa21_vitG',
+)
 C_GRID = (1e-3, 1e-2, 1e-1, 1., 10.)
 
 
@@ -59,7 +61,7 @@ def write_curve(path, curve):
 
 
 def update_summary(results_root):
-    """Concurrent-safe 8 rows × 3 heads table; dev-only runs never enter it."""
+    """Summarize held-out metrics for the paper models and additional supported rows."""
     results_root = Path(results_root)
     results_root.mkdir(parents=True, exist_ok=True)
     with (results_root / '.summary.lock').open('a') as lock:

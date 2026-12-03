@@ -1,8 +1,8 @@
 """MiniMax-H3 PACO material: summary of all readouts + supplementary tables (main board / release directories untouched;
 the supplementary tables are written separately under results/).
 Output RUN/results/minimax_h3_paco/supplement/:
-  T1_unified_ranking.{csv,txt}   unified evaluation (layer selected on validation among 20 candidate keys), Table-3 format, 24 rows
-                                 (23 main-board rows + H3 full set with fallback), same test pairs, with H3 rank and 95% interval
+  T1_unified_ranking.{csv,txt}   models evaluated on the shared test pairs, including MiniMax-H3 with fallback pooling.
+                                 Reports the validation-selected layer, rank and 95% interval.
   T2_valid4.{csv,txt}            ">= 4 hard patches" sensitivity table: H3 under the original rule (no fallback), with the actual
                                  numbers of qualifying instances and pairs + footnote
   T3_last_layer.{csv,txt}        last layer (layer 50 @ selected noise level) cosine / logistic regression / LDA / neural network,
@@ -29,15 +29,34 @@ OUT = R / "supplement"
 C = Path(os.environ["PROBE_REPO"])
 UU = (0, 1, 2)
 SPL = ("S1", "S2_f0", "S2_f1", "S2_f2", "S2_f3", "S3")
-NICE = {"dinov2_vitl14": "DINOv2 ViT-L/14", "dinov3_vits16": "DINOv3 ViT-S/16", "dinov3_vitb16": "DINOv3 ViT-B/16",
-        "dinov3_vitl16": "DINOv3 ViT-L/16", "dinov3_vith16plus": "DINOv3 ViT-H+/16", "dinov3_vit7b16": "DINOv3 ViT-7B/16",
-        "mae_vitl16": "MAE ViT-L/16", "minimax_h3": "MiniMax-H3 (full set, fallback rule)", "wan21_1p3b": "Wan2.1 1.3B",
-        "flux_schnell": "FLUX.1-schnell", "sd15_unet": "Stable Diffusion 1.5", "sd21_unet": "Stable Diffusion 2.1",
-        "sd35_medium": "Stable Diffusion 3.5 Medium", "dit_xl2": "DiT-XL/2", "sit_xl2": "SiT-XL/2", "sit_xl2_repa": "SiT-XL/2 + REPA",
-        "siglip2_base_512": "SigLIP2 Base (fixed 512 input)", "siglip2_so400m_512": "SigLIP2 So400m (fixed 512 input)",
-        "siglip2_so400m_naflex1024": "SigLIP2 So400m (variable resolution)", "qwen25vl_7b_vision": "Qwen2.5-VL-7B vision encoder",
-        "moge2_vitl": "MoGe-2 ViT-L", "sam3": "SAM 3", "sam_vith": "SAM ViT-H", "vggt_1b": "VGGT-1B",
-        "siglip2_so400m_naflex": "SigLIP2 So400m (variable resolution, 256 low-resolution input)"}
+NICE = {
+    "dinov3_vits16": "DINOv3 ViT-S/16",
+    "dinov3_vitb16": "DINOv3 ViT-B/16",
+    "dinov3_vitl16": "DINOv3 ViT-L/16",
+    "dinov3_vith16plus": "DINOv3 ViT-H+/16",
+    "dinov3_vit7b16": "DINOv3 ViT-7B/16",
+    "mae_vitl16": "MAE ViT-L/16",
+    "minimax_h3": "MiniMax-H3 (full set, fallback rule)",
+    "flux_schnell": "FLUX.1-schnell",
+    "siglip2_base_512": "SigLIP2 Base (fixed 512 input)",
+    "moge2_vitl": "MoGe-2 ViT-L",
+    "sam3": "SAM 3",
+    "vggt_1b": "VGGT-1B",
+    "ltx25_22b": "LTX-2.5",
+    "wow_1p3b": "WoW-1-Wan-1.3B",
+    "cosmos25_2b": "Cosmos-Predict2.5-2B",
+    "vjepa2_vitl_256": "V-JEPA 2 ViT-L",
+    "vjepa2_vitg_256": "V-JEPA 2 ViT-g (256)",
+    "vjepa21_vitb": "V-JEPA 2.1 ViT-B",
+    "vjepa21_vitl": "V-JEPA 2.1 ViT-L",
+    "vjepa21_vitg": "V-JEPA 2.1 ViT-g",
+    "vjepa21_vitG": "V-JEPA 2.1 ViT-G",
+    "videomaev2_g": "VideoMAEv2 ViT-g",
+    "videoprism_l": "VideoPrism Large",
+    "qwen3vl_8b_vis": "Qwen3-VL-8B (visual)",
+    "video_depth_anything_vitb": "Video Depth Anything-B",
+    "vda_b": "Video Depth Anything-B",
+}
 checks, fails = {}, []
 RO = {"lda": "LDA", "mlp": "MLP", "ridge": "ridge"}
 
@@ -93,6 +112,10 @@ def main():
     sel = sf["selected_key"]
     sig = sel.split("_", 1)[1]
     lb = pd.read_csv(E / "summary_main/leaderboard_paco.csv")
+    lb = lb[lb.model.isin(NICE)].copy()
+    # Paired intervals in this input compare adjacent rows of the original table.
+    lb["tie_with_prev"] &= lb["rank"].diff().eq(1)
+    lb.loc[lb.ranked, "rank"] = range(1, int(lb.ranked.sum()) + 1)
     rows, lines = [], []
     for _, r in lb.iterrows():
         m = r["model"]
@@ -134,6 +157,9 @@ def main():
     n_ok = int((c4.n_hard >= 4).sum())
     n0, n13 = int((c4.n_hard == 0).sum()), int(((c4.n_hard >= 1) & (c4.n_hard < 4)).sum())
     lb4 = pd.read_csv(R / "old_subset_repro/summary_valid4/leaderboard_paco.csv")
+    lb4 = lb4[lb4.model.isin(NICE)].copy()
+    ranked = lb4["rank"].gt(0)
+    lb4.loc[ranked, "rank"] = range(1, int(ranked.sum()) + 1)
     t2 = lb4[["model", "rank", "selected_key", "S2uu_R3_mean", "S1_R3_bacc", "S3_R3_bacc", "S2uu_R3_ci95_low", "S2uu_R3_ci95_high",
               "n_pairs_S1", "n_pairs_S2uu", "n_pairs_S3", "pair_set_differs"]].copy()
     t2["name"] = [NICE.get(m, m).replace(" (full set, fallback rule)", " (original rule, no fallback)") for m in t2.model]
@@ -188,7 +214,7 @@ def main():
             rows.append({"key": k, "layer": layer_of(k), "readout": {"lda": "LDA", "mlp": "MLP"}[ro], **d})
     t5 = pd.DataFrame(rows)
     hb = pd.read_csv(ROOT / "paper_runs_20261106_layerwise/results/H_best.csv")
-    hb = hb[hb.task == "paco_material"]
+    hb = hb[(hb.task == "paco_material") & hb.model.isin(NICE)]
     lines = [f"Supplementary Table T5  MiniMax-H3 PACO material · layerwise probe (all 50 layers @ noise {sig[1:]}, the level selected on validation by the unified evaluation; same method as the 2026-11-06 layerwise probe)",
              "Layer and hyperparameters are both selected on validation: LDA selects the layer by the S2 validation mean (built into the frozen readout), the neural network by the S2 validation mean, then by S1 validation.",
              f"LDA selected {lda_sel}; neural network selected {mlp_sel} (by seen validation: {mlp_sel_s1}). Full per-layer numbers in T5_layerwise.csv, layerwise.json.",
@@ -212,7 +238,7 @@ def main():
     ml = layers.get(f"L50_{sig}", {}).get("mlp")
     msel = layers.get(sel, {}).get("mlp")
     ref = pd.read_csv(ROOT / "release_image_encoders/material_mlp/summary/material_lastlayer_mlp.csv")
-    ref = ref[(ref["数据集"] == "PACO") & ref["模型"].isin(["dinov3_vitl16", "mae_vitl16", "dinov3_vit7b16", "dinov2_vitl14"])]
+    ref = ref[(ref["数据集"] == "PACO") & ref["模型"].isin(["dinov3_vitl16", "mae_vitl16", "dinov3_vit7b16"])]
     t3 = {"last_key": f"L50_{sig}", "seen": [sl["S1_R0_bacc"], sl["S1_R1_bacc"], sl["S1_R3_bacc"], ml and ml["seen"]],
           "unseen": [sl["S2uu_R0_mean"], sl["S2uu_R1_mean"], sl["S2uu_R3_mean"], ml and ml["unseen"]],
           "samecat": [sl["S3_R0_bacc"], sl["S3_R1_bacc"], sl["S3_R3_bacc"], ml and ml["samecat"]],

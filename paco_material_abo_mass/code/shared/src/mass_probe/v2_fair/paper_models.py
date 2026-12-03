@@ -1,0 +1,32 @@
+"""Directory names for the published image-property results and the earlier DINOv3 stores."""
+
+PROPERTY_MODELS = frozenset({
+    "cosmos25_2b",
+    "dinov3_vit7b16",
+    "dinov3_vitb16",
+    "dinov3_vith16plus",
+    "dinov3_vitl16",
+    "dinov3_vits16",
+    "flux_schnell",
+    "ltx25",
+    "ltx25_22b",
+    "mae_vitl16",
+    "minimax_h3",
+    "moge2_vitl",
+    "qwen3vl_8b_vis",
+    "sam3",
+    "siglip2_base_512",
+    "vda_b",
+    "vggt_1b",
+    "video_depth_anything_vitb",
+    "videomaev2_g",
+    "videomaev2_vitg",
+    "videoprism_l",
+    "videoprism_large",
+    "vjepa21_vitG",
+    "vjepa21_vitb",
+    "vjepa21_vitg",
+    "vjepa21_vitl",
+    "wow_1p3b",
+})
+V1_PROPERTY_MODELS = PROPERTY_MODELS | {"vitb16", "vitl16"}

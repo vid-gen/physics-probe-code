@@ -1,37 +1,8 @@
-"""Noise protocol for the diffusion / flow / video model families (protocol v2_fair).
+"""Noise levels for mass and material probing and their equivalent DiT timesteps.
 
-This file is not a model module (``SPECS`` is empty, the registry registers no models); it only provides:
-
-1. the unified equal-SNR sigma grids (mass / material) and seeds;
-2. for DDPM models (sd15/sd21 = scaled_linear, dit = linear), the mapping of sigma to the equal-SNR integer t under
-   **each model's own schedule**;
-3. noising formulas (flow matching ``x_σ = (1-σ)x0 + σε``; DDPM ``x_t = √ᾱ_t x0 + √(1-ᾱ_t) ε``) and fixed noise
-   (bit-identical to v1);
-4. :class:`NoisyLatentExtractor`: wraps the v1 feature extractors (imported and reused, v1 files unchanged) and
-   implements ``extract(x01, sigma=None, seed=None) -> {position: [B, gh, gw, C]}`` (the common.Extractor protocol).
-
-Definition of equal SNR (same as the v1 flow batch ``results/flow_probe/summary/snr_conversion_meta.json``)::
-
-    flow matching SNR(σ) = ((1-σ)/σ)^2   DDPM SNR(t) = ᾱ_t / (1-ᾱ_t)
-    σ_eq(t) = 1 / (1 + √SNR(t))          (the "equivalent flow σ" of DDPM timestep t)
-
-DDPM σ -> t: the **integer** t in {0..999} minimising |σ_eq(t) - σ| (models were only trained on integer t;
-ᾱ uses the float32 ``alphas_cumprod`` of the model's own scheduler, bit-identical to v1 noising). Result (see
-:func:`equal_snr_table`)::
-
-    σ        0     .150   .255   .420   .671
-    DiT t    0      50    100    200    400   (= v1 DiT grid, |Δσ| ≤ 3.3e-4)
-    SD  t    0      32     99    261    568   (v1 SD used 0/50/100/200/400, not equal SNR; |Δσ| ≤ 3.4e-4)
-
-Flow-matching models (flux/sit/repa/sd35/wan) use σ directly; the time fed to the network follows each v1
-backbone's convention (key integer t=1000σ): FLUX ``timestep=σ`` (x1000 inside diffusers); SD3.5 / Wan
-``timestep=1000σ``; SiT ``t=1-σ``; REPA ``t=σ``.
-
-Seeds: for σ>0, K=4, seed = 1000..1003; each seed draws ``randn`` of latent shape ``(1, *latent_shape)`` from an
-independent CPU ``torch.Generator().manual_seed(seed)`` (= the k-th sample of v1 ``noise()``, cached per shape ->
-all images of the same shape share these 4 noises, as in v1).
-For σ=0, a single noiseless forward (K=1).
-"""
+The flow noise grid uses the signal-to-noise ratios of DiT timesteps 0, 50,
+100, 200 and 400 for mass. Material uses the first four levels. Features at a
+positive noise level are averaged over four fixed seeds."""
 
 from __future__ import annotations
 
@@ -55,11 +26,7 @@ NOISE_SEEDS: Tuple[int, ...] = (1000, 1001, 1002, 1003)
 NOISE_K: int = 4
 NUM_TRAIN_TIMESTEPS: int = 1000
 
-DDPM_SCHEDULES: Dict[str, Tuple[str, float, float]] = {
-    "sd_scaled_linear": ("scaled_linear", 0.00085, 0.012),
-    "dit_linear": ("linear", 0.0001, 0.02),
-}
-MODEL_SCHEDULE: Dict[str, str] = {"sd15_unet": "sd_scaled_linear", "sd21_unet": "sd_scaled_linear", "dit_xl2": "dit_linear"}
+DDPM_SCHEDULES = {"dit_linear": (0.0001, 0.02)}
 
 
 def snr_from_sigma(sigma: float) -> float:
@@ -74,18 +41,9 @@ def sigma_from_snr(snr: float) -> float:
 
 
 def ddpm_alphas_cumprod(schedule: str, num_train_timesteps: int = NUM_TRAIN_TIMESTEPS) -> torch.Tensor:
-    """float32 ``alphas_cumprod`` ([T]) identical to diffusers ``DDPMScheduler``.
-
-    diffusers 0.40 scheduling_ddpm.py: linear = ``torch.linspace(b0, b1, T, dtype=float32)``;
-    scaled_linear = ``torch.linspace(b0**0.5, b1**0.5, T, dtype=float32) ** 2``; ``cumprod(1 - betas)``.
-    """
-    kind, b0, b1 = DDPM_SCHEDULES[schedule]
-    if kind == "linear":
-        betas = torch.linspace(b0, b1, num_train_timesteps, dtype=torch.float32)
-    elif kind == "scaled_linear":
-        betas = torch.linspace(b0**0.5, b1**0.5, num_train_timesteps, dtype=torch.float32) ** 2
-    else:
-        raise ValueError(kind)
+    """Cumulative signal power under the linear DiT reference schedule."""
+    b0, b1 = DDPM_SCHEDULES[schedule]
+    betas = torch.linspace(b0, b1, num_train_timesteps, dtype=torch.float32)
     return torch.cumprod(1.0 - betas, dim=0)
 
 
@@ -117,7 +75,7 @@ def ddpm_t_for_sigma_fractional(sigma: float, alphas_cumprod: torch.Tensor) -> f
 
 
 def equal_snr_table(sigmas: Sequence[float] = SIGMA_GRID_MASS) -> List[Dict[str, Any]]:
-    """Equal-SNR mapping table (written to the report and store meta): one row per σ with the integer t and residual for both DDPM schedules."""
+    """Match each flow noise level to the reference DiT noise schedule."""
     rows = []
     acs = {k: ddpm_alphas_cumprod(k) for k in DDPM_SCHEDULES}
     for s in sigmas:
@@ -172,7 +130,6 @@ class NoisyLatentExtractor:
         ``self.v1``      the v1 extractor (providing ``encode(x_m11)``, ``_forward(x_in, t)``, ``add_noise(x0, eps, t)``, ``describe()``);
         ``self.kind``    "flow" or "ddpm";
         ``self.positions``  candidate positions (= spec.positions).
-    :meth:`_v1_for_side` may be overridden (DiT switches between 256/512 weights by input side).
 
     ``extract(x01, sigma=None, seed=None)``:
         * x01 ``[B,3,S,S]`` in [0,1] -> ``(x-0.5)/0.5`` in [-1,1] (= v1 build_rgb_transform mean=std=0.5);
@@ -308,7 +265,7 @@ class NoisyLatentExtractor:
         """``"bf16_autocast"`` (v1 setting) or ``"fp32_tf32off"`` (autocast off; matmul/cuDNN TF32 disabled only while this Extractor computes).
 
         fp32_tf32off is only meaningful for models with fp32 weights (sd/dit/sit/repa); models with bf16 weights
-        (flux/sd35/wan) still compute in bf16 with autocast off.
+        with bf16 weights still compute in bf16 with autocast off.
         """
         import torch as _t
 

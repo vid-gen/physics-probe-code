@@ -18,7 +18,6 @@
   "frames": 32,
   "resolution": 384,
   "models": [
-    "VideoMAEv2-B",
     "VJEPA-B",
     "VJEPA-L"
   ],
@@ -123,5 +122,6 @@
     "device": "cpu"
   },
   "checkpoint_selection": "validation selects layer only; epochs fixed",
-  "learning_curve_refit": "train subset only; validation budget fixed and disclosed"
+  "learning_curve_refit": "train subset only; validation budget fixed and disclosed",
+  "archive_protocol_sha": "763afa13e30177d087f5f38b7e97c845d522a2ed0eba4ca5595c1625de4fceae"
 }

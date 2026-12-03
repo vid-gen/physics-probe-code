@@ -28,15 +28,9 @@ os.environ.setdefault('MASS_PROBE_ROOT', str(ROOT))
 for p in [C/'src', C/'scripts/genesis/ew', C/'scripts/genesis/ev', C/'scripts/genesis/E-C']:
     sys.path.insert(0, str(p))
 ROWS = {
-    'wan21_1p3b': ('wan_adapter', 'spins_wan', 33, 30, 1536),
-    'wan21_14b': ('wan14_adapter', 'spins_wan', 33, 40, 5120),
     'wow_1p3b_mask0': ('wan_adapter', 'wow_probe', 33, 30, 1536),
-    'wow_1p3b_i2v': ('wan_adapter', 'wow_probe', 33, 30, 1536),
     'cosmos25_2b_post': ('cosmos_adapter', 'cosmos_probe', 33, 28, 2048),
-    'cogvx_2b': ('cog_adapter', 'cogvx_probe', 33, 30, 1920),
-    'wanvae_latent': ('wan_adapter', 'spins_wan', 33, 1, 16),
     'vjepa21_vitG': ('vjepa_adapter', 'vjepa_probe', 32, 48, 1664),
-    'vjepa2_vitg_384': ('vjepa_adapter', 'vjepa_probe', 32, 40, 1408),
 }
 STOP = False
 
@@ -51,8 +45,8 @@ def emit(event, **kw):
 
 def protocol(row):
     module, env, frames, count, dim = ROWS[row]
-    diffusion = frames == 33 and row != 'wanvae_latent'
-    layers = ['vae.latent'] if row == 'wanvae_latent' else [f'blocks.{i}' for i in range(count)]
+    diffusion = frames == 33
+    layers = [f'blocks.{i}' for i in range(count)]
     sigmas = ['t255', 't671'] if diffusion else []
     proto = dict(version='ssv2-F1-v1', row=row, input_frames=frames,
                  input_shape=[frames, 3, 384, 384], cache_shape=[frames,384,384,3],
@@ -165,7 +159,7 @@ def main():
         a = np.load(frames_dir/(ident+'.npy'),mmap_mode='r',allow_pickle=False)
         assert a.shape == (frames,384,384,3) and a.dtype == np.uint8, (ident,a.shape,a.dtype)
         del a
-    pid_dir = P/('tasks/F2_wan14b/pids' if args.row == 'wan21_14b' else 'features/pids')
+    pid_dir = P / 'features/pids'
     pid_dir.mkdir(parents=True,exist_ok=True)
     tag = args.row+'_'+args.shard.replace('/','of')+('_smoke' if args.smoke else '')
     lock = (pid_dir/(tag+'.lock')).open('a+')

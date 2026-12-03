@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SSv2 collision summary with exactly the columns of VE/tables/05_ssv2_main.csv.
 
-Old rows (vjepa2_vitg_384, vjepa21_vitG) are read from ssv2_collision_probe/results (not rerun);
+The archived vjepa21_vitG row is read from ssv2_collision_probe/results (not rerun);
 new rows from VE/code/exp_ssv2/results/<ckpt>/R{0,1,3}.json. Rows whose three heads are not all
 finished are reported as missing on stderr and left out. Read-only on inputs; CPU only.
 Usage: python -I summarize.py [--out results/ssv2_main_all.csv]
@@ -15,11 +15,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OLD_RES = Path(os.environ.get('OUTPUT_ROOT', './outputs')) / 'results/ssv2'
-OLD_ROWS = ('vjepa2_vitg_384', 'vjepa21_vitG')
-ORDER = ['vjepa2_vitl_256', 'vjepa2_vith_256', 'vjepa2_vitg_256', 'vjepa2_vitg_384',
-         'vjepa21_vitb', 'vjepa21_vitl', 'vjepa21_vitg', 'vjepa21_vitG',
-         'videomaev2_b', 'videomaev2_g', 'videoprism_b', 'videoprism_l',
-         'qwen3vl_2b_vis', 'qwen3vl_4b_vis', 'qwen3vl_8b_vis']
+OLD_ROWS = ('vjepa21_vitG',)
+ORDER = [
+    'vjepa2_vitl_256', 'vjepa2_vitg_256', 'vjepa21_vitb', 'vjepa21_vitl',
+    'vjepa21_vitg', 'vjepa21_vitG', 'videomaev2_g', 'videoprism_l', 'qwen3vl_8b_vis',
+]
 HEADS = ('R0', 'R1', 'R3')
 HEAD_CN = {'R0': 'linear logistic regression (time mean)', 'R1': 'statistics MLP (mean/max/std)', 'R3': 'attention pooling (learned queries)'}
 COLUMNS = ['model', 'head_cn', 'head_code', 'layer_0based', 'block', 'param', 'threshold', 'n_seeds', 'n_dev',

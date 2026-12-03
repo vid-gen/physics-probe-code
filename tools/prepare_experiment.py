@@ -9,7 +9,6 @@ from install_artifacts import install, read_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = "Agnoto/physics-probe-artifacts"
-REVISION = "84f95c6052575059138b615a61b519210086d81b"
 MAIN = "raw-genesis-main-001.zip"
 MANIFESTS = "manifests-001.zip"
 
@@ -63,17 +62,23 @@ def model_archives(task):
     return by_model
 
 
-def fetch_missing(archive_dir, names, catalog):
+def fetch_missing(archive_dir, names, catalog, revision="main"):
+    missing = []
     for name in names:
         path = archive_dir / name
-        if path.is_file() and path.stat().st_size == catalog[name]:
-            continue
-        try:
-            from huggingface_hub import hf_hub_download
-        except ImportError:
-            raise SystemExit("Install the downloader with: python -m pip install huggingface_hub\n"
-                             "Or supply the listed ZIPs using --archive-dir.")
-        hf_hub_download(repo_id=DATASET, repo_type="dataset", revision=REVISION, filename=name,
+        if not path.is_file() or path.stat().st_size != catalog[name]:
+            missing.append(name)
+    if not missing:
+        return
+    try:
+        from huggingface_hub import HfApi, hf_hub_download
+    except ImportError:
+        raise SystemExit("Install the downloader with: python -m pip install huggingface_hub\n"
+                         "Or supply the listed ZIPs using --archive-dir.")
+    commit = HfApi().dataset_info(DATASET, revision=revision).sha
+    print(f"Downloading from {DATASET} at {commit}", flush=True)
+    for name in missing:
+        hf_hub_download(repo_id=DATASET, repo_type="dataset", revision=commit, filename=name,
                         local_dir=archive_dir)
 
 
@@ -94,6 +99,7 @@ def main():
     parser.add_argument("task", nargs="?", choices=sorted(MODEL_TASKS.keys() | PACKAGE_TASKS.keys()))
     parser.add_argument("--model", help="Exact configuration ID. Give just the task to see its models.")
     parser.add_argument("--install", action="store_true", help="Download missing ZIPs and install them.")
+    parser.add_argument("--revision", default="main", help="Dataset branch, tag, or commit to download.")
     parser.add_argument("--archive-dir", type=Path, default=ROOT / "artifacts_download",
                         help="Read or cache the selected ZIPs here.")
     args = parser.parse_args()
@@ -128,7 +134,7 @@ def main():
     print(f"Total ZIP size: {sum(catalog[n] for n in names) / 1e6:.1f} MB", flush=True)
     if args.install:
         archives = args.archive_dir.resolve()
-        fetch_missing(archives, names, catalog)
+        fetch_missing(archives, names, catalog, args.revision)
         install(ROOT, archives, names)
     else:
         print("Append --install to download and unpack these archives.")
