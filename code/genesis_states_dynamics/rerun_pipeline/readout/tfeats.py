@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path((os.environ.get('DATA_ROOT', '<DATA_ROOT>') + ''))
-T = ROOT / 'paper_runs_20261105'
+T = ROOT / 'baseline_runs'
 FROOT = T / 'features/genesis'
 sys.path.insert(0, str(ROOT / 'first_round/src'))
 from mass_probe.genesis import data as D

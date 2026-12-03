@@ -1,4 +1,4 @@
-"""Decorrelated-supplement generator = Genesis main package physics_clearcontrast_20260918/generate.py (copied; same scene, camera, object, surfaces,
+"""Decorrelated-supplement generator = Genesis main package high_contrast_motion/generate.py (copied; same scene, camera, object, surfaces,
 DT=1/256, 8 substeps/frame, 32 fps, 384x384 Rasterizer, entity segmentation mask) with two changes:
   * output root <script dir>/data/<task>/<episode_id>/{video.npz, states.npz, physics_complete.json, episode_complete.json}
     (same file names / keys as the 1332 package);

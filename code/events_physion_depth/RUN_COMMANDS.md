@@ -122,11 +122,43 @@ python code/events_physion_depth/ssv2/readout/readout_ssv2.py \
 
 The weights and per-seed/ensemble thresholds come from the selected `R3_selection.pt` and `R3_selection.json`. The result file is `$OUTPUT_ROOT/results/ssv2_reused/dinov3_vitl16_frame/R3_reused.json`.
 
+<a id="genesis-future"></a>
+
 ## 3. Genesis future states (Table 5 Disp. / Ang. / Rot.)
 
 Disp. measures future displacement in the mass scene. Ang. and Rot. measure future angular velocity and signed accumulated rotation in the rotation scene. Each reported value averages held-out test R² across the grouped splits 91801, 91802 and 91803.
 
-For the DINOv3 ViT-L/16 row, follow the [repository README](../../README.md) from installation through extraction and scoring. Install `raw-genesis-main-001.zip` for the trajectories, target values and grouped splits, and `readouts-interventions-editors-001.zip` for the fitted future heads. The extraction step uses the official DINOv3 checkpoint. To retrain the heads from extracted features, see [fixed future readout training](../interventions_editors/RUN_COMMANDS.md).
+### DINOv3 ViT-L/16
+
+**1. Install the extractor.** From the repository root, create a Python 3.12 environment. On Linux, run:
+
+```bash
+python3.12 -m venv .venv-dino
+source .venv-dino/bin/activate
+```
+
+In Windows PowerShell, run `py -3.12 -m venv .venv-dino` and `.\.venv-dino\Scripts\Activate.ps1`. Use the [PyTorch installer](https://pytorch.org/get-started/locally/) to install torch and torchvision for your operating system and CUDA driver. Then install the extractor dependencies and confirm both GPU checks print `True`.
+
+```sh
+python -m pip install -r requirements-dinov3-future.txt
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.is_bf16_supported())"
+```
+
+**2. Prepare the inputs.** Install the main Genesis videos and fitted future heads. Request access to the [official DINOv3 checkpoint](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m), sign in with the approved account, and download the recorded weight revision.
+
+```sh
+python tools/prepare_experiment.py genesis-future --model dinov3_vitl16 --install
+hf auth login
+hf download facebook/dinov3-vitl16-pretrain-lvd1689m config.json model.safetensors --revision ea8dc2863c51be0a264bab82070e3e8836b02d51 --local-dir models/dinov3-vitl16
+```
+
+**3. Extract and score.** Run all three targets together, then open `outputs/dinov3-future/metrics.csv` for each target's test R² by split and its three-split mean. `predictions.csv` in the same directory contains the per-episode predictions.
+
+```sh
+python tools/reproduce_dinov3_future.py run --weights models/dinov3-vitl16 --device cuda
+```
+
+To run a single target, add `--target displacement`, `--target angular-velocity` or `--target rotation` and choose an output directory with `--output`. To retrain the heads from extracted features, follow [fixed future readout training](../interventions_editors/RUN_COMMANDS.md).
 
 ## 4. Archived CPU aggregations
 

@@ -3,7 +3,7 @@
 Covers Table 2 (ABO mass, PACO material), Table 10 (ABO material pairs), Table 20 and Figure 2 (final-block linear vs MLP readouts),
 Figure 3 (layer-wise curves) and Figures 4 / 11 (model size). Rows of Table 2 that come from the full-PACO supplement
 (PACO material of VideoPrism-L, VideoMAEv2-g, MiniMax-H3 and LTX-2.5; ABO mass of LTX-2.5) are in
-`supplement_full_paco_20261112/predictions/` and are not duplicated here.
+`paco_material_abo_mass/predictions/` and are not duplicated here.
 Every number can be recomputed with `replay/visual_properties_layers_scale/replay_level1.py`.
 
 Absolute image paths were removed from all files (`rgb_path_abs`, `mask_path_abs` columns dropped); other path strings are

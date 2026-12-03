@@ -29,7 +29,7 @@ filesystem**; case-insensitive extraction can merge different models. A project 
 | `manifests/<area>/` | actual samples, splits and pairs used |
 | `predictions/<area>/` | historical layout for generated per-sample predictions (sample id, ground truth, prediction or score, split, condition) |
 | `replay/<area>/`, `replay/REPLAY_ERRORS.md` | small-sample replay scripts and error records (summary in `replay/REPLAY_ERRORS.md`) |
-| `supplement_full_paco_20261112/` | full-PACO supplementary run (VideoMAEv2 ViT-g, VideoPrism Large, LTX-2.5, MiniMax-H3), with code, manifests, retained readouts and a README; shares the external data/model requirements |
+| `paco_material_abo_mass/` | full-PACO supplementary run (VideoMAEv2 ViT-g, VideoPrism Large, LTX-2.5, MiniMax-H3), with code, manifests, retained readouts and a README; shares the external data/model requirements |
 | `DELETED_MATERIALS_AND_REBUILD.md` | materials that were deleted or never saved (features, some readout components) and how to rebuild them |
 | `RELEASE_MANIFEST.csv`, `ARCHIVES.csv` | file paths, archive assignments, and installation catalog |
 | `ARTIFACTS.md`, `LICENSE_STATUS.md` | artifact installation, provenance caveats, and unresolved project license status |
@@ -44,7 +44,7 @@ Areas (`<area>`):
 | `events_physion_depth` | Tables 5, 9, 16, 18, 23; Figures 7-10 | [`code/events_physion_depth/RUN_COMMANDS.md`](../code/events_physion_depth/RUN_COMMANDS.md) |
 | `observation_controls` | Figure 5, Table 19 | [`code/observation_controls/RUN_COMMANDS.md`](../code/observation_controls/RUN_COMMANDS.md) |
 | `interventions_editors` | Figure 6, Tables 21, 22 | [`code/interventions_editors/RUN_COMMANDS.md`](../code/interventions_editors/RUN_COMMANDS.md), [`code/interventions_editors/native/RUN_COMMANDS_native.md`](../code/interventions_editors/native/RUN_COMMANDS_native.md) |
-| full-PACO supplement | Table 2 (PACO material of four models, LTX-2.5 mass), Table 20 (LTX-2.5), Figures 2 and 3 (LTX-2.5 mass) | [`supplement_full_paco_20261112/code/RUN_COMMANDS.md`](../supplement_full_paco_20261112/code/RUN_COMMANDS.md) |
+| full-PACO supplement | Table 2 (PACO material of four models, LTX-2.5 mass), Table 20 (LTX-2.5), Figures 2 and 3 (LTX-2.5 mass) | [`paco_material_abo_mass/code/RUN_COMMANDS.md`](../paco_material_abo_mass/code/RUN_COMMANDS.md) |
 | model provenance | Table 6 | `MODEL_SOURCES.md` |
 
 ## Environment and installation
@@ -94,7 +94,7 @@ Additional variables used by individual areas (all have defaults relative to the
 | `GENESIS_FEATURE_ROOT`, `B_GENESIS_DATASET` | Genesis | Genesis feature directory; dataset selector (`main` by default) |
 | `GENESIS_MAIN_ROOT`, `GENESIS_DECORRELATED_ROOT`, `GENESIS_MANIFEST`, `GENESIS_LABELS_CSV`, `GENESIS_DATASET` | interventions | Genesis main package (default `$DATA_ROOT/genesis_main`); decorrelated supplement (default `$DATA_ROOT/genesis_decorrelated`); locked manifest; label file; `main` or `decorrelated` |
 | `PROBE_MATH_DIR`, `NIGHT_FEATURE_LOADER_DIR` | interventions | helper-module directories inside `code/interventions_editors/` (defaults set by the scripts) |
-| `SUPP_ROOT`, `SUPP_CODE` | full-PACO supplement | the supplement folder and its `code/` directory (`source supplement_full_paco_20261112/code/env.sh`) |
+| `SUPP_ROOT`, `SUPP_CODE` | full-PACO supplement | the supplement folder and its `code/` directory (`source paco_material_abo_mass/code/env.sh`) |
 | `HF_HOME`, `HF_HUB_OFFLINE`, `XDG_CACHE_HOME` | several | Hugging Face cache (defaults to `MODEL_ROOT`), offline mode, cache directory of the rendering tools |
 | `V2F_SAVE_HEADS`, `BUILD_FINAL_OUT`, `REPLAY_OUT` | several | optional output locations (save readout heads; audio table builder output; replay output) |
 | `CONDA_SH` | job scripts | path of conda's `etc/profile.d/conda.sh` used to activate the environments (default `$HOME/miniforge3/etc/profile.d/conda.sh`) |

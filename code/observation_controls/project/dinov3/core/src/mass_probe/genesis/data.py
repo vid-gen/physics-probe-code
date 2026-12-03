@@ -2,13 +2,13 @@
 
 源码约定（PKG/03_code_and_protocol 下，行号为原文件）：
 - 清单 = 04_index_and_audit/原始锁定清单.json（SHA f43e6c45…，即原 manifest），按原顺序；标签取顶层字段（I1 §2）。
-- 截取可见前缀 rgb[:prefix_frames]：physics_allmodels_32x384_20260923/genesis_core/extract.py:83-94 load_visible
+- 截取可见前缀 rgb[:prefix_frames]：motion_encoders_32x384/genesis_core/extract.py:83-94 load_visible
   （原 view 断言 prefix < len(rgb)，:93）。
 - 采样 ix=np.rint(np.linspace(0,len-1,32)).astype(int64)：extract.py:38。
 - 缩放 bilinear+antialias / 掩码 area：extract.py:39-42。
 - static/terminal 送单帧 rgb[j:j+1]，内部 linspace(0,0,32) 全 0 -> 重复 32 次：extract.py:138-141。
 - shuffle/reverse：temporal_capacity/b_common.py:13 BLOCK_PERM=default_rng(92321).permutation(16)；:18-24 indices()。
-- video_sha = 视频文件 video.npz 字节的 SHA256：physics_clearcontrast_20260918/feature_integrity.py:7-30。
+- video_sha = 视频文件 video.npz 字节的 SHA256：high_contrast_motion/feature_integrity.py:7-30。
 4k+1 模型（Wan/WoW/Cosmos）：native_indices() 给原生 33/17 帧；padfirst_indices() 给 "32 采样帧前补首帧" 33 帧。
 """
 from __future__ import annotations

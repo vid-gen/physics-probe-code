@@ -1,5 +1,0 @@
-#!/bin/bash
-set -uo pipefail
-source ~/miniforge3/etc/profile.d/conda.sh && conda activate diffusion_encoder
-cd ${DATA_ROOT}/paper_runs_20261108_night/new_shapes/extract
-export Q_DATASET=shape; ${DATA_ROOT}/paper_runs_20261108_night/bin/memwatch.sh qsh-vggt-s1 python -I q_perframe.py --model vggt_1b --shard 1/4

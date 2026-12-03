@@ -13,10 +13,10 @@ import numpy as np
 from .data import CODE, PKG, SEEDS, load_manifest
 from .store import RESULT_ROOT, dump_json, feature_key, parse_axis
 
-SOURCE = CODE / 'physics_clearcontrast_20260918'
-PARENT = CODE / 'physics_bl_comparison_20260922'
-CORE = CODE / 'physics_allmodels_32x384_20260923/genesis_core'
-TEMPORAL = CODE / 'physics_allmodels_32x384_20260923/temporal_capacity'
+SOURCE = CODE / 'high_contrast_motion'
+PARENT = CODE / 'base_large_comparison'
+CORE = CODE / 'motion_encoders_32x384/genesis_core'
+TEMPORAL = CODE / 'motion_encoders_32x384/temporal_capacity'
 QWEN = CODE / 'physics_qwen3vl_20261001'
 LEACE_SPECS_USED = ('mass', 'rotation')
 

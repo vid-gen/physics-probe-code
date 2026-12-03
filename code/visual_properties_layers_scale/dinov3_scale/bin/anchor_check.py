@@ -1,4 +1,4 @@
-"""DINOv3 size series anchor gate (paper_runs_20261108_night).
+"""DINOv3 size series anchor gate (temporal_and_shape_controls).
 
 usage: anchor_check.py <model>
   ridge (frozen v2_fair readout): new R/res/abo_mass/<m>/ridge/mass136/<m>/candidates.csv vs the previous store at the
@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T4 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261108_night"
+T4 = Path(os.environ.get("OUTPUT_ROOT", "")) / "temporal_and_shape_controls"
 LW = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise/results/abo_mass"
 V2F = Path(os.environ.get("PROBE_REPO", "")) / "results/v2_fair/mass136"
 TOL_EXACT, TOL_MLP = 0.01, 0.03

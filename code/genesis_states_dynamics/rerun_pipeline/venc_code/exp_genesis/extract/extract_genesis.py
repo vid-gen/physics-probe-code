@@ -202,7 +202,7 @@ def make_protocol(enc, dataset, modes):
              'pooling only, never an input channel',
         pooling='every layer: target=sum(wz)/sum(w); global=mean all tokens (incl. pad tokens); '
                 'delta=late-half minus early-half weighted means (T\'/2 split); fp32',
-        reference='PKG physics_allmodels_32x384_20260923/genesis_core/extract.py; CO mass_probe.genesis.{data,pool}',
+        reference='PKG motion_encoders_32x384/genesis_core/extract.py; CO mass_probe.genesis.{data,pool}',
         pooler=POOLER_NAME,
         **({'videoprism_dlpack_sync': 'block_until_ready + cuda synchronize before torch reads JAX buffers'}
            if enc.static.get('family') == 'videoprism' else {}),

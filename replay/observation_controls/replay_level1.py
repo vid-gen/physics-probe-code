@@ -21,8 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.join(REL, 'code', 'observation_controls', 'project')
 os.environ.setdefault('DATA_ROOT', PROJ)
 sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.join(PROJ, 'paper_runs_20261108_night', 'temporal_controls', 'readout'))
-sys.path.insert(0, os.path.join(PROJ, 'paper_runs_20261109_genesis_material', 'material_readout', 'readout'))
+sys.path.insert(0, os.path.join(PROJ, 'temporal_and_shape_controls', 'temporal_controls', 'readout'))
+sys.path.insert(0, os.path.join(PROJ, 'genesis_material_readouts', 'material_readout', 'readout'))
 import genesis_tc
 import m_cls
 

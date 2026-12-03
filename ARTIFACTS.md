@@ -12,7 +12,7 @@ python tools/prepare_experiment.py genesis-future
 python tools/prepare_experiment.py genesis-future --model dinov3_vitl16
 ```
 
-For Table 5 Genesis future states the main ZIP supplies videos, masks, labels and test assignments. Its `metadata/genesis_main_manifest.csv` supplies all three targets. The second ZIP supplies the fixed heads. Together they occupy 488.5 MB compressed. The [complete example](README.md#dinov3-future) covers the separate backbone download and inference.
+For Table 5 Genesis future states the main ZIP supplies videos, masks, labels and test assignments. Its `metadata/genesis_main_manifest.csv` supplies all three targets. The second ZIP supplies the fixed heads. Together they occupy 488.5 MB compressed. The [Genesis future-state guide](code/events_physion_depth/RUN_COMMANDS.md#genesis-future) covers the separate backbone download and inference.
 
 | Selected ZIP | Why this run needs it |
 |---|---|

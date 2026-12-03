@@ -1,6 +1,6 @@
 #!/bin/bash
 set -uo pipefail
-ROOT=${DATA_ROOT}; T2=${OUTPUT_ROOT}/paper_runs_20261108_night
+ROOT=${DATA_ROOT}; T2=${OUTPUT_ROOT}/temporal_and_shape_controls
 source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}" && conda activate diffusion_encoder
 export PYTHONDONTWRITEBYTECODE=1 MASS_PROBE_ROOT=$ROOT PYTHONPATH=${PROBE_REPO}/src
 mkdir -p $T2/R/wd && cd $T2/R/wd

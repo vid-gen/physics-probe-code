@@ -2,7 +2,7 @@
 
 All readouts in this folder were fitted on the standard (unmodified) inputs. There are no Fixed / Refit variants in this part of the
 paper (observation-condition readouts are released under `readouts/observation_controls/`). Rows owned by the full-PACO supplement
-are in `supplement_full_paco_20261112/readouts/`. Features are not released (see `DELETED_MATERIALS_AND_REBUILD.md`); every head
+are in `paco_material_abo_mass/readouts/`. Features are not released (see `DELETED_MATERIALS_AND_REBUILD.md`); every head
 applies to features re-extracted with `code/visual_properties_layers_scale/` (same model, key, input protocol).
 
 ## Layout

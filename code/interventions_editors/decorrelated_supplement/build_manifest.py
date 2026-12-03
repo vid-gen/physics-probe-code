@@ -1,6 +1,6 @@
 """Decorrelated supplement: manifest + labels for the generated decorrelated scenes (after generate_decorrelated.py).
 
-Labels follow PKG physics_clearcontrast_20260918/labels.py:one exactly (same formulas, frame c-1 = observation end),
+Labels follow PKG high_contrast_motion/labels.py:one exactly (same formulas, frame c-1 = observation end),
 plus the B label columns of labels_genesis_v1.csv (end_x/end_y, terminal_speed, ...).  Writes
   manifest_decorrelated.json   rows in plan order with the locked-manifest fields the readouts need (task, group, trajectory_id,
                       episode_id, splits, split_<seed>, prefix_frames, video_sha, all label fields)

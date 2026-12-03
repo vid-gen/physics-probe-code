@@ -1,7 +1,7 @@
 """New-shape Genesis plan (2026-11-07, an earlier pipeline stage): friction scene + kinematics (signed velocity) scene, each rendered
 with two object shapes -- box (the main-set cube 0.45 x 0.45 x 0.45 m) and an upright cylinder.
 
-Design = main set (genesis_controlled_pack/03_code_and_protocol/physics_clearcontrast_20260918/plan.py), only geometry and the
+Design = main set (genesis_controlled_pack/03_code_and_protocol/high_contrast_motion/plan.py), only geometry and the
 per-group draws change:
   friction   : 32 groups x mu in {0.12, 0.20, 0.30, 0.40} (4 branches), mode 'sliding' (32 settle steps, then initial
                velocity v (cos th, sin th, 0)), start (-2.45, 0, 0.225), mass 1 kg, camera (0,-7.8,3.1)->(0,0,0.25) fov 46,

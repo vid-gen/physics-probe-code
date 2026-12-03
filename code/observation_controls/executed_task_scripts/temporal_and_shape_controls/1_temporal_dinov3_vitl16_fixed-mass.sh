@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eo pipefail
+source ~/miniforge3/etc/profile.d/conda.sh && conda activate diffusion_encoder
+cd ${DATA_ROOT}/temporal_and_shape_controls/temporal_controls/readout
+${DATA_ROOT}/temporal_and_shape_controls/bin/memwatch.sh fixed-dinov3_vitl16-mass python -I genesis_tc.py --model dinov3_vitl16 --stage fixed --task mass

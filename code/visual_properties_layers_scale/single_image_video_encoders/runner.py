@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Queue runner for paper_runs_20261105.
+"""Queue runner for baseline_runs.
 
 Protocol (plan.txt section 3):
   pending/*.sh with header lines
@@ -22,7 +22,7 @@ Robustness:
 """
 import json, os, platform, re, shutil, signal, subprocess, sys, time
 
-T = os.environ.get("PR_T", os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261105"))
+T = os.environ.get("PR_T", os.path.join(os.environ.get("OUTPUT_ROOT", ""), "baseline_runs"))
 Q = os.path.join(T, "queue")
 P, R, D, F, S = (os.path.join(Q, x) for x in ("pending", "running", "done", "failed", "state"))
 LOGS = os.path.join(T, "logs")

@@ -24,4 +24,4 @@ Third-party code not shipped (see MODEL_SOURCES): VGGT (facebookresearch/vggt @ 
 * `figures/`: plotting data of Figures 2, 3, 4 and 11 and a **reconstructed plotting script** (`plot_figures.py`); the original plotting scripts were not recovered.
 * `tables/`: Table 2 derived columns (Rank, Retained, bar lengths) from the displayed scores.
 * Recomputation of every number from the released predictions: `replay/visual_properties_layers_scale/replay_level1.py`.
-* Data manifests read by the probing library are in `probe_repo/data/manifests/` (same content as `supplement_full_paco_20261112/manifests/probe_repo_data/manifests/` for the shared files); canonical instance tables in `manifests/visual_properties_layers_scale/canon/`.
+* Data manifests read by the probing library are in `probe_repo/data/manifests/` (same content as `paco_material_abo_mass/manifests/probe_repo_data/manifests/` for the shared files); canonical instance tables in `manifests/visual_properties_layers_scale/canon/`.

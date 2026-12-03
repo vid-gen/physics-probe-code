@@ -3,7 +3,7 @@
 usage: python anchor_check.py <mass|paco> <model>
 mass: (1) frozen ridge per key: new results/abo_mass/<m>/ridge/mass136/<m>/candidates.csv vs previous candidates.csv,
           columns val_mae_log2 / report_in_domain_test_mae_log2 / report_loco_mae_log2 on common keys (expect ~0; tol 0.01);
-      (2) MLP at the previous key (batched re-implementation) vs paper_runs_20261105 single_image_mass_mlp (in-domain / LOCO; tol 0.03).
+      (2) MLP at the previous key (batched re-implementation) vs baseline_runs single_image_mass_mlp (in-domain / LOCO; tol 0.03).
 paco: (1) R3 per key: val_bacc_R3_S2_mean / report_test_S1_R3 / report_test_S2uu_R3_mean on common keys (tol 0.01);
       (2) MLP R4 at the previous keys: bacc of every (split, test_kind, group=all) row (same code; tol 0.01).
 writes results/<task>/<m>/anchor.json and ANCHOR_OK (or ANCHOR_FAIL) ; exit 0 either way when inputs exist.
@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261105"
+T = Path(os.environ.get("OUTPUT_ROOT", "")) / "baseline_runs"
 T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise"
 OLD_MASS_KEY = {"dinov3_vitl16": "L24", "vjepa21_vitl": "L24", "qwen3vl_8b_vis": "L27", "ltx25_22b": "L29_s0.420",
                 "vggt_1b": "enc", "cosmos25_2b": "L14_s0.255"}

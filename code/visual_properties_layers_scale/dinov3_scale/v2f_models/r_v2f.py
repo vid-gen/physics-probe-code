@@ -1,4 +1,4 @@
-"""All-layer single-image specs for the DINOv3 size series (paper_runs_20261108_night).
+"""All-layer single-image specs for the DINOv3 size series (temporal_and_shape_controls).
 
 Used through 00_extract.py's ``--model r_v2f:<name>``.  Each spec = the frozen v2_fair registry spec of the same
 DINOv3 variant (mass_probe.v2_fair.models.dinov3: 256 letterbox, fp32 weights + bf16 autocast, model.norm(hidden_states[l])
@@ -24,7 +24,7 @@ def make_spec(name: str):
     from mass_probe.v2_fair import registry
     s = registry.get_spec(name)
     extra = dict(s.extra)
-    extra["layerwise"] = "paper_runs_20261108_night R: all block outputs, 1-based; noise-free"
+    extra["layerwise"] = "temporal_and_shape_controls R: all block outputs, 1-based; noise-free"
     kw: dict[str, Any] = {"positions": positions_for(name), "extra": extra}
     return dataclasses.replace(s, **kw)
 

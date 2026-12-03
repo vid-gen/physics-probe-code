@@ -1,5 +1,5 @@
 """Reproduction from the saved PCA16 coordinates of the graded-edit run (no features needed; previous observation window).
-For every (model, scene, seed, future) of paper_runs_20261105/results/pooled_interventions/main: z = heads/.../leace.npz:z_pca16
+For every (model, scene, seed, future) of baseline_runs/results/pooled_interventions/main: z = heads/.../leace.npz:z_pca16
 and the locked future head -> RC.run_cell (LEACE + random_support + random_full); compare LEACE and random_support with
 the saved summary.json.  These outputs are the "old_window_savedz" rows used for the Table 21 "PCA16 full random" column.
 usage: python run_random_controls_saved_coordinates.py [models...]
@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import random_controls as RC
-SAVED_RUN = RC.ROOT / 'paper_runs_20261105/results/pooled_interventions/main'
-OUT = RC.ROOT / 'paper_runs_20261108_night/res/random_controls/old_window_savedz'
+SAVED_RUN = RC.ROOT / 'baseline_runs/results/pooled_interventions/main'
+OUT = RC.ROOT / 'temporal_and_shape_controls/res/random_controls/old_window_savedz'
 MODELS = sys.argv[1:] or ['dinov3_vitl16', 'vjepa21_vitl', 'qwen3vl_8b_vis', 'vggt_1b', 'ltx25_22b', 'cosmos25_2b']
 cmp = []
 for m in MODELS:

@@ -26,9 +26,9 @@ MODEL_TASKS = {
     "property-layers": ("readouts/visual_properties_layers_scale/layerwise", []),
     "genesis-friction-scale": ("readouts/visual_properties_layers_scale/genesis_friction", [MAIN]),
     "pooled-edits": ("editors/pooled_leace", [MAIN, "readouts-interventions-editors-001.zip"]),
-    "full-paco": ("supplement_full_paco_20261112/readouts", []),
-    "abo-mass-unified": ("supplement_full_paco_20261112/readouts", []),
-    "abo-mass-layers": ("supplement_full_paco_20261112/readouts", []),
+    "full-paco": ("paco_material_abo_mass/readouts", []),
+    "abo-mass-unified": ("paco_material_abo_mass/readouts", []),
+    "abo-mass-layers": ("paco_material_abo_mass/readouts", []),
 }
 CONTROLS = "readouts-observation-controls-001.zip"
 # In these experiments all models' components are distributed in the same ZIP.

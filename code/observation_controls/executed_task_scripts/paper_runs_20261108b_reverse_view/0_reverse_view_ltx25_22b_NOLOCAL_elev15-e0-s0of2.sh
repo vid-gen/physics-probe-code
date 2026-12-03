@@ -1,5 +1,0 @@
-#!/bin/bash
-set -eo pipefail
-source ~/miniforge3/etc/profile.d/conda.sh && conda activate ltx25_probe
-cd ${DATA_ROOT}/paper_runs_20261108b_reverse_view/reverse_viewpoint/extract
-export V_WIN=w33 V_VIEW=elev15 V_TASKS=mass,friction,kinematics; ${DATA_ROOT}/paper_runs_20261108b_reverse_view/bin/memwatch.sh ltx-elev15-e0-s0 python run_ltx_genesis_V.py --group e0 --modes ordered --sigma selected --shard 0/2 2>&1 | grep -v "leaked\|nanobind\|skipped remainder\|refleaks"

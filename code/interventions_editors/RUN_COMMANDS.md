@@ -8,7 +8,7 @@ Environment variables (all paths are parameterised):
 
 | variable | meaning |
 |---|---|
-| `OUTPUT_ROOT` | run root; mirrors the original layout `OUTPUT_ROOT/paper_runs_20261105/{features/genesis, results/...}` and `OUTPUT_ROOT/paper_runs_20261108_night/...` |
+| `OUTPUT_ROOT` | run root; mirrors the original layout `OUTPUT_ROOT/baseline_runs/{features/genesis, results/...}` and `OUTPUT_ROOT/temporal_and_shape_controls/...` |
 | `DATA_ROOT` | data root; `DATA_ROOT/genesis_main/` = Genesis main controlled package (episodes/<task>/<episode_id>/{video.npz,states.npz}); `DATA_ROOT/genesis_decorrelated/` = decorrelated supplement |
 | `GENESIS_MANIFEST` | locked 1332-row Genesis main manifest (default `DATA_ROOT/genesis_main/manifest_locked.json`; released by the Genesis area under `manifests/genesis_states_dynamics/`) |
 | `GENESIS_LABELS_CSV` | label file (default `manifests/interventions_editors/labels_genesis_v1.csv`) |
@@ -36,7 +36,7 @@ python -I run_readout.py --model <model> --stage e0          # all layers, PCA16
 python -I run_readout.py --model <model> --stage sigstar     # ltx25_22b, cosmos25_2b only (noise level selection)
 python -I ../edits/fixed_readout_edits.py --model <model>    # also creates readouts_extra (|future angle| heads + edited-variable heads)
 ```
-Outputs: `OUTPUT_ROOT/paper_runs_20261105/results/genesis_main/readouts/<model>/{readouts,readouts_extra}/<task>_<seed>_pca16_ordered_target/<target>/`.
+Outputs: `OUTPUT_ROOT/baseline_runs/results/genesis_main/readouts/<model>/{readouts,readouts_extra}/<task>_<seed>_pca16_ordered_target/<target>/`.
 Released: `readouts/interventions_editors/fixed_future_heads/`.
 
 ## 2. Graded deletion / exchange with fixed readouts (Table 21 except "PCA16 full random"; Figure 6(a)(b))
@@ -54,7 +54,7 @@ Outputs: `results/pooled_interventions/main/heads/<model>/<cell>/{future_head.np
 After generating the pooled-edit coordinates and control draws in section 2, calculate the control effect from those saved arrays:
 ```bash
 cd code/interventions_editors/pooled/edits
-python run_random_controls_saved_coordinates.py      # -> paper_runs_20261108_night/res/random_controls/old_window_savedz/<model>/<cell>/summary.json
+python run_random_controls_saved_coordinates.py      # -> temporal_and_shape_controls/res/random_controls/old_window_savedz/<model>/<cell>/summary.json
 python random_controls_tables.py                     # -> deletion_seed_mean.csv; Table 21 uses window=old_window_savedz, kind=random_full, alpha=1
 ```
 The raw-feature-space random control (`random_raw`, not printed) additionally needs re-extracted layer features and the

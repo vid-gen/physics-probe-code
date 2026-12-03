@@ -1,5 +1,5 @@
 #!/bin/bash
-T=${OUTPUT_ROOT}/paper_runs_20261105
+T=${OUTPUT_ROOT}/baseline_runs
 NAME=$1; G=$2; H=$3; shift 3
 tmp=$T/A/tasks_staged/$NAME.sh
 { echo "#!/bin/bash"; echo "# GPU_MEM_GB=$G"; echo "# HOST_MEM_GB=$H"; echo "# OWNER=A"; [ -n "${AFTER:-}" ] && echo "# AFTER=$AFTER"; [ -n "${AFTER_TASK:-}" ] && echo "# AFTER_TASK=$AFTER_TASK"; echo "set -uo pipefail"; echo "$*"; } > $tmp

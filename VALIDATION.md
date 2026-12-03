@@ -26,7 +26,7 @@ Open `outputs/observation/summary.json` and check the `table19` entry for 648 ex
 
 ## Compare the DINOv3 future predictions with Table 5
 
-Run the [Genesis future-motion example](README.md#dinov3-future). In `outputs/dinov3-future/metrics.csv`, select the `mean` row for each target to compare its three-split mean test R² with the paper.
+Run the [Genesis future-state guide](code/events_physion_depth/RUN_COMMANDS.md#genesis-future). In `outputs/dinov3-future/metrics.csv`, select the `mean` row for each target to compare its three-split mean test R² with the paper.
 
 | Target in the CSV | Table 5 mean test R² |
 |---|---:|

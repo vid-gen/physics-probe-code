@@ -1,6 +1,6 @@
 #!/bin/bash
 set -uo pipefail
-ROOT=${DATA_ROOT}; C=${PROBE_REPO}; T=${OUTPUT_ROOT}/paper_runs_20261105
+ROOT=${DATA_ROOT}; C=${PROBE_REPO}; T=${OUTPUT_ROOT}/baseline_runs
 ITEM=$1; TASK=$2; MODELS=$3; shift 3
 source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}" && conda activate diffusion_encoder
 case $TASK in mass) TAG=single_frame_mass; W=mass;; abo) TAG=material_abo; W=material;; paco) TAG=material_paco; W=material;; esac

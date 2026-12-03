@@ -6,12 +6,12 @@ provide a small CPU evaluation entry point. Source locations are recorded below.
 import numpy as np
 
 
-# Source: code/observation_controls/project/paper_runs_20261108_night/temporal_controls/readout/genesis_tc.py
+# Source: code/observation_controls/project/temporal_and_shape_controls/temporal_controls/readout/genesis_tc.py
 
 def r2(y, p):
     return float(1 - np.sum((y - p) ** 2) / np.sum((y - y.mean()) ** 2))
 
-# Source: code/observation_controls/project/paper_runs_20261109_genesis_material/material_readout/readout/m_cls.py
+# Source: code/observation_controls/project/genesis_material_readouts/material_readout/readout/m_cls.py
 
 def confusion(y, pred, k):
     y, pred = np.asarray(y, dtype=int), np.asarray(pred, dtype=int)

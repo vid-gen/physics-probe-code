@@ -2,7 +2,7 @@
 
 inputs : results/H_layerwise_long.csv + results/{abo_mass,paco_material}/<m>/layerwise.json (summarize_H.py),
          results/genesis_friction/{layerwise_friction.csv,single_cell.csv,scale/scale_table.csv},
-         results/abo_spins*/ (turntable protocol), previous-round tables (paper_runs_20261105/results/video_encoders_single_image).
+         results/abo_spins*/ (turntable protocol), previous-round tables (baseline_runs/results/video_encoders_single_image).
 outputs: results/layerwise_all.csv, results/fig_layerwise_*.{pdf,png}, results/summary.txt,
          results/supplementary_tables_20261106/{T1..T4 csv+md, supplementary_tables_20261106.xlsx, README.txt}
 """
@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261105"
+T = Path(os.environ.get("OUTPUT_ROOT", "")) / "baseline_runs"
 T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise"
 R = T2 / "results"
 SUP = R / "supplementary_tables_20261106"
@@ -228,7 +228,7 @@ def table41():
                      "unseen_lda": p["paco_out_lda"], "unseen_mlp": p["paco_out_mlp"], "n_pairs_seen": p["paco_n_seen"],
                      "n_pairs_unseen": p["paco_n_out"],
                      "note": "slightly smaller pair set (this model's own invalid instances additionally removed)" if bool(p["paco_pair_set_differs"]) else "",
-                     "source": "paper_runs_20261105/results/video_encoders_single_image/table1_video_rows.csv (previous round, single image, layer selected on validation among 4 candidates)"})
+                     "source": "baseline_runs/results/video_encoders_single_image/table1_video_rows.csv (previous round, single image, layer selected on validation among 4 candidates)"})
     return pd.DataFrame(rows)
 
 

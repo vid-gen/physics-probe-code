@@ -2,7 +2,7 @@
 import os
 import subprocess, sys
 from pathlib import Path
-T4 = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261108_night"))
+T4 = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "temporal_and_shape_controls"))
 B = Path(os.environ.get("VPLS_CODE", "")) / "dinov3_scale/bin"
 RES = T4 / "R/res/abo_mass"
 NL = {"dinov3_vits16": 12, "dinov3_vitb16": 12, "dinov3_vith16plus": 32, "dinov3_vit7b16": 40}

@@ -1,4 +1,4 @@
-"""New-shape generator = main-set generator (genesis_controlled_pack/03_code_and_protocol/physics_clearcontrast_20260918/
+"""New-shape generator = main-set generator (genesis_controlled_pack/03_code_and_protocol/high_contrast_motion/
 generate.py: same scene, ground, surfaces, colours, cameras, DT=1/256, 8 substeps/frame, 32 fps, 384x384 Rasterizer, entity
 segmentation mask, 'sliding' = no gravity compensation + 32 settle steps, other modes gravity-compensated) with the output
 format of the decorrelated supplement (Genesis_P1-4去相关补充包_20261106/03_code_and_protocol/generate_p14.py:

@@ -1,7 +1,7 @@
 """Level-1 replay for Genesis physical states / dynamical parameters (Tables 3, 8, 14, 15).
 
 Recomputes every paper number of these tables from the released per-sample predictions and manifest,
-using the released readout math (data_generation/physics_clearcontrast_20260918/probe_math.py), and the
+using the released readout math (data_generation/high_contrast_motion/probe_math.py), and the
 released bootstrap procedure of rerun_pipeline/analysis/p15_ci.py (re-implemented here without features).
 Run from anywhere:  python replay_level1.py   (paths are resolved relative to this file; CPU only)
 Outputs: replay_cells.csv (cell-level), replay_errors.csv (summary per item).
@@ -14,7 +14,7 @@ from scipy.stats import rankdata
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = os.path.abspath(os.path.join(HERE, '..', '..'))
 A = 'genesis_states_dynamics'
-spec = importlib.util.spec_from_file_location('probe_math', f'{REL}/code/{A}/data_generation/physics_clearcontrast_20260918/probe_math.py')
+spec = importlib.util.spec_from_file_location('probe_math', f'{REL}/code/{A}/data_generation/high_contrast_motion/probe_math.py')
 PM = importlib.util.module_from_spec(spec); spec.loader.exec_module(PM)
 SEEDS = [91801, 91802, 91803]
 TASKS_CI = ['mass', 'force', 'friction', 'gravity', 'rotation', 'contact', 'direction', 'kinematics', 'acceleration']

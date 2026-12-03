@@ -4,10 +4,10 @@ for _name in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS']:
     os.environ[_name]='2'
 from pathlib import Path
 import hashlib, importlib.util, json, sys, time
-ROOT=Path(os.environ.get('OUTPUT_ROOT', 'outputs'), 'original_runs/physics_clearcontrast_20260918')
-DATA=Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/physics_clearcontrast_20260918')
-OLD=Path(os.environ.get('OUTPUT_ROOT', 'outputs'), 'original_runs/genesis_physics_probe_20260828')
-GEN=Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/genesis_physics_probe_20260828')
+ROOT=Path(os.environ.get('OUTPUT_ROOT', 'outputs'), 'original_runs/high_contrast_motion')
+DATA=Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/high_contrast_motion')
+OLD=Path(os.environ.get('OUTPUT_ROOT', 'outputs'), 'original_runs/genesis_physics_probe')
+GEN=Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/genesis_physics_probe')
 SEEDS=[91801,91802,91803]
 FPS=32; DT=1/256; RES=384
 TASKS=['mass','force','friction','gravity','rotation','contact','kinematics','acceleration','direction']

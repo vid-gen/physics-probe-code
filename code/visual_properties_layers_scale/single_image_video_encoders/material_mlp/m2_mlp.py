@@ -43,7 +43,7 @@ SEEDS = (0, 1, 2)
 H_GRID = (256, 1024)
 P_GRID = (0.0, 0.3)
 WD_GRID = (1e-4, 1e-2)
-OUT = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261105/results/single_image_material_mlp"
+OUT = Path(os.environ.get("OUTPUT_ROOT", "")) / "baseline_runs/results/single_image_material_mlp"
 LOCKS = mlib.M / "locks"
 
 

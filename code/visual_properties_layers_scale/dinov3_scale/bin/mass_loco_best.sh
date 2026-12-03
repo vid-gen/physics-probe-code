@@ -1,6 +1,6 @@
 #!/bin/bash
 set -uo pipefail
-ROOT=${DATA_ROOT}; T2=${OUTPUT_ROOT}/paper_runs_20261108_night
+ROOT=${DATA_ROOT}; T2=${OUTPUT_ROOT}/temporal_and_shape_controls
 source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}" && conda activate diffusion_encoder
 K=$(python ${VPLS_CODE}/dinov3_scale/bin/mass_select_best.py $1) || exit 1
 echo "[loco_best] $1 best key $K"

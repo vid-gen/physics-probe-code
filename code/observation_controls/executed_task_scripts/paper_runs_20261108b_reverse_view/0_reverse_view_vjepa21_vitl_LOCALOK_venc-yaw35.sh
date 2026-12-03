@@ -1,5 +1,0 @@
-#!/bin/bash
-set -eo pipefail
-source ~/miniforge3/etc/profile.d/conda.sh && conda activate vjepa_probe
-cd ${DATA_ROOT}/paper_runs_20261108b_reverse_view/reverse_viewpoint/extract
-export V_WIN=w32 V_VIEW=yaw35 V_TASKS=; ${DATA_ROOT}/paper_runs_20261108b_reverse_view/bin/memwatch.sh vjepa21_vitl-yaw35 python -B venc_v.py --ckpt vjepa21_vitl --dataset main --tasks mass,friction,kinematics --modes ordered --out-root ${DATA_ROOT}/paper_runs_20261108b_reverse_view/features/genesis_rv/yaw35/w32/venc

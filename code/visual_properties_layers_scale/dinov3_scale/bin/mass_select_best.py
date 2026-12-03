@@ -4,7 +4,7 @@ and prints the key.  usage: python mass_select_best.py <model>"""
 import os
 import json, sys, re
 from pathlib import Path
-T2 = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261108_night"))
+T2 = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "temporal_and_shape_controls"))
 m = sys.argv[1]
 d = T2 / f"R/res/abo_mass/{m}/mlp"
 rows = []

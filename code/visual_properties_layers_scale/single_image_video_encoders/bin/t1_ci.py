@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261105"
+T = Path(os.environ.get("OUTPUT_ROOT", "")) / "baseline_runs"
 sys.path.insert(0, str(Path(os.environ.get("PROBE_REPO", "")) / "src"))
 os.environ.setdefault("MASS_PROBE_ROOT", str(ROOT))
 import numpy as np

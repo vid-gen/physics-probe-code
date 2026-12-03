@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Queue runner for paper_runs_20261106_layerwise (copied from paper_runs_20261105/A/runner.py).
+"""Queue runner for paper_runs_20261106_layerwise (copied from baseline_runs/A/runner.py).
 
 Protocol (plan.txt section 3):
   pending/*.sh with header lines

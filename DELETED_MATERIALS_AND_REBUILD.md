@@ -32,7 +32,7 @@ V2F_SAVE_HEADS="$OUTPUT_ROOT/rebuilt_heads" python scripts/v2_fair/e_r_run_reado
 
 For material, use `--tasks abo` or `--tasks paco` and the original invalid-instance union and pair definitions. The all-block and model-size experiments require their corresponding layerwise specifications. Model-specific wrappers and configuration choices are in [visual commands](code/visual_properties_layers_scale/RUN_COMMANDS.md).
 
-Full-PACO extraction uses the scripts in `supplement_full_paco_20261112/code/tasks/`, including `10_videomaev2_g_extract.sh`, `10_videoprism_l_extract.sh`, the LTX-2.5 extraction shards, and MiniMax-H3 extraction shards. Follow [full-PACO commands](supplement_full_paco_20261112/code/RUN_COMMANDS.md) for the exact model and split. The minimal packages retain selected paper configurations and the LTX mass layer comparison; additional search runs are regenerated when needed.
+Full-PACO extraction uses the scripts in `paco_material_abo_mass/code/tasks/`, including `10_videomaev2_g_extract.sh`, `10_videoprism_l_extract.sh`, the LTX-2.5 extraction shards, and MiniMax-H3 extraction shards. Follow [full-PACO commands](paco_material_abo_mass/code/RUN_COMMANDS.md) for the exact model and split. The minimal packages retain selected paper configurations and the LTX mass layer comparison; additional search runs are regenerated when needed.
 
 ### Genesis physical states, parameters, and direction
 
@@ -52,11 +52,11 @@ The first command reconstructs frozen features. The second refits readouts; to r
 Install main data plus the needed viewpoint/new-shape package, or the material package for material controls. Under `code/observation_controls/project`, use the matching run layout:
 
 ```bash
-cd paper_runs_20261108_night/temporal_controls/extract
+cd temporal_and_shape_controls/temporal_controls/extract
 python -I perframe.py --model dinov3_vitl16 --shard 0/3
 ```
 
-Run all three shards. Viewpoint extraction uses `paper_runs_20261108b_reverse_view/reverse_viewpoint/extract/perframe_v.py`; shape and material controls use their corresponding extraction folders. The [observation commands](code/observation_controls/RUN_COMMANDS.md) specify camera, condition, frame-window, and model settings. The minimal package retains the paper's MLP control heads. Its feature arrays and fixed/refit predictions are generated locally.
+Run all three shards. Viewpoint extraction uses `reverse_view_and_material_controls/reverse_viewpoint/extract/perframe_v.py`; shape and material controls use their corresponding extraction folders. The [observation commands](code/observation_controls/RUN_COMMANDS.md) specify camera, condition, frame-window, and model settings. The minimal package retains the paper's MLP control heads. Its feature arrays and fixed/refit predictions are generated locally.
 
 ### Audio and tactile inputs
 

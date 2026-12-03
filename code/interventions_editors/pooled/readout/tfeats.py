@@ -1,6 +1,6 @@
 """Unified loader for the Genesis layer features in T/features/genesis (two layouts, both fp16 on disk -> float64 here).
 
-T = OUTPUT_ROOT/paper_runs_20261105 (run root).  The feature files were deleted after acceptance; this loader documents
+T = OUTPUT_ROOT/baseline_runs (run root).  The feature files were deleted after acceptance; this loader documents
 their layout and is needed to rerun the readouts / edits from re-extracted features.
 venc layout (V-JEPA 2.1-L, Qwen3-VL-8B vision; video-encoder extractor):
     T/features/genesis/<ckpt>/main/<episode_id>.npz   keys {mode}_{pool} (L,D), layer_names, sample_id, video_sha
@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(os.environ.get('OUTPUT_ROOT', 'outputs'))
-T = ROOT / 'paper_runs_20261105'
+T = ROOT / 'baseline_runs'
 FROOT = T / 'features/genesis'
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'genesis_data'))
 from mass_probe.genesis import data as D

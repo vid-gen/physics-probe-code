@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T = Path(os.environ.get("OUTPUT_ROOT", "")) / 'paper_runs_20261105'
+T = Path(os.environ.get("OUTPUT_ROOT", "")) / 'baseline_runs'
 RES = Path(os.environ.get("OUTPUT_ROOT", "")) / 'paper_runs_20261106_layerwise/results/genesis_friction'
 MAIN = ['dinov3_vitl16', 'vjepa21_vitl', 'qwen3vl_8b_vis', 'ltx25_22b', 'vggt_1b', 'cosmos25_2b']
 NAME = {'dinov3_vitl16': 'DINOv3-L', 'vjepa21_vitl': 'V-JEPA 2.1-L', 'qwen3vl_8b_vis': 'Qwen3-VL-8B vis', 'ltx25_22b': 'LTX-2.5',

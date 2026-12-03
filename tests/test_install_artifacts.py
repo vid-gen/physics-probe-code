@@ -25,10 +25,10 @@ class ArtifactInstaller(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def bundle(self, name='readouts/example.txt', payload=b'test fixture', symlink=False):
+    def bundle(self, name='readouts/example.txt', payload=b'test fixture', symlink=False, member=None):
         path = self.downloads / 'example.zip'
         with zipfile.ZipFile(path, 'w') as archive:
-            info = zipfile.ZipInfo(name)
+            info = zipfile.ZipInfo(name if member is None else member)
             info.external_attr = ((stat.S_IFLNK if symlink else stat.S_IFREG) | 0o644) << 16
             archive.writestr(info, payload)
         tables = {
@@ -58,6 +58,18 @@ class ArtifactInstaller(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'different existing file'):
             installer.install(self.root, self.downloads)
         self.assertEqual(dest.read_bytes(), different)
+
+    def test_published_paco_archive_installs_under_current_directory(self):
+        old = 'supplement_full_paco_20261112/readouts/example.txt'
+        current = 'paco_material_abo_mass/readouts/example.txt'
+        for member in (old, current):
+            with self.subTest(member=member):
+                _, payload = self.bundle(current, member=member)
+                installer.install(self.root, self.downloads, check_only=True)
+                installer.install(self.root, self.downloads)
+                self.assertEqual((self.root / current).read_bytes(), payload)
+                self.assertFalse((self.root / old).exists())
+                (self.root / current).unlink()
 
     def test_parent_path_is_rejected(self):
         self.bundle('../escaped.txt')

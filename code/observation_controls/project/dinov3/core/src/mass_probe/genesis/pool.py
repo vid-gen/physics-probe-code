@@ -1,6 +1,6 @@
 """掩码 -> token 时空网格权重，以及 target / global / delta 三种池化（全部 fp32）。
 
-基线做法（physics_allmodels_32x384_20260923/genesis_core/extract.py:51-62）：
+基线做法（motion_encoders_32x384/genesis_core/extract.py:51-62）：
   w = F.avg_pool3d(m[None,None], (2,16,16), (2,16,16)).flatten()        # 每个 tubelet token 的掩码覆盖率（不二值化）
   target = Σ w·z / Σw ;  global = z.mean(0) ;
   delta  = 后半时间 token 加权均值 − 前半（权重 tw），断言前后两半 Σw>0。

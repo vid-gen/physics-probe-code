@@ -1,4 +1,4 @@
-"""v2_fair single-image adapter for the frozen video encoders (paper_runs_20261105, video_encoders_single_image).
+"""v2_fair single-image adapter for the frozen video encoders (baseline_runs, video_encoders_single_image).
 
 Used through 00_extract.py's ``--model venc_v2f:<name>`` hook (module exports SPECS + build); no frozen file changed.
 
@@ -47,7 +47,7 @@ SPECS: Dict[str, ModelSpec] = {
         autocast_dtype="bfloat16",
         extra={"num_layers": L, "patch_size": p, "approx_params_m": pm, "venc_ckpt": ck,
                "exclude_from_invalid_union": True,
-               "image_protocol": "venc T==1 image protocol (see module doc)", "role": "paper_runs_20261105 video_encoders_single_image"},
+               "image_protocol": "venc T==1 image protocol (see module doc)", "role": "baseline_runs video_encoders_single_image"},
     )
     for name, (ck, L, p, ms, mt, pm, bm, bmat) in _V.items()
 }

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T4 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261108_night"
+T4 = Path(os.environ.get("OUTPUT_ROOT", "")) / "temporal_and_shape_controls"
 RN = T4 / "R/res/abo_mass"
 LW = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise/results/abo_mass"
 OUT = T4 / "results/dinov3_scale_abo_mass"

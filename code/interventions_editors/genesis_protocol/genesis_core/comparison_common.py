@@ -6,9 +6,9 @@ import sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT.parents[1]
-PARENT = WORK / 'physics_bl_comparison_20260922'
-CAMERA = WORK / 'physics_camera_20260923'
-DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/physics_allmodels_32x384_20260923/genesis_core')
+PARENT = WORK / 'base_large_comparison'
+CAMERA = WORK / 'camera_viewpoints'
+DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/motion_encoders_32x384/genesis_core')
 PREVIOUS_DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/physics_videomaev2_20260923')
 sys.path.insert(0, str(PARENT))
 import experiment_common as C
@@ -35,7 +35,7 @@ def task_rows(task, seed):
 
 def video_path(row, view='original'):
     if view == 'original': return Path(row['episode_dir']) / 'video.npz'
-    return Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/physics_camera_20260923/episodes') / view / row['episode_id'] / 'video.npz'
+    return Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/camera_viewpoints/episodes') / view / row['episode_id'] / 'video.npz'
 
 def feature_path(row, model, view='original'):
     return DATA / 'features' / model / view / (row['episode_id'] + '.npz')

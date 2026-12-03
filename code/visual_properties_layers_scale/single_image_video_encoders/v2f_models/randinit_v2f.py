@@ -1,4 +1,4 @@
-"""random_init_controls random-initialisation controls for the v2_fair single-image boards (paper_runs_20261105).
+"""random_init_controls random-initialisation controls for the v2_fair single-image boards (baseline_runs).
 
 Same architecture, input geometry, precision, layers and pooling as the trained rows; only the weights are replaced
 by the architecture's own constructor initialisation drawn with torch.manual_seed(0):
@@ -24,7 +24,7 @@ SEED = 0
 def _spec(base: ModelSpec, name: str) -> ModelSpec:
     e = dict(base.extra)
     e.update({"random_init": True, "random_init_seed": SEED, "trained_row": base.name,
-              "exclude_from_invalid_union": True, "role": "paper_runs_20261105 random_init_controls random-init control"})
+              "exclude_from_invalid_union": True, "role": "baseline_runs random_init_controls random-init control"})
     return dataclasses.replace(base, name=name, extra=e)
 
 

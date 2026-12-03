@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T = Path(os.environ.get("OUTPUT_ROOT", "")) / 'paper_runs_20261105'
+T = Path(os.environ.get("OUTPUT_ROOT", "")) / 'baseline_runs'
 T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / 'paper_runs_20261106_layerwise'
 _BEXT = str(Path(os.environ.get("GENESIS_CODE", "")) / 'rerun_pipeline/extract_c')
 if _BEXT not in sys.path:

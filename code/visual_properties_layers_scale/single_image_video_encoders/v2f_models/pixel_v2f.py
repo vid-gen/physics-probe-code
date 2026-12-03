@@ -1,4 +1,4 @@
-"""pixel_baselines low-level pixel baselines for the v2_fair single-image boards (paper_runs_20261105).
+"""pixel_baselines low-level pixel baselines for the v2_fair single-image boards (baseline_runs).
 
 pixel_patch16 : tokens = raw RGB of each 16x16 patch ([0,1], flattened 16*16*3 = 768-d), same letterbox / side
                 (mass 256 -> 16x16 grid, material 512 -> 32x32 grid, = DINOv3-L) and the same v2_fair object pooling

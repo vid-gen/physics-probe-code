@@ -12,150 +12,146 @@ English | [简体中文](docs/i18n/README_zh.md)
   <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts"><img src="assets/badges/huggingface.svg" alt="Download the data and trained readouts"></a>
 </p>
 
-[Run the CPU example](#first-run) · [Reproduce DINOv3 on Table 5](#dinov3-future) · [Find another experiment](#experiment-index)
+[Repository layout](#layout) · [Installation](#installation) · [Data and checkpoints](#downloads) · [Evaluation](#evaluation) · [Training](#training)
 
 </div>
 
 <p align="center"><a href="assets/introduction.pdf"><img src="assets/introduction.png" width="100%" alt="Study overview showing the physical targets, models and experiments."></a></p>
 
-## Get the code
+<a id="layout"></a>
+<a id="experiment-index"></a>
 
-Install [Git](https://git-scm.com/downloads) and [Python 3.12](https://www.python.org/downloads/). Clone the repository and run the following examples from its root directory.
+## Repository Layout
 
-```sh
+The six modules under `code/` probe physical information in frozen foundation models. Choose a module by the question you want to study. Its run guide gives the working directory, environment, inputs and commands.
+
+```text
+physics-probe-code/
+├── code/
+│   ├── visual_properties_layers_scale/  # Object properties, feature layers and model sizes
+│   ├── genesis_states_dynamics/         # Observed motion and physical parameters
+│   ├── audio_tactile/                   # Sound and touch
+│   ├── events_physion_depth/            # Events, future motion and video depth
+│   ├── observation_controls/            # Fixed and refitted readouts under changed observations
+│   └── interventions_editors/           # Deletion and exchange in frozen representations
+├── paco_material_abo_mass/             # PACO material recognition and LTX-2.5 mass prediction on ABO
+├── examples/                            # CPU examples with bundled inputs
+├── tools/                               # Select and install experiment packages
+├── env/                                 # Model and task environments
+└── replay/                              # Recompute metrics from experiment outputs
+```
+
+| Module and run guide | What you can do | Inputs |
+|---|---|---|
+| [Visual properties, layers and scale](code/visual_properties_layers_scale/RUN_COMMANDS.md) | Estimate mass, recognize material and compare readouts across layers and backbone sizes | ABO, PACO, Genesis |
+| [States and dynamics](code/genesis_states_dynamics/RUN_COMMANDS.md) | Recover position, velocity, motion direction and simulation parameters from video | Genesis |
+| [Audio and touch](code/audio_tactile/RUN_COMMANDS.md) | Estimate impact distance or recognize material from sound and touch | RealImpact audio, RCT tactile images |
+| [Events, future motion and depth](code/events_physion_depth/RUN_COMMANDS.md) | Judge physical consistency, recognize collisions, predict future motion and evaluate native depth | IntPhys2, SSv2, Physion++, Genesis, Bonn, TUM RGB-D |
+| [Observation controls](code/observation_controls/RUN_COMMANDS.md) | Compare fixed and refitted readouts after changes in time order, viewpoint, shape or material | Genesis control sets |
+| [Representation interventions](code/interventions_editors/RUN_COMMANDS.md) | Delete or exchange feature components and measure effects on fixed readouts or the [native predictor](code/interventions_editors/native/RUN_COMMANDS_native.md) | Genesis observations, trained heads and editors |
+
+For the full-PACO configurations and the associated LTX mass experiments, use the [PACO material and ABO mass guide](paco_material_abo_mass/code/RUN_COMMANDS.md). To locate a specific published result, look up its figure or table in the [paper-to-code map](PAPER_RESULTS_MAP.md).
+
+<a id="installation"></a>
+<a id="first-run"></a>
+
+## Installation
+
+Clone the repository. Run the following commands from its root.
+
+```bash
 git clone https://github.com/vid-gen/physics-probe-code.git
 cd physics-probe-code
 ```
 
-<a id="first-run"></a>
-
-## Run the CPU example
-
-Apply the released V-JEPA 2.1 readout to eight stored examples. The inputs are included in the repository. Choose the commands for your shell.
+**CPU examples.** Create and activate a Python 3.12 environment using the block for your shell, then install the dependencies.
 
 **Linux or macOS**
 
-```sh
+```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python examples/native_readout.py --output-dir outputs/native
+source .venv/bin/activate
 ```
 
 **Windows PowerShell**
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe examples/native_readout.py --output-dir outputs/native
+.\.venv\Scripts\Activate.ps1
 ```
 
-Look for **PASSED: 8 predictions** in the terminal. Open `outputs/native/predictions.csv` to inspect the four friction-scene and four rotation-scene predictions. To reproduce Table 19 from the bundled test predictions, follow [Check your results](VALIDATION.md#table-19).
-
-<a id="dinov3-future"></a>
-
-## Reproduce DINOv3 future motion in Table 5
-
-Choose this workflow for the three **Genesis** columns in the DINOv3 ViT-L/16 row. It extracts features from the observed part of each video and applies the released readouts to predict future displacement, angular velocity and signed accumulated rotation.
-
-### 1. Set up the environment
-
-Use Python 3.12 and a BF16-capable NVIDIA GPU for this workflow. In the repository root, create and activate an environment for the feature extractor.
-
-**Linux**
-
-```sh
-python3.12 -m venv .venv-dino
-source .venv-dino/bin/activate
+```bash
+python -m pip install -r requirements.txt
 ```
 
-**Windows PowerShell**
+**Feature extraction and training.** Choose the environment for your backbone and processing stage. Several modules share an encoder environment.
 
-```powershell
-py -3.12 -m venv .venv-dino
-.\.venv-dino\Scripts\Activate.ps1
-```
-
-Install PyTorch and torchvision using the CUDA build for your system and driver. For example, use the following command for CUDA 13.0. [PyTorch installation options](https://pytorch.org/get-started/locally/)
-
-```sh
-python -m pip install torch==2.12.1 torchvision==0.27.1 --index-url https://download.pytorch.org/whl/cu130
-```
-
-Install the remaining dependencies and check that the active environment reports `True` for CUDA and BF16.
-
-```sh
-python -m pip install -r requirements-dinov3-future.txt
-python -c "import torch; print(torch.cuda.is_available(), torch.cuda.is_bf16_supported())"
-```
-
-### 2. Download the experiment data and readouts
-
-Download and unpack the two required ZIPs (**488.5 MB**). The Genesis archive supplies the videos, target masks, ground truth and split assignments. The readout archive supplies the nine fitted heads for the three targets and three splits.
-
-```sh
-python tools/prepare_experiment.py genesis-future --model dinov3_vitl16 --install
-```
-
-### 3. Download DINOv3 ViT-L/16
-
-Request access on the [official model page](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m). Once access is granted, sign in with that account and download the configuration and weights (about 1.21 GB).
-
-```sh
-hf auth login
-hf download facebook/dinov3-vitl16-pretrain-lvd1689m config.json model.safetensors --revision ea8dc2863c51be0a264bab82070e3e8836b02d51 --local-dir models/dinov3-vitl16
-```
-
-### 4. Run the targets you want
-
-Run all three Table 5 targets together.
-
-```sh
-python tools/reproduce_dinov3_future.py run --weights models/dinov3-vitl16 --device cuda
-```
-
-To reproduce the displacement column alone, run the following command.
-
-```sh
-python tools/reproduce_dinov3_future.py run --weights models/dinov3-vitl16 --device cuda --target displacement --output outputs/dino-displacement
-```
-
-For angular velocity or accumulated rotation alone, set `--target` to `angular-velocity` or `rotation` and choose an output directory for that target.
-
-### 5. Read the results
-
-Open `outputs/dinov3-future/` for the three-target run, or `outputs/dino-displacement/` for the displacement example.
-
-| File | What to look for |
-|---|---|
-| `metrics.csv` | Find the `mean` row for each target and compare its test R² with Table 5. The paper reports **0.535** for displacement, **0.058** for angular velocity and **0.104** for signed accumulated rotation. |
-| `predictions.csv` | Compare the predicted value and ground truth for each episode and split. The three-target run produces **356 rows** from **164 distinct clips**. |
-| `features/` | Reuse the extracted features to score the fixed heads again. For the default output directory, run `python tools/reproduce_dinov3_future.py score`. |
-
-<a id="experiment-index"></a>
-
-## Find another experiment
-
-Choose the scientific question first. The **package selector** lists the configurations available for a task and can install the corresponding ZIPs. For instance, these two commands list the Genesis state models and preview the IntPhys2 parts required by LTX-2.5. Add `--install` to the second to download them. Online installation uses `huggingface_hub` (`python -m pip install huggingface_hub`). Use `--archive-dir <folder>` with previously downloaded ZIPs.
-
-```sh
-python tools/prepare_experiment.py genesis-states
-python tools/prepare_experiment.py intphys2 --model ltx25_22b
-```
-
-| Paper result | Inputs and package selector task | How to run the experiment |
+| Stage | Environment | Main software |
 |---|---|---|
-| Object mass / material (Table 2) | ABO / PACO media. Use the paper-to-code map for the selected head. `single-image` and `property-layers` cover the original and all-layer runs. For the supplement, choose `full-paco` for material, `abo-mass-unified` for LTX Table 2 mass or `abo-mass-layers` for its layer comparison | [Visual property readouts](code/visual_properties_layers_scale/RUN_COMMANDS.md) · [Full-PACO configurations](supplement_full_paco_20261112/code/RUN_COMMANDS.md) |
-| Observed states / physical parameters (Tables 3, 14), motion direction (Table 15) | Genesis, `genesis-states` or `genesis-direction` | [Extraction and readout by model](code/genesis_states_dynamics/RUN_COMMANDS.md) |
-| Sound / touch (Table 4) | RealImpact / RCT, `audio-touch` | [Audio and tactile pipelines](code/audio_tactile/RUN_COMMANDS.md) |
-| Event judgments / collisions / future motion (Table 5) | IntPhys2 `intphys2`, SSv2 `collision`, Genesis `genesis-future` | [Events §1–2 and future states §3](code/events_physion_depth/RUN_COMMANDS.md) |
-| Temporal, viewpoint, shape or material changes (Fig. 5, Table 19) | Genesis, `temporal-controls`, `viewpoint-controls`, `shape-controls`, `material-controls` | [Fixed and refitted readouts](code/observation_controls/RUN_COMMANDS.md) |
-| Layers and backbone scale (Figs. 3–4) | ABO, PACO or Genesis for the selected target. `genesis-friction-scale` covers the Genesis friction trajectories | [Layer and scale runs](code/visual_properties_layers_scale/RUN_COMMANDS.md) |
-| Deleting / exchanging features (Fig. 6, Tables 21–22) | Genesis, `pooled-edits`, `native-edits` or `native-edits-decorrelated` | [Fixed future heads](code/interventions_editors/RUN_COMMANDS.md) · [V-JEPA native predictor](code/interventions_editors/native/RUN_COMMANDS_native.md) |
-| Physion++ mass / speed or native depth | Physion++ `physion`; Bonn / TUM RGB-D `native-depth` | [Physion++](code/events_physion_depth/RUN_COMMANDS.md) · [Native depth](code/events_physion_depth/depth/RUN_COMMANDS_depth.md) |
+| Image and geometry encoders, many readout fits | `diffusion_encoder` | Python 3.10, PyTorch, torchvision |
+| Video encoders and generative backbones | `vjepa_probe`, `videoprism_jax`, `cosmos_probe`, `ltx25_probe`, `wow_probe`, `v2f_diffusion` | PyTorch or JAX/Flax, with model-specific libraries |
+| Audio and tactile encoders | `audio_enc`, `touch_probe`, `touch_tvl`, `touch_anytouch` | PyTorch, with torchaudio for audio and model-specific packages for touch |
+| Genesis simulation and rendering | `genesis_sim2` | Genesis, PyTorch |
 
-For these research pipelines, open the guide in the last column for the extraction script, working directory, training or evaluation command, and expected files. For another model, look up `official_entry`, `exact_revision` and `conda_env` in [the model catalog](MODEL_SOURCES.csv), then use the corresponding [recorded Linux GPU environment](env/README.md). Use the Linux filesystem for multi-model archives with case-sensitive configuration names. The artifact release supplies Genesis inputs. Other benchmark media come from their original datasets.
+For example, create the Linux audio environment with Conda as follows. For another backbone, look up its `conda_env` in the [model catalog](MODEL_SOURCES.csv) and use the CUDA and library versions in the [environment guide](env/README.md).
 
-[Package contents](ARTIFACTS.md) · [Paper-to-code map](PAPER_RESULTS_MAP.md) · [Genesis sample layout](GENESIS_DATA.md) · [Rebuild missing heads or preprocessing](DELETED_MATERIALS_AND_REBUILD.md) · [Check your results](VALIDATION.md)
+```bash
+PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu124 conda env create -f env/audio_enc/environment.yml
+conda activate audio_enc
+```
+
+<a id="downloads"></a>
+
+## Data and Checkpoints
+
+| Download | Contents | Used for |
+|---|---|---|
+| [Genesis main ZIP · 453 MB](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/84f95c6052575059138b615a61b519210086d81b/raw-genesis-main-001.zip?download=true) | Videos, target masks, states and grouped splits for 1,332 trajectories | Main Genesis experiments |
+| [Genesis control sets](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) | Separate ZIPs for viewpoint, new shape, material and decorrelated friction | The corresponding observation or intervention experiment |
+| [Trained readouts and editors](ARTIFACTS.md) | Fitted task heads and representation edits, packaged by experiment | Evaluation and interventions |
+| [Official backbone checkpoints](MODEL_SOURCES.md) | Model sources, revisions, layers and pooling settings | Feature extraction |
+
+To install the inputs for one model, list the available configurations for a task and pass its model ID to the installer. For example, the following commands install the Genesis state and parameter inputs for VGGT.
+
+```bash
+python -m pip install huggingface_hub
+python tools/prepare_experiment.py genesis-states
+python tools/prepare_experiment.py genesis-states --model vggt_1b_frame --install
+```
+
+The installer places Genesis samples in `data/genesis/`, splits in `manifests/` and trained heads in `readouts/`. For other datasets, follow the data setup in the selected module's guide. See the [Genesis data layout](GENESIS_DATA.md) to load a video, its mask and its simulated states.
+
+<a id="evaluation"></a>
+
+## 1. Evaluation
+
+In the CPU environment, run either example from the repository root.
+
+```bash
+python examples/native_readout.py --output-dir outputs/native
+python examples/replay_observation_controls.py --output-dir outputs/observation
+```
+
+| Entry point | Input → output |
+|---|---|
+| `native_readout.py` | Apply fitted V-JEPA 2.1 heads to eight bundled feature vectors. Open `outputs/native/predictions.csv` for the friction- and rotation-scene predictions. |
+| `replay_observation_controls.py` | Recompute observation-control metrics from bundled per-sample predictions. Open `outputs/observation/comparisons.csv` for individual comparisons and `summary.json` in the same directory for totals. |
+
+To evaluate raw inputs, open the module guide, extract features with the recorded backbone configuration, and apply the fitted head on the supplied test split. For native video depth, run the model's depth head directly using the [depth inference guide](code/events_physion_depth/depth/RUN_COMMANDS_depth.md).
+
+<a id="training"></a>
+
+## 2. Train a Readout
+
+Keep the backbone frozen and train the task head on the released splits. For example, to fit a linear distance readout on AudioMAE features, activate `audio_enc` and complete the **RealImpact data and clip setup** in the [audio guide](code/audio_tactile/RUN_COMMANDS.md). That setup defines `OUTPUT_ROOT` and prepares the audio work directory. Run the following commands.
+
+```bash
+cd "$OUTPUT_ROOT/audio_encoder"
+python src/ri_extract_audiomae.py --stage extract
+python src/ri_distance_probe.py --stage linear --encoders audiomae --probes linear --layers 4 8 12 --out_dir outputs/ri_probe/audiomae_distance
+```
+
+The extractor writes the feature arrays to `outputs/ri/` inside the audio work directory. Open `outputs/ri_probe/audiomae_distance/results.csv` for the evaluation scores and `splits.json` in the same directory for the fold assignments. For a visual target, use the [property training commands](code/visual_properties_layers_scale/RUN_COMMANDS.md) or the [Genesis state and parameter commands](code/genesis_states_dynamics/RUN_COMMANDS.md).
 
 ## Acknowledgements
 

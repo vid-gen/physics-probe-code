@@ -3,7 +3,7 @@ set -uo pipefail
 ENV=$1; MODEL=$2; TASKS=$3; shift 3
 ROOT=${DATA_ROOT}
 C=${PROBE_REPO}
-T=${OUTPUT_ROOT}/paper_runs_20261105
+T=${OUTPUT_ROOT}/baseline_runs
 source "${CONDA_SH:-$HOME/miniforge3/etc/profile.d/conda.sh}" && conda activate $ENV
 export PYTHONDONTWRITEBYTECODE=1 MASS_PROBE_ROOT=$ROOT HF_HUB_OFFLINE=1 HF_HOME=${MODEL_ROOT} \
        HF_TOKEN_PATH=$HOME/.cache/huggingface/token PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

@@ -263,7 +263,7 @@ def r2(y, p):
 
 
 def swap_metrics(y, base, p, donor):
-    """interventions.swap_metrics (physics_bl_comparison_20260922), verbatim logic."""
+    """interventions.swap_metrics (base_large_comparison), verbatim logic."""
     desired = y[donor] - y
     change = p - base
     valid = np.abs(desired) > 1e-9

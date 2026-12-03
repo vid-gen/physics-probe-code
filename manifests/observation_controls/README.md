@@ -2,7 +2,7 @@
 
 Videos are not released. This directory lists the samples, labels, splits and condition definitions actually used, and the
 generation parameters of the three supplementary Genesis data packages (their generation code is in
-`code/observation_controls/project/genesis_*_pack/` and `code/observation_controls/project/paper_runs_20261108_night/new_shapes/gen/`).
+`code/observation_controls/project/genesis_*_pack/` and `code/observation_controls/project/temporal_and_shape_controls/new_shapes/gen/`).
 
 ## Files
 | file | content |
@@ -24,7 +24,7 @@ generation parameters of the three supplementary Genesis data packages (their ge
 - **Viewpoint (yaw 35 deg, elevation 15 deg)**: the camera part ("01 new viewpoints") of the Genesis extension package. The saved
   simulator poses of the same trajectories were replayed and rendered from two new cameras (azimuth +35 deg; elevation +15 deg; same
   distance and field of view); states, labels, groups and splits are those of the main set; vx/vy stay in world coordinates.
-  Generation code: `project/genesis_extension_pack/03_code_and_protocol/physics_camera_20260923/` (render.py, prepare.py, protocol.json).
+  Generation code: `project/genesis_extension_pack/03_code_and_protocol/camera_viewpoints/` (render.py, prepare.py, protocol.json).
 - **New shapes (box, cylinder)**: new simulations (seed 20261107; mass supplement 2026-11-08). Box = the original 0.45 m cube;
   cylinder = upright, height 0.45 m, radius 0.2539 m (same base area, volume and mass 1 kg). Each condition (group x branch) is rendered
   once per shape with identical physical parameters and splits, so box/cylinder pairs are matched; initial conditions are newly sampled

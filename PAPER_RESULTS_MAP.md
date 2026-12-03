@@ -27,7 +27,7 @@ Item numbers follow the compiled paper: Tables 1-23 and Figures 1-11 are numbere
 | `area` | the part of the release that documents the item (code under `code/<area>/`, readouts under `readouts/<area>/`, ...) |
 
 Every path in the three path columns exists in this release (checked after merging, with brace expansions and placeholders
-expanded). Cells owned by the full-PACO supplementary run point into `supplement_full_paco_20261112/`.
+expanded). Cells owned by the full-PACO supplementary run point into `paco_material_abo_mass/`.
 
 ## Summary
 
@@ -111,7 +111,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `tables/table_visual_properties.tex`; rows: 180 (rounding 158, exact 22).
 - Mass: single-image ridge on ABO (random split and category held-out, log2-mass MAE); material: PCA-whitened LDA on PACO (seen-material and material held-out pairs, balanced accuracy). Retained and rank columns are computed from the displayed three-decimal scores.
-- The material columns of VideoPrism Large, VideoMAEv2 ViT-g, MiniMax-H3 and LTX-2.5, and the mass columns of LTX-2.5, come from the full-PACO supplementary run (`supplement_full_paco_20261112/`, 40,561 PACO instances).
+- The material columns of VideoPrism Large, VideoMAEv2 ViT-g, MiniMax-H3 and LTX-2.5, and the mass columns of LTX-2.5, come from the full-PACO supplementary run (`paco_material_abo_mass/`, 40,561 PACO instances).
 - Layer selection: the LTX-2.5 row uses candidate-layer values; the other layer-wise models use all-layer validation-selected values (see "Known discrepancies").
 - Original run directories: `dinov3/probe_repo/results/v2_fair/mass136/sam3`; `paper_runs_20261112_full_paco/results/paco_full_videoprism_l`; `paper_runs_20261112_full_paco/results/paco_full_videomaev2_g`; `paper_runs_20261112_full_paco/results/minimax_h3_paco/full_fallback/results`; `paper_runs_20261112_full_paco/results/ltx25_22b/v2f_paco_full`; `paper_runs_20261112_full_paco/results/ltx25_22b/v2f_mass`; `paper_runs_20261106_layerwise/results/abo_mass/dinov3_vitl16`; `paper_runs_20261106_layerwise/results/paco_material/dinov3_vitl16`; and 24 more
 - Model configurations: sam3 L24; VideoPrism Large (JAX, bf16), single image T=1, input 576 (32x32 cells); VideoMAEv2 ViT-g (bf16), single image as 16-frame static clip, input 448 (32x32 cells); MiniMax-H3 (bf16), single key frame, input 512 (16x16 cells), empty text; LTX-2.5 22B video branch (bf16), single frame, input 512 (16x16 cells), empty text, noise seeds 1000-1003; LTX-2.5 22B video branch, single frame, input 256 (8x8 cells), coverage-weighted mask pooling; dinov3_vitl16 L24; dinov3_vitl16; sam3; qwen3vl_8b_vis L25; and 22 more
@@ -119,7 +119,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 - Readouts: ridge; LDA (R3); PCA-whitened 64-d + LDA + cosine, threshold on validation (split S1, readout R3); PCA-whitened 64-d + LDA + cosine, threshold on validation (splits S2_f0-f2, test_kind unseen_unseen, readout R3); and 6 more
 - Readout files: `readouts/visual_properties_layers_scale/single_image/sam3/`; `readouts/visual_properties_layers_scale/layerwise/dinov3_vitl16/`; `readouts/visual_properties_layers_scale/layerwise/qwen3vl_8b_vis/`; `readouts/visual_properties_layers_scale/single_image/siglip2_base_512/`; `readouts/visual_properties_layers_scale/layerwise/vggt_1b/`; `readouts/visual_properties_layers_scale/layerwise/vjepa21_vitl/`; and 14 more
 - Prediction files: `predictions/visual_properties_layers_scale/single_image/sam3/`; `predictions/visual_properties_layers_scale/layerwise/dinov3_vitl16/`; `predictions/visual_properties_layers_scale/layerwise/qwen3vl_8b_vis/`; `predictions/visual_properties_layers_scale/single_image/siglip2_base_512/`; `predictions/visual_properties_layers_scale/layerwise/vggt_1b/`; `predictions/visual_properties_layers_scale/layerwise/vjepa21_vitl/`; and 14 more
-- Code: `code/visual_properties_layers_scale/probe_repo/scripts/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `code/visual_properties_layers_scale/single_image_video_encoders/`; `supplement_full_paco_20261112/replay/replay_level1.py`; `supplement_full_paco_20261112/code/tasks/20_ltx25_ro_v2f_mass.sh`; `supplement_full_paco_20261112/code/tasks/30_videoprism_l_full_readout.sh`; and 3 more
+- Code: `code/visual_properties_layers_scale/probe_repo/scripts/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `code/visual_properties_layers_scale/single_image_video_encoders/`; `paco_material_abo_mass/replay/replay_level1.py`; `paco_material_abo_mass/code/tasks/20_ltx25_ro_v2f_mass.sh`; `paco_material_abo_mass/code/tasks/30_videoprism_l_full_readout.sh`; and 3 more
 
 ### Table 3
 
@@ -148,7 +148,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `tables/table_events_future.tex`; rows: 18 (exact 18).
 - IntPhys2 (four physical laws, AUROC), SSv2 observed collisions (AUROC) and Genesis future states (test R2). The fixed future readouts used for the Genesis columns are released with the interventions area (`readouts/interventions_editors/fixed_future_heads/`).
-- Original run directories: `paper_runs_20261105/results/P0-6/intphys_v3/dinov3_vitl16_frame (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/dinov3_vitl16_frame/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/vjepa21_vitl (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vjepa21_vitl/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/qwen3vl_8b_vis (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/qwen3vl_8b_vis/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/vggt_1b_frame (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vggt_1b_frame/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/ltx25_22b (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/ltx25_22b/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/cosmos25_2b (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/cosmos25_2b/head_weights)`; `paper_runs_20261105/results/P0-2/dinov3_vitl16_frame`; `release_video_encoders/code/exp_ssv2/results/vjepa21_vitl`; and 10 more
+- Original run directories: `baseline_runs/results/P0-6/intphys_v3/dinov3_vitl16_frame (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/dinov3_vitl16_frame/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/vjepa21_vitl (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vjepa21_vitl/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/qwen3vl_8b_vis (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/qwen3vl_8b_vis/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/vggt_1b_frame (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vggt_1b_frame/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/ltx25_22b (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/ltx25_22b/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/cosmos25_2b (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/cosmos25_2b/head_weights)`; `baseline_runs/results/P0-2/dinov3_vitl16_frame`; `release_video_encoders/code/exp_ssv2/results/vjepa21_vitl`; and 10 more
 - Model configurations: DINOv3 ViT-L/16; V-JEPA 2.1 ViT-L; Qwen3-VL-8B vision tower (pre-merger); VGGT-1B; LTX-2.5; Cosmos-Predict2.5-2B (post-trained)
 - Data splits: IntPhys2 Main: 1,012 clips / 253 possible-impossible quadruplets; 5 outer folds grouped by quadruplet x 3 repetition seeds (splits intphys2/sgkf5_seed0..2); manifests/events_physion_depth/intphys/; SSv2 rule-labelled collision subset: train 1,600 / dev 320 (original train part) / test 400 (original validation part), balanced; manifests/events_physion_depth/ssv2/splits.csv; Genesis main set; mass scene (Disp. = future displacement) and rotation scene (Ang. = future signed angular velocity, Rot. = future signed accumulated rotation); 3 grouped splits (seeds 91801-91803)
 - Readouts: windowed MIL readout (R2-LSE: per-time-step MLP on standardized features + preceding-step difference, log-sum-exp pooling); layer/sigma/pool/hyper-parameters selected in inner folds; per-law AUROC of out-of-fold logits, mean of 3 seeds; attention pooling readout (R3), 3 training seeds (20261015-17) probability ensemble; layer / queries / threshold selected on dev only; test evaluated once; fixed future readout: standardized features -> PCA16 -> ridge; layer and alpha selected on validation, refit on train+val; test R2 averaged over 3 splits
@@ -164,9 +164,9 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 - Model configurations: LTX-2.5 final block (layer 48), noise 0.420
 - Data splits: ABO mass: 2,049 images, train 1,627 / validation 206 / random-split test 216; held-out categories = 49 leave-one-category-out folds (2,045 images); same samples as DINOv3/MAE; previous LTX-2.5 instance subset (31,274 instances; 8,229 seen-material test pairs), not the common set
 - Readouts: linear vs MLP, final block; ridge / MLP; LDA / MLP
-- Readout files: `supplement_full_paco_20261112/readouts/ltx25/abo_mass_layerwise/`
-- Prediction files: `supplement_full_paco_20261112/predictions/ltx25/abo_mass_layerwise/`; `supplement_full_paco_20261112/predictions/ltx25/paco_layerwise/`
-- Code: `code/visual_properties_layers_scale/probe_repo/scripts/`; `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `supplement_full_paco_20261112/replay/replay_level1.py`
+- Readout files: `paco_material_abo_mass/readouts/ltx25/abo_mass_layerwise/`
+- Prediction files: `paco_material_abo_mass/predictions/ltx25/abo_mass_layerwise/`; `paco_material_abo_mass/predictions/ltx25/paco_layerwise/`
+- Code: `code/visual_properties_layers_scale/probe_repo/scripts/`; `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `paco_material_abo_mass/replay/replay_level1.py`
 
 ### Figure 3
 
@@ -176,9 +176,9 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 - Model configurations: layer all blocks; LTX-2.5 layers 1-48, noise 0.420, input 256; LTX-2.5 layers 1-48, noise 0.420, input 512
 - Data splits: ABO mass: 2,049 images, train 1,627 / validation 206 / random-split test 216; held-out categories = 49 leave-one-category-out folds (2,045 images); same samples as DINOv3/MAE; previous LTX-2.5 instance subset, not the common set
 - Readouts: ridge; lda; ridge / MLP; LDA / MLP
-- Readout files: `readouts/visual_properties_layers_scale/layerwise/`; `supplement_full_paco_20261112/readouts/ltx25/abo_mass_layerwise/`
-- Prediction files: `predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv`; `supplement_full_paco_20261112/predictions/ltx25/abo_mass_layerwise/`; `supplement_full_paco_20261112/predictions/ltx25/paco_layerwise/metrics_R3_allkeys.csv`; `supplement_full_paco_20261112/predictions/ltx25/paco_layerwise_mlp/`
-- Code: `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `supplement_full_paco_20261112/code/tasks/21_ltx25_ro_lw_mass_ridge.sh`
+- Readout files: `readouts/visual_properties_layers_scale/layerwise/`; `paco_material_abo_mass/readouts/ltx25/abo_mass_layerwise/`
+- Prediction files: `predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv`; `paco_material_abo_mass/predictions/ltx25/abo_mass_layerwise/`; `paco_material_abo_mass/predictions/ltx25/paco_layerwise/metrics_R3_allkeys.csv`; `paco_material_abo_mass/predictions/ltx25/paco_layerwise_mlp/`
+- Code: `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `paco_material_abo_mass/code/tasks/21_ltx25_ro_lw_mass_ridge.sh`
 
 ### Figure 4
 
@@ -196,19 +196,19 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `figures/figure_observation_controls.tex`; rows: 180 (exact 177, rounding 3).
 - Fixed-readout loss and Refit heat strips; the original plotting script was not found, a reconstructed plotting script is released with the area code.
-- Original run directories: `paper_runs_20261108_night/results/genesis_时序/cells.csv`; `paper_runs_20261108b_reverse_view/results/genesis_倒放与机位/cells.csv`; `paper_runs_20261109_genesis_material/results/genesis_材质/cells.csv`; `paper_runs_20261108_night/results/genesis_新形状/cells.csv`
+- Original run directories: `temporal_and_shape_controls/results/genesis_时序/cells.csv`; `reverse_view_and_material_controls/results/genesis_倒放与机位/cells.csv`; `genesis_material_readouts/results/genesis_材质/cells.csv`; `temporal_and_shape_controls/results/genesis_新形状/cells.csv`
 - Model configurations: DINOv3 ViT-L/16; V-JEPA 2.1 ViT-L; Qwen3-VL-8B vision tower (pre-merger); VGGT-1B; LTX-2.5 (noise level t671); Cosmos-Predict2.5-2B post-trained (noise level t671)
 - Data splits: Genesis main set, friction batch (128 videos, 32 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis main set, mass batch (100 videos, 25 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis synthetic materials, original-shape design; synthetic-material design (288 videos, 48 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis synthetic materials, new-shape design (box/cylinder); synthetic-material design (288 videos, 48 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis main set, constant-velocity batch (192 videos, 48 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; and 4 more
 - Readouts: MLP (standardise -> PCA16 -> 16-128-out, wd/epochs selected on validation); Fixed: head trained on the original condition, applied unchanged; MLP (standardise -> PCA16 -> 16-128-out, wd/epochs selected on validation); Refit: retrained and layer reselected on this condition
 - Readout files: `readouts/observation_controls/genesis_regression/fixed/`; `readouts/observation_controls/genesis_regression/refit/`; `readouts/observation_controls/genesis_material/fixed/`; `readouts/observation_controls/genesis_material/refit/`
 - Prediction files: `predictions/observation_controls/genesis_regression_predictions.csv.gz`; `predictions/observation_controls/genesis_material_predictions.csv.gz`
-- Code: `code/observation_controls/project/paper_runs_20261108_night/`; `code/observation_controls/project/paper_runs_20261109_genesis_material/`; `code/observation_controls/project/paper_runs_20261108b_reverse_view/`
+- Code: `code/observation_controls/project/temporal_and_shape_controls/`; `code/observation_controls/project/genesis_material_readouts/`; `code/observation_controls/project/reverse_view_and_material_controls/`
 
 ### Figure 6(a)
 
 - TeX source: `figures/figure_deletion_friction.tex (figures/figure_intervention_v4.pdf)`; rows: 1 (exact 1).
 - The original plotting script was not found; a reconstructed script redraws the panel from the released data (`code/interventions_editors/figures/`).
-- Original run directories: `paper_runs_20261105/results/X2 (x2_mean.csv)`; `paper_runs_20261108_night/results/删除交换_全空间随机对照`; `plotting script not found`
+- Original run directories: `baseline_runs/results/X2 (x2_mean.csv)`; `temporal_and_shape_controls/results/删除交换_全空间随机对照`; `plotting script not found`
 - Model configurations: 6 models, pooled edits in the PCA16 space of the fixed future heads
 - Data splits: Genesis main set, mass/friction/rotation; 3 grouped partitions
 - Readouts: fixed future head; fixed context heads
@@ -219,7 +219,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Figure 6(b)
 
 - TeX source: `figures/figure_deletion_friction.tex (figures/figure_intervention_v4.pdf)`; rows: 1 (exact 1).
-- Original run directories: `paper_runs_20261105/results/X2 (x2_mean.csv)`; `paper_runs_20261108_night/results/删除交换_全空间随机对照`; `plotting script not found`
+- Original run directories: `baseline_runs/results/X2 (x2_mean.csv)`; `temporal_and_shape_controls/results/删除交换_全空间随机对照`; `plotting script not found`
 - Model configurations: 6 models, pooled edits in the PCA16 space of the fixed future heads
 - Data splits: Genesis main set, mass/friction/rotation; 3 grouped partitions
 - Readouts: fixed future head; fixed context heads
@@ -231,7 +231,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `figures/figure_deletion_friction.tex (figures/figure_intervention_v4.pdf)`; rows: 4 (exact 4).
 - Native V-JEPA 2.1-L predictor; reconstructed plotting script `code/interventions_editors/figures/plot_figure6c.py`.
-- Original run directories: `paper_runs_20261105/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`
+- Original run directories: `baseline_runs/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`
 - Model configurations: V-JEPA 2.1 ViT-L native encoder + frozen native predictor
 - Data splits: Genesis main set, friction task; test split of 3 grouped partitions (seeds 91801-91803), 32 test videos each
 - Readouts: fixed future head future__future_displacement
@@ -271,7 +271,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 - Readouts: -
 - Readout files: -
 - Prediction files: -
-- Code: `code/genesis_states_dynamics/data_generation/physics_clearcontrast_20260918/`; `replay/genesis_states_dynamics/replay_level1.py`
+- Code: `code/genesis_states_dynamics/data_generation/high_contrast_motion/`; `replay/genesis_states_dynamics/replay_level1.py`
 
 ### Table 9
 
@@ -287,7 +287,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Table 10
 
 - TeX source: `appendix/tables/F.2.tex`; rows: 39 (rounding 27, exact 12).
-- Original run directories: `dinov3/probe_repo/results/v2_fair/material/abo/dinov3_vitl16`; `dinov3/probe_repo/results/v2_fair/material/abo/mae_vitl16`; `dinov3/probe_repo/results/v2_fair/material/abo/siglip2_base_512`; `paper_runs_20261105/results/A_v2f/material/abo/vjepa21_vitl`; `paper_runs_20261105/results/A_v2f/material/abo/videomaev2_g`; `paper_runs_20261105/results/A_v2f/material/abo/qwen3vl_8b_vis`; `dinov3/probe_repo/results/v2_fair/material/abo/moge2_vitl`; `dinov3/probe_repo/results/v2_fair/material/abo/vggt_1b`; and 1 more
+- Original run directories: `dinov3/probe_repo/results/v2_fair/material/abo/dinov3_vitl16`; `dinov3/probe_repo/results/v2_fair/material/abo/mae_vitl16`; `dinov3/probe_repo/results/v2_fair/material/abo/siglip2_base_512`; `baseline_runs/results/A_v2f/material/abo/vjepa21_vitl`; `baseline_runs/results/A_v2f/material/abo/videomaev2_g`; `baseline_runs/results/A_v2f/material/abo/qwen3vl_8b_vis`; `dinov3/probe_repo/results/v2_fair/material/abo/moge2_vitl`; `dinov3/probe_repo/results/v2_fair/material/abo/vggt_1b`; and 1 more
 - Model configurations: layer L24; dinov3_vitl16; mae_vitl16; siglip2_base_512; vjepa21_vitl; videomaev2_g; qwen3vl_8b_vis; moge2_vitl; vggt_1b; sam3; and 5 more
 - Data splits: ABO seen-material test pairs (3,158); ABO 4 material hold-out folds, unseen-unseen pairs, mean of folds (12,695 pairs); ABO same-category test pairs (1,455)
 - Readouts: LDA (R3)
@@ -342,7 +342,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Table 15
 
 - TeX source: `appendix/tables/F.7.tex`; rows: 6 (exact 6).
-- Original run directories: `paper_runs_20261105/results/P0-3/readouts/dinov3_vitl16/readouts (direction_*_pca16_ordered_delta)`; `CI file paper_runs_20261105/results/P1-5/per_label_ci_dinov3_vitl16.csv`; `paper_runs_20261105/results/P0-3/readouts/vjepa21_vitl/readouts (direction_*_pca16_ordered_delta)`; `CI file paper_runs_20261105/results/P1-5/per_label_ci_vjepa21_vitl.csv`; `paper_runs_20261105/results/P0-3/readouts/qwen3vl_8b_vis/readouts (direction_*_pca16_ordered_delta)`; `CI file paper_runs_20261105/results/P1-5/per_label_ci_qwen3vl_8b_vis.csv`; `paper_runs_20261105/results/P0-3/readouts/vggt_1b/readouts (direction_*_pca16_ordered_delta)`; `CI file paper_runs_20261105/results/P1-5/per_label_ci_vggt_1b.csv`; and 4 more
+- Original run directories: `baseline_runs/results/P0-3/readouts/dinov3_vitl16/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_dinov3_vitl16.csv`; `baseline_runs/results/P0-3/readouts/vjepa21_vitl/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_vjepa21_vitl.csv`; `baseline_runs/results/P0-3/readouts/qwen3vl_8b_vis/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_qwen3vl_8b_vis.csv`; `baseline_runs/results/P0-3/readouts/vggt_1b/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_vggt_1b.csv`; and 4 more
 - Model configurations: dinov3_vitl16; vjepa21_vitl; qwen3vl_8b_vis; vggt_1b; ltx25_22b; cosmos25_2b
 - Data splits: direction scenario: 128 fixed test trajectories with held-out angles; 64 train / 32 val per partition; 3 partitions
 - Readouts: standardize + PCA16 + ridge predicting (cos, sin); layer and alpha selected on validation; angular MAE in degrees; CI = 2.5/97.5 percentiles of a 1000-replicate test-group bootstrap (rng 20261105) averaged over partitions
@@ -375,7 +375,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Table 18
 
 - TeX source: `appendix/tables/F.10.tex`; rows: 6 (exact 6).
-- Original run directories: `paper_runs_20261105/results/P0-6/intphys_v3/dinov3_vitl16_frame (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/dinov3_vitl16_frame/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/vjepa21_vitl (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vjepa21_vitl/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/qwen3vl_8b_vis (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/qwen3vl_8b_vis/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/vggt_1b_frame (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vggt_1b_frame/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/ltx25_22b (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/ltx25_22b/head_weights)`; `paper_runs_20261105/results/P0-6/intphys_v3/cosmos25_2b (readout heads: paper_runs_20261105/C/intphys/vroot/diffusion_encoder/results/intphys_v3/cosmos25_2b/head_weights)`
+- Original run directories: `baseline_runs/results/P0-6/intphys_v3/dinov3_vitl16_frame (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/dinov3_vitl16_frame/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/vjepa21_vitl (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vjepa21_vitl/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/qwen3vl_8b_vis (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/qwen3vl_8b_vis/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/vggt_1b_frame (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vggt_1b_frame/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/ltx25_22b (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/ltx25_22b/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/cosmos25_2b (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/cosmos25_2b/head_weights)`
 - Model configurations: DINOv3 ViT-L/16; V-JEPA 2.1 ViT-L; Qwen3-VL-8B vision tower (pre-merger); VGGT-1B; LTX-2.5; Cosmos-Predict2.5-2B (post-trained)
 - Data splits: IntPhys2 Main: 1,012 clips / 253 possible-impossible quadruplets; 5 outer folds grouped by quadruplet x 3 repetition seeds (splits intphys2/sgkf5_seed0..2); manifests/events_physion_depth/intphys/
 - Readouts: R0 = time-mean linear logistic; R1 = time-statistics MLP; R2-LSE = windowed MIL with log-sum-exp; R3 = attention pooling; all selected in inner folds; AUROC over all 1,012 out-of-fold clips, mean of 3 seeds
@@ -387,7 +387,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `appendix/f_results_3.tex`; rows: 1 (exact 1).
 - IntPhys2 PCA figures (Figures 7-10); the plotting data and a reconstructed plotting script are in `code/events_physion_depth/figures/`.
-- Original run directories: `paper_runs_20261108_night/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
+- Original run directories: `temporal_and_shape_controls/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
 - Model configurations: figure layer = modal LSE-selected layer per model (DINOv3 L18 = layer_index 17
 - Data splits: IntPhys2 Main 1,012 clips; PCA fitted on all clips; panel shows the clips of this law
 - Readouts: none (descriptive PCA of time-averaged, quadruplet-centred, z-scored features)
@@ -398,7 +398,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Figure 8
 
 - TeX source: `appendix/f_results_3.tex`; rows: 1 (exact 1).
-- Original run directories: `paper_runs_20261108_night/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
+- Original run directories: `temporal_and_shape_controls/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
 - Model configurations: figure layer = modal LSE-selected layer per model (DINOv3 L18 = layer_index 17
 - Data splits: IntPhys2 Main 1,012 clips; PCA fitted on all clips; panel shows the clips of this law
 - Readouts: none (descriptive PCA of time-averaged, quadruplet-centred, z-scored features)
@@ -409,7 +409,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Figure 9
 
 - TeX source: `appendix/f_results_3.tex`; rows: 1 (exact 1).
-- Original run directories: `paper_runs_20261108_night/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
+- Original run directories: `temporal_and_shape_controls/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
 - Model configurations: figure layer = modal LSE-selected layer per model (DINOv3 L18 = layer_index 17
 - Data splits: IntPhys2 Main 1,012 clips; PCA fitted on all clips; panel shows the clips of this law
 - Readouts: none (descriptive PCA of time-averaged, quadruplet-centred, z-scored features)
@@ -420,7 +420,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Figure 10
 
 - TeX source: `appendix/f_results_3.tex`; rows: 1 (exact 1).
-- Original run directories: `paper_runs_20261108_night/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
+- Original run directories: `temporal_and_shape_controls/results/IntPhys2_PCA特征数据 (pca_tsne.npz, coordinates mean_qc)`
 - Model configurations: figure layer = modal LSE-selected layer per model (DINOv3 L18 = layer_index 17
 - Data splits: IntPhys2 Main 1,012 clips; PCA fitted on all clips; panel shows the clips of this law
 - Readouts: none (descriptive PCA of time-averaged, quadruplet-centred, z-scored features)
@@ -432,13 +432,13 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `appendix/tables/F.11.tex`; rows: 648 (exact 648).
 - Fixed readouts and condition-specific Refit readouts are released separately (`readouts/observation_controls/.../fixed/` and `.../refit/<condition>/`). For DINOv3 ViT-L/16 and VGGT-1B (per-frame encoders, time-averaged) the shuffled and reversed conditions equal the original by construction.
-- Original run directories: `paper_runs_20261108_night/results/genesis_时序/cells.csv`; `paper_runs_20261108b_reverse_view/results/genesis_倒放与机位/cells.csv`; `paper_runs_20261108_night/results/genesis_新形状/cells.csv`; `paper_runs_20261109_genesis_material/results/genesis_材质/cells.csv`
+- Original run directories: `temporal_and_shape_controls/results/genesis_时序/cells.csv`; `reverse_view_and_material_controls/results/genesis_倒放与机位/cells.csv`; `temporal_and_shape_controls/results/genesis_新形状/cells.csv`; `genesis_material_readouts/results/genesis_材质/cells.csv`
 - Model configurations: DINOv3 ViT-L/16; V-JEPA 2.1 ViT-L; Qwen3-VL-8B vision tower (pre-merger); VGGT-1B; LTX-2.5 (noise level t671); Cosmos-Predict2.5-2B post-trained (noise level t671)
 - Data splits: Genesis main set, friction batch (128 videos, 32 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis main set, constant-velocity batch (192 videos, 48 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis main set, mass batch (100 videos, 25 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis synthetic materials, original-shape design; synthetic-material design (288 videos, 48 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; Genesis main set re-rendered yaw35 camera, friction batch (128 videos, 32 groups); grouped splits seeds 91801/91802/91803 (train/val/test ~1/2, 1/4, 1/4 of groups); test split; mean of 3 splits; and 14 more
 - Readouts: MLP (standardise -> PCA16 -> 16-128-out, wd/epochs selected on validation); Fixed: head trained on the original condition, applied unchanged; MLP (standardise -> PCA16 -> 16-128-out, wd/epochs selected on validation); Refit: retrained and layer reselected on this condition
 - Readout files: `readouts/observation_controls/genesis_regression/fixed/`; `readouts/observation_controls/genesis_regression/refit/`; `readouts/observation_controls/genesis_material/fixed/`; `readouts/observation_controls/genesis_material/refit/`
 - Prediction files: `predictions/observation_controls/genesis_regression_predictions.csv.gz`; `predictions/observation_controls/genesis_material_predictions.csv.gz`
-- Code: `code/observation_controls/project/paper_runs_20261108_night/`; `code/observation_controls/project/paper_runs_20261109_genesis_material/`; `code/observation_controls/project/paper_runs_20261108b_reverse_view/`
+- Code: `code/observation_controls/project/temporal_and_shape_controls/`; `code/observation_controls/project/genesis_material_readouts/`; `code/observation_controls/project/reverse_view_and_material_controls/`
 
 ### Table 20
 
@@ -450,12 +450,12 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 - Readouts: ridge; mlp; MLP (3-seed ensemble); LDA (R3); and 5 more
 - Readout files: `readouts/visual_properties_layers_scale/layerwise/dinov3_vitl16/`; `readouts/visual_properties_layers_scale/genesis_friction/dinov3_vitl16/`; `readouts/visual_properties_layers_scale/layerwise/vjepa21_vitl/`; `readouts/visual_properties_layers_scale/genesis_friction/vjepa21_vitl/`; `readouts/visual_properties_layers_scale/layerwise/qwen3vl_8b_vis/`; `readouts/visual_properties_layers_scale/genesis_friction/qwen3vl_8b_vis/`; and 9 more
 - Prediction files: `predictions/visual_properties_layers_scale/layerwise/dinov3_vitl16/`; `predictions/visual_properties_layers_scale/genesis_friction/dinov3_vitl16/`; `predictions/visual_properties_layers_scale/layerwise/vjepa21_vitl/`; `predictions/visual_properties_layers_scale/genesis_friction/vjepa21_vitl/`; `predictions/visual_properties_layers_scale/layerwise/qwen3vl_8b_vis/`; `predictions/visual_properties_layers_scale/genesis_friction/qwen3vl_8b_vis/`; and 9 more
-- Code: `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `supplement_full_paco_20261112/code/tasks/21_ltx25_ro_lw_mass_ridge.sh`; `supplement_full_paco_20261112/code/tasks/21_ltx25_mlp_lw_mass_id_g5.sh`; `supplement_full_paco_20261112/code/tasks/20_ltx25_ro_v2f_paco_full.sh`; `supplement_full_paco_20261112/code/tasks/21_ltx25_mlp_v2f_paco_full.sh`
+- Code: `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `paco_material_abo_mass/code/tasks/21_ltx25_ro_lw_mass_ridge.sh`; `paco_material_abo_mass/code/tasks/21_ltx25_mlp_lw_mass_id_g5.sh`; `paco_material_abo_mass/code/tasks/20_ltx25_ro_v2f_paco_full.sh`; `paco_material_abo_mass/code/tasks/21_ltx25_mlp_v2f_paco_full.sh`
 
 ### Figure 11
 
 - TeX source: `appendix/f_results_5.tex (figures/figure_model_size_full.pdf)`; rows: 72 (rounding 72).
-- Original run directories: `paper_runs_20261108_night/results (DINOv3 size, ABO mass)`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vits16`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vitb16`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vitl16`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vith16plus`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vit7b16`; `paper_runs_20261106_layerwise/results/genesis_friction/vjepa21_vitb`; `paper_runs_20261106_layerwise/results/genesis_friction/vjepa21_vitl`; and 35 more
+- Original run directories: `temporal_and_shape_controls/results (DINOv3 size, ABO mass)`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vits16`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vitb16`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vitl16`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vith16plus`; `paper_runs_20261106_layerwise/results/genesis_friction/dinov3_vit7b16`; `paper_runs_20261106_layerwise/results/genesis_friction/vjepa21_vitb`; `paper_runs_20261106_layerwise/results/genesis_friction/vjepa21_vitl`; and 35 more
 - Model configurations: dinov3_vits16; dinov3_vitb16; dinov3_vith16plus; dinov3_vit7b16; dinov3_vitl16; vjepa21_vitb; vjepa21_vitl; vjepa21_vitg; vjepa21_vitG; dinov3_vitl16 L24; and 9 more
 - Data splits: -
 - Readouts: linear; mlp
@@ -467,7 +467,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `appendix/tables/F.13.tex`; rows: 810 (exact 810).
 - Deletion and exchange with fixed future readouts; editors (LEACE erasers, PCA16 coordinates) in `editors/pooled_leace/`, fixed future and context heads in `readouts/interventions_editors/`.
-- Original run directories: `perm_global.json)`; `x2_mean.csv`; `paper_runs_20261108_night/results/删除交换_全空间随机对照/删除_三种子均值表.csv (window=old_window_savedz, kind=random_full, alpha=1)`; `per seed paper_runs_20261108_night/R/res/x2r/old_window_savedz/<model>/<cell>/summary.json`; `paper_runs_20261105/results/X2/main/dinov3_vitl16/mass_<seed>_future_displacement/summary.json (`; `paper_runs_20261105/results/X2/main/dinov3_vitl16/friction_<seed>_future_displacement/summary.json (`; `paper_runs_20261105/results/X2/main/vjepa21_vitl/mass_<seed>_future_displacement/summary.json (`; `paper_runs_20261105/results/X2/main/vjepa21_vitl/friction_<seed>_future_displacement/summary.json (`; and 20 more
+- Original run directories: `perm_global.json)`; `x2_mean.csv`; `temporal_and_shape_controls/results/删除交换_全空间随机对照/删除_三种子均值表.csv (window=old_window_savedz, kind=random_full, alpha=1)`; `per seed temporal_and_shape_controls/R/res/x2r/old_window_savedz/<model>/<cell>/summary.json`; `baseline_runs/results/X2/main/dinov3_vitl16/mass_<seed>_future_displacement/summary.json (`; `baseline_runs/results/X2/main/dinov3_vitl16/friction_<seed>_future_displacement/summary.json (`; `baseline_runs/results/X2/main/vjepa21_vitl/mass_<seed>_future_displacement/summary.json (`; `baseline_runs/results/X2/main/vjepa21_vitl/friction_<seed>_future_displacement/summary.json (`; and 20 more
 - Model configurations: DINOv3 ViT-L/16, pooled features of the fixed-head layer, edits in the PCA16 space of the fixed future head; V-JEPA 2.1 ViT-L, pooled features of the fixed-head layer, edits in the PCA16 space of the fixed future head; Qwen3-VL-8B (visual), pooled features of the fixed-head layer, edits in the PCA16 space of the fixed future head; LTX-2.5, pooled features of the fixed-head layer, edits in the PCA16 space of the fixed future head; VGGT-1B, pooled features of the fixed-head layer, edits in the PCA16 space of the fixed future head; Cosmos-Predict2.5-2B (post-trained), pooled features of the fixed-head layer, edits in the PCA16 space of the fixed future head
 - Data splits: Genesis main set, scene mass; test split of 3 grouped partitions (seeds 91801-91803); LEACE/heads fitted on train+val; Genesis main set, scene friction; test split of 3 grouped partitions (seeds 91801-91803); LEACE/heads fitted on train+val; Genesis main set, scene rotation; test split of 3 grouped partitions (seeds 91801-91803); LEACE/heads fitted on train+val
 - Readouts: fixed future head (PCA16 + ridge); fixed context ridge heads (PCA16) of the edited / non-target variable
@@ -479,7 +479,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 - TeX source: `appendix/tables/F.14.tex`; rows: 100 (exact 100).
 - Native V-JEPA 2.1-L predictor interventions; object / background token maps in `editors/native_vjepa21/`.
-- Original run directories: `paper_runs_20261105/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `paper_runs_20261105/results/P0-7 (edits_main/friction_p14_<seed>/<var>`; `expB_seedmean.csv scene=friction_p14 weights=main)`
+- Original run directories: `baseline_runs/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `baseline_runs/results/P0-7 (edits_main/friction_p14_<seed>/<var>`; `expB_seedmean.csv scene=friction_p14 weights=main)`
 - Model configurations: V-JEPA 2.1 ViT-L native encoder + frozen native predictor
 - Data splits: Genesis main set, rotation task; test split of 3 grouped partitions, 48 test videos each; Genesis main set, friction task; test split of 3 grouped partitions (seeds 91801-91803), 32 test videos each; Genesis decorrelated supplement, friction subset; test split of 3 grouped partitions, 40 test videos each
 - Readouts: fixed future head future__future_displacement; fixed future head future__future_angle; fixed context head ctx__end_position_y; fixed context head ctx__friction_mu; and 4 more
@@ -501,13 +501,13 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Text: Section 4
 
 - TeX source: `sections/4_results.tex`; rows: 16 (exact 11, rounding 5).
-- Original run directories: `as Table 3/14`; `paper_runs_20261105/results/X2/x2_mean.csv`; `paper_runs_20261108_night/results/删除交换_全空间随机对照`; `paper_runs_20261105/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `paper_runs_20261112_full_paco/results/ltx25_22b/v2f_paco_full`
+- Original run directories: `as Table 3/14`; `baseline_runs/results/X2/x2_mean.csv`; `temporal_and_shape_controls/results/删除交换_全空间随机对照`; `baseline_runs/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `paper_runs_20261112_full_paco/results/ltx25_22b/v2f_paco_full`
 - Model configurations: -; 6 models, pooled edits; V-JEPA 2.1 ViT-L native encoder + frozen native predictor; LTX-2.5 22B video branch (bf16), single frame, input 512 (16x16 cells), empty text, noise seeds 1000-1003
 - Data splits: Genesis main set, 3 grouped partitions (seeds 91801/91802/91803; train/val/test 622/306/404, 622/314/396, 606/322/404); test rows only; Genesis main set, 48 eligible combinations; Genesis main set, friction task; test split of 3 grouped partitions (seeds 91801-91803), 32 test videos each; PACO common instance set (40,561 instances = 41,249 - 688 shared exclusions; pooling fallback for instances without a >=50%-covered cell); seen-material test 13,893 pairs; held-out material test 3 folds 11,658 pairs; identical pairs to DINOv3/MAE
 - Readouts: -; fixed future head; fixed future head future__future_displacement; PCA64 + LDA + cosine
-- Readout files: `readouts/interventions_editors/fixed_future_heads/`; `readouts/interventions_editors/native_vjepa21/heads/`; `supplement_full_paco_20261112/readouts/ltx25/paco_unified/heads/`
-- Prediction files: `code/interventions_editors/figures/figure6ab_data.csv`; `predictions/interventions_editors/native/runs/`; `supplement_full_paco_20261112/predictions/ltx25/paco_unified/predictions.parquet`
-- Code: `replay/genesis_states_dynamics/replay_level1.py`; `code/interventions_editors/figures/make_figure6ab_data.py`; `replay/interventions_editors/native/replay_native_level1.py`; `supplement_full_paco_20261112/code/tasks/20_ltx25_ro_v2f_paco_full.sh`
+- Readout files: `readouts/interventions_editors/fixed_future_heads/`; `readouts/interventions_editors/native_vjepa21/heads/`; `paco_material_abo_mass/readouts/ltx25/paco_unified/heads/`
+- Prediction files: `code/interventions_editors/figures/figure6ab_data.csv`; `predictions/interventions_editors/native/runs/`; `paco_material_abo_mass/predictions/ltx25/paco_unified/predictions.parquet`
+- Code: `replay/genesis_states_dynamics/replay_level1.py`; `code/interventions_editors/figures/make_figure6ab_data.py`; `replay/interventions_editors/native/replay_native_level1.py`; `paco_material_abo_mass/code/tasks/20_ltx25_ro_v2f_paco_full.sh`
 
 ### Text: Section 4 (Mass and Material from Vision)
 
@@ -589,7 +589,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Text: Appendix (Feature-Space Visualizations)
 
 - TeX source: `appendix/f_results_3.tex`; rows: 6 (exact 6).
-- Original run directories: `see Table 5 rows`; `paper_runs_20261108_night/results/IntPhys2_PCA特征数据/separation_check.csv`
+- Original run directories: `see Table 5 rows`; `temporal_and_shape_controls/results/IntPhys2_PCA特征数据/separation_check.csv`
 - Model configurations: -
 - Data splits: -
 - Readouts: -
@@ -638,8 +638,8 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 - Data splits: PACO common instance set (40,561 instances = 41,249 - 688 shared exclusions; pooling fallback for instances without a >=50%-covered cell); seen-material test 13,893 pairs; held-out material test 3 folds 11,658 pairs; identical pairs to DINOv3/MAE
 - Readouts: -
 - Readout files: -
-- Prediction files: `supplement_full_paco_20261112/manifests/`
-- Code: `supplement_full_paco_20261112/manifests/tools/fallback_cells.py`
+- Prediction files: `paco_material_abo_mass/manifests/`
+- Code: `paco_material_abo_mass/manifests/tools/fallback_cells.py`
 
 ### Text: Appendix C (Friction Trajectories)
 
@@ -666,7 +666,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Text: Appendix E
 
 - TeX source: `appendix/e_implementation.tex`; rows: 1 (exact 1).
-- Original run directories: `paper_runs_20261105/results/X2/x2_mean.csv`; `paper_runs_20261108_night/results/删除交换_全空间随机对照`
+- Original run directories: `baseline_runs/results/X2/x2_mean.csv`; `temporal_and_shape_controls/results/删除交换_全空间随机对照`
 - Model configurations: 6 models, pooled edits
 - Data splits: Genesis main set, 48 eligible combinations
 - Readouts: fixed future head
@@ -710,7 +710,7 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 ### Text: Appendix F
 
 - TeX source: `appendix/f_results_6.tex`; rows: 11 (exact 9, rounding 2).
-- Original run directories: `paper_runs_20261105/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `paper_runs_20261105/results/X2/x2_mean.csv`; `paper_runs_20261108_night/results/删除交换_全空间随机对照`; `paper_runs_20261105/results/P0-7 (edits_main/friction_p14_<seed>/<var>`; `expB_seedmean.csv scene=friction_p14 weights=main)`
+- Original run directories: `baseline_runs/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `baseline_runs/results/X2/x2_mean.csv`; `temporal_and_shape_controls/results/删除交换_全空间随机对照`; `baseline_runs/results/P0-7 (edits_main/friction_p14_<seed>/<var>`; `expB_seedmean.csv scene=friction_p14 weights=main)`
 - Model configurations: V-JEPA 2.1 ViT-L native encoder + frozen native predictor; 6 models, pooled edits
 - Data splits: Genesis main set, friction task; test split of 3 grouped partitions (seeds 91801-91803), 32 test videos each; Genesis main set, 48 eligible combinations; Genesis decorrelated supplement, friction subset; test split of 3 grouped partitions, 40 test videos each; Genesis main set, rotation task; test split of 3 grouped partitions, 48 test videos each
 - Readouts: fixed future head future__future_displacement; fixed future head; fixed context head ctx__future_displacement; fixed context head ctx__future_angle; and 2 more
@@ -764,14 +764,14 @@ the affected rows.
    LTX-2.5 material curves in Figure 3 match the earlier layer-wise run point by point; the full-set per-layer values differ by up
    to 0.014 (LDA) and 0.020 (MLP). The earlier-run predictions and readouts are released under
    `predictions/visual_properties_layers_scale/layerwise/ltx25_22b/` and `readouts/visual_properties_layers_scale/layerwise/ltx25_22b/`;
-   the full-set per-layer results are in `supplement_full_paco_20261112/predictions/ltx25/paco_layerwise/` and
+   the full-set per-layer results are in `paco_material_abo_mass/predictions/ltx25/paco_layerwise/` and
    `paco_layerwise_mlp/`. The LTX-2.5 mass values are identical in both runs.
 2. **Table 2: layer selection of the LTX-2.5 row differs from the other layer-wise models.** The LTX-2.5 row uses the
    candidate-layer evaluation (mass: layer 29, noise level 0.420, 1.213 / 1.942; material: layer 48, 0.533 / 0.522), whereas
    DINOv3, V-JEPA 2.1, Qwen3-VL, VGGT and Cosmos use the layer selected on the validation split among all layers. With
    validation selection over all layers, LTX-2.5 obtains 1.191 / 1.832 for mass (layer 30) and 0.552 / 0.518 for material
-   (layer 46). These values are released as supplementary results in `supplement_full_paco_20261112/summaries/ltx25/` and
-   `supplement_full_paco_20261112/predictions/ltx25/{abo_mass_layerwise,paco_layerwise}/`.
+   (layer 46). These values are released as supplementary results in `paco_material_abo_mass/summaries/ltx25/` and
+   `paco_material_abo_mass/predictions/ltx25/{abo_mass_layerwise,paco_layerwise}/`.
 3. **Table 2: LTX-2.5 material Retained ratio 0.67.** The retained ratio is the held-out-material gain over chance divided by the
    seen-material gain over chance. Computed from the printed three-decimal scores it is (0.522 - 0.5) / (0.533 - 0.5) = 0.67;
    computed from the unrounded scores (0.521521, 0.533201) it is 0.648. All other Retained values agree under both

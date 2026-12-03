@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eo pipefail
+source ~/miniforge3/etc/profile.d/conda.sh && conda activate diffusion_encoder
+cd ${DATA_ROOT}/reverse_view_and_material_controls/reverse_viewpoint/readout
+${DATA_ROOT}/reverse_view_and_material_controls/bin/memwatch.sh fixed-ltx25_22b-mass python -I v_tc.py --model ltx25_22b --stage fixed --task mass

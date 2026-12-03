@@ -25,19 +25,19 @@ Layer indexing: every readout `summary.json` stores `setting.layer` counted from
 Environment: a Python environment with `genesis-world` (the later Genesis supplements on this cluster used
 genesis-world 1.3.3; the version used for the original 1,332-trajectory collection is not recorded in the package).
 ```
-cd data_generation/physics_clearcontrast_20260918
+cd data_generation/high_contrast_motion
 python plan.py                 # writes plan.json / view_plan.json: groups, branches, generating parameters and the three partitions (rng 20260918041)
 python generate.py             # Genesis rigid-body simulation + rendering (32 fps, 384x384, dt=1/256, 8 substeps per frame)
 python repair_visibility_g019.py   # pre-registered visibility check: re-plans one failing group (archives the failed output), then re-run generate.py
 python labels.py               # end / mean / parameter labels from states.npz (labels.json)
-cd ../physics_direction_freshholdout_20260918
+cd ../heldout_motion_directions
 python plan.py && python generate.py   # 128 extra direction trajectories with held-out angles (fixed test set of all partitions)
 ```
 Seeds: Genesis `gs.init(seed=2026091842)`; partition seeds 91801/91802/91803 (group-level split, ~1/2 train, 1/4 val, 1/4 test per scenario).
 To inspect the scenario counts in Table 8, count main-set rows in `GENESIS_SAMPLES.csv` grouped by `task`. Count distinct `group` values within each task for the base-condition counts.
 
 ## 1. Table 3 / Table 14 (first-round readouts of 10 models)
-Readout protocol (identical for all 10 models; `data_generation/physics_clearcontrast_20260918/readouts.py:run_feature`):
+Readout protocol (identical for all 10 models; `data_generation/high_contrast_motion/readouts.py:run_feature`):
 per target, per partition seed: standardize on train, PCA to 16 components, ridge with alpha in {1e-3,...,1e3};
 layer (and noise level for generative models) and alpha selected by validation MSE; preprocessing and ridge refitted on
 train+val; evaluated once on test. Table value = mean test R2 over the three partitions.

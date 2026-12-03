@@ -1,7 +1,7 @@
 """V-JEPA 2.1 native predictor core (generalised to the B student).
 
 Copied function-for-function from the read-only original
-  the native-predictor script of the Genesis controlled-experiment package (genesis_physics_probe_20260828/scripts/experiment_20260910_native.py)
+  the native-predictor script of the Genesis controlled-experiment package (genesis_physics_probe/scripts/native_prediction.py)
 (make_masks, normalize_rgb, context_rgb, predict_prefix, teacher_future, future_union_weights, score_tokens,
 load_models).  Only change: load_models/construct_* take the student size ('large' | 'base') so the 2.1-B
 distilled student (same ViT-G teacher, same 1664-d predictor output) runs the same protocol.

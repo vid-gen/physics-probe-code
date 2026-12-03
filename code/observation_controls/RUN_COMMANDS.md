@@ -24,19 +24,19 @@ For feature extraction, select the main, viewpoint, new-shape or material Genesi
   new-shape plan seed 20261107; material plan seed 20261109.
 - Model names: dinov3_vitl16, vjepa21_vitl, qwen3vl_8b_vis, vggt_1b, ltx25_22b, cosmos25_2b. Tasks (batches): mass, friction, kinematics.
 
-## 1. Main set: Original, first frame, last frame, two-frame block shuffle (run folder `paper_runs_20261108_night`)
+## 1. Main set: Original, first frame, last frame, two-frame block shuffle (run folder `temporal_and_shape_controls`)
 ```
 # labels recomputed over the 32/33-frame windows (env diffusion_encoder or vjepa_probe)
-cd paper_runs_20261108_night/temporal_controls/labels && python -I make_labels_window.py
-# features (examples; full list: executed_task_scripts/paper_runs_20261108_night/0_temporal_*.sh)
-cd paper_runs_20261108_night/temporal_controls/extract
+cd temporal_and_shape_controls/temporal_controls/labels && python -I make_labels_window.py
+# features (examples; full list: executed_task_scripts/temporal_and_shape_controls/0_temporal_*.sh)
+cd temporal_and_shape_controls/temporal_controls/extract
 python -I perframe.py --model dinov3_vitl16 --shard 0/3                       # env diffusion_encoder; also vggt_1b (8 shards)
 P_WIN=w32 python -B venc_win.py --ckpt vjepa21_vitl --dataset main --tasks mass,friction,kinematics --modes ordered,static,terminal,shuffle \
-    --out-root $DATA_ROOT/paper_runs_20261108_night/features/genesis_main          # env vjepa_probe; also qwen3vl_8b_vis
+    --out-root $DATA_ROOT/temporal_and_shape_controls/features/genesis_main          # env vjepa_probe; also qwen3vl_8b_vis
 P_WIN=w33 python run_ltx_genesis_P.py --group e0 --modes ordered --sigma selected --shard 0/4        # env ltx25_probe
 P_WIN=w33 python -I extract_cosmos_P.py --model cosmos25_2b --group e0 --modes ordered --sigmas selected --shard 0/4   # env cosmos_probe
 # readouts (env diffusion_encoder): every layer, 3 splits, ridge + MLP; then Fixed; then the table
-cd paper_runs_20261108_night/temporal_controls/readout
+cd temporal_and_shape_controls/temporal_controls/readout
 python -I genesis_tc.py --model <model> --stage check
 python -I genesis_tc.py --model <model> --stage anchor                     # reproduces the previous round (sanity gate)
 python -I genesis_tc.py --model <model> --stage run --task <mass|friction|kinematics> --cond <ordered|static|terminal|shuffle>
@@ -44,14 +44,14 @@ python -I genesis_tc.py --model <model> --stage fixed --task <mass|friction|kine
 python -I summary_tc.py                                                     # -> results/genesis_temporal/{cells.csv,selected_layers.csv,summary.txt}
 ```
 
-## 2. New shapes: box and cylinder (run folder `paper_runs_20261108_night`, data package `genesis_new_shapes_pack`)
+## 2. New shapes: box and cylinder (run folder `temporal_and_shape_controls`, data package `genesis_new_shapes_pack`)
 ```
 # data (env genesis_sim2): friction / constant-velocity batches were generated with genesis_new_shapes_pack/03_code_and_protocol
 #   (build_plan_shape.py -> generate_shape.py -> build_manifest_shape.py, preview_audit.py); the mass batch with new_shapes/gen:
-cd paper_runs_20261108_night/new_shapes/gen
+cd temporal_and_shape_controls/new_shapes/gen
 python build_plan_mass_shape.py ...            # -> plan_mass_shape.json (released)
 bash run_renders.sh                            # = generate_shape.py --plan plan_mass_shape.json --data $DATA_ROOT/genesis_new_shapes_pack/05_mass_batch_supplement/01_data --shard k/8, k=0..7
-python build_manifest_mass_shape.py ...        # see executed_task_scripts/paper_runs_20261108_night/1_shape_mass_render_manifest.sh
+python build_manifest_mass_shape.py ...        # see executed_task_scripts/temporal_and_shape_controls/1_shape_mass_render_manifest.sh
 cd ../labels && python -I make_labels_shape.py
 # features: Q_DATASET=shape Q_WIN=w32|w33 with q_perframe.py / q_venc.py / q_ltx.py / q_cosmos.py (see executed_task_scripts/*/1_shape_*.sh)
 cd ../extract && Q_DATASET=shape Q_WIN=w33 python -I q_cosmos.py --model cosmos25_2b --group e0 --modes ordered --sigmas selected --shard 0/2
@@ -62,9 +62,9 @@ python -I q_shape_lw.py --model <model> --stage fixed           # applies the se
 python -I summary_shape_q.py                                     # -> results/genesis_new_shapes/cells.csv (env vjepa_probe)
 ```
 
-## 3. Reversal, yaw 35 deg, elevation 15 deg (run folder `paper_runs_20261108b_reverse_view`, camera data from `genesis_extension_pack`)
+## 3. Reversal, yaw 35 deg, elevation 15 deg (run folder `reverse_view_and_material_controls`, camera data from `genesis_extension_pack`)
 ```
-cd paper_runs_20261108b_reverse_view/reverse_viewpoint/extract
+cd reverse_view_and_material_controls/reverse_viewpoint/extract
 V_WIN=w32 V_VIEW=elev15 V_TASKS=mass,friction,kinematics python -I perframe_v.py --model dinov3_vitl16 --shard 0/1
 V_WIN=w32 V_VIEW=elev15 python -B venc_v.py --ckpt vjepa21_vitl --dataset main --tasks mass,friction,kinematics --modes ordered --out-root <features>
 #   reversal: V_VIEW=orig with --modes reverse; LTX / Cosmos: run_ltx_genesis_V.py / extract_cosmos_V.py with V_WIN=w33
@@ -75,16 +75,16 @@ python -I v_tc.py --model <model> --stage run --task <task> --cond <reverse|yaw3
 python -I v_tc.py --model <model> --stage fixed --task <task>   # Fixed = section-1 normal heads
 python -I v_summary.py                                           # run by tasks/v_finish.sh -> results/genesis_reverse_viewpoint/cells.csv
 ```
-The camera renders themselves come from `project/genesis_extension_pack/03_code_and_protocol/physics_camera_20260923`
+The camera renders themselves come from `project/genesis_extension_pack/03_code_and_protocol/camera_viewpoints`
 (prepare.py -> render.py, protocol.json; pose replay of the saved simulator states).
 These archived renderers read `DATA_ROOT` (and optionally `CJK_FONT` for plot fonts). For re-rendering, resolve each `episode_dir` and `l_feature` to its local location before running `render.py` or `check_smoke.py`.
 
-## 4. Synthetic materials (run folder `paper_runs_20261109_genesis_material`, data package `genesis_material_pack`)
+## 4. Synthetic materials (run folder `genesis_material_readouts`, data package `genesis_material_pack`)
 ```
 # data (env genesis_sim2): bash genesis_material_pack/03_code_and_protocol/reproduce.sh prepare|render|audit <absolute output dir>
 #   (= build_plan_material.py --groups-a 48 --groups-b 48 --seed 20261109 ; gen_material.py --plan ... --shard i/16 ; audit_material.py)
-#   the executed render tasks call the same files from paper_runs_20261109_genesis_material/R/code (identical copy archived in the package)
-cd paper_runs_20261109_genesis_material/material_readout/extract
+#   the executed render tasks call the same files from genesis_material_readouts/R/code (identical copy archived in the package)
+cd genesis_material_readouts/material_readout/extract
 M_SET=<orig|yaw35|elev15|box|cylinder> M_WIN=w32 python -I perframe_m.py ... ; venc_m.py ; M_WIN=w33 run_ltx_genesis_M.py / extract_cosmos_M.py
 cd ../readout
 python -I m_tc.py --model <model> --stage check|anchor

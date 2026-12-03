@@ -1,6 +1,6 @@
 # Reproducing the experiments
 
-For the two CPU examples and the complete DINOv3 Table 5 run, start with the [step-by-step walkthrough](README.md#dinov3-future). Its Genesis main archive contains its own target and split manifest, so that run uses just two archives.
+Run the [bundled CPU examples](VALIDATION.md) to check readout inference and observation-control metrics. For future-state prediction from raw Genesis videos, follow the [module guide](code/events_physion_depth/RUN_COMMANDS.md#genesis-future).
 
 The release provides inputs and trained components for rerunning the experiments. Feature extraction, per-sample prediction, and metric calculation regenerate the intermediate outputs. Full backbone extraction and native video prediction use the task-specific Linux/GPU environments recorded in `env/`.
 
@@ -22,7 +22,7 @@ For LTX-2.5, regenerate the empty-prompt context with the official text encoder 
 |---|---|
 | Genesis states, parameters, and direction | [Genesis commands](code/genesis_states_dynamics/RUN_COMMANDS.md) |
 | Properties, layer depth, and model scale | [Visual-property commands](code/visual_properties_layers_scale/RUN_COMMANDS.md) |
-| Full-PACO configurations | [Full-PACO commands](supplement_full_paco_20261112/code/RUN_COMMANDS.md) |
+| Full-PACO configurations | [Full-PACO commands](paco_material_abo_mass/code/RUN_COMMANDS.md) |
 | Temporal, viewpoint, shape, and material controls | [Observation commands](code/observation_controls/RUN_COMMANDS.md) |
 | Audio and touch | [Audio/tactile commands](code/audio_tactile/RUN_COMMANDS.md) |
 | IntPhys2, SSv2, Physion++, and future prediction | [Event/future commands](code/events_physion_depth/RUN_COMMANDS.md) |

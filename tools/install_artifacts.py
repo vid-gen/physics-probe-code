@@ -10,6 +10,14 @@ import tempfile
 import zipfile
 
 
+def installed_name(member):
+    """The published PACO ZIPs use the original top-level directory name."""
+    old_prefix = 'supplement_full_paco_20261112/'
+    if member.startswith(old_prefix):
+        return 'paco_material_abo_mass/' + member[len(old_prefix):]
+    return member
+
+
 def safe_path(root, relative):
     name = PurePosixPath(relative)
     if not name.parts or name.is_absolute() or '..' in name.parts or '\\' in relative or ':' in relative:
@@ -89,13 +97,15 @@ def install(root, archive_dir, names=None, check_only=False):
             raise ValueError(f'Missing archive or unexpected file size: {path}')
         expected = {name for name, value in files.items() if value['archive'] == row['archive']}
         with zipfile.ZipFile(path) as archive:
-            if len(archive.namelist()) != len(expected) or set(archive.namelist()) != expected:
+            paths = [installed_name(member) for member in archive.namelist()]
+            if len(paths) != len(expected) or set(paths) != expected:
                 raise ValueError(f'Unexpected archive members: {path.name}')
             for info in archive.infolist():
-                dest = safe_path(root, info.filename)
+                name = installed_name(info.filename)
+                dest = safe_path(root, name)
                 if info.is_dir() or stat.S_ISLNK(info.external_attr >> 16):
                     raise ValueError(f'Expected a regular file: {info.filename}')
-                if info.file_size != int(files[info.filename]['bytes']):
+                if info.file_size != int(files[name]['bytes']):
                     raise ValueError(f'Unexpected member size: {info.filename}')
                 if not check_only and dest.exists() and not same_contents(dest, archive, info):
                     raise ValueError(f'Refusing to replace a different existing file: {dest}')
@@ -106,7 +116,7 @@ def install(root, archive_dir, names=None, check_only=False):
     for row in archives:
         with zipfile.ZipFile(safe_path(archive_dir, row['archive'])) as archive:
             for info in archive.infolist():
-                dest = safe_path(root, info.filename)
+                dest = safe_path(root, installed_name(info.filename))
                 if dest.exists():
                     if not same_contents(dest, archive, info):
                         raise ValueError(f'Refusing to replace a different existing file: {dest}')

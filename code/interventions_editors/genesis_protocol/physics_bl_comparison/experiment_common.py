@@ -5,13 +5,13 @@ for key in ['OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS']:
 import hashlib, importlib.util, json, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT.parent / 'physics_clearcontrast_20260918'
-FRESH = ROOT.parent / 'physics_direction_freshholdout_20260918'
-DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/physics_bl_comparison_20260922')
-GEN = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/genesis_physics_probe_20260828')
-OLD_DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/physics_clearcontrast_20260918')
-FRESH_DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/physics_direction_freshholdout_20260918')
-CORE = ROOT.parent / 'genesis_physics_probe_20260828/scripts/experiment_20260910_native.py'
+SOURCE = ROOT.parent / 'high_contrast_motion'
+FRESH = ROOT.parent / 'heldout_motion_directions'
+DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/base_large_comparison')
+GEN = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/genesis_physics_probe')
+OLD_DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/high_contrast_motion')
+FRESH_DATA = Path(os.environ.get('DATA_ROOT', 'data'), 'original_runs/heldout_motion_directions')
+CORE = ROOT.parent / 'genesis_physics_probe/scripts/native_prediction.py'
 SEEDS = [91801, 91802, 91803]
 MODELS = {'B': (12,768,'vit_base'), 'L': (24,1024,'vit_large')}
 sys.path.insert(0, str(SOURCE))

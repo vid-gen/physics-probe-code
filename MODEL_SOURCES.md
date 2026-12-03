@@ -4,7 +4,7 @@ This file lists every third-party backbone whose frozen features are evaluated i
 
 Locators: `hf:<repo>@<revision>:<file>` identifies a Hugging Face file; `model_root:<path>` is relative to `MODEL_ROOT`. Some unversioned downloads have equivalent-weight revisions identified retrospectively; these are marked separately from download-time revisions.
 
-Feature-extraction code is named by its module path inside the released code (`code/<area>/` holds the files; a leading run-directory name such as `paper_runs_20261105/` identifies the original run). Weight files are not redistributed; `model_root:` paths give our local layout only.
+Feature-extraction code is named by its module path inside the released code (`code/<area>/` holds the files; a leading run-directory name such as `baseline_runs/` identifies the original run). Weight files are not redistributed; `model_root:` paths give our local layout only.
 
 Load-check status: `ok` = weights loaded with an exact key match (any intentionally unused keys are listed in the record) and the forward pass produced finite outputs; see `model_loading/load_records/<model_key>.json`.
 
@@ -225,7 +225,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], ImageNet mean/std; 384-pixel frames (checkpoint pretrained at 256); RoPE position ids follow the true 24x24 token grid (venc/vjepa.py _true_grid_position_ids) because the encoded grid differs from the 16x16 config grid; images repeated 16 times
 - **Layers:** outputs of encoder blocks 0..23 (residual stream before the final norm); layer chosen per task on validation
 - **Pooling:** per-analysis spatial/temporal pooling of block outputs (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/A (single-image, v2f_models/venc_v2f.py), paper_runs_20261106_layerwise (layer-wise)
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/A (single-image, v2f_models/venc_v2f.py), paper_runs_20261106_layerwise (layer-wise)
 - **Wrapper / patch:** venc/vjepa.py VJEPA2HF: transformers VJEPA2Model; per-block forward; RoPE ids replaced by the true-grid rule when the 384-pixel grid differs from the 256 config grid (in-process, library untouched)
 - **Third-party code:** transformers==5.15.1; torch==2.6.0+cu124 (pip)
 - **Environment:** vjepa_probe
@@ -241,7 +241,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], ImageNet mean/std; 384-pixel frames (checkpoint pretrained at 256); RoPE position ids follow the true 24x24 token grid (venc/vjepa.py _true_grid_position_ids) because the encoded grid differs from the 16x16 config grid; images repeated 16 times
 - **Layers:** outputs of encoder blocks 0..39 (residual stream before the final norm); layer chosen per task on validation
 - **Pooling:** per-analysis spatial/temporal pooling of block outputs (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/A (single-image, v2f_models/venc_v2f.py), paper_runs_20261106_layerwise (layer-wise)
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/A (single-image, v2f_models/venc_v2f.py), paper_runs_20261106_layerwise (layer-wise)
 - **Wrapper / patch:** venc/vjepa.py VJEPA2HF: transformers VJEPA2Model; per-block forward; RoPE ids replaced by the true-grid rule when the 384-pixel grid differs from the 256 config grid (in-process, library untouched)
 - **Third-party code:** transformers==5.15.1; torch==2.6.0+cu124 (pip)
 - **Environment:** vjepa_probe
@@ -257,7 +257,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)
 - **Layers:** object-property tables: candidate block outputs [3, 6, 9, 12] (1-based, residual stream before the final norm), selected on validation; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..11; layer chosen per task on validation
 - **Pooling:** images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
 - **Wrapper / patch:** venc/vjepa.py VJEPA21 (official constructor, strict+assign load)
 - **Third-party code:** https://github.com/facebookresearch/vjepa2@204698b45b3712590f06245fbfba32d3be539812 (app/vjepa_2_1 models)
 - **Environment:** vjepa_probe
@@ -273,8 +273,8 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)
 - **Layers:** object-property tables: candidate block outputs [6, 12, 18, 24] (1-based, residual stream before the final norm), selected on validation; layer-wise analyses: every block; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..23; layer chosen per task on validation
 - **Pooling:** images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise); native predictor: paper_runs_20261105/native/relations/native_core.py and D/native/friction/native_fric.py
-- **Wrapper / patch:** venc/vjepa.py VJEPA21 (official constructor, strict+assign load); native predictor core paper_runs_20261105/native/relations/native_core.py
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise); native predictor: baseline_runs/native/relations/native_core.py and D/native/friction/native_fric.py
+- **Wrapper / patch:** venc/vjepa.py VJEPA21 (official constructor, strict+assign load); native predictor core baseline_runs/native/relations/native_core.py
 - **Third-party code:** https://github.com/facebookresearch/vjepa2@204698b45b3712590f06245fbfba32d3be539812 (app/vjepa_2_1 models)
 - **Environment:** vjepa_probe
 - **Notes:** Checked on 2026-11-26: the multipart MD5 ETag (8 MiB parts) computed from the local file equals the ETag served for the official URL, and the sizes match. ViT-B/L are students distilled from ViT-G (ema_encoder);
@@ -289,7 +289,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)
 - **Layers:** object-property tables: candidate block outputs [10, 20, 30, 40] (1-based, residual stream before the final norm), selected on validation; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..39; layer chosen per task on validation
 - **Pooling:** images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
 - **Wrapper / patch:** venc/vjepa.py VJEPA21 (official constructor, strict+assign load)
 - **Third-party code:** https://github.com/facebookresearch/vjepa2@204698b45b3712590f06245fbfba32d3be539812 (app/vjepa_2_1 models)
 - **Environment:** vjepa_probe
@@ -305,8 +305,8 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], ImageNet mean/std; keys stripped of 'module.'/'backbone.'; single images use the native image tokenizer (patch_embed_img + img_mod_embed)
 - **Layers:** object-property tables: candidate block outputs [12, 24, 36, 48] (1-based, residual stream before the final norm), selected on validation; model-size figure: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..47; layer chosen per task on validation
 - **Pooling:** images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise); native predictor: paper_runs_20261105/native/relations/native_core.py and D/native/friction/native_fric.py
-- **Wrapper / patch:** venc/vjepa.py VJEPA21 (official constructor, strict+assign load); native predictor core paper_runs_20261105/native/relations/native_core.py
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,vjepa.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise); native predictor: baseline_runs/native/relations/native_core.py and D/native/friction/native_fric.py
+- **Wrapper / patch:** venc/vjepa.py VJEPA21 (official constructor, strict+assign load); native predictor core baseline_runs/native/relations/native_core.py
 - **Third-party code:** https://github.com/facebookresearch/vjepa2@204698b45b3712590f06245fbfba32d3be539812 (app/vjepa_2_1 models)
 - **Environment:** vjepa_probe
 - **Notes:** Uses target_encoder weights from the official download; the local checkpoint was assembled from download parts.
@@ -321,7 +321,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], ImageNet mean/std; built at native 16x224 and strictly loaded from checkpoint['module'] (classification head kept but unused); positional table interpolated (spatial bicubic, temporal linear) to the encoded grid; attention through SDPA with identical math
 - **Layers:** object-property tables: candidate block outputs [10, 20, 30, 40] (1-based, residual stream before the final norm), selected on validation; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of encoder blocks 0..39 (before fc_norm); layer chosen per task on validation
 - **Pooling:** images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,videomae.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,videomae.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
 - **Wrapper / patch:** venc/videomae.py: official modeling_finetune.py copy (third_party/videomaev2, MIT, unchanged) + positional-table interpolation + SDPA attention with identical math
 - **Third-party code:** https://github.com/OpenGVLab/VideoMAEv2@29eab1e8a588d1b3ec0cdec7b03a86cca491b74b models/modeling_finetune.py
 - **Environment:** vjepa_probe
@@ -337,7 +337,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1] without normalisation; zero padding to a multiple of the 18-pixel patch; official position tables resized by the model
 - **Layers:** object-property tables: candidate block outputs [7, 14, 21, 28] (1-based, residual stream before the final norm), selected on validation; video analyses (Genesis/IntPhys2/SSv2/Physion++): spatial blocks 1..24 and temporal blocks 1..4 (before the final layer norms), captured by re-running the official scan with per-layer outputs
 - **Pooling:** images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,videoprism_jax.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,videoprism_jax.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
 - **Wrapper / patch:** venc/videoprism_jax.py: in-process replacement of layers.Repeat.call_with_custom_method so the scan also returns per-layer outputs (package file unchanged; parity with the official forward checked)
 - **Third-party code:** https://github.com/google-deepmind/videoprism@0f9f868a8bf433907d065e417f6a17fd736cee5d (pip install from git); jax==0.10.2; flax==0.12.8
 - **Environment:** videoprism_jax
@@ -353,7 +353,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** RGB in [0,1], processor mean/std 0.5/0.5, official 2x2-merge patch packing (equivalent to Qwen3VLVideoProcessor without resize/rescale)
 - **Layers:** object-property tables: candidate block outputs [7, 14, 21, 27] (1-based, residual stream before the final norm), selected on validation; layer-wise analyses: every block; video analyses (Genesis/IntPhys2/SSv2/Physion++): outputs of vision blocks 0..26 before the merger (reordered to raster order); layer chosen per task on validation
 - **Pooling:** images: object-mask coverage-weighted mean (mass) or mean over cells with coverage>=0.5 (material), after averaging temporal slices (VideoMAEv2 repeated image gives 8 slices); video: per-analysis spatial/temporal pooling (see readout configs)
-- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,qwen.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and paper_runs_20261105/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
+- **Feature-extraction code:** release_video_encoders/code/venc/{registry.py,common.py,qwen.py}; experiment drivers in release_video_encoders/code/exp_{genesis,intphys,physionpp,ssv2,spins} and baseline_runs/v2f_models/venc_v2f.py (single-image adapter), paper_runs_20261106_layerwise (layer-wise)
 - **Wrapper / patch:** venc/qwen.py (Qwen3VLVisionModel strict load); vision_only.safetensors built by venc/tools/dl_weights.py (HTTP range copy of model.visual.* tensors, prefix stripped) or model_loading/tools/extract_qwen3vl_vision.py
 - **Third-party code:** transformers==5.15.1; torch==2.6.0+cu124 (pip)
 - **Environment:** vjepa_probe
@@ -411,7 +411,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 - **Preprocessing:** x01 -> (x-0.5)/0.5; LTX VideoEncoder (per-channel normalised posterior mean), 8x time / 32x space; patch 1 -> token grid S/32; empty prompt context precomputed (see empty_prompt_context_source); no CFG; audio=None (video-only build); sigma (model multiplies by 1000), no shift; RoPE fps 24 for single frames (Genesis 32)
 - **Layers:** video-stream blocks L10,L19,L29,L38,L48 (single-frame property runs); all 48 blocks stored for Genesis, IntPhys2 and the full PACO run
 - **Pooling:** object-mask coverage-weighted mean over the S/32 token grid (mass); cells with coverage>=0.5, fallback to max-coverage cell (material)
-- **Feature-extraction code:** mass_probe_scripts/h3_ltx25/ltx/ltx25_core.py; mass_probe/v2_fair/models/ltx25.py; paper_runs_20261112_full_paco/ltx/code/ltxfb_v2f.py; release_generative_models/paper_runs_20261107_fill/code/genesis_new_shape/extract/run_ltx_genesis_T.py
+- **Feature-extraction code:** mass_probe_scripts/h3_ltx25/ltx/ltx25_core.py; mass_probe/v2_fair/models/ltx25.py; paper_runs_20261112_full_paco/ltx/code/ltxfb_v2f.py; release_generative_models/layerwise_readouts/code/genesis_new_shape/extract/run_ltx_genesis_T.py
 - **Wrapper / patch:** official ltx_core loaders (SingleGPUModelBuilder + LTXVideoOnlyModelConfigurator + LTXV_MODEL_COMFY_RENAMING_MAP; VideoEncoderConfigurator + VAE_ENCODER_COMFY_KEYS_FILTER); audio/AV weights skipped by strict=False; wrapper mass_probe_scripts/h3_ltx25/ltx/ltx25_core.py (LTXVideoCore); empty-prompt context computed once by ltx25_core.compute_empty_prompt_ctx -> mass_probe_scripts/h3_ltx25/ltx/empty_prompt_ctx_bf16.pt
 - **Third-party code:** https://github.com/Lightricks/LTX-2 @ be6d6d0a69d11a0a399c462ed92606692e5f8697 (pip packages ltx-core==1.4.2, ltx-pipelines==1.4.2 installed from that commit; local clone cache/src/LTX-2 at the same commit); torch==2.11.0+cu130; transformers==5.14.1
 - **Environment:** ltx25_probe

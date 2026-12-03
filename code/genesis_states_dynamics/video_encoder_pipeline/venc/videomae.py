@@ -1,6 +1,6 @@
 """VideoMAEv2 adapter: official models/modeling_finetune.py (third_party/videomaev2, commit 29eab1e, file sha256
 d132c973... = the Genesis protocol copy) + fixed position-table interpolation (Genesis
-physics_allmodels_32x384_20260923/genesis_core/{extract.py L12-34, position_adapter.py}).
+motion_encoders_32x384/genesis_core/{extract.py L12-34, position_adapter.py}).
 
   * model built at its native 16 frames x 224 (sinusoid table 8 x (224/p)^2), strict load of checkpoint['module']
     (all params incl. unused head), then pos_embed replaced by the table interpolated from the native 16x224 table:

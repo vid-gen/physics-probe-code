@@ -1,0 +1,8 @@
+#!/bin/bash
+set -uo pipefail
+set -euo pipefail
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+source ~/miniforge3/etc/profile.d/conda.sh
+conda activate vjepa_probe
+cd ${DATA_ROOT}/genesis_material_readouts/material_readout/extract
+export M_SET=cylinder M_WIN=w32; ${DATA_ROOT}/reverse_view_and_material_controls/bin/memwatch.sh 0_material_vjepa21_vitl_LOCALOK_extract-cylinder python -B venc_m.py --ckpt vjepa21_vitl --dataset main --tasks material --modes ordered --shard 0/1 --out-root ${DATA_ROOT}/genesis_material_readouts/features/genesis_mat/cylinder/w32/venc

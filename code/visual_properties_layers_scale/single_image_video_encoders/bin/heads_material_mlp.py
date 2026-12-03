@@ -3,7 +3,7 @@ combo, 3 seeds, per split, every evaluated key) into T/results/<item>/heads/mate
 import os
 import json, shutil
 from pathlib import Path
-T = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261105"))
+T = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "baseline_runs"))
 SRC = T / "results/single_image_material_mlp"
 ITEM = {"ltx25_22b": "mlp_vs_ridge_mass", "vggt_1b": "mlp_vs_ridge_mass", "cosmos25_2b": "mlp_vs_ridge_mass"}
 n, missing = 0, []

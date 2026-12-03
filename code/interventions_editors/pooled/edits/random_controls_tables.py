@@ -13,10 +13,10 @@ from pathlib import Path
 
 import numpy as np
 
-T4 = Path(os.environ.get('OUTPUT_ROOT', 'outputs')) / 'paper_runs_20261108_night'
+T4 = Path(os.environ.get('OUTPUT_ROOT', 'outputs')) / 'temporal_and_shape_controls'
 RES = T4 / 'res/random_controls'
 OUT = T4 / 'results/deletion_full_space_random_controls'
-SAVED_RUN = Path(os.environ.get('OUTPUT_ROOT', 'outputs')) / 'paper_runs_20261105/results/pooled_interventions/main'
+SAVED_RUN = Path(os.environ.get('OUTPUT_ROOT', 'outputs')) / 'baseline_runs/results/pooled_interventions/main'
 MODELS = ['dinov3_vitl16', 'vjepa21_vitl', 'qwen3vl_8b_vis', 'ltx25_22b', 'vggt_1b', 'cosmos25_2b']
 NAME = {'dinov3_vitl16': 'DINOv3-L', 'vjepa21_vitl': 'V-JEPA2.1-L', 'qwen3vl_8b_vis': 'Qwen3-VL-8B (vision)',
         'ltx25_22b': 'LTX-2.5', 'vggt_1b': 'VGGT-1B', 'cosmos25_2b': 'Cosmos2.5-2B'}

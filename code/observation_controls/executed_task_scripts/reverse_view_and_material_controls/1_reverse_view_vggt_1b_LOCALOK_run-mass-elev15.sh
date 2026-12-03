@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eo pipefail
+source ~/miniforge3/etc/profile.d/conda.sh && conda activate diffusion_encoder
+cd ${DATA_ROOT}/reverse_view_and_material_controls/reverse_viewpoint/readout
+${DATA_ROOT}/reverse_view_and_material_controls/bin/memwatch.sh run-vggt_1b-mass-elev15 python -I v_tc.py --model vggt_1b --stage run --task mass --cond elev15

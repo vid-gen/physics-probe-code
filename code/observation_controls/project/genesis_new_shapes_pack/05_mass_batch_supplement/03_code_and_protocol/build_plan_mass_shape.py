@@ -1,6 +1,6 @@
 """New-shape Genesis MASS batch plan (2026-11-08, an earlier pipeline stage): the main-set mass batch rendered with the two new shapes.
 
-Design = main-set mass batch (genesis_controlled_pack/03_code_and_protocol/physics_clearcontrast_20260918/plan.py, task 'mass'):
+Design = main-set mass batch (genesis_controlled_pack/03_code_and_protocol/high_contrast_motion/plan.py, task 'mass'):
   groups   : the 25 groups that remain in the locked main manifest (04_index_and_audit/原始锁定清单.json; plan.py made 32 groups =
              8 pulse durations x 4 onsets, 7 were removed by the historical near-duplicate exclusion).  Each new group gNNN keeps
              the main group's index, pulse duration (pulse_steps, in 1/256 s steps) and onset (pulse_start_step) exactly,

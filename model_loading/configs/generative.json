@@ -213,7 +213,7 @@
    "L48"
   ],
   "check_sigma": 0.42,
-  "feature_code": "mass_probe_scripts/h3_ltx25/ltx/ltx25_core.py; mass_probe/v2_fair/models/ltx25.py; paper_runs_20261112_full_paco/ltx/code/ltxfb_v2f.py; release_generative_models/paper_runs_20261107_fill/code/genesis_new_shape/extract/run_ltx_genesis_T.py",
+  "feature_code": "mass_probe_scripts/h3_ltx25/ltx/ltx25_core.py; mass_probe/v2_fair/models/ltx25.py; paper_runs_20261112_full_paco/ltx/code/ltxfb_v2f.py; release_generative_models/layerwise_readouts/code/genesis_new_shape/extract/run_ltx_genesis_T.py",
   "conda_env": "ltx25_probe"
  },
  "wow_1p3b": {

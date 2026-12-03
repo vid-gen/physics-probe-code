@@ -6,8 +6,8 @@ Some source directories retain original experiment scheduling and report-generat
 
 | Record | Purpose |
 |---|---|
-| [Packaging notes](packaging_20261126.md) | Restored filenames and preserved experiment outputs |
+| [Packaging notes](packaging_notes.md) | Restored filenames and preserved experiment outputs |
 | [Material-generation history](../../code/observation_controls/project/genesis_material_pack/03_code_and_protocol/code/README_source_history.md) | Context for the material-selection runs |
-| [Camera report script](../../code/observation_controls/project/genesis_extension_pack/03_code_and_protocol/physics_camera_20260923/assemble_note.py) | Generation of the archived camera-control report |
+| [Camera report script](../../code/observation_controls/project/genesis_extension_pack/03_code_and_protocol/camera_viewpoints/assemble_note.py) | Generation of the archived camera-control report |
 
 For current model identities and experimental results, use [model sources](../../MODEL_SOURCES.md) and the [paper results map](../../PAPER_RESULTS_MAP.md).

@@ -2,7 +2,7 @@
 
 usage: python run_random_controls_raw_space.py --model M --win old|new [--device cpu|cuda]
   old : previous observation window (pfeat window 'old' = frames of the previous rounds), previous labels, the previous
-        locked future heads (paper_runs_20261105/results/pooled_interventions/main/heads/<m>/<cell>/future_head.npz, same layer / alpha /
+        locked future heads (baseline_runs/results/pooled_interventions/main/heads/<m>/<cell>/future_head.npz, same layer / alpha /
         PCA16 / ridge weights).  z is recomputed from the re-extracted raw layer feature and compared with the saved z;
         LEACE, random_support, random_full and random_raw are all computed on the re-extracted features.
         Cells whose head layer is not in this round's store (LTX / Cosmos heads at a sigma other than sigma* = t671)
@@ -29,11 +29,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import random_controls as RC
 
-T4 = RC.ROOT / 'paper_runs_20261108_night'
+T4 = RC.ROOT / 'temporal_and_shape_controls'
 sys.path.insert(0, os.environ.get('NIGHT_FEATURE_LOADER_DIR', str(T4 / 'feature_loader')))
 import pfeat
 
-SAVED_RUN = RC.ROOT / 'paper_runs_20261105/results/pooled_interventions/main'
+SAVED_RUN = RC.ROOT / 'baseline_runs/results/pooled_interventions/main'
 RES = T4 / 'res/random_controls'
 HEADS = T4 / 'results/deletion_full_space_random_controls/readout_heads'
 FUT = {'mass': ['future_displacement'], 'friction': ['future_displacement'], 'rotation': ['future_angle', 'future_angle_abs']}

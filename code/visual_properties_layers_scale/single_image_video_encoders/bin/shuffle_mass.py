@@ -6,7 +6,7 @@ LOCO only on the selected key (loco_all_keys=False).
 usage: python shuffle_mass.py --models a,b --seeds 0,1,2,3,4"""
 import argparse, os, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("DATA_ROOT", "")); T = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261105"
+ROOT = Path(os.environ.get("DATA_ROOT", "")); T = Path(os.environ.get("OUTPUT_ROOT", "")) / "baseline_runs"
 sys.path.insert(0, str(Path(os.environ.get("PROBE_REPO", "")) / "src")); os.environ.setdefault("MASS_PROBE_ROOT", str(ROOT))
 import numpy as np
 from mass_probe.v2_fair.readout.config import MASS_LABEL

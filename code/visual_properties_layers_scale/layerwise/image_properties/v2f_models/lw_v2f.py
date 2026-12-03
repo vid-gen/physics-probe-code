@@ -1,6 +1,6 @@
 """All-layer (every transformer block output) single-image specs for paper_runs_20261106_layerwise.
 
-Used through 00_extract.py's ``--model lw_v2f:<name>`` hook.  Each spec = the frozen v2_fair / paper_runs_20261105 spec
+Used through 00_extract.py's ``--model lw_v2f:<name>`` hook.  Each spec = the frozen v2_fair / baseline_runs spec
 of the same model with (a) positions = every block output, (b) for the generative models a single sigma = the sigma
 selected on validation in the previous round.  Everything else (side, resize, precision, pooling, noise seeds, extra)
 is unchanged, so the previous candidate keys are reproduced exactly (same key names).
