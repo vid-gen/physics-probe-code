@@ -155,6 +155,8 @@ The extractor writes the feature arrays to `outputs/ri/` inside the audio work d
 
 ## Acknowledgements
 
+We thank the [Genesis](https://github.com/Genesis-Embodied-AI/genesis-world) team for the simulator we used to generate our controlled physical trajectories. We also thank the researchers who released the model weights, code, and datasets used in our experiments. See [Model Sources](MODEL_SOURCES.md) for the checkpoints evaluated in this study.
+
 ## Citation
 
 ## License

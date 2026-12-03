@@ -155,6 +155,8 @@ python src/ri_distance_probe.py --stage linear --encoders audiomae --probes line
 
 ## Acknowledgements
 
+感谢 [Genesis](https://github.com/Genesis-Embodied-AI/genesis-world) 团队提供物理仿真平台，我们使用该平台生成了受控实验中的物体运动轨迹。感谢各研究团队公开本研究使用的模型权重、代码和数据集。本研究评测的模型及其权重来源见[模型来源清单](../../MODEL_SOURCES.md)。
+
 ## Citation
 
 ## License
