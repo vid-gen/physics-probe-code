@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Level-1 replay for Physion++ (Tables 9 and 16): recompute the paper numbers from the released per-clip
+"""Level-1 replay for Physion++ (Tables 9 and 15): recompute the paper numbers from the released per-clip
 predictions with the released evaluation code (readout_physionpp.reg_metrics, readout_lib.bootstrap_ci) and the
 released label-only controls (physion_controls.py).
 
@@ -39,7 +39,7 @@ def add(item, model, metric, paper, replay, orig, n):
 for ck, name in CK.items():
     P = pd.read_parquet(R / f'predictions/events_physion_depth/physion/{ck}/preds.parquet')
     RJ = json.loads((R / f'readouts/events_physion_depth/physion/{ck}/readout.json').read_text())
-    for task, item in (('logmass', 'Table 9'), ('speed', 'Table 16')):
+    for task, item in (('logmass', 'Table 9'), ('speed', 'Table 15')):
         q = P[(P['head'] == 'ridge') & (P.task == task) & (P.pool == 'best') & (P.split == 'test')]
         t = T.set_index('uid').loc[q.uid].reset_index()
         sel = t.official.values.astype(bool)
@@ -57,8 +57,8 @@ for ck, name in CK.items():
 b = pc.controls(T)
 add('Table 9', 'Scene mean (control)', 'R2', 0.000, b['logmass_official'], None, 128)
 add('Table 9', 'Simulator speed + scene (control)', 'R2', 0.721, b['logmass_from_speed_official'], None, 128)
-add('Table 16', 'Scene mean (control)', 'overall R2', 0.865, b['speed_official'], None, 768)
-add('Table 16', 'Scene mean (control)', 'scene-demeaned R2', 0.000, 0.0, None, 768)
+add('Table 15', 'Scene mean (control)', 'overall R2', 0.865, b['speed_official'], None, 768)
+add('Table 15', 'Scene mean (control)', 'scene-demeaned R2', 0.000, 0.0, None, 768)
 out = Path(__file__).with_name('replay_physion_level1.csv')
 with out.open('w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

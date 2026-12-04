@@ -2,9 +2,9 @@
 
 | folder | used for |
 |---|---|
-| `fixed_future_heads/<model>/<scene>_<seed>_<future>/` | Fixed future readouts of the pooled interventions (Table 21 "Future" column and all deletion / exchange / control ratios; Figure 6(a)(b)). **Also the source of Table 5, Genesis columns** (three-seed mean test R^2 in `selection_summary.json:metrics.r2`): Disp. = `mass_<seed>_future_displacement`, Ang. = `rotation_<seed>_future_omega` (signed angular velocity over the prediction window), Rot. = `rotation_<seed>_future_angle` (signed accumulated rotation). The `future_omega` heads are not used by the interventions. |
-| `fixed_context_heads/<model>/<scene>_<seed>_<future>/readability_heads.npz` | Fixed readouts of the edited and non-target variables in the same PCA16 space (Table 21 "Edited" and "Non-target" columns; Figure 6(a) x-axis). |
-| `native_vjepa21/` | Fixed context and future readouts of the native V-JEPA 2.1-L predictor experiment (Table 22, Figure 6(c)); see its README. |
+| `fixed_future_heads/<model>/<scene>_<seed>_<future>/` | Fixed future readouts of the pooled interventions (Table 20 "Future" column and all deletion / exchange / control ratios; Figure 6(a)(b)). **Also the source of Table 5, Genesis columns** (three-seed mean test R^2 in `selection_summary.json:metrics.r2`): Disp. = `mass_<seed>_future_displacement`, Ang. = `rotation_<seed>_future_omega` (signed angular velocity over the prediction window), Rot. = `rotation_<seed>_future_angle` (signed accumulated rotation). The `future_omega` heads are not used by the interventions. |
+| `fixed_context_heads/<model>/<scene>_<seed>_<future>/readability_heads.npz` | Fixed readouts of the edited and non-target variables in the same PCA16 space (Table 20 "Edited" and "Non-target" columns; Figure 6(a) x-axis). |
+| `native_vjepa21/` | Fixed context and future readouts of the native V-JEPA 2.1-L predictor experiment (Table 21, Figure 6(c)); see its README. |
 
 ## Fixed future heads
 Files per folder:

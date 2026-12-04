@@ -1,4 +1,4 @@
-# Run commands: native Video Depth Anything-B (Table 23)
+# Run commands: native Video Depth Anything-B (Table 22)
 
 Conda environment: `diffusion_encoder` (versions in `env/`). Variables: `DATA_ROOT` (Bonn sequences under
 `$DATA_ROOT/depth/bonn/extracted/rgbd_bonn_<seq>`, TUM under `$DATA_ROOT/depth/tum/extracted/rgbd_dataset_freiburg3_<seq>`),

@@ -50,7 +50,7 @@ physics-probe-code/
 | [Observation controls](code/observation_controls/RUN_COMMANDS.md) | Compare fixed and refitted readouts after changes in time order, viewpoint, shape or material | Genesis control sets |
 | [Representation interventions](code/interventions_editors/RUN_COMMANDS.md) | Delete or exchange feature components and measure effects on fixed readouts or the [native predictor](code/interventions_editors/native/RUN_COMMANDS_native.md) | Genesis observations, trained heads and editors |
 
-For the full-PACO configurations and the associated LTX mass experiments, use the [PACO material and ABO mass guide](paco_material_abo_mass/code/RUN_COMMANDS.md). To locate a specific published result, look up its figure or table in the [paper-to-code map](PAPER_RESULTS_MAP.md).
+For the full-PACO configurations and the associated LTX mass experiments, use the [PACO material and ABO mass guide](paco_material_abo_mass/code/RUN_COMMANDS.md). To locate a specific published result, look up its arXiv figure or table number in the [paper-to-code map](PAPER_RESULTS_MAP.md).
 
 <a id="installation"></a>
 <a id="first-run"></a>

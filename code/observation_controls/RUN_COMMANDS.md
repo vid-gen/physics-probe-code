@@ -1,4 +1,4 @@
-# Run commands: observation controls (Figure 5, Table 19)
+# Run commands: observation controls (Figure 5, Table 18)
 
 All commands below are the ones executed for the paper (exported verbatim, sanitised, in `executed_task_scripts/`, one file per
 queued task: 520 scripts). This file groups them by stage. Paths are relative to `project/`, which mirrors the original project layout.
@@ -94,7 +94,7 @@ python -I m_baselines.py ; python -I m_summary.py                 # pixel / moti
 python -I m_sens.py --model <model> --cond cylinder --exclude-groups 4,6,12,15,22,23,28,38,41,43,47 --self-check   # robustness check (not in the paper)
 ```
 
-## 5. Recalculate Table 19 and Figure 5 (CPU)
+## 5. Recalculate Table 18 and Figure 5 (CPU)
 
 From the repository root, run the bundled example:
 

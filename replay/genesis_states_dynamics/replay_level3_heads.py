@@ -9,6 +9,7 @@ usage: python replay_level3_heads.py --features-root <OUTPUT_ROOT>/first_round/f
 """
 import argparse, csv, json, os
 import numpy as np
+from prediction_files import prediction_file
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -26,7 +27,7 @@ def main():
     a = ap.parse_args()
     man = [r for r in csv.DictReader(open(f'{REL}/manifests/{A}/genesis_main_manifest.csv')) if r['task'] == a.task][:a.n]
     pred = {}
-    for r in csv.DictReader(open(f'{REL}/predictions/{A}/table3_table14_per_sample_predictions.csv')):
+    for r in csv.DictReader(open(prediction_file(f'{REL}/predictions/{A}', 'states'))):
         if r['config_id'] == a.config and r['task'] == a.task:
             pred[(r['target'], int(r['partition_seed']), r['episode_id'])] = float(r['prediction'])
     rows, errs = [], []

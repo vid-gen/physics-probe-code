@@ -59,7 +59,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### DINOv3 ViT-L/16 (`dinov3_vitl16`)
 
-- **Used in:** Table app_visual_models; Table properties (ABO mass, ABO/PACO material); Table dynamics (Genesis); six-model analyses (readout, layer, observation-control, event, intervention; Fig. model_layers; IntPhys2 Table app_intphys_readouts); Fig. model_size and Fig. model_size_full (DINOv3 backbone-size comparison: ABO mass, PACO material, Genesis friction mean speed and friction; final block)
+- **Used in:** Table 6; Table 2 (ABO mass, ABO/PACO material); Table 4 (Genesis); six-model analyses (readout, layer, observation-control, event, intervention; Fig. model_layers; IntPhys2 Table 17); Fig. model_size and Fig. model_size_full (DINOv3 backbone-size comparison: ABO mass, PACO material, Genesis friction mean speed and friction; final block)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 1212559808
 - **Dtype:** float32 weights; autocast bfloat16
@@ -107,7 +107,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### MAE ViT-L/16 (`mae_vitl16`)
 
-- **Used in:** Table app_visual_models; Table properties (ABO mass, ABO/PACO material)
+- **Used in:** Table 6; Table 2 (ABO mass, ABO/PACO material)
 - **Weight files:** pytorch_model.bin
 - **Sizes (bytes):** 1318371301
 - **Dtype:** float32 weights; autocast bfloat16
@@ -123,7 +123,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### SigLIP 2 Base (512) (`siglip2_base_512`)
 
-- **Used in:** Table app_visual_models; Table properties (ABO mass, ABO/PACO material)
+- **Used in:** Table 6; Table 2 (ABO mass, ABO/PACO material)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 1503344520
 - **Dtype:** float32 weights; autocast bfloat16
@@ -139,7 +139,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### SAM3 (`sam3`)
 
-- **Used in:** Table app_visual_models; Table properties; Table dynamics (Genesis)
+- **Used in:** Table 6; Table 2; Table 4 (Genesis)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 3439938512
 - **Dtype:** float32 weights; autocast bfloat16
@@ -155,7 +155,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### MoGe-2 ViT-L (`moge2_vitl`)
 
-- **Used in:** Table app_visual_models; Table properties; Table dynamics (Genesis)
+- **Used in:** Table 6; Table 2; Table 4 (Genesis)
 - **Weight files:** model.pt
 - **Sizes (bytes):** 1305030700
 - **Dtype:** float32; no autocast
@@ -171,7 +171,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### VGGT-1B (`vggt_1b`)
 
-- **Used in:** Table app_visual_models; Table properties; Table dynamics (Genesis); six-model analyses (readout, layer, observation-control, event, intervention; Fig. model_layers; IntPhys2 Table app_intphys_readouts)
+- **Used in:** Table 6; Table 2; Table 4 (Genesis); six-model analyses (readout, layer, observation-control, event, intervention; Fig. model_layers; IntPhys2 Table 17)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 5026367224
 - **Dtype:** float32; no autocast; TF32 off
@@ -187,7 +187,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Video Depth Anything-B (`video_depth_anything_vitb`)
 
-- **Used in:** Table app_visual_models; Table properties (ABO mass, ABO/PACO material); Table app_native_depth (native depth head)
+- **Used in:** Table 6; Table 2 (ABO mass, ABO/PACO material); Table 22 (native depth head)
 - **Weight files:** video_depth_anything_vitb.pth
 - **Sizes (bytes):** 458247082
 - **Dtype:** float32 weights; autocast float16 (CUDA autocast in the paper runs; the CPU load check runs fp32); TF32 off
@@ -217,7 +217,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### V-JEPA 2 ViT-L (`vjepa2_vitl_256`)
 
-- **Used in:** Physion++ target-mass and observed mean-speed readouts (Tables F.1, F.8)
+- **Used in:** Physion++ target-mass and observed mean-speed readouts (Tables 9 and 15)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 1303947864
 - **Dtype:** bfloat16 weights + bfloat16 autocast (ImageNet normalisation in float32)
@@ -233,7 +233,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### V-JEPA 2 ViT-g (256) (`vjepa2_vitg_256`)
 
-- **Used in:** Genesis state/parameter comparison (Table dynamics)
+- **Used in:** Genesis state/parameter comparison (Table 4)
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 4138311608
 - **Dtype:** bfloat16 weights + bfloat16 autocast (ImageNet normalisation in float32)
@@ -265,7 +265,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### V-JEPA 2.1 ViT-L (`vjepa21_vitl`)
 
-- **Used in:** object properties (Table properties), six-model readout/layer/observation-control/event/intervention analyses, SSv2, IntPhys2, Physion++, model-size figure; native predictor analyses
+- **Used in:** object properties (Table 2), six-model readout/layer/observation-control/event/intervention analyses, SSv2, IntPhys2, Physion++, model-size figure; native predictor analyses
 - **Weight files:** vjepa2_1_vitl_dist_vitG_384.pt
 - **Sizes (bytes):** 5151198524
 - **Dtype:** bfloat16 weights + bfloat16 autocast
@@ -371,7 +371,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### FLUX.1-schnell (`flux_schnell`)
 
-- **Used in:** Appendix visual model table: object-property probing (ABO mass, ABO/PACO material)
+- **Used in:** Table 6 (visual models): object-property probing (ABO mass, ABO/PACO material)
 - **Weight files:** transformer/diffusion_pytorch_model-00001-of-00003.safetensors;transformer/diffusion_pytorch_model-00002-of-00003.safetensors;transformer/diffusion_pytorch_model-00003-of-00003.safetensors;vae/diffusion_pytorch_model.safetensors;text_encoder/model.safetensors;text_encoder_2/model-00001-of-00002.safetensors;text_encoder_2/model-00002-of-00002.safetensors
 - **Sizes (bytes):** 9962580296;9949328904;3870584832;167666902;246144352;4994582224;4530066360
 - **Dtype:** transformer bf16 weights + bf16 autocast; VAE fp32; CLIP-L and T5-XXL bf16
@@ -387,7 +387,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### MiniMax-H3 (`minimax_h3`)
 
-- **Used in:** Appendix visual model table: object-property probing (ABO mass, ABO/PACO material incl. full PACO run); Genesis physics videos
+- **Used in:** Table 6 (visual models): object-property probing (ABO mass, ABO/PACO material incl. full PACO run); Genesis physics videos
 - **Weight files:** transformer/diffusion_pytorch_model-00001-of-00014.safetensors;transformer/diffusion_pytorch_model-00002-of-00014.safetensors;transformer/diffusion_pytorch_model-00003-of-00014.safetensors;transformer/diffusion_pytorch_model-00004-of-00014.safetensors;transformer/diffusion_pytorch_model-00005-of-00014.safetensors;transformer/diffusion_pytorch_model-00006-of-00014.safetensors;transformer/diffusion_pytorch_model-00007-of-00014.safetensors;transformer/diffusion_pytorch_model-00008-of-00014.safetensors;transformer/diffusion_pytorch_model-00009-of-00014.safetensors;transformer/diffusion_pytorch_model-00010-of-00014.safetensors;transformer/diffusion_pytorch_model-00011-of-00014.safetensors;transformer/diffusion_pytorch_model-00012-of-00014.safetensors;transformer/diffusion_pytorch_model-00013-of-00014.safetensors;transformer/diffusion_pytorch_model-00014-of-00014.safetensors;vae/diffusion_pytorch_model-00001-of-00003.safetensors;vae/diffusion_pytorch_model-00002-of-00003.safetensors;vae/diffusion_pytorch_model-00003-of-00003.safetensors
 - **Sizes (bytes):** 4825958704;4702158032;4933368192;4567069608;4702158080;4933368232;4567069608;4702158080;4933368232;4567069608;4702158080;4933368232;4567069608;4644161920;5061033024;4955986528;398539336
 - **Dtype:** transformer bf16 (diffusers keeps some modules fp32), no autocast; VAE fp32 (decoder dropped after load)
@@ -403,7 +403,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### LTX-2.5 (22B, video branch) (`ltx25_22b`)
 
-- **Used in:** Appendix visual model table: object-property probing (ABO mass, ABO/PACO material incl. full PACO run); six-model analyses (Genesis, IntPhys2)
+- **Used in:** Table 6 (visual models): object-property probing (ABO mass, ABO/PACO material incl. full PACO run); six-model analyses (Genesis, IntPhys2)
 - **Weight files:** diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors;vae/ltx-2.5-video-vae-bf16.safetensors;ltx25_empty_prompt_ctx_bf16.pt (derived, shipped in model_loading/assets/)
 - **Sizes (bytes):** 42018190584;1472223346;12594144
 - **Dtype:** transformer bf16 weights + bf16 activations (no autocast); VAE encoder fp32
@@ -419,7 +419,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### WoW-1-Wan-1.3B (`wow_1p3b`)
 
-- **Used in:** Appendix visual model table: object-property probing (ABO mass, ABO/PACO material); Genesis physics videos
+- **Used in:** Table 6 (visual models): object-property probing (ABO mass, ABO/PACO material); Genesis physics videos
 - **Weight files:** converted/wow_1p3b_2m_ptdit_diffusers/transformer/diffusion_pytorch_model.safetensors;Wan2.1-T2V-1.3B-Diffusers/vae/diffusion_pytorch_model.safetensors;Wan2.1-T2V-1.3B-Diffusers/text_encoder/model-00001-of-00005.safetensors;Wan2.1-T2V-1.3B-Diffusers/text_encoder/model-00002-of-00005.safetensors;Wan2.1-T2V-1.3B-Diffusers/text_encoder/model-00003-of-00005.safetensors;Wan2.1-T2V-1.3B-Diffusers/text_encoder/model-00004-of-00005.safetensors;Wan2.1-T2V-1.3B-Diffusers/text_encoder/model-00005-of-00005.safetensors
 - **Sizes (bytes):** 2838323488;507591892;4972389712;4899225672;4966309504;4999880704;2885866152
 - **Dtype:** transformer bf16 + bf16 autocast; Wan VAE fp32; umT5 bf16
@@ -435,7 +435,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Cosmos-Predict2.5-2B (`cosmos25_2b`)
 
-- **Used in:** Appendix visual model table: object-property probing (ABO mass, ABO/PACO material); Genesis physics videos; six-model analyses (Genesis, IntPhys2)
+- **Used in:** Table 6 (visual models): object-property probing (ABO mass, ABO/PACO material); Genesis physics videos; six-model analyses (Genesis, IntPhys2)
 - **Weight files:** base/post-trained/81edfebe-bd6a-4039-8c1d-737df1a790bf_ema_bf16.pt;robot/action-cond/cr1_empty_string_text_embeddings.pt;Wan2.1-T2V-1.3B-Diffusers/vae/diffusion_pytorch_model.safetensors
 - **Sizes (bytes):** 4118575006;102762305;507591892
 - **Dtype:** transformer bf16 + bf16 autocast; Wan2.1 VAE fp32
@@ -462,7 +462,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### BEATs (`beats_iter3_plus_as2m`)
 
-- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix tables tab:properties_audio (RealImpact material pairs, learned linear projections and other heads), tab:app_audio_material_classification (four-class material classification), tab:app_audio_distance_classification (distance bins); model list tab:app_audio_tactile_models
+- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix Table 11 (RealImpact material pairs, learned linear projections and other heads), Table 12 (four-class material classification), Table 16 (distance bins); model list in Table 7
 - **Weight files:** BEATs_iter3_plus_AS2M.pt
 - **Sizes (bytes):** 361499833
 - **Dtype:** float32
@@ -478,7 +478,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Random BEATs (`beats_random_init`)
 
-- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix tables tab:properties_audio (RealImpact material pairs, learned linear projections and other heads), tab:app_audio_material_classification (four-class material classification), tab:app_audio_distance_classification (distance bins); model list tab:app_audio_tactile_models; random-weight baseline
+- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix Table 11 (RealImpact material pairs, learned linear projections and other heads), Table 12 (four-class material classification), Table 16 (distance bins); model list in Table 7; random-weight baseline
 - **Weight files:** none
 - **Sizes (bytes):** n/a
 - **Dtype:** float32
@@ -494,7 +494,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### AudioMAE (`audiomae_vitb16_as2m`)
 
-- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix tables tab:properties_audio (RealImpact material pairs, learned linear projections and other heads), tab:app_audio_material_classification (four-class material classification), tab:app_audio_distance_classification (distance bins); model list tab:app_audio_tactile_models
+- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix Table 11 (RealImpact material pairs, learned linear projections and other heads), Table 12 (four-class material classification), Table 16 (distance bins); model list in Table 7
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 342606472
 - **Dtype:** float32
@@ -510,7 +510,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### AST (`ast_audioset_10_10_0_4593`)
 
-- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix tables tab:properties_audio (RealImpact material pairs, learned linear projections and other heads), tab:app_audio_material_classification (four-class material classification), tab:app_audio_distance_classification (distance bins); model list tab:app_audio_tactile_models
+- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix Table 11 (RealImpact material pairs, learned linear projections and other heads), Table 12 (four-class material classification), Table 16 (distance bins); model list in Table 7
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 346404948
 - **Dtype:** float32
@@ -526,7 +526,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Whisper-large-v3 (`whisper_large_v3_encoder`)
 
-- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix tables tab:properties_audio (RealImpact material pairs, learned linear projections and other heads), tab:app_audio_material_classification (four-class material classification), tab:app_audio_distance_classification (distance bins); model list tab:app_audio_tactile_models
+- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix Table 11 (RealImpact material pairs, learned linear projections and other heads), Table 12 (four-class material classification), Table 16 (distance bins); model list in Table 7
 - **Weight files:** model.safetensors
 - **Sizes (bytes):** 3087130976
 - **Dtype:** float32 (stored float16, upcast)
@@ -542,7 +542,7 @@ Load-check status: `ok` = weights loaded with an exact key match (any intentiona
 
 ### Qwen2.5-Omni (audio) (`qwen2_5_omni_7b_audio_encoder`)
 
-- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix tables tab:properties_audio (RealImpact material pairs, learned linear projections and other heads), tab:app_audio_material_classification (four-class material classification), tab:app_audio_distance_classification (distance bins); model list tab:app_audio_tactile_models
+- **Used in:** Main text audio material summary (Sec. material from touch and sound); appendix Table 11 (RealImpact material pairs, learned linear projections and other heads), Table 12 (four-class material classification), Table 16 (distance bins); model list in Table 7
 - **Weight files:** model-00001-of-00005.safetensors
 - **Sizes (bytes):** 4985055504
 - **Dtype:** float32 (stored bfloat16, upcast)

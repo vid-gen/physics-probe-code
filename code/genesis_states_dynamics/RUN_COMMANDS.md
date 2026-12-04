@@ -1,6 +1,6 @@
 # Genesis physical states and dynamical parameters: run commands
 
-Covers Table 3 (main-text Genesis summary), Table 14 (all 26 per-target scores), Table 15 (motion-direction
+Covers Table 4 (main-text Genesis summary), Table 13 (all 26 per-target scores), Table 14 (motion-direction
 angular error), Table 8 (Genesis scenarios) and the numbers quoted in Sec. 4 "Physical States and Dynamical
 Factors" and Appendix C / F.2.
 
@@ -14,7 +14,7 @@ All absolute paths of the original runs were replaced by environment variables:
 | `MODEL_ROOT` | `MODEL_ROOT/weights_manifests/weights_manifest_genesis_<family>.json` (weight-file records, see `MODEL_SOURCES.*` at the release root) and other model files. |
 | `CODE_ROOT` | this directory (`code/genesis_states_dynamics`). |
 
-From the repository root, follow the [artifact guide](../../ARTIFACTS.md) to install `raw-genesis-main-001.zip` (all 1,332 clips, masks and simulator states), `manifests-001.zip` (sample definitions and grouped partitions), and `readouts-genesis-states-dynamics-001.zip` if using the released heads. Set `DATA_ROOT` to the absolute path of `data/genesis/` inside your checkout. Each sample's `video_path` and `states_path` in `GENESIS_SAMPLES.csv` are relative to the repository root. The Table 15 held-out direction clips are part of this main archive.
+From the repository root, follow the [artifact guide](../../ARTIFACTS.md) to install `raw-genesis-main-001.zip` (all 1,332 clips, masks and simulator states), `manifests-001.zip` (sample definitions and grouped partitions), and `readouts-genesis-states-dynamics-001.zip` if using the released heads. Set `DATA_ROOT` to the absolute path of `data/genesis/` inside your checkout. Each sample's `video_path` and `states_path` in `GENESIS_SAMPLES.csv` are relative to the repository root. The Table 14 held-out direction clips are part of this main archive.
 
 The archived loaders read `Genesis_受控实验对应包_20261009/04_索引与验收/原始锁定清单.json`. When a loader imports protocol code from `03_代码与协议/`, make the corresponding code in this area's `data_generation/` available at that path. A portable CSV index for the same rows is `manifests/genesis_states_dynamics/genesis_main_manifest.csv`.
 
@@ -36,7 +36,7 @@ python plan.py && python generate.py   # 128 extra direction trajectories with h
 Seeds: Genesis `gs.init(seed=2026091842)`; partition seeds 91801/91802/91803 (group-level split, ~1/2 train, 1/4 val, 1/4 test per scenario).
 To inspect the scenario counts in Table 8, count main-set rows in `GENESIS_SAMPLES.csv` grouped by `task`. Count distinct `group` values within each task for the base-condition counts.
 
-## 1. Table 3 / Table 14 (first-round readouts of 10 models)
+## 1. Table 4 / Table 13 (first-round readouts of 10 models)
 Readout protocol (identical for all 10 models; `data_generation/high_contrast_motion/readouts.py:run_feature`):
 per target, per partition seed: standardize on train, PCA to 16 components, ridge with alpha in {1e-3,...,1e3};
 layer (and noise level for generative models) and alpha selected by validation MSE; preprocessing and ridge refitted on
@@ -67,12 +67,12 @@ the direction scenario uses "delta" pooling (second-half minus first-half mean).
   `python scripts/genesis/er_readout.py --model <config id> --stage e0` (noise level and layer selected jointly on validation).
 * Video encoders (V-JEPA 2 ViT-g, VideoMAEv2 ViT-g, Qwen3-VL-8B), env `diffusion_encoder`, GPU fp64 port of the same procedure:
   `cd video_encoder_pipeline/exp_genesis/readout && python run_main.py --ckpt <config id>`
-* These runs generate per-target predictions, selection grids and scores. Retained heads are installed under `readouts/genesis_states_dynamics/table3_table14_first_round/`.
-* Table assembly: Table 14 = mean of the three partition test R2 values; Table 3 = 11 of the 26 targets;
+* These runs generate per-target predictions, selection grids and scores. The published ZIP installs the heads for arXiv Tables 4 and 13 under `readouts/genesis_states_dynamics/table3_table14_first_round/`.
+* Table assembly: Table 13 = mean of the three partition test R2 values; Table 4 = 11 of the 26 targets;
   group ranks = rank of the mean per-target rank (ties: average rank per target; tied group means share the best rank),
   computed from the printed three-decimal values. For the archived aggregation script, see section 3.
 
-## 2. Table 15 (motion direction, six-model re-extraction)
+## 2. Table 14 (motion direction, six-model re-extraction)
 Six models were re-extracted with the same protocol (DINOv3 ViT-L/16, V-JEPA 2.1 ViT-L, Qwen3-VL-8B vision tower, VGGT-1B,
 LTX-2.5, Cosmos-Predict2.5-2B). Code: `rerun_pipeline/` (cwd `rerun_pipeline/extract_c` or `rerun_pipeline/readout`).
 ```
@@ -88,8 +88,8 @@ python analysis/p15_ci.py --models vjepa21_vitl,qwen3vl_8b_vis,dinov3_vitl16,vgg
 ```
 Direction readout: ridge on PCA16 features predicts (cos, sin) of the horizontal direction angle; angular error =
 |wrapped(atan2(pred) - atan2(truth))|; 128 fixed test trajectories with held-out angles; 64 train / 32 val per partition.
-Trained direction heads are in `readouts/genesis_states_dynamics/table15_direction/`. The readout and bootstrap steps above produce the predictions and paper metrics.
+The published ZIP installs the direction heads for arXiv Table 14 under `readouts/genesis_states_dynamics/table15_direction/`. The readout and bootstrap steps above produce the predictions and paper metrics.
 
 ## 3. Recompute from generated outputs
 
-The archived `replay/genesis_states_dynamics/replay_level1.py` reads per-sample CSVs at `predictions/genesis_states_dynamics/table3_table14_per_sample_predictions.csv` and `predictions/genesis_states_dynamics/table15_direction_per_sample_predictions.csv`. Prepare these files from the outputs of sections 1 and 2 before using that script. For an immediate CPU installation check using bundled data, follow the [repository README](../../README.md).
+The archived `replay/genesis_states_dynamics/replay_level1.py` reads per-sample CSVs at `predictions/genesis_states_dynamics/table4_table13_per_sample_predictions.csv` and `predictions/genesis_states_dynamics/table14_direction_per_sample_predictions.csv`. Prepare these files from the outputs of sections 1 and 2 before using that script. For an immediate CPU installation check using bundled data, follow the [repository README](../../README.md).

@@ -1,6 +1,6 @@
 # Audio (RealImpact) and tactile (RCT) experiments: run commands
 
-Covers Tables 4, 7, 11, 12, 13, 17 and the "Material from Touch and Sound" paragraph of Section 4.
+Covers Tables 3, 7, 11, 12, 16 and the "Material from Touch and Sound" paragraph of Section 4.
 Commands are reconstructed from the run configurations and execution logs of the original runs
 (`run_config.json`, `exec_log.txt`, job scripts). Paths use three environment variables:
 
@@ -40,7 +40,7 @@ cd $OUTPUT_ROOT/audio_encoder
    python src/ri_extract_qwenomni.py --stage download && python src/ri_extract_qwenomni.py --stage extract
    ```
    (`--stage checks` / `--stage verify` run the self-checks recorded in the extraction summaries.)
-4. Table 17, four-bin distance, central microphone, linear readout (5 object folds x seeds 0,1,2; split seed 0):
+4. Table 16, four-bin distance, central microphone, linear readout (5 object folds x seeds 0,1,2; split seed 0):
    ```bash
    python src/ri_distance_probe.py --stage all --n_perm 1000 --perm_probes linear --layers 4 8 12 --out_dir outputs/ri_probe/distance_l4812
    python src/ri_distance_probe.py --stage linear --layers 4 8 12 --encoders audiomae --out_dir outputs/ri_probe/distance_l4812_enc
@@ -54,7 +54,7 @@ cd $OUTPUT_ROOT/audio_encoder
    selected configurations were produced by re-running only the selected configuration with saving switched on, e.g.
    `python src/ri_distance_probe.py --versions raw --subsets mic7 --pools mean --layers 8 --seeds 0 1 2 --stage linear --encoders beats --probes linear --save_heads $OUTPUT_ROOT/heads/distance --save_probs outputs/predictions/distance --out_dir outputs/ri_probe_new/e4_distance/beats_raw_mic7_mean_L8`
    (per-run test accuracies identical to the original runs).
-5. Table 12, material held-out pair readout (linear projection = head `H1`; 4 folds x seeds 0,1,2; 200,000 + 200,000 test pairs per fold):
+5. Table 11, material held-out pair readout (linear projection = head `H1`; 4 folds x seeds 0,1,2; 200,000 + 200,000 test pairs per fold):
    ```bash
    python src/ri_material_probe.py --encoders beats,beats_rand,logmel --versions raw,norm --pools mean,onset --layers 4,8,12 --heads H0,H1,H2 --splits lomo,looobj --seeds 0,1,2 --out_dir outputs/ri_probe/material_l4812
    python src/ri_material_probe.py --encoders audiomae,ast --layers 4,8,12 ... --out_dir outputs/ri_probe/material_l4812_enc
@@ -63,7 +63,7 @@ cd $OUTPUT_ROOT/audio_encoder
    (all other options as recorded in `readouts/audio_tactile/audio/selection_logs/ri_probe/material_l4812*/run_config.json`:
    pairs_per_class 200000, val_pairs_per_class 50000, lr 1e-3, max_epochs 100, patience 10, batch_size 8192, split_seed 0).
    Heads and per-pair scores of the selected configurations: same script with `--encoders <enc> --versions raw --pools <pool> --layers <stored layer> --heads H1 --splits lomo --seeds 0,1,2 --save_heads <dir> --save_scores <dir>`.
-6. Table 13, four-class material classification (5 object-held-out folds, linear readout deterministic -> seed 0):
+6. Table 12, four-class material classification (5 object-held-out folds, linear readout deterministic -> seed 0):
    ```bash
    python src/ri_material_multiclass.py --out_dir outputs/ri_probe/material_multiclass                     # BEATs, random BEATs, log-mel
    python src/ri_material_multiclass.py --splits outputs/ri_probe/material_l4812/splits.json --versions raw norm --pools mean onset \

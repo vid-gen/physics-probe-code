@@ -136,7 +136,7 @@ python $B/t1_ci.py            # -> results/bootstrap_ci/table1_ci.csv
 python $B/summarize_single_image.py
 ```
 
-## 2. Table 20 (last layer, linear vs MLP) and single-image MLP heads
+## 2. Table 19 (last layer, linear vs MLP) and single-image MLP heads
 
 ```bash
 B=${VPLS_CODE}/single_image_video_encoders/bin
@@ -152,9 +152,9 @@ python $B/heads_material_mlp.py
 Keys used: vjepa21_vitb L03,L06,L09,L12; vjepa21_vitl / dinov3_vitl16 L06,L12,L18,L24; vjepa21_vitg / videomaev2_g L10,L20,L30,L40;
 vjepa21_vitG L12,L24,L36,L48; videoprism_l L07,L14,L21,L28; qwen3vl_8b_vis L07,L14,L21,L27; ltx25_22b L29_s0.420; cosmos25_2b abo
 L14_s0.420 / paco L21_s0.255; vggt_1b abo L6 / paco enc.
-Genesis mean-speed and friction cells of Table 20 come from section 3b.
+Genesis mean-speed and friction cells of Table 19 come from section 3b.
 
-## 3. Table 20 / Figure 2 / Figure 3: layer-wise probes
+## 3. Table 19 / Figure 2 / Figure 3: layer-wise probes
 
 ### 3a. ABO mass and PACO material, every layer (DINOv3-L, V-JEPA 2.1-L, Qwen3-VL-8B, VGGT, Cosmos-Predict2.5, LTX-2.5)
 ```bash

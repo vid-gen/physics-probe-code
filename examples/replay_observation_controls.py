@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute Table 19 and Figure 5 from bundled per-sample predictions on CPU.
+"""Recompute Table 18 and Figure 5 from bundled per-sample predictions on CPU.
 
 The metric functions retain the released evaluation semantics. Results are written
 to a separate directory; a failed comparison returns a nonzero exit status.
@@ -84,11 +84,12 @@ def calculate(data):
     figure = {'exact': 0, 'rounding': 0, 'mismatch': 0}
     known = set(tuple(x) for x in provenance['expected']['figure_known_rounding_keys'])
     observed_rounding = set()
-    for row in read_csv(data/'paper_values_table19.csv'):
+    table_key = 'table18' if 'table18' in provenance['expected'] else 'table19'
+    for row in read_csv(data/f'paper_values_{table_key}.csv'):
         value = cell(row['model'], row['target'], row['condition'], row['setting'])
         status = 'exact' if quantize(value, '0.001') == row['paper_value'] else 'mismatch'
         table[status] += 1
-        comparisons.append(dict(item='Table 19', model=row['model'], target=row['target'], condition=row['condition'], setting=row['setting'], paper_value=row['paper_value'], replay_value=value, status=status))
+        comparisons.append(dict(item='Table 18', model=row['model'], target=row['target'], condition=row['condition'], setting=row['setting'], paper_value=row['paper_value'], replay_value=value, status=status))
     for row in read_csv(data/'paper_values_figure5_annotations.csv'):
         value = cell(row['model'], row['target'], 'normal', 'Fixed')-cell(row['model'], row['target'], row['condition'], 'Fixed')
         key = (row['model'], row['target'], row['condition'])
@@ -101,9 +102,9 @@ def calculate(data):
             status = 'mismatch'
         figure[status] += 1
         comparisons.append(dict(item='Figure 5', model=row['model'], target=row['target'], condition=row['condition'], setting='Original-Fixed', paper_value=row['paper_annotation'], replay_value=value, status=status))
-    passed = (max(source_errors) < 1e-9 and table == provenance['expected']['table19']
+    passed = (max(source_errors) < 1e-9 and table == provenance['expected'][table_key]
               and figure == provenance['expected']['figure5'] and observed_rounding == known)
-    summary = dict(passed=passed, evaluation='stored-prediction metric replay', source_cells=len(source_errors), source_max_abs_error=max(source_errors), table19=table, figure5=figure, test_prediction_rows=sum(len(v[0]) for split in groups.values() for v in split.values()), splits=list(SEEDS), note='Three Figure 5 last-digit differences are preserved from the delivered records.')
+    summary = dict(passed=passed, evaluation='stored-prediction metric replay', source_cells=len(source_errors), source_max_abs_error=max(source_errors), table18=table, figure5=figure, test_prediction_rows=sum(len(v[0]) for split in groups.values() for v in split.values()), splits=list(SEEDS), note='Three Figure 5 last-digit differences are preserved from the delivered records.')
     return summary, comparisons
 
 
@@ -126,7 +127,7 @@ def main():
         parser.exit(2, f'Input or output error: {exc}\n')
     print('PASS' if summary['passed'] else 'FAIL')
     print(f"Source metrics: {summary['source_cells']}; max absolute error: {summary['source_max_abs_error']:.3g}")
-    print(f'Table 19: {summary["table19"]}')
+    print(f'Table 18: {summary["table18"]}')
     print(f'Figure 5: {summary["figure5"]}')
     print(f'Outputs: {output}')
     return 0 if summary['passed'] else 1

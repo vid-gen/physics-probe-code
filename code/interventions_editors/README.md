@@ -1,6 +1,6 @@
 # Code: interventions and editors
 
-Code that produced Table 21 (pooled-representation deletion / exchange with fixed future readouts), Table 22 (native
+Code that produced Table 20 (pooled-representation deletion / exchange with fixed future readouts), Table 21 (native
 V-JEPA 2.1-L predictor interventions), Figure 6(a)(b)(c) and the corresponding numbers in Section 4 and Appendix F.
 Only path parameterisation, module renaming (no logic change) and docstring cleaning were applied; run commands are in
 `RUN_COMMANDS.md`.
@@ -9,8 +9,8 @@ Only path parameterisation, module renaming (no logic change) and docstring clea
 |---|---|
 | `edit_math.py` | NumPy-only multi-target LEACE (`LeaceBasis`, `RankREdit`), frozen ridge readout (`LinearHead`) and norm-matched random perturbations (`random_delta`). This is the file the pooled experiments load dynamically (originally from the Genesis package code folder `physics_extra_interventions_20260918/`); it is now importable directly (`import edit_math` with this folder on `sys.path`) and is loaded by `pooled/edits/fixed_readout_edits.py:_E()` from this location. |
 | `pooled/edits/fixed_readout_edits.py` | Base protocol and shared helpers (scenes, labelled rows, donor pairing, swap metrics, oracle fractions, future-head lookup, `edit_math` loader). Its `ensure_extra_heads` creates the `|future angle|` heads. |
-| `pooled/edits/graded_edits.py` | Graded LEACE deletion, support-random and within-group-shuffle controls, graded exchange, readouts (Table 21). Writes the editors. |
-| `pooled/edits/graded_edits_global_permutation.py` | Global label-permutation control (Table 21 "Global label perm."). |
+| `pooled/edits/graded_edits.py` | Graded LEACE deletion, support-random and within-group-shuffle controls, graded exchange, readouts (Table 20). Writes the editors. |
+| `pooled/edits/graded_edits_global_permutation.py` | Global label-permutation control (Table 20 "Global label perm."). |
 | `pooled/edits/graded_edits_tables.py` | Seed means / long tables (`collect`, `mean_rows`). |
 | `pooled/edits/random_controls.py` | PCA16 full-space and raw-feature-space random controls (`run_cell`). |
 | `pooled/edits/run_random_controls_saved_coordinates.py`, `random_controls_tables.py` | Driver and tables for the "PCA16 full random" column (saved PCA16 coordinates). |

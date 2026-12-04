@@ -1,4 +1,4 @@
-# Physion++ target-mass and observed-speed readouts (Tables 9 and 16)
+# Physion++ target-mass and observed-speed readouts (Tables 9 and 15)
 
 Frozen video encoders, ridge readouts on time-pooled features of the observed (truncated) Physion++ videos.
 

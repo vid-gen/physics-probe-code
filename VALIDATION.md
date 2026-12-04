@@ -4,9 +4,9 @@
 
 Follow the [CPU setup](README.md#first-run) and open `outputs/native/predictions.csv`. Compare the eight predicted values with their references. Open `outputs/native/summary.json` for the maximum absolute difference and the pass status.
 
-<a id="table-19"></a>
+<a id="table-18"></a>
 
-## Recalculate Table 19
+## Recalculate Table 18 (Genesis observation changes)
 
 From the repository root, run the observation-control example with the Python interpreter from the CPU environment.
 
@@ -22,7 +22,7 @@ From the repository root, run the observation-control example with the Python in
 .\.venv\Scripts\python.exe examples/replay_observation_controls.py --output-dir outputs/observation
 ```
 
-Open `outputs/observation/summary.json` and check the `table19` entry for 648 exact matches. Use `outputs/observation/comparisons.csv` to inspect a particular cell or Figure 5 annotation.
+Open `outputs/observation/summary.json` and check the `table18` entry for 648 exact matches. Use `outputs/observation/comparisons.csv` to inspect a particular cell or Figure 5 annotation.
 
 ## Compare the DINOv3 future predictions with Table 5
 

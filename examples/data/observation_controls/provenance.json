@@ -11,8 +11,8 @@
     "source_summary_values.csv": {
       "source": "replay/observation_controls/source_summary_values.csv"
     },
-    "paper_values_table19.csv": {
-      "source": "replay/observation_controls/paper_values_table19.csv"
+    "paper_values_table18.csv": {
+      "source": "replay/observation_controls/paper_values_table18.csv"
     },
     "paper_values_figure5_annotations.csv": {
       "source": "replay/observation_controls/paper_values_figure5_annotations.csv"
@@ -20,7 +20,7 @@
   },
   "expected": {
     "source_cells": 966,
-    "table19": {
+    "table18": {
       "exact": 648,
       "rounding": 0,
       "mismatch": 0

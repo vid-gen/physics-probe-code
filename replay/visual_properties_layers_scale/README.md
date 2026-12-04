@@ -7,7 +7,7 @@ Before replay, run the experiment workflow in `code/visual_properties_layers_sca
 * Table 2: ABO mass ridge (random split, category held-out), PACO material LDA (seen, held-out), constant baseline, and from these the
   Rank and Retained columns (rows of the full-PACO supplement enter with their printed scores);
 * Table 10: ABO material LDA (seen, held-out, same-category);
-* Table 20 and Figure 2: final-block ridge, LDA and MLP readouts. The six full-precision material score pairs give Pearson `r = 0.894` and Spearman `rho = 0.94` in the release figure;
+* Table 19 and Figure 2: final-block ridge, LDA and MLP readouts. The six full-precision material score pairs give Pearson `r = 0.894` and Spearman `rho = 0.94` in the release figure;
 * Figure 3: the mass curves from per-image predictions, plus the release LTX-2.5 curve from 48 full-PACO LDA results on the same 13,893 seen-material test pairs;
 * Figures 4 and 11: all 72 model-size points.
 Cells whose per-sample predictions were not saved (final-block Genesis ridge, LDA of non-selected blocks) are read from the required per-layer

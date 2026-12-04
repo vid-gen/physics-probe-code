@@ -1,13 +1,13 @@
 item,level,n_samples,max_abs_err,metric_paper,metric_replay,status,note
 Table 9 (Physion++ target mass; 5 encoders x R2 + 95% CI),1,128 official test clips per encoder,0,0.652-0.689 (R2),0.6522-0.6892,exact,recomputed from released preds.parquet with released reg_metrics/bootstrap_ci; identical to original readout.json (difference 0); max |replay-paper| 0.00049 = display rounding
 Table 9 controls (scene mean; simulator speed + scene),1,128,0,0.000 / 0.721,0.0002 / 0.7207,exact,released physion_controls.py on released trials.parquet
-Table 16 (Physion++ observed mean speed; 5 encoders x overall + scene-demeaned R2),1,768 official test clips per encoder,0,0.939-0.970 / 0.614-0.778,0.9393-0.9696 / 0.6145-0.7779,exact,identical to original readout.json (difference 0)
-Table 16 control (scene mean),1,768,0,0.865 / 0.000,0.8655 / 0.0000,exact,
-Appendix text Physion++ (0.652-0.689; 0.000; 0.721; 0.865; 0.614-0.778),1,128 / 768,0,see Tables 9 and 16,see Tables 9 and 16,exact,derived from the same replay
+Table 15 (Physion++ observed mean speed; 5 encoders x overall + scene-demeaned R2),1,768 official test clips per encoder,0,0.939-0.970 / 0.614-0.778,0.9393-0.9696 / 0.6145-0.7779,exact,identical to original readout.json (difference 0)
+Table 15 control (scene mean),1,768,0,0.865 / 0.000,0.8655 / 0.0000,exact,
+Appendix text Physion++ (0.652-0.689; 0.000; 0.721; 0.865; 0.614-0.778),1,128 / 768,0,see Tables 9 and 15,see Tables 9 and 15,exact,derived from the same replay
 Physion++ level 2,2,0,,,,not possible,original features deleted (frames cache and code released; regenerate with extract_physionpp.py)
 Physion++ level 3 (V-JEPA 2 ViT-L; re-extract 8 official mass test clips and apply released ridge heads),3,8,,,,pending GPU,sbatch submitted; command in replay/events_physion_depth/physion/README.md and code/events_physion_depth/physion/RUN_COMMANDS_physion.md
 Native depth sequence means from per-frame metrics,1,3460 sequence-level values (14 sequences),5.39e-05,,,exact,max relative error 5.0e-06 = 6-significant-digit storage; main protocol rows (disparity alignment / whole-sequence coefficients) max 5.4e-07
-Table 23 (native Video Depth Anything-B; 5 modes x 3 collections x AbsRel/delta1/TAE),1,45 cells (14 sequences),4.97e-05,4 decimals,see replay_depth_level1.csv,exact,dataset means recomputed with released vn_aggregate_core.dmean from released seq_summary.csv; all 45 cells equal at 4 decimals (max |replay-paper| is display rounding)
+Table 22 (native Video Depth Anything-B; 5 modes x 3 collections x AbsRel/delta1/TAE),1,45 cells (14 sequences),4.97e-05,4 decimals,see replay_depth_level1.csv,exact,dataset means recomputed with released vn_aggregate_core.dmean from released seq_summary.csv; all 45 cells equal at 4 decimals (max |replay-paper| is display rounding)
 Appendix text native depth (context 0/8/32; offline frames>=32; first-1/8/32-frame alignment),1,15 numbers,4.76e-05,4 decimals,see replay_depth_level1.csv,exact,all 15 numbers equal at 4 decimals
 Native depth level 2,2,0,,,,not possible,raw disparities (39 GB) not released; ground-truth depth is dataset media
 Native depth level 3 (Bonn crop crowd2; 110 frames; 9 settings re-inferred and re-evaluated),3,110 frames,,,,pending GPU,sbatch submitted; compare with replay_depth_level3_compare.py

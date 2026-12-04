@@ -1,412 +1,412 @@
 table,row,model,task,target,metric,paper_value,replay_value,original_summary_value,abs_err_vs_paper,abs_err_vs_summary,status
-Table 14,Free fall | Height at end,WoW-1 1.3B,gravity,position_z,test R2 (mean of 3 partitions),1.0,0.9995082838998625,0.9995082838998625,0.0,0.0,exact
-Table 14,Free fall | Height at end,Cosmos-Predict2.5-2B,gravity,position_z,test R2 (mean of 3 partitions),1.0,0.999503696764121,0.999503696764121,0.0,0.0,exact
-Table 14,Free fall | Height at end,MiniMax-H3,gravity,position_z,test R2 (mean of 3 partitions),1.0,0.9995183139715035,0.9995183139715035,0.0,0.0,exact
-Table 14,Free fall | Height at end,V-JEPA 2 ViT-g (256),gravity,position_z,test R2 (mean of 3 partitions),0.997,0.9973644231171107,0.9973644231171107,0.0,0.0,exact
-Table 14,Free fall | Height at end,VideoMAEv2 ViT-g,gravity,position_z,test R2 (mean of 3 partitions),0.998,0.9983607371524926,0.9983607371524926,0.0,0.0,exact
-Table 14,Free fall | Height at end,VGGT-1B,gravity,position_z,test R2 (mean of 3 partitions),0.99,0.9897153755563292,0.9897153755563292,0.0,0.0,exact
-Table 14,Free fall | Height at end,SAM3,gravity,position_z,test R2 (mean of 3 partitions),0.98,0.9800486355487044,0.9800486355487044,0.0,0.0,exact
-Table 14,Free fall | Height at end,Qwen3-VL-8B (vision tower),gravity,position_z,test R2 (mean of 3 partitions),0.997,0.9969092849270446,0.9969092849270446,0.0,0.0,exact
-Table 14,Free fall | Height at end,MoGe-2 ViT-L,gravity,position_z,test R2 (mean of 3 partitions),0.991,0.9909815438008893,0.9909815438008893,0.0,0.0,exact
-Table 14,Free fall | Height at end,DINOv3 ViT-L/16,gravity,position_z,test R2 (mean of 3 partitions),0.988,0.9881101345761504,0.9881101345761504,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,WoW-1 1.3B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.998,0.9982485479874734,0.9982485479874734,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,Cosmos-Predict2.5-2B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.998,0.9975100015899327,0.9975100015899327,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,MiniMax-H3,gravity,acceleration_z,test R2 (mean of 3 partitions),0.997,0.9972651219129531,0.9972651219129531,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,V-JEPA 2 ViT-g (256),gravity,acceleration_z,test R2 (mean of 3 partitions),0.987,0.9867166058593932,0.9867166058593932,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,VideoMAEv2 ViT-g,gravity,acceleration_z,test R2 (mean of 3 partitions),0.986,0.9855957569099297,0.9855957569099297,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,VGGT-1B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.916,0.9164151755467564,0.9164151755467564,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,SAM3,gravity,acceleration_z,test R2 (mean of 3 partitions),0.915,0.9145787526436608,0.9145787526436608,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,Qwen3-VL-8B (vision tower),gravity,acceleration_z,test R2 (mean of 3 partitions),0.983,0.9830766521501809,0.9830766521501809,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,MoGe-2 ViT-L,gravity,acceleration_z,test R2 (mean of 3 partitions),0.969,0.9693083031443958,0.9693083031443958,0.0,0.0,exact
-Table 14,Free fall | Mean vertical acceleration,DINOv3 ViT-L/16,gravity,acceleration_z,test R2 (mean of 3 partitions),0.924,0.9244606942875752,0.9244606942875752,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,WoW-1 1.3B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9982485478515727,0.9982485478515727,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,Cosmos-Predict2.5-2B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9975100016926017,0.9975100016926017,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,MiniMax-H3,gravity,gravity,test R2 (mean of 3 partitions),0.997,0.9972651221578176,0.9972651221578176,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,V-JEPA 2 ViT-g (256),gravity,gravity,test R2 (mean of 3 partitions),0.987,0.9867166052793518,0.9867166052793518,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,VideoMAEv2 ViT-g,gravity,gravity,test R2 (mean of 3 partitions),0.986,0.9855957562901757,0.9855957562901757,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,VGGT-1B,gravity,gravity,test R2 (mean of 3 partitions),0.916,0.9164151756626425,0.9164151756626425,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,SAM3,gravity,gravity,test R2 (mean of 3 partitions),0.915,0.914578755152249,0.914578755152249,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,Qwen3-VL-8B (vision tower),gravity,gravity,test R2 (mean of 3 partitions),0.983,0.9830766514077371,0.9830766514077371,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,MoGe-2 ViT-L,gravity,gravity,test R2 (mean of 3 partitions),0.969,0.9693083026868373,0.9693083026868373,0.0,0.0,exact
-Table 14,Free fall | Gravitational acceleration,DINOv3 ViT-L/16,gravity,gravity,test R2 (mean of 3 partitions),0.924,0.9244606937842246,0.9244606937842246,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,WoW-1 1.3B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9858312721084986,0.9858312721084986,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,Cosmos-Predict2.5-2B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9857429777002457,0.9857429777002457,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,MiniMax-H3,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9851386647696881,0.9851386647696881,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,V-JEPA 2 ViT-g (256),kinematics,position_x,test R2 (mean of 3 partitions),0.987,0.9874505564983816,0.9874505564983816,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,VideoMAEv2 ViT-g,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9850632440742855,0.9850632440742855,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,VGGT-1B,kinematics,position_x,test R2 (mean of 3 partitions),0.984,0.9839618965348036,0.9839618965348036,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,SAM3,kinematics,position_x,test R2 (mean of 3 partitions),0.982,0.9822682813665065,0.9822682813665065,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,Qwen3-VL-8B (vision tower),kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9788006358393226,0.9788006358393226,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,MoGe-2 ViT-L,kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9791156221175452,0.9791156221175452,0.0,0.0,exact
-Table 14,Constant velocity | Lateral position at end,DINOv3 ViT-L/16,kinematics,position_x,test R2 (mean of 3 partitions),0.973,0.9732466583292038,0.9732466583292038,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,WoW-1 1.3B,kinematics,position_y,test R2 (mean of 3 partitions),0.95,0.9496397097822858,0.9496397097822858,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,Cosmos-Predict2.5-2B,kinematics,position_y,test R2 (mean of 3 partitions),0.947,0.9470352966946646,0.9470352966946646,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,MiniMax-H3,kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9421660136023161,0.9421660136023161,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,V-JEPA 2 ViT-g (256),kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9423600308615563,0.9423600308615563,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,VideoMAEv2 ViT-g,kinematics,position_y,test R2 (mean of 3 partitions),0.934,0.9338930378276148,0.9338930378276148,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,VGGT-1B,kinematics,position_y,test R2 (mean of 3 partitions),0.974,0.9742193952554876,0.9742193952554876,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,SAM3,kinematics,position_y,test R2 (mean of 3 partitions),0.943,0.943011861760055,0.943011861760055,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,Qwen3-VL-8B (vision tower),kinematics,position_y,test R2 (mean of 3 partitions),0.919,0.9188996526052521,0.9188996526052521,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,MoGe-2 ViT-L,kinematics,position_y,test R2 (mean of 3 partitions),0.94,0.9401308297025391,0.9401308297025391,0.0,0.0,exact
-Table 14,Constant velocity | Depth position at end,DINOv3 ViT-L/16,kinematics,position_y,test R2 (mean of 3 partitions),0.938,0.9375512197771564,0.9375512197771564,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,WoW-1 1.3B,kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.9927004682765256,0.9927004682765256,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,Cosmos-Predict2.5-2B,kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.9926834141945594,0.9926834141945594,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,MiniMax-H3,kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.9925746297283102,0.9925746297283102,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,V-JEPA 2 ViT-g (256),kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.993104849267279,0.993104849267279,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,VideoMAEv2 ViT-g,kinematics,position_z,test R2 (mean of 3 partitions),0.991,0.9913580588674403,0.9913580588674403,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,VGGT-1B,kinematics,position_z,test R2 (mean of 3 partitions),0.995,0.9947294148896472,0.9947294148896472,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,SAM3,kinematics,position_z,test R2 (mean of 3 partitions),0.983,0.9833853384283909,0.9833853384283909,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,Qwen3-VL-8B (vision tower),kinematics,position_z,test R2 (mean of 3 partitions),0.979,0.9792300804468224,0.9792300804468224,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,MoGe-2 ViT-L,kinematics,position_z,test R2 (mean of 3 partitions),0.991,0.9912249897042064,0.9912249897042064,0.0,0.0,exact
-Table 14,Constant velocity | Height at end,DINOv3 ViT-L/16,kinematics,position_z,test R2 (mean of 3 partitions),0.99,0.9902096204062901,0.9902096204062901,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,WoW-1 1.3B,kinematics,vx,test R2 (mean of 3 partitions),0.874,0.8738329067821669,0.8738329067821669,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,Cosmos-Predict2.5-2B,kinematics,vx,test R2 (mean of 3 partitions),0.835,0.8346570499967693,0.8346570499967693,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,MiniMax-H3,kinematics,vx,test R2 (mean of 3 partitions),0.825,0.8254721268859986,0.8254721268859986,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,V-JEPA 2 ViT-g (256),kinematics,vx,test R2 (mean of 3 partitions),0.826,0.8264640517338174,0.8264640517338174,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,VideoMAEv2 ViT-g,kinematics,vx,test R2 (mean of 3 partitions),0.804,0.8038525237540602,0.8038525237540602,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,VGGT-1B,kinematics,vx,test R2 (mean of 3 partitions),0.314,0.31430103798071063,0.31430103798071063,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,SAM3,kinematics,vx,test R2 (mean of 3 partitions),0.27,0.26985485524423886,0.26985485524423886,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,Qwen3-VL-8B (vision tower),kinematics,vx,test R2 (mean of 3 partitions),0.101,0.10116276906644517,0.10116276906644517,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,MoGe-2 ViT-L,kinematics,vx,test R2 (mean of 3 partitions),0.079,0.07856332090838991,0.07856332090838991,0.0,0.0,exact
-Table 14,Constant velocity | Mean lateral velocity,DINOv3 ViT-L/16,kinematics,vx,test R2 (mean of 3 partitions),0.092,0.09205055377661146,0.09205055377661146,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,WoW-1 1.3B,kinematics,vy,test R2 (mean of 3 partitions),0.419,0.41926390817940545,0.41926390817940545,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,Cosmos-Predict2.5-2B,kinematics,vy,test R2 (mean of 3 partitions),0.385,0.38453604945538067,0.38453604945538067,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,MiniMax-H3,kinematics,vy,test R2 (mean of 3 partitions),0.396,0.39591064612996085,0.39591064612996085,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,V-JEPA 2 ViT-g (256),kinematics,vy,test R2 (mean of 3 partitions),0.307,0.3069566581678883,0.3069566581678883,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,VideoMAEv2 ViT-g,kinematics,vy,test R2 (mean of 3 partitions),0.301,0.30086194761192014,0.30086194761192014,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,VGGT-1B,kinematics,vy,test R2 (mean of 3 partitions),0.726,0.7260920600854467,0.7260920600854467,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,SAM3,kinematics,vy,test R2 (mean of 3 partitions),0.285,0.28489031209258614,0.28489031209258614,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,Qwen3-VL-8B (vision tower),kinematics,vy,test R2 (mean of 3 partitions),-0.091,-0.09111058329251287,-0.09111058329251287,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,MoGe-2 ViT-L,kinematics,vy,test R2 (mean of 3 partitions),0.388,0.38846842818735544,0.38846842818735544,0.0,0.0,exact
-Table 14,Constant velocity | Mean depth velocity,DINOv3 ViT-L/16,kinematics,vy,test R2 (mean of 3 partitions),0.309,0.3086628146565699,0.3086628146565699,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,WoW-1 1.3B,kinematics,vz,test R2 (mean of 3 partitions),0.888,0.8879925381473072,0.8879925381473072,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,Cosmos-Predict2.5-2B,kinematics,vz,test R2 (mean of 3 partitions),0.89,0.8900369106562073,0.8900369106562073,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,MiniMax-H3,kinematics,vz,test R2 (mean of 3 partitions),0.88,0.8798424312799099,0.8798424312799099,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,V-JEPA 2 ViT-g (256),kinematics,vz,test R2 (mean of 3 partitions),0.896,0.8959642087053261,0.8959642087053261,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,VideoMAEv2 ViT-g,kinematics,vz,test R2 (mean of 3 partitions),0.894,0.8936819623139564,0.8936819623139564,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,VGGT-1B,kinematics,vz,test R2 (mean of 3 partitions),0.904,0.9040745354885275,0.9040745354885275,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,SAM3,kinematics,vz,test R2 (mean of 3 partitions),0.617,0.6172076787654125,0.6172076787654125,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,Qwen3-VL-8B (vision tower),kinematics,vz,test R2 (mean of 3 partitions),0.386,0.3858468431144652,0.3858468431144652,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,MoGe-2 ViT-L,kinematics,vz,test R2 (mean of 3 partitions),0.842,0.842048241256034,0.842048241256034,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical velocity,DINOv3 ViT-L/16,kinematics,vz,test R2 (mean of 3 partitions),0.799,0.7989830092405463,0.7989830092405463,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,WoW-1 1.3B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.55,0.5504432879297474,0.5504432879297474,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,Cosmos-Predict2.5-2B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.449,0.4494909254269646,0.4494909254269646,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,MiniMax-H3,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.439,0.4391647032386261,0.4391647032386261,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,V-JEPA 2 ViT-g (256),kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.462,0.4615670395503482,0.4615670395503482,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,VideoMAEv2 ViT-g,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.405,0.40524010858569515,0.40524010858569515,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,VGGT-1B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.333,-0.3329515623442501,-0.3329515623442501,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,SAM3,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.045,0.045302246018687674,0.045302246018687674,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,Qwen3-VL-8B (vision tower),kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.38,0.3800249216031304,0.3800249216031304,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,MoGe-2 ViT-L,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.225,-0.22456816368588314,-0.22456816368588314,0.0,0.0,exact
-Table 14,Constant velocity | Mean horizontal speed,DINOv3 ViT-L/16,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.268,-0.26826242173561715,-0.26826242173561715,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,WoW-1 1.3B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.519,0.5190968119460679,0.5190968119460679,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,Cosmos-Predict2.5-2B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.548,0.5477519736705316,0.5477519736705316,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,MiniMax-H3,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.462,0.4621463638551265,0.4621463638551265,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,V-JEPA 2 ViT-g (256),kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.447,0.4467728359078917,0.4467728359078917,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,VideoMAEv2 ViT-g,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.369,0.36851154979393774,0.36851154979393774,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,VGGT-1B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.18,-0.1801365123477103,-0.1801365123477103,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,SAM3,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.247,-0.24711260699830215,-0.24711260699830215,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,Qwen3-VL-8B (vision tower),kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.108,0.10797158244922882,0.10797158244922882,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,MoGe-2 ViT-L,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.025,-0.025073057756902717,-0.025073057756902717,0.0,0.0,exact
-Table 14,Constant velocity | Mean vertical speed,DINOv3 ViT-L/16,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.012,0.012209632169409623,0.012209632169409623,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,WoW-1 1.3B,kinematics,speed_mean,test R2 (mean of 3 partitions),0.56,0.5599583099256182,0.5599583099256182,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,Cosmos-Predict2.5-2B,kinematics,speed_mean,test R2 (mean of 3 partitions),0.454,0.4539860245674194,0.4539860245674194,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,MiniMax-H3,kinematics,speed_mean,test R2 (mean of 3 partitions),0.529,0.5292862624506421,0.5292862624506421,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,V-JEPA 2 ViT-g (256),kinematics,speed_mean,test R2 (mean of 3 partitions),0.463,0.4633757962892832,0.4633757962892832,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,VideoMAEv2 ViT-g,kinematics,speed_mean,test R2 (mean of 3 partitions),0.397,0.3965972946470518,0.3965972946470518,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,VGGT-1B,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.454,-0.45445242916324147,-0.45445242916324147,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,SAM3,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.048,-0.048345465674847245,-0.048345465674847245,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,Qwen3-VL-8B (vision tower),kinematics,speed_mean,test R2 (mean of 3 partitions),0.519,0.5188303508848978,0.5188303508848978,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,MoGe-2 ViT-L,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.271,-0.2706831703246539,-0.2706831703246539,0.0,0.0,exact
-Table 14,Constant velocity | Mean speed,DINOv3 ViT-L/16,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.179,-0.17917086023279813,-0.17917086023279813,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,WoW-1 1.3B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.56,0.5599583487436138,0.5599583487436138,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,Cosmos-Predict2.5-2B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.454,0.4539861094825941,0.4539861094825941,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,MiniMax-H3,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.529,0.52928639016878,0.52928639016878,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,V-JEPA 2 ViT-g (256),kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.463,0.463375957056033,0.463375957056033,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,VideoMAEv2 ViT-g,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.397,0.3965973756096661,0.3965973756096661,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,VGGT-1B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.454,-0.45445239382737473,-0.45445239382737473,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,SAM3,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.048,-0.04834543879316592,-0.04834543879316592,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,Qwen3-VL-8B (vision tower),kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.519,0.5188303436104793,0.5188303436104793,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,MoGe-2 ViT-L,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.271,-0.27068335194216814,-0.27068335194216814,0.0,0.0,exact
-Table 14,Constant velocity | Magnitude of mean velocity,DINOv3 ViT-L/16,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.179,-0.1791709698553727,-0.1791709698553727,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,WoW-1 1.3B,direction,speed_mean,test R2 (mean of 3 partitions),0.962,0.9624609714190236,0.9624609714190236,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,Cosmos-Predict2.5-2B,direction,speed_mean,test R2 (mean of 3 partitions),0.955,0.9547143581512306,0.9547143581512306,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,MiniMax-H3,direction,speed_mean,test R2 (mean of 3 partitions),0.828,0.8277327697625152,0.8277327697625152,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,V-JEPA 2 ViT-g (256),direction,speed_mean,test R2 (mean of 3 partitions),0.832,0.8321609789485098,0.8321609789485098,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,VideoMAEv2 ViT-g,direction,speed_mean,test R2 (mean of 3 partitions),0.84,0.8399691940914825,0.8399691940914825,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,VGGT-1B,direction,speed_mean,test R2 (mean of 3 partitions),0.755,0.7546046030992718,0.7546046030992718,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,SAM3,direction,speed_mean,test R2 (mean of 3 partitions),0.46,0.4602031912614408,0.4602031912614408,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,Qwen3-VL-8B (vision tower),direction,speed_mean,test R2 (mean of 3 partitions),0.588,0.5879816591471186,0.5879816591471186,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,MoGe-2 ViT-L,direction,speed_mean,test R2 (mean of 3 partitions),0.868,0.8679313830596396,0.8679313830596396,0.0,0.0,exact
-Table 14,Varying direction | Mean speed,DINOv3 ViT-L/16,direction,speed_mean,test R2 (mean of 3 partitions),0.337,0.33741692130348594,0.33741692130348594,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,WoW-1 1.3B,friction,speed_mean,test R2 (mean of 3 partitions),1.0,0.9998202891433602,0.9998202891433602,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,Cosmos-Predict2.5-2B,friction,speed_mean,test R2 (mean of 3 partitions),1.0,0.9998616794101819,0.9998616794101819,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,MiniMax-H3,friction,speed_mean,test R2 (mean of 3 partitions),1.0,0.9997757213153258,0.9997757213153258,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,V-JEPA 2 ViT-g (256),friction,speed_mean,test R2 (mean of 3 partitions),0.996,0.996043183313446,0.996043183313446,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,VideoMAEv2 ViT-g,friction,speed_mean,test R2 (mean of 3 partitions),0.998,0.9979655572850286,0.9979655572850286,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,VGGT-1B,friction,speed_mean,test R2 (mean of 3 partitions),0.995,0.9945064580650769,0.9945064580650769,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,SAM3,friction,speed_mean,test R2 (mean of 3 partitions),0.991,0.9912236092203898,0.9912236092203898,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,Qwen3-VL-8B (vision tower),friction,speed_mean,test R2 (mean of 3 partitions),0.995,0.9953689358741804,0.9953689358741804,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,MoGe-2 ViT-L,friction,speed_mean,test R2 (mean of 3 partitions),0.996,0.9959560363453779,0.9959560363453779,0.0,0.0,exact
-Table 14,Varying friction | Mean speed,DINOv3 ViT-L/16,friction,speed_mean,test R2 (mean of 3 partitions),0.989,0.9889791997931097,0.9889791997931097,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,WoW-1 1.3B,friction,friction,test R2 (mean of 3 partitions),0.992,0.9921622949060289,0.9921622949060289,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,Cosmos-Predict2.5-2B,friction,friction,test R2 (mean of 3 partitions),0.996,0.9958354641297563,0.9958354641297563,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,MiniMax-H3,friction,friction,test R2 (mean of 3 partitions),0.997,0.9972045872076927,0.9972045872076927,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,V-JEPA 2 ViT-g (256),friction,friction,test R2 (mean of 3 partitions),0.97,0.9695882126829077,0.9695882126829077,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,VideoMAEv2 ViT-g,friction,friction,test R2 (mean of 3 partitions),0.959,0.9589333404116863,0.9589333404116863,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,VGGT-1B,friction,friction,test R2 (mean of 3 partitions),0.937,0.9368858265911371,0.9368858265911371,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,SAM3,friction,friction,test R2 (mean of 3 partitions),0.952,0.9523194486376606,0.9523194486376606,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,Qwen3-VL-8B (vision tower),friction,friction,test R2 (mean of 3 partitions),0.967,0.9666903450795835,0.9666903450795835,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,MoGe-2 ViT-L,friction,friction,test R2 (mean of 3 partitions),0.931,0.9311353238377671,0.9311353238377671,0.0,0.0,exact
-Table 14,Varying friction | Friction coefficient,DINOv3 ViT-L/16,friction,friction,test R2 (mean of 3 partitions),0.923,0.9231988479905741,0.9231988479905741,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,WoW-1 1.3B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.769,0.769412475812485,0.769412475812485,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.821,0.8213313736115105,0.8213313736115105,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,MiniMax-H3,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.522,0.5222065257259669,0.5222065257259669,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_x,test R2 (mean of 3 partitions),0.628,0.628477848128122,0.628477848128122,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.645,0.6454663673146372,0.6454663673146372,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,VGGT-1B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.803,0.803136710030107,0.803136710030107,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,SAM3,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.721,0.7209108061794188,0.7209108061794188,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_x,test R2 (mean of 3 partitions),0.655,0.6549376696271435,0.6549376696271435,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,MoGe-2 ViT-L,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.715,0.71495222347817,0.71495222347817,0.0,0.0,exact
-Table 14,Sustained push | Mean lateral acceleration,DINOv3 ViT-L/16,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.722,0.722269642193145,0.722269642193145,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,WoW-1 1.3B,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.055,-0.05454643103165776,-0.05454643103165776,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.409,0.4085029043901874,0.4085029043901874,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,MiniMax-H3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.69,-0.6901076138611192,-0.6901076138611192,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.665,-0.665194725293948,-0.665194725293948,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.513,-0.5127079300076561,-0.5127079300076561,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,VGGT-1B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.702,0.7018567716608294,0.7018567716608294,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,SAM3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.006,-0.005661437326007213,-0.005661437326007213,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.727,-0.7273023094552796,-0.7273023094552796,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,MoGe-2 ViT-L,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.148,0.14847982059401696,0.14847982059401696,0.0,0.0,exact
-Table 14,Sustained push | Mean depth acceleration,DINOv3 ViT-L/16,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.323,-0.3231595615633807,-0.3231595615633807,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,WoW-1 1.3B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.895,0.8950801831284485,0.8950801831284485,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.865,0.8652075154114129,0.8652075154114129,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,MiniMax-H3,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.779,0.7785246487347038,0.7785246487347038,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_z,test R2 (mean of 3 partitions),0.876,0.8756517708566287,0.8756517708566287,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.753,0.7526585491078306,0.7526585491078306,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,VGGT-1B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.861,0.8610276133440014,0.8610276133440014,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,SAM3,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.762,0.7616510051782285,0.7616510051782285,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_z,test R2 (mean of 3 partitions),0.667,0.6668501249699134,0.6668501249699134,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,MoGe-2 ViT-L,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.814,0.8139674542695842,0.8139674542695842,0.0,0.0,exact
-Table 14,Sustained push | Mean vertical acceleration,DINOv3 ViT-L/16,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.664,0.6643842864116557,0.6643842864116557,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,WoW-1 1.3B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.758,0.7579187543233248,0.7579187543233248,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.77,0.7698085049593247,0.7698085049593247,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,MiniMax-H3,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.744,0.744018140488666,0.744018140488666,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.778,0.7779816543325779,0.7779816543325779,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.677,0.6765688217808378,0.6765688217808378,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,VGGT-1B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.43,0.4304322185283747,0.4304322185283747,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,SAM3,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.526,0.52578748570454,0.52578748570454,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.717,0.7165132036517191,0.7165132036517191,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,MoGe-2 ViT-L,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.435,0.43504086178692464,0.43504086178692464,0.0,0.0,exact
-Table 14,Sustained push | Magnitude of mean acceleration,DINOv3 ViT-L/16,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.572,0.5718834825936108,0.5718834825936108,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,WoW-1 1.3B,force,force,test R2 (mean of 3 partitions),0.953,0.9527007209835087,0.9527007209835087,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,Cosmos-Predict2.5-2B,force,force,test R2 (mean of 3 partitions),0.957,0.9574824749716515,0.9574824749716515,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,MiniMax-H3,force,force,test R2 (mean of 3 partitions),0.953,0.952712365269455,0.952712365269455,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,V-JEPA 2 ViT-g (256),force,force,test R2 (mean of 3 partitions),0.935,0.9353898410624458,0.9353898410624458,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,VideoMAEv2 ViT-g,force,force,test R2 (mean of 3 partitions),0.935,0.9351503369051013,0.9351503369051013,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,VGGT-1B,force,force,test R2 (mean of 3 partitions),0.758,0.7577446420250297,0.7577446420250297,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,SAM3,force,force,test R2 (mean of 3 partitions),0.82,0.8199196970743436,0.8199196970743436,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,Qwen3-VL-8B (vision tower),force,force,test R2 (mean of 3 partitions),0.897,0.8974367467201825,0.8974367467201825,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,MoGe-2 ViT-L,force,force,test R2 (mean of 3 partitions),0.799,0.7989790982158147,0.7989790982158147,0.0,0.0,exact
-Table 14,Varying force | Applied force magnitude,DINOv3 ViT-L/16,force,force,test R2 (mean of 3 partitions),0.687,0.6869082079457414,0.6869082079457414,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),WoW-1 1.3B,mass,mass_log10,test R2 (mean of 3 partitions),0.98,0.9797357489842566,0.9797357489842566,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),Cosmos-Predict2.5-2B,mass,mass_log10,test R2 (mean of 3 partitions),0.982,0.9818229466524802,0.9818229466524802,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),MiniMax-H3,mass,mass_log10,test R2 (mean of 3 partitions),0.977,0.977373796528779,0.977373796528779,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),V-JEPA 2 ViT-g (256),mass,mass_log10,test R2 (mean of 3 partitions),0.966,0.9656153230559829,0.9656153230559829,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),VideoMAEv2 ViT-g,mass,mass_log10,test R2 (mean of 3 partitions),0.975,0.9746957899782468,0.9746957899782468,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),VGGT-1B,mass,mass_log10,test R2 (mean of 3 partitions),0.71,0.7098634788659703,0.7098634788659703,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),SAM3,mass,mass_log10,test R2 (mean of 3 partitions),0.677,0.6772086338203467,0.6772086338203467,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),Qwen3-VL-8B (vision tower),mass,mass_log10,test R2 (mean of 3 partitions),0.931,0.9308566370314901,0.9308566370314901,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),MoGe-2 ViT-L,mass,mass_log10,test R2 (mean of 3 partitions),0.509,0.5086342005017405,0.5086342005017405,0.0,0.0,exact
-Table 14,Varying mass | Object mass (log10),DINOv3 ViT-L/16,mass,mass_log10,test R2 (mean of 3 partitions),0.593,0.592741864701079,0.592741864701079,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,WoW-1 1.3B,rotation,omega_mean,test R2 (mean of 3 partitions),0.999,0.9992262031290565,0.9992262031290565,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,Cosmos-Predict2.5-2B,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.998317593013302,0.998317593013302,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,MiniMax-H3,rotation,omega_mean,test R2 (mean of 3 partitions),0.997,0.9974743849142835,0.9974743849142835,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,V-JEPA 2 ViT-g (256),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.9984838178272595,0.9984838178272595,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,VideoMAEv2 ViT-g,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99805449442386,0.99805449442386,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,VGGT-1B,rotation,omega_mean,test R2 (mean of 3 partitions),0.054,0.054047971536424454,0.054047971536424454,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,SAM3,rotation,omega_mean,test R2 (mean of 3 partitions),0.113,0.11250412859295915,0.11250412859295915,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,Qwen3-VL-8B (vision tower),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99820307255985,0.99820307255985,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,MoGe-2 ViT-L,rotation,omega_mean,test R2 (mean of 3 partitions),0.088,0.08818024786386953,0.08818024786386953,0.0,0.0,exact
-Table 14,Rotation | Mean angular speed,DINOv3 ViT-L/16,rotation,omega_mean,test R2 (mean of 3 partitions),0.1,0.10039109871296303,0.10039109871296303,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,WoW-1 1.3B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.994,0.9939505568261451,0.9939505568261451,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,Cosmos-Predict2.5-2B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.991,0.9906253600043698,0.9906253600043698,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,MiniMax-H3,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.997,0.9972024300154531,0.9972024300154531,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,V-JEPA 2 ViT-g (256),rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.99,0.9899186451806036,0.9899186451806036,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,VideoMAEv2 ViT-g,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.995,0.9949913750313631,0.9949913750313631,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,VGGT-1B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.051,0.05099667335368415,0.05099667335368415,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,SAM3,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.143,0.14281385218047626,0.14281385218047626,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,Qwen3-VL-8B (vision tower),rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.797,0.7968542414995126,0.7968542414995126,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,MoGe-2 ViT-L,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.077,0.07741678574941709,0.07741678574941709,0.0,0.0,exact
-Table 14,Rotation | Mean signed angular velocity,DINOv3 ViT-L/16,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.088,0.08768003207416113,0.08768003207416113,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,WoW-1 1.3B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.97,0.9700132210019842,0.9700132210019842,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,Cosmos-Predict2.5-2B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.964,0.9637133801371777,0.9637133801371777,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,MiniMax-H3,rotation,omega_terminal,test R2 (mean of 3 partitions),0.953,0.9525740075129713,0.9525740075129713,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,V-JEPA 2 ViT-g (256),rotation,omega_terminal,test R2 (mean of 3 partitions),0.958,0.957658775170822,0.957658775170822,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,VideoMAEv2 ViT-g,rotation,omega_terminal,test R2 (mean of 3 partitions),0.978,0.9780438088061763,0.9780438088061763,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,VGGT-1B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.089,0.08942023981852916,0.08942023981852916,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,SAM3,rotation,omega_terminal,test R2 (mean of 3 partitions),0.181,0.1814709572183326,0.1814709572183326,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,Qwen3-VL-8B (vision tower),rotation,omega_terminal,test R2 (mean of 3 partitions),0.682,0.6819631258228925,0.6819631258228925,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,MoGe-2 ViT-L,rotation,omega_terminal,test R2 (mean of 3 partitions),0.115,0.11485767960366196,0.11485767960366196,0.0,0.0,exact
-Table 14,Rotation | Signed angular velocity at end,DINOv3 ViT-L/16,rotation,omega_terminal,test R2 (mean of 3 partitions),0.118,0.11820869085146712,0.11820869085146712,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,WoW-1 1.3B,rotation,damping,test R2 (mean of 3 partitions),0.996,0.9958353611761827,0.9958353611761827,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,Cosmos-Predict2.5-2B,rotation,damping,test R2 (mean of 3 partitions),0.989,0.9885984332366843,0.9885984332366843,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,MiniMax-H3,rotation,damping,test R2 (mean of 3 partitions),0.974,0.9740651523252439,0.9740651523252439,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,V-JEPA 2 ViT-g (256),rotation,damping,test R2 (mean of 3 partitions),0.978,0.9784338719861984,0.9784338719861984,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,VideoMAEv2 ViT-g,rotation,damping,test R2 (mean of 3 partitions),0.976,0.9757896694475234,0.9757896694475234,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,VGGT-1B,rotation,damping,test R2 (mean of 3 partitions),0.024,0.024399638217541837,0.024399638217541837,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,SAM3,rotation,damping,test R2 (mean of 3 partitions),0.077,0.07745304952438832,0.07745304952438832,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,Qwen3-VL-8B (vision tower),rotation,damping,test R2 (mean of 3 partitions),0.928,0.9278073761250795,0.9278073761250795,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,MoGe-2 ViT-L,rotation,damping,test R2 (mean of 3 partitions),0.063,0.06272065506989614,0.06272065506989614,0.0,0.0,exact
-Table 14,Rotation | Rotational damping coefficient,DINOv3 ViT-L/16,rotation,damping,test R2 (mean of 3 partitions),0.076,0.07586843809281711,0.07586843809281711,0.0,0.0,exact
-Table 3,"Position, lateral",WoW-1 1.3B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9858312721084986,0.9858312721084986,0.0,0.0,exact
-Table 3,"Position, lateral",Cosmos-Predict2.5-2B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9857429777002457,0.9857429777002457,0.0,0.0,exact
-Table 3,"Position, lateral",MiniMax-H3,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9851386647696881,0.9851386647696881,0.0,0.0,exact
-Table 3,"Position, lateral",V-JEPA 2 ViT-g (256),kinematics,position_x,test R2 (mean of 3 partitions),0.987,0.9874505564983816,0.9874505564983816,0.0,0.0,exact
-Table 3,"Position, lateral",VideoMAEv2 ViT-g,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9850632440742855,0.9850632440742855,0.0,0.0,exact
-Table 3,"Position, lateral",VGGT-1B,kinematics,position_x,test R2 (mean of 3 partitions),0.984,0.9839618965348036,0.9839618965348036,0.0,0.0,exact
-Table 3,"Position, lateral",SAM3,kinematics,position_x,test R2 (mean of 3 partitions),0.982,0.9822682813665065,0.9822682813665065,0.0,0.0,exact
-Table 3,"Position, lateral",Qwen3-VL-8B (vision tower),kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9788006358393226,0.9788006358393226,0.0,0.0,exact
-Table 3,"Position, lateral",MoGe-2 ViT-L,kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9791156221175452,0.9791156221175452,0.0,0.0,exact
-Table 3,"Position, lateral",DINOv3 ViT-L/16,kinematics,position_x,test R2 (mean of 3 partitions),0.973,0.9732466583292038,0.9732466583292038,0.0,0.0,exact
-Table 3,"Position, depth",WoW-1 1.3B,kinematics,position_y,test R2 (mean of 3 partitions),0.95,0.9496397097822858,0.9496397097822858,0.0,0.0,exact
-Table 3,"Position, depth",Cosmos-Predict2.5-2B,kinematics,position_y,test R2 (mean of 3 partitions),0.947,0.9470352966946646,0.9470352966946646,0.0,0.0,exact
-Table 3,"Position, depth",MiniMax-H3,kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9421660136023161,0.9421660136023161,0.0,0.0,exact
-Table 3,"Position, depth",V-JEPA 2 ViT-g (256),kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9423600308615563,0.9423600308615563,0.0,0.0,exact
-Table 3,"Position, depth",VideoMAEv2 ViT-g,kinematics,position_y,test R2 (mean of 3 partitions),0.934,0.9338930378276148,0.9338930378276148,0.0,0.0,exact
-Table 3,"Position, depth",VGGT-1B,kinematics,position_y,test R2 (mean of 3 partitions),0.974,0.9742193952554876,0.9742193952554876,0.0,0.0,exact
-Table 3,"Position, depth",SAM3,kinematics,position_y,test R2 (mean of 3 partitions),0.943,0.943011861760055,0.943011861760055,0.0,0.0,exact
-Table 3,"Position, depth",Qwen3-VL-8B (vision tower),kinematics,position_y,test R2 (mean of 3 partitions),0.919,0.9188996526052521,0.9188996526052521,0.0,0.0,exact
-Table 3,"Position, depth",MoGe-2 ViT-L,kinematics,position_y,test R2 (mean of 3 partitions),0.94,0.9401308297025391,0.9401308297025391,0.0,0.0,exact
-Table 3,"Position, depth",DINOv3 ViT-L/16,kinematics,position_y,test R2 (mean of 3 partitions),0.938,0.9375512197771564,0.9375512197771564,0.0,0.0,exact
-Table 3,"Velocity, lateral",WoW-1 1.3B,kinematics,vx,test R2 (mean of 3 partitions),0.874,0.8738329067821669,0.8738329067821669,0.0,0.0,exact
-Table 3,"Velocity, lateral",Cosmos-Predict2.5-2B,kinematics,vx,test R2 (mean of 3 partitions),0.835,0.8346570499967693,0.8346570499967693,0.0,0.0,exact
-Table 3,"Velocity, lateral",MiniMax-H3,kinematics,vx,test R2 (mean of 3 partitions),0.825,0.8254721268859986,0.8254721268859986,0.0,0.0,exact
-Table 3,"Velocity, lateral",V-JEPA 2 ViT-g (256),kinematics,vx,test R2 (mean of 3 partitions),0.826,0.8264640517338174,0.8264640517338174,0.0,0.0,exact
-Table 3,"Velocity, lateral",VideoMAEv2 ViT-g,kinematics,vx,test R2 (mean of 3 partitions),0.804,0.8038525237540602,0.8038525237540602,0.0,0.0,exact
-Table 3,"Velocity, lateral",VGGT-1B,kinematics,vx,test R2 (mean of 3 partitions),0.314,0.31430103798071063,0.31430103798071063,0.0,0.0,exact
-Table 3,"Velocity, lateral",SAM3,kinematics,vx,test R2 (mean of 3 partitions),0.27,0.26985485524423886,0.26985485524423886,0.0,0.0,exact
-Table 3,"Velocity, lateral",Qwen3-VL-8B (vision tower),kinematics,vx,test R2 (mean of 3 partitions),0.101,0.10116276906644517,0.10116276906644517,0.0,0.0,exact
-Table 3,"Velocity, lateral",MoGe-2 ViT-L,kinematics,vx,test R2 (mean of 3 partitions),0.079,0.07856332090838991,0.07856332090838991,0.0,0.0,exact
-Table 3,"Velocity, lateral",DINOv3 ViT-L/16,kinematics,vx,test R2 (mean of 3 partitions),0.092,0.09205055377661146,0.09205055377661146,0.0,0.0,exact
-Table 3,"Velocity, depth",WoW-1 1.3B,kinematics,vy,test R2 (mean of 3 partitions),0.419,0.41926390817940545,0.41926390817940545,0.0,0.0,exact
-Table 3,"Velocity, depth",Cosmos-Predict2.5-2B,kinematics,vy,test R2 (mean of 3 partitions),0.385,0.38453604945538067,0.38453604945538067,0.0,0.0,exact
-Table 3,"Velocity, depth",MiniMax-H3,kinematics,vy,test R2 (mean of 3 partitions),0.396,0.39591064612996085,0.39591064612996085,0.0,0.0,exact
-Table 3,"Velocity, depth",V-JEPA 2 ViT-g (256),kinematics,vy,test R2 (mean of 3 partitions),0.307,0.3069566581678883,0.3069566581678883,0.0,0.0,exact
-Table 3,"Velocity, depth",VideoMAEv2 ViT-g,kinematics,vy,test R2 (mean of 3 partitions),0.301,0.30086194761192014,0.30086194761192014,0.0,0.0,exact
-Table 3,"Velocity, depth",VGGT-1B,kinematics,vy,test R2 (mean of 3 partitions),0.726,0.7260920600854467,0.7260920600854467,0.0,0.0,exact
-Table 3,"Velocity, depth",SAM3,kinematics,vy,test R2 (mean of 3 partitions),0.285,0.28489031209258614,0.28489031209258614,0.0,0.0,exact
-Table 3,"Velocity, depth",Qwen3-VL-8B (vision tower),kinematics,vy,test R2 (mean of 3 partitions),-0.091,-0.09111058329251287,-0.09111058329251287,0.0,0.0,exact
-Table 3,"Velocity, depth",MoGe-2 ViT-L,kinematics,vy,test R2 (mean of 3 partitions),0.388,0.38846842818735544,0.38846842818735544,0.0,0.0,exact
-Table 3,"Velocity, depth",DINOv3 ViT-L/16,kinematics,vy,test R2 (mean of 3 partitions),0.309,0.3086628146565699,0.3086628146565699,0.0,0.0,exact
-Table 3,"Accel., depth",WoW-1 1.3B,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.055,-0.05454643103165776,-0.05454643103165776,0.0,0.0,exact
-Table 3,"Accel., depth",Cosmos-Predict2.5-2B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.409,0.4085029043901874,0.4085029043901874,0.0,0.0,exact
-Table 3,"Accel., depth",MiniMax-H3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.69,-0.6901076138611192,-0.6901076138611192,0.0,0.0,exact
-Table 3,"Accel., depth",V-JEPA 2 ViT-g (256),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.665,-0.665194725293948,-0.665194725293948,0.0,0.0,exact
-Table 3,"Accel., depth",VideoMAEv2 ViT-g,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.513,-0.5127079300076561,-0.5127079300076561,0.0,0.0,exact
-Table 3,"Accel., depth",VGGT-1B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.702,0.7018567716608294,0.7018567716608294,0.0,0.0,exact
-Table 3,"Accel., depth",SAM3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.006,-0.005661437326007213,-0.005661437326007213,0.0,0.0,exact
-Table 3,"Accel., depth",Qwen3-VL-8B (vision tower),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.727,-0.7273023094552796,-0.7273023094552796,0.0,0.0,exact
-Table 3,"Accel., depth",MoGe-2 ViT-L,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.148,0.14847982059401696,0.14847982059401696,0.0,0.0,exact
-Table 3,"Accel., depth",DINOv3 ViT-L/16,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.323,-0.3231595615633807,-0.3231595615633807,0.0,0.0,exact
-Table 3,Angular speed,WoW-1 1.3B,rotation,omega_mean,test R2 (mean of 3 partitions),0.999,0.9992262031290565,0.9992262031290565,0.0,0.0,exact
-Table 3,Angular speed,Cosmos-Predict2.5-2B,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.998317593013302,0.998317593013302,0.0,0.0,exact
-Table 3,Angular speed,MiniMax-H3,rotation,omega_mean,test R2 (mean of 3 partitions),0.997,0.9974743849142835,0.9974743849142835,0.0,0.0,exact
-Table 3,Angular speed,V-JEPA 2 ViT-g (256),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.9984838178272595,0.9984838178272595,0.0,0.0,exact
-Table 3,Angular speed,VideoMAEv2 ViT-g,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99805449442386,0.99805449442386,0.0,0.0,exact
-Table 3,Angular speed,VGGT-1B,rotation,omega_mean,test R2 (mean of 3 partitions),0.054,0.054047971536424454,0.054047971536424454,0.0,0.0,exact
-Table 3,Angular speed,SAM3,rotation,omega_mean,test R2 (mean of 3 partitions),0.113,0.11250412859295915,0.11250412859295915,0.0,0.0,exact
-Table 3,Angular speed,Qwen3-VL-8B (vision tower),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99820307255985,0.99820307255985,0.0,0.0,exact
-Table 3,Angular speed,MoGe-2 ViT-L,rotation,omega_mean,test R2 (mean of 3 partitions),0.088,0.08818024786386953,0.08818024786386953,0.0,0.0,exact
-Table 3,Angular speed,DINOv3 ViT-L/16,rotation,omega_mean,test R2 (mean of 3 partitions),0.1,0.10039109871296303,0.10039109871296303,0.0,0.0,exact
-Table 3,Gravity,WoW-1 1.3B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9982485478515727,0.9982485478515727,0.0,0.0,exact
-Table 3,Gravity,Cosmos-Predict2.5-2B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9975100016926017,0.9975100016926017,0.0,0.0,exact
-Table 3,Gravity,MiniMax-H3,gravity,gravity,test R2 (mean of 3 partitions),0.997,0.9972651221578176,0.9972651221578176,0.0,0.0,exact
-Table 3,Gravity,V-JEPA 2 ViT-g (256),gravity,gravity,test R2 (mean of 3 partitions),0.987,0.9867166052793518,0.9867166052793518,0.0,0.0,exact
-Table 3,Gravity,VideoMAEv2 ViT-g,gravity,gravity,test R2 (mean of 3 partitions),0.986,0.9855957562901757,0.9855957562901757,0.0,0.0,exact
-Table 3,Gravity,VGGT-1B,gravity,gravity,test R2 (mean of 3 partitions),0.916,0.9164151756626425,0.9164151756626425,0.0,0.0,exact
-Table 3,Gravity,SAM3,gravity,gravity,test R2 (mean of 3 partitions),0.915,0.914578755152249,0.914578755152249,0.0,0.0,exact
-Table 3,Gravity,Qwen3-VL-8B (vision tower),gravity,gravity,test R2 (mean of 3 partitions),0.983,0.9830766514077371,0.9830766514077371,0.0,0.0,exact
-Table 3,Gravity,MoGe-2 ViT-L,gravity,gravity,test R2 (mean of 3 partitions),0.969,0.9693083026868373,0.9693083026868373,0.0,0.0,exact
-Table 3,Gravity,DINOv3 ViT-L/16,gravity,gravity,test R2 (mean of 3 partitions),0.924,0.9244606937842246,0.9244606937842246,0.0,0.0,exact
-Table 3,Friction coefficient,WoW-1 1.3B,friction,friction,test R2 (mean of 3 partitions),0.992,0.9921622949060289,0.9921622949060289,0.0,0.0,exact
-Table 3,Friction coefficient,Cosmos-Predict2.5-2B,friction,friction,test R2 (mean of 3 partitions),0.996,0.9958354641297563,0.9958354641297563,0.0,0.0,exact
-Table 3,Friction coefficient,MiniMax-H3,friction,friction,test R2 (mean of 3 partitions),0.997,0.9972045872076927,0.9972045872076927,0.0,0.0,exact
-Table 3,Friction coefficient,V-JEPA 2 ViT-g (256),friction,friction,test R2 (mean of 3 partitions),0.97,0.9695882126829077,0.9695882126829077,0.0,0.0,exact
-Table 3,Friction coefficient,VideoMAEv2 ViT-g,friction,friction,test R2 (mean of 3 partitions),0.959,0.9589333404116863,0.9589333404116863,0.0,0.0,exact
-Table 3,Friction coefficient,VGGT-1B,friction,friction,test R2 (mean of 3 partitions),0.937,0.9368858265911371,0.9368858265911371,0.0,0.0,exact
-Table 3,Friction coefficient,SAM3,friction,friction,test R2 (mean of 3 partitions),0.952,0.9523194486376606,0.9523194486376606,0.0,0.0,exact
-Table 3,Friction coefficient,Qwen3-VL-8B (vision tower),friction,friction,test R2 (mean of 3 partitions),0.967,0.9666903450795835,0.9666903450795835,0.0,0.0,exact
-Table 3,Friction coefficient,MoGe-2 ViT-L,friction,friction,test R2 (mean of 3 partitions),0.931,0.9311353238377671,0.9311353238377671,0.0,0.0,exact
-Table 3,Friction coefficient,DINOv3 ViT-L/16,friction,friction,test R2 (mean of 3 partitions),0.923,0.9231988479905741,0.9231988479905741,0.0,0.0,exact
-Table 3,Applied force,WoW-1 1.3B,force,force,test R2 (mean of 3 partitions),0.953,0.9527007209835087,0.9527007209835087,0.0,0.0,exact
-Table 3,Applied force,Cosmos-Predict2.5-2B,force,force,test R2 (mean of 3 partitions),0.957,0.9574824749716515,0.9574824749716515,0.0,0.0,exact
-Table 3,Applied force,MiniMax-H3,force,force,test R2 (mean of 3 partitions),0.953,0.952712365269455,0.952712365269455,0.0,0.0,exact
-Table 3,Applied force,V-JEPA 2 ViT-g (256),force,force,test R2 (mean of 3 partitions),0.935,0.9353898410624458,0.9353898410624458,0.0,0.0,exact
-Table 3,Applied force,VideoMAEv2 ViT-g,force,force,test R2 (mean of 3 partitions),0.935,0.9351503369051013,0.9351503369051013,0.0,0.0,exact
-Table 3,Applied force,VGGT-1B,force,force,test R2 (mean of 3 partitions),0.758,0.7577446420250297,0.7577446420250297,0.0,0.0,exact
-Table 3,Applied force,SAM3,force,force,test R2 (mean of 3 partitions),0.82,0.8199196970743436,0.8199196970743436,0.0,0.0,exact
-Table 3,Applied force,Qwen3-VL-8B (vision tower),force,force,test R2 (mean of 3 partitions),0.897,0.8974367467201825,0.8974367467201825,0.0,0.0,exact
-Table 3,Applied force,MoGe-2 ViT-L,force,force,test R2 (mean of 3 partitions),0.799,0.7989790982158147,0.7989790982158147,0.0,0.0,exact
-Table 3,Applied force,DINOv3 ViT-L/16,force,force,test R2 (mean of 3 partitions),0.687,0.6869082079457414,0.6869082079457414,0.0,0.0,exact
-Table 3,Mass (log10),WoW-1 1.3B,mass,mass_log10,test R2 (mean of 3 partitions),0.98,0.9797357489842566,0.9797357489842566,0.0,0.0,exact
-Table 3,Mass (log10),Cosmos-Predict2.5-2B,mass,mass_log10,test R2 (mean of 3 partitions),0.982,0.9818229466524802,0.9818229466524802,0.0,0.0,exact
-Table 3,Mass (log10),MiniMax-H3,mass,mass_log10,test R2 (mean of 3 partitions),0.977,0.977373796528779,0.977373796528779,0.0,0.0,exact
-Table 3,Mass (log10),V-JEPA 2 ViT-g (256),mass,mass_log10,test R2 (mean of 3 partitions),0.966,0.9656153230559829,0.9656153230559829,0.0,0.0,exact
-Table 3,Mass (log10),VideoMAEv2 ViT-g,mass,mass_log10,test R2 (mean of 3 partitions),0.975,0.9746957899782468,0.9746957899782468,0.0,0.0,exact
-Table 3,Mass (log10),VGGT-1B,mass,mass_log10,test R2 (mean of 3 partitions),0.71,0.7098634788659703,0.7098634788659703,0.0,0.0,exact
-Table 3,Mass (log10),SAM3,mass,mass_log10,test R2 (mean of 3 partitions),0.677,0.6772086338203467,0.6772086338203467,0.0,0.0,exact
-Table 3,Mass (log10),Qwen3-VL-8B (vision tower),mass,mass_log10,test R2 (mean of 3 partitions),0.931,0.9308566370314901,0.9308566370314901,0.0,0.0,exact
-Table 3,Mass (log10),MoGe-2 ViT-L,mass,mass_log10,test R2 (mean of 3 partitions),0.509,0.5086342005017405,0.5086342005017405,0.0,0.0,exact
-Table 3,Mass (log10),DINOv3 ViT-L/16,mass,mass_log10,test R2 (mean of 3 partitions),0.593,0.592741864701079,0.592741864701079,0.0,0.0,exact
-Table 3,Rotational damping,WoW-1 1.3B,rotation,damping,test R2 (mean of 3 partitions),0.996,0.9958353611761827,0.9958353611761827,0.0,0.0,exact
-Table 3,Rotational damping,Cosmos-Predict2.5-2B,rotation,damping,test R2 (mean of 3 partitions),0.989,0.9885984332366843,0.9885984332366843,0.0,0.0,exact
-Table 3,Rotational damping,MiniMax-H3,rotation,damping,test R2 (mean of 3 partitions),0.974,0.9740651523252439,0.9740651523252439,0.0,0.0,exact
-Table 3,Rotational damping,V-JEPA 2 ViT-g (256),rotation,damping,test R2 (mean of 3 partitions),0.978,0.9784338719861984,0.9784338719861984,0.0,0.0,exact
-Table 3,Rotational damping,VideoMAEv2 ViT-g,rotation,damping,test R2 (mean of 3 partitions),0.976,0.9757896694475234,0.9757896694475234,0.0,0.0,exact
-Table 3,Rotational damping,VGGT-1B,rotation,damping,test R2 (mean of 3 partitions),0.024,0.024399638217541837,0.024399638217541837,0.0,0.0,exact
-Table 3,Rotational damping,SAM3,rotation,damping,test R2 (mean of 3 partitions),0.077,0.07745304952438832,0.07745304952438832,0.0,0.0,exact
-Table 3,Rotational damping,Qwen3-VL-8B (vision tower),rotation,damping,test R2 (mean of 3 partitions),0.928,0.9278073761250795,0.9278073761250795,0.0,0.0,exact
-Table 3,Rotational damping,MoGe-2 ViT-L,rotation,damping,test R2 (mean of 3 partitions),0.063,0.06272065506989614,0.06272065506989614,0.0,0.0,exact
-Table 3,Rotational damping,DINOv3 ViT-L/16,rotation,damping,test R2 (mean of 3 partitions),0.076,0.07586843809281711,0.07586843809281711,0.0,0.0,exact
-Table 3,Group rank: Physical states (6 targets),WoW-1 1.3B,,,within-group rank of mean per-target rank (1 = best),1,1,,0,,exact
-Table 3,Group rank: Physical states (6 targets),Cosmos-Predict2.5-2B,,,within-group rank of mean per-target rank (1 = best),2,2,,0,,exact
-Table 3,Group rank: Physical states (6 targets),MiniMax-H3,,,within-group rank of mean per-target rank (1 = best),5,5,,0,,exact
-Table 3,Group rank: Physical states (6 targets),V-JEPA 2 ViT-g (256),,,within-group rank of mean per-target rank (1 = best),4,4,,0,,exact
-Table 3,Group rank: Physical states (6 targets),VideoMAEv2 ViT-g,,,within-group rank of mean per-target rank (1 = best),6,6,,0,,exact
-Table 3,Group rank: Physical states (6 targets),VGGT-1B,,,within-group rank of mean per-target rank (1 = best),3,3,,0,,exact
-Table 3,Group rank: Physical states (6 targets),SAM3,,,within-group rank of mean per-target rank (1 = best),7,7,,0,,exact
-Table 3,Group rank: Physical states (6 targets),Qwen3-VL-8B (vision tower),,,within-group rank of mean per-target rank (1 = best),10,10,,0,,exact
-Table 3,Group rank: Physical states (6 targets),MoGe-2 ViT-L,,,within-group rank of mean per-target rank (1 = best),8,8,,0,,exact
-Table 3,Group rank: Physical states (6 targets),DINOv3 ViT-L/16,,,within-group rank of mean per-target rank (1 = best),9,9,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),WoW-1 1.3B,,,within-group rank of mean per-target rank (1 = best),2,2,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),Cosmos-Predict2.5-2B,,,within-group rank of mean per-target rank (1 = best),1,1,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),MiniMax-H3,,,within-group rank of mean per-target rank (1 = best),3,3,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),V-JEPA 2 ViT-g (256),,,within-group rank of mean per-target rank (1 = best),4,4,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),VideoMAEv2 ViT-g,,,within-group rank of mean per-target rank (1 = best),5,5,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),VGGT-1B,,,within-group rank of mean per-target rank (1 = best),8,8,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),SAM3,,,within-group rank of mean per-target rank (1 = best),7,7,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),Qwen3-VL-8B (vision tower),,,within-group rank of mean per-target rank (1 = best),6,6,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),MoGe-2 ViT-L,,,within-group rank of mean per-target rank (1 = best),8,8,,0,,exact
-Table 3,Group rank: Dynamical parameters (5 targets),DINOv3 ViT-L/16,,,within-group rank of mean per-target rank (1 = best),10,10,,0,,exact
-Table 15,MAE,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,7.114,7.11427734683122,,0.0,,exact
-Table 15,CI low,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,6.53,6.530223573589486,,0.0,,exact
-Table 15,CI high,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,7.67,7.6695159480088675,,0.0,,exact
-Table 15,MAE,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.013,4.012813634857708,,0.0,,exact
-Table 15,CI low,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,3.639,3.63907714679396,,0.0,,exact
-Table 15,CI high,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.45,4.450130815224964,,0.0,,exact
-Table 15,MAE,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,13.519,13.518606709576474,,0.0,,exact
-Table 15,CI low,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,12.064,12.064133643214522,,0.0,,exact
-Table 15,CI high,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,14.993,14.992740239500744,,0.0,,exact
-Table 15,MAE,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.35,4.349605230975537,,0.0,,exact
-Table 15,CI low,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,3.924,3.9243996649260677,,0.0,,exact
-Table 15,CI high,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.77,4.769956885710958,,0.0,,exact
-Table 15,MAE,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.378,1.3783690021249255,,0.0,,exact
-Table 15,CI low,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.282,1.2815072001901089,,0.0,,exact
-Table 15,CI high,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.483,1.4834272388403433,,0.0,,exact
-Table 15,MAE,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,2.126,2.125546337446439,,0.0,,exact
-Table 15,CI low,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.918,1.9178446927528947,,0.0,,exact
-Table 15,CI high,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,2.331,2.330766088914261,,0.0,,exact
+Table 13,Free fall | Height at end,WoW-1 1.3B,gravity,position_z,test R2 (mean of 3 partitions),1.0,0.9995082838998625,0.9995082838998625,0.0,0.0,exact
+Table 13,Free fall | Height at end,Cosmos-Predict2.5-2B,gravity,position_z,test R2 (mean of 3 partitions),1.0,0.999503696764121,0.999503696764121,0.0,0.0,exact
+Table 13,Free fall | Height at end,MiniMax-H3,gravity,position_z,test R2 (mean of 3 partitions),1.0,0.9995183139715035,0.9995183139715035,0.0,0.0,exact
+Table 13,Free fall | Height at end,V-JEPA 2 ViT-g (256),gravity,position_z,test R2 (mean of 3 partitions),0.997,0.9973644231171107,0.9973644231171107,0.0,0.0,exact
+Table 13,Free fall | Height at end,VideoMAEv2 ViT-g,gravity,position_z,test R2 (mean of 3 partitions),0.998,0.9983607371524926,0.9983607371524926,0.0,0.0,exact
+Table 13,Free fall | Height at end,VGGT-1B,gravity,position_z,test R2 (mean of 3 partitions),0.99,0.9897153755563292,0.9897153755563292,0.0,0.0,exact
+Table 13,Free fall | Height at end,SAM3,gravity,position_z,test R2 (mean of 3 partitions),0.98,0.9800486355487044,0.9800486355487044,0.0,0.0,exact
+Table 13,Free fall | Height at end,Qwen3-VL-8B (vision tower),gravity,position_z,test R2 (mean of 3 partitions),0.997,0.9969092849270446,0.9969092849270446,0.0,0.0,exact
+Table 13,Free fall | Height at end,MoGe-2 ViT-L,gravity,position_z,test R2 (mean of 3 partitions),0.991,0.9909815438008893,0.9909815438008893,0.0,0.0,exact
+Table 13,Free fall | Height at end,DINOv3 ViT-L/16,gravity,position_z,test R2 (mean of 3 partitions),0.988,0.9881101345761504,0.9881101345761504,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,WoW-1 1.3B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.998,0.9982485479874734,0.9982485479874734,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,Cosmos-Predict2.5-2B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.998,0.9975100015899327,0.9975100015899327,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,MiniMax-H3,gravity,acceleration_z,test R2 (mean of 3 partitions),0.997,0.9972651219129531,0.9972651219129531,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,V-JEPA 2 ViT-g (256),gravity,acceleration_z,test R2 (mean of 3 partitions),0.987,0.9867166058593932,0.9867166058593932,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,VideoMAEv2 ViT-g,gravity,acceleration_z,test R2 (mean of 3 partitions),0.986,0.9855957569099297,0.9855957569099297,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,VGGT-1B,gravity,acceleration_z,test R2 (mean of 3 partitions),0.916,0.9164151755467564,0.9164151755467564,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,SAM3,gravity,acceleration_z,test R2 (mean of 3 partitions),0.915,0.9145787526436608,0.9145787526436608,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,Qwen3-VL-8B (vision tower),gravity,acceleration_z,test R2 (mean of 3 partitions),0.983,0.9830766521501809,0.9830766521501809,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,MoGe-2 ViT-L,gravity,acceleration_z,test R2 (mean of 3 partitions),0.969,0.9693083031443958,0.9693083031443958,0.0,0.0,exact
+Table 13,Free fall | Mean vertical acceleration,DINOv3 ViT-L/16,gravity,acceleration_z,test R2 (mean of 3 partitions),0.924,0.9244606942875752,0.9244606942875752,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,WoW-1 1.3B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9982485478515727,0.9982485478515727,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,Cosmos-Predict2.5-2B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9975100016926017,0.9975100016926017,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,MiniMax-H3,gravity,gravity,test R2 (mean of 3 partitions),0.997,0.9972651221578176,0.9972651221578176,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,V-JEPA 2 ViT-g (256),gravity,gravity,test R2 (mean of 3 partitions),0.987,0.9867166052793518,0.9867166052793518,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,VideoMAEv2 ViT-g,gravity,gravity,test R2 (mean of 3 partitions),0.986,0.9855957562901757,0.9855957562901757,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,VGGT-1B,gravity,gravity,test R2 (mean of 3 partitions),0.916,0.9164151756626425,0.9164151756626425,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,SAM3,gravity,gravity,test R2 (mean of 3 partitions),0.915,0.914578755152249,0.914578755152249,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,Qwen3-VL-8B (vision tower),gravity,gravity,test R2 (mean of 3 partitions),0.983,0.9830766514077371,0.9830766514077371,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,MoGe-2 ViT-L,gravity,gravity,test R2 (mean of 3 partitions),0.969,0.9693083026868373,0.9693083026868373,0.0,0.0,exact
+Table 13,Free fall | Gravitational acceleration,DINOv3 ViT-L/16,gravity,gravity,test R2 (mean of 3 partitions),0.924,0.9244606937842246,0.9244606937842246,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,WoW-1 1.3B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9858312721084986,0.9858312721084986,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,Cosmos-Predict2.5-2B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9857429777002457,0.9857429777002457,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,MiniMax-H3,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9851386647696881,0.9851386647696881,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,V-JEPA 2 ViT-g (256),kinematics,position_x,test R2 (mean of 3 partitions),0.987,0.9874505564983816,0.9874505564983816,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,VideoMAEv2 ViT-g,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9850632440742855,0.9850632440742855,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,VGGT-1B,kinematics,position_x,test R2 (mean of 3 partitions),0.984,0.9839618965348036,0.9839618965348036,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,SAM3,kinematics,position_x,test R2 (mean of 3 partitions),0.982,0.9822682813665065,0.9822682813665065,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,Qwen3-VL-8B (vision tower),kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9788006358393226,0.9788006358393226,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,MoGe-2 ViT-L,kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9791156221175452,0.9791156221175452,0.0,0.0,exact
+Table 13,Constant velocity | Lateral position at end,DINOv3 ViT-L/16,kinematics,position_x,test R2 (mean of 3 partitions),0.973,0.9732466583292038,0.9732466583292038,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,WoW-1 1.3B,kinematics,position_y,test R2 (mean of 3 partitions),0.95,0.9496397097822858,0.9496397097822858,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,Cosmos-Predict2.5-2B,kinematics,position_y,test R2 (mean of 3 partitions),0.947,0.9470352966946646,0.9470352966946646,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,MiniMax-H3,kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9421660136023161,0.9421660136023161,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,V-JEPA 2 ViT-g (256),kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9423600308615563,0.9423600308615563,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,VideoMAEv2 ViT-g,kinematics,position_y,test R2 (mean of 3 partitions),0.934,0.9338930378276148,0.9338930378276148,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,VGGT-1B,kinematics,position_y,test R2 (mean of 3 partitions),0.974,0.9742193952554876,0.9742193952554876,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,SAM3,kinematics,position_y,test R2 (mean of 3 partitions),0.943,0.943011861760055,0.943011861760055,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,Qwen3-VL-8B (vision tower),kinematics,position_y,test R2 (mean of 3 partitions),0.919,0.9188996526052521,0.9188996526052521,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,MoGe-2 ViT-L,kinematics,position_y,test R2 (mean of 3 partitions),0.94,0.9401308297025391,0.9401308297025391,0.0,0.0,exact
+Table 13,Constant velocity | Depth position at end,DINOv3 ViT-L/16,kinematics,position_y,test R2 (mean of 3 partitions),0.938,0.9375512197771564,0.9375512197771564,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,WoW-1 1.3B,kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.9927004682765256,0.9927004682765256,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,Cosmos-Predict2.5-2B,kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.9926834141945594,0.9926834141945594,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,MiniMax-H3,kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.9925746297283102,0.9925746297283102,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,V-JEPA 2 ViT-g (256),kinematics,position_z,test R2 (mean of 3 partitions),0.993,0.993104849267279,0.993104849267279,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,VideoMAEv2 ViT-g,kinematics,position_z,test R2 (mean of 3 partitions),0.991,0.9913580588674403,0.9913580588674403,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,VGGT-1B,kinematics,position_z,test R2 (mean of 3 partitions),0.995,0.9947294148896472,0.9947294148896472,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,SAM3,kinematics,position_z,test R2 (mean of 3 partitions),0.983,0.9833853384283909,0.9833853384283909,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,Qwen3-VL-8B (vision tower),kinematics,position_z,test R2 (mean of 3 partitions),0.979,0.9792300804468224,0.9792300804468224,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,MoGe-2 ViT-L,kinematics,position_z,test R2 (mean of 3 partitions),0.991,0.9912249897042064,0.9912249897042064,0.0,0.0,exact
+Table 13,Constant velocity | Height at end,DINOv3 ViT-L/16,kinematics,position_z,test R2 (mean of 3 partitions),0.99,0.9902096204062901,0.9902096204062901,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,WoW-1 1.3B,kinematics,vx,test R2 (mean of 3 partitions),0.874,0.8738329067821669,0.8738329067821669,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,Cosmos-Predict2.5-2B,kinematics,vx,test R2 (mean of 3 partitions),0.835,0.8346570499967693,0.8346570499967693,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,MiniMax-H3,kinematics,vx,test R2 (mean of 3 partitions),0.825,0.8254721268859986,0.8254721268859986,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,V-JEPA 2 ViT-g (256),kinematics,vx,test R2 (mean of 3 partitions),0.826,0.8264640517338174,0.8264640517338174,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,VideoMAEv2 ViT-g,kinematics,vx,test R2 (mean of 3 partitions),0.804,0.8038525237540602,0.8038525237540602,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,VGGT-1B,kinematics,vx,test R2 (mean of 3 partitions),0.314,0.31430103798071063,0.31430103798071063,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,SAM3,kinematics,vx,test R2 (mean of 3 partitions),0.27,0.26985485524423886,0.26985485524423886,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,Qwen3-VL-8B (vision tower),kinematics,vx,test R2 (mean of 3 partitions),0.101,0.10116276906644517,0.10116276906644517,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,MoGe-2 ViT-L,kinematics,vx,test R2 (mean of 3 partitions),0.079,0.07856332090838991,0.07856332090838991,0.0,0.0,exact
+Table 13,Constant velocity | Mean lateral velocity,DINOv3 ViT-L/16,kinematics,vx,test R2 (mean of 3 partitions),0.092,0.09205055377661146,0.09205055377661146,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,WoW-1 1.3B,kinematics,vy,test R2 (mean of 3 partitions),0.419,0.41926390817940545,0.41926390817940545,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,Cosmos-Predict2.5-2B,kinematics,vy,test R2 (mean of 3 partitions),0.385,0.38453604945538067,0.38453604945538067,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,MiniMax-H3,kinematics,vy,test R2 (mean of 3 partitions),0.396,0.39591064612996085,0.39591064612996085,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,V-JEPA 2 ViT-g (256),kinematics,vy,test R2 (mean of 3 partitions),0.307,0.3069566581678883,0.3069566581678883,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,VideoMAEv2 ViT-g,kinematics,vy,test R2 (mean of 3 partitions),0.301,0.30086194761192014,0.30086194761192014,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,VGGT-1B,kinematics,vy,test R2 (mean of 3 partitions),0.726,0.7260920600854467,0.7260920600854467,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,SAM3,kinematics,vy,test R2 (mean of 3 partitions),0.285,0.28489031209258614,0.28489031209258614,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,Qwen3-VL-8B (vision tower),kinematics,vy,test R2 (mean of 3 partitions),-0.091,-0.09111058329251287,-0.09111058329251287,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,MoGe-2 ViT-L,kinematics,vy,test R2 (mean of 3 partitions),0.388,0.38846842818735544,0.38846842818735544,0.0,0.0,exact
+Table 13,Constant velocity | Mean depth velocity,DINOv3 ViT-L/16,kinematics,vy,test R2 (mean of 3 partitions),0.309,0.3086628146565699,0.3086628146565699,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,WoW-1 1.3B,kinematics,vz,test R2 (mean of 3 partitions),0.888,0.8879925381473072,0.8879925381473072,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,Cosmos-Predict2.5-2B,kinematics,vz,test R2 (mean of 3 partitions),0.89,0.8900369106562073,0.8900369106562073,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,MiniMax-H3,kinematics,vz,test R2 (mean of 3 partitions),0.88,0.8798424312799099,0.8798424312799099,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,V-JEPA 2 ViT-g (256),kinematics,vz,test R2 (mean of 3 partitions),0.896,0.8959642087053261,0.8959642087053261,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,VideoMAEv2 ViT-g,kinematics,vz,test R2 (mean of 3 partitions),0.894,0.8936819623139564,0.8936819623139564,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,VGGT-1B,kinematics,vz,test R2 (mean of 3 partitions),0.904,0.9040745354885275,0.9040745354885275,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,SAM3,kinematics,vz,test R2 (mean of 3 partitions),0.617,0.6172076787654125,0.6172076787654125,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,Qwen3-VL-8B (vision tower),kinematics,vz,test R2 (mean of 3 partitions),0.386,0.3858468431144652,0.3858468431144652,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,MoGe-2 ViT-L,kinematics,vz,test R2 (mean of 3 partitions),0.842,0.842048241256034,0.842048241256034,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical velocity,DINOv3 ViT-L/16,kinematics,vz,test R2 (mean of 3 partitions),0.799,0.7989830092405463,0.7989830092405463,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,WoW-1 1.3B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.55,0.5504432879297474,0.5504432879297474,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,Cosmos-Predict2.5-2B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.449,0.4494909254269646,0.4494909254269646,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,MiniMax-H3,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.439,0.4391647032386261,0.4391647032386261,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,V-JEPA 2 ViT-g (256),kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.462,0.4615670395503482,0.4615670395503482,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,VideoMAEv2 ViT-g,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.405,0.40524010858569515,0.40524010858569515,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,VGGT-1B,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.333,-0.3329515623442501,-0.3329515623442501,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,SAM3,kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.045,0.045302246018687674,0.045302246018687674,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,Qwen3-VL-8B (vision tower),kinematics,speed_horizontal,test R2 (mean of 3 partitions),0.38,0.3800249216031304,0.3800249216031304,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,MoGe-2 ViT-L,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.225,-0.22456816368588314,-0.22456816368588314,0.0,0.0,exact
+Table 13,Constant velocity | Mean horizontal speed,DINOv3 ViT-L/16,kinematics,speed_horizontal,test R2 (mean of 3 partitions),-0.268,-0.26826242173561715,-0.26826242173561715,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,WoW-1 1.3B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.519,0.5190968119460679,0.5190968119460679,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,Cosmos-Predict2.5-2B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.548,0.5477519736705316,0.5477519736705316,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,MiniMax-H3,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.462,0.4621463638551265,0.4621463638551265,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,V-JEPA 2 ViT-g (256),kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.447,0.4467728359078917,0.4467728359078917,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,VideoMAEv2 ViT-g,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.369,0.36851154979393774,0.36851154979393774,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,VGGT-1B,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.18,-0.1801365123477103,-0.1801365123477103,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,SAM3,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.247,-0.24711260699830215,-0.24711260699830215,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,Qwen3-VL-8B (vision tower),kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.108,0.10797158244922882,0.10797158244922882,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,MoGe-2 ViT-L,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),-0.025,-0.025073057756902717,-0.025073057756902717,0.0,0.0,exact
+Table 13,Constant velocity | Mean vertical speed,DINOv3 ViT-L/16,kinematics,speed_vertical_abs,test R2 (mean of 3 partitions),0.012,0.012209632169409623,0.012209632169409623,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,WoW-1 1.3B,kinematics,speed_mean,test R2 (mean of 3 partitions),0.56,0.5599583099256182,0.5599583099256182,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,Cosmos-Predict2.5-2B,kinematics,speed_mean,test R2 (mean of 3 partitions),0.454,0.4539860245674194,0.4539860245674194,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,MiniMax-H3,kinematics,speed_mean,test R2 (mean of 3 partitions),0.529,0.5292862624506421,0.5292862624506421,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,V-JEPA 2 ViT-g (256),kinematics,speed_mean,test R2 (mean of 3 partitions),0.463,0.4633757962892832,0.4633757962892832,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,VideoMAEv2 ViT-g,kinematics,speed_mean,test R2 (mean of 3 partitions),0.397,0.3965972946470518,0.3965972946470518,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,VGGT-1B,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.454,-0.45445242916324147,-0.45445242916324147,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,SAM3,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.048,-0.048345465674847245,-0.048345465674847245,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,Qwen3-VL-8B (vision tower),kinematics,speed_mean,test R2 (mean of 3 partitions),0.519,0.5188303508848978,0.5188303508848978,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,MoGe-2 ViT-L,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.271,-0.2706831703246539,-0.2706831703246539,0.0,0.0,exact
+Table 13,Constant velocity | Mean speed,DINOv3 ViT-L/16,kinematics,speed_mean,test R2 (mean of 3 partitions),-0.179,-0.17917086023279813,-0.17917086023279813,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,WoW-1 1.3B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.56,0.5599583487436138,0.5599583487436138,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,Cosmos-Predict2.5-2B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.454,0.4539861094825941,0.4539861094825941,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,MiniMax-H3,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.529,0.52928639016878,0.52928639016878,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,V-JEPA 2 ViT-g (256),kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.463,0.463375957056033,0.463375957056033,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,VideoMAEv2 ViT-g,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.397,0.3965973756096661,0.3965973756096661,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,VGGT-1B,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.454,-0.45445239382737473,-0.45445239382737473,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,SAM3,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.048,-0.04834543879316592,-0.04834543879316592,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,Qwen3-VL-8B (vision tower),kinematics,speed_vector_mean,test R2 (mean of 3 partitions),0.519,0.5188303436104793,0.5188303436104793,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,MoGe-2 ViT-L,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.271,-0.27068335194216814,-0.27068335194216814,0.0,0.0,exact
+Table 13,Constant velocity | Magnitude of mean velocity,DINOv3 ViT-L/16,kinematics,speed_vector_mean,test R2 (mean of 3 partitions),-0.179,-0.1791709698553727,-0.1791709698553727,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,WoW-1 1.3B,direction,speed_mean,test R2 (mean of 3 partitions),0.962,0.9624609714190236,0.9624609714190236,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,Cosmos-Predict2.5-2B,direction,speed_mean,test R2 (mean of 3 partitions),0.955,0.9547143581512306,0.9547143581512306,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,MiniMax-H3,direction,speed_mean,test R2 (mean of 3 partitions),0.828,0.8277327697625152,0.8277327697625152,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,V-JEPA 2 ViT-g (256),direction,speed_mean,test R2 (mean of 3 partitions),0.832,0.8321609789485098,0.8321609789485098,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,VideoMAEv2 ViT-g,direction,speed_mean,test R2 (mean of 3 partitions),0.84,0.8399691940914825,0.8399691940914825,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,VGGT-1B,direction,speed_mean,test R2 (mean of 3 partitions),0.755,0.7546046030992718,0.7546046030992718,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,SAM3,direction,speed_mean,test R2 (mean of 3 partitions),0.46,0.4602031912614408,0.4602031912614408,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,Qwen3-VL-8B (vision tower),direction,speed_mean,test R2 (mean of 3 partitions),0.588,0.5879816591471186,0.5879816591471186,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,MoGe-2 ViT-L,direction,speed_mean,test R2 (mean of 3 partitions),0.868,0.8679313830596396,0.8679313830596396,0.0,0.0,exact
+Table 13,Varying direction | Mean speed,DINOv3 ViT-L/16,direction,speed_mean,test R2 (mean of 3 partitions),0.337,0.33741692130348594,0.33741692130348594,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,WoW-1 1.3B,friction,speed_mean,test R2 (mean of 3 partitions),1.0,0.9998202891433602,0.9998202891433602,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,Cosmos-Predict2.5-2B,friction,speed_mean,test R2 (mean of 3 partitions),1.0,0.9998616794101819,0.9998616794101819,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,MiniMax-H3,friction,speed_mean,test R2 (mean of 3 partitions),1.0,0.9997757213153258,0.9997757213153258,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,V-JEPA 2 ViT-g (256),friction,speed_mean,test R2 (mean of 3 partitions),0.996,0.996043183313446,0.996043183313446,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,VideoMAEv2 ViT-g,friction,speed_mean,test R2 (mean of 3 partitions),0.998,0.9979655572850286,0.9979655572850286,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,VGGT-1B,friction,speed_mean,test R2 (mean of 3 partitions),0.995,0.9945064580650769,0.9945064580650769,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,SAM3,friction,speed_mean,test R2 (mean of 3 partitions),0.991,0.9912236092203898,0.9912236092203898,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,Qwen3-VL-8B (vision tower),friction,speed_mean,test R2 (mean of 3 partitions),0.995,0.9953689358741804,0.9953689358741804,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,MoGe-2 ViT-L,friction,speed_mean,test R2 (mean of 3 partitions),0.996,0.9959560363453779,0.9959560363453779,0.0,0.0,exact
+Table 13,Varying friction | Mean speed,DINOv3 ViT-L/16,friction,speed_mean,test R2 (mean of 3 partitions),0.989,0.9889791997931097,0.9889791997931097,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,WoW-1 1.3B,friction,friction,test R2 (mean of 3 partitions),0.992,0.9921622949060289,0.9921622949060289,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,Cosmos-Predict2.5-2B,friction,friction,test R2 (mean of 3 partitions),0.996,0.9958354641297563,0.9958354641297563,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,MiniMax-H3,friction,friction,test R2 (mean of 3 partitions),0.997,0.9972045872076927,0.9972045872076927,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,V-JEPA 2 ViT-g (256),friction,friction,test R2 (mean of 3 partitions),0.97,0.9695882126829077,0.9695882126829077,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,VideoMAEv2 ViT-g,friction,friction,test R2 (mean of 3 partitions),0.959,0.9589333404116863,0.9589333404116863,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,VGGT-1B,friction,friction,test R2 (mean of 3 partitions),0.937,0.9368858265911371,0.9368858265911371,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,SAM3,friction,friction,test R2 (mean of 3 partitions),0.952,0.9523194486376606,0.9523194486376606,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,Qwen3-VL-8B (vision tower),friction,friction,test R2 (mean of 3 partitions),0.967,0.9666903450795835,0.9666903450795835,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,MoGe-2 ViT-L,friction,friction,test R2 (mean of 3 partitions),0.931,0.9311353238377671,0.9311353238377671,0.0,0.0,exact
+Table 13,Varying friction | Friction coefficient,DINOv3 ViT-L/16,friction,friction,test R2 (mean of 3 partitions),0.923,0.9231988479905741,0.9231988479905741,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,WoW-1 1.3B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.769,0.769412475812485,0.769412475812485,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.821,0.8213313736115105,0.8213313736115105,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,MiniMax-H3,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.522,0.5222065257259669,0.5222065257259669,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_x,test R2 (mean of 3 partitions),0.628,0.628477848128122,0.628477848128122,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.645,0.6454663673146372,0.6454663673146372,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,VGGT-1B,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.803,0.803136710030107,0.803136710030107,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,SAM3,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.721,0.7209108061794188,0.7209108061794188,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_x,test R2 (mean of 3 partitions),0.655,0.6549376696271435,0.6549376696271435,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,MoGe-2 ViT-L,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.715,0.71495222347817,0.71495222347817,0.0,0.0,exact
+Table 13,Sustained push | Mean lateral acceleration,DINOv3 ViT-L/16,acceleration,acceleration_x,test R2 (mean of 3 partitions),0.722,0.722269642193145,0.722269642193145,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,WoW-1 1.3B,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.055,-0.05454643103165776,-0.05454643103165776,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.409,0.4085029043901874,0.4085029043901874,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,MiniMax-H3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.69,-0.6901076138611192,-0.6901076138611192,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.665,-0.665194725293948,-0.665194725293948,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.513,-0.5127079300076561,-0.5127079300076561,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,VGGT-1B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.702,0.7018567716608294,0.7018567716608294,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,SAM3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.006,-0.005661437326007213,-0.005661437326007213,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.727,-0.7273023094552796,-0.7273023094552796,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,MoGe-2 ViT-L,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.148,0.14847982059401696,0.14847982059401696,0.0,0.0,exact
+Table 13,Sustained push | Mean depth acceleration,DINOv3 ViT-L/16,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.323,-0.3231595615633807,-0.3231595615633807,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,WoW-1 1.3B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.895,0.8950801831284485,0.8950801831284485,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.865,0.8652075154114129,0.8652075154114129,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,MiniMax-H3,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.779,0.7785246487347038,0.7785246487347038,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_z,test R2 (mean of 3 partitions),0.876,0.8756517708566287,0.8756517708566287,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.753,0.7526585491078306,0.7526585491078306,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,VGGT-1B,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.861,0.8610276133440014,0.8610276133440014,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,SAM3,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.762,0.7616510051782285,0.7616510051782285,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_z,test R2 (mean of 3 partitions),0.667,0.6668501249699134,0.6668501249699134,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,MoGe-2 ViT-L,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.814,0.8139674542695842,0.8139674542695842,0.0,0.0,exact
+Table 13,Sustained push | Mean vertical acceleration,DINOv3 ViT-L/16,acceleration,acceleration_z,test R2 (mean of 3 partitions),0.664,0.6643842864116557,0.6643842864116557,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,WoW-1 1.3B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.758,0.7579187543233248,0.7579187543233248,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,Cosmos-Predict2.5-2B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.77,0.7698085049593247,0.7698085049593247,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,MiniMax-H3,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.744,0.744018140488666,0.744018140488666,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,V-JEPA 2 ViT-g (256),acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.778,0.7779816543325779,0.7779816543325779,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,VideoMAEv2 ViT-g,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.677,0.6765688217808378,0.6765688217808378,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,VGGT-1B,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.43,0.4304322185283747,0.4304322185283747,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,SAM3,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.526,0.52578748570454,0.52578748570454,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,Qwen3-VL-8B (vision tower),acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.717,0.7165132036517191,0.7165132036517191,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,MoGe-2 ViT-L,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.435,0.43504086178692464,0.43504086178692464,0.0,0.0,exact
+Table 13,Sustained push | Magnitude of mean acceleration,DINOv3 ViT-L/16,acceleration,acceleration_mag,test R2 (mean of 3 partitions),0.572,0.5718834825936108,0.5718834825936108,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,WoW-1 1.3B,force,force,test R2 (mean of 3 partitions),0.953,0.9527007209835087,0.9527007209835087,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,Cosmos-Predict2.5-2B,force,force,test R2 (mean of 3 partitions),0.957,0.9574824749716515,0.9574824749716515,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,MiniMax-H3,force,force,test R2 (mean of 3 partitions),0.953,0.952712365269455,0.952712365269455,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,V-JEPA 2 ViT-g (256),force,force,test R2 (mean of 3 partitions),0.935,0.9353898410624458,0.9353898410624458,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,VideoMAEv2 ViT-g,force,force,test R2 (mean of 3 partitions),0.935,0.9351503369051013,0.9351503369051013,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,VGGT-1B,force,force,test R2 (mean of 3 partitions),0.758,0.7577446420250297,0.7577446420250297,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,SAM3,force,force,test R2 (mean of 3 partitions),0.82,0.8199196970743436,0.8199196970743436,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,Qwen3-VL-8B (vision tower),force,force,test R2 (mean of 3 partitions),0.897,0.8974367467201825,0.8974367467201825,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,MoGe-2 ViT-L,force,force,test R2 (mean of 3 partitions),0.799,0.7989790982158147,0.7989790982158147,0.0,0.0,exact
+Table 13,Varying force | Applied force magnitude,DINOv3 ViT-L/16,force,force,test R2 (mean of 3 partitions),0.687,0.6869082079457414,0.6869082079457414,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),WoW-1 1.3B,mass,mass_log10,test R2 (mean of 3 partitions),0.98,0.9797357489842566,0.9797357489842566,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),Cosmos-Predict2.5-2B,mass,mass_log10,test R2 (mean of 3 partitions),0.982,0.9818229466524802,0.9818229466524802,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),MiniMax-H3,mass,mass_log10,test R2 (mean of 3 partitions),0.977,0.977373796528779,0.977373796528779,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),V-JEPA 2 ViT-g (256),mass,mass_log10,test R2 (mean of 3 partitions),0.966,0.9656153230559829,0.9656153230559829,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),VideoMAEv2 ViT-g,mass,mass_log10,test R2 (mean of 3 partitions),0.975,0.9746957899782468,0.9746957899782468,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),VGGT-1B,mass,mass_log10,test R2 (mean of 3 partitions),0.71,0.7098634788659703,0.7098634788659703,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),SAM3,mass,mass_log10,test R2 (mean of 3 partitions),0.677,0.6772086338203467,0.6772086338203467,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),Qwen3-VL-8B (vision tower),mass,mass_log10,test R2 (mean of 3 partitions),0.931,0.9308566370314901,0.9308566370314901,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),MoGe-2 ViT-L,mass,mass_log10,test R2 (mean of 3 partitions),0.509,0.5086342005017405,0.5086342005017405,0.0,0.0,exact
+Table 13,Varying mass | Object mass (log10),DINOv3 ViT-L/16,mass,mass_log10,test R2 (mean of 3 partitions),0.593,0.592741864701079,0.592741864701079,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,WoW-1 1.3B,rotation,omega_mean,test R2 (mean of 3 partitions),0.999,0.9992262031290565,0.9992262031290565,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,Cosmos-Predict2.5-2B,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.998317593013302,0.998317593013302,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,MiniMax-H3,rotation,omega_mean,test R2 (mean of 3 partitions),0.997,0.9974743849142835,0.9974743849142835,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,V-JEPA 2 ViT-g (256),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.9984838178272595,0.9984838178272595,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,VideoMAEv2 ViT-g,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99805449442386,0.99805449442386,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,VGGT-1B,rotation,omega_mean,test R2 (mean of 3 partitions),0.054,0.054047971536424454,0.054047971536424454,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,SAM3,rotation,omega_mean,test R2 (mean of 3 partitions),0.113,0.11250412859295915,0.11250412859295915,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,Qwen3-VL-8B (vision tower),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99820307255985,0.99820307255985,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,MoGe-2 ViT-L,rotation,omega_mean,test R2 (mean of 3 partitions),0.088,0.08818024786386953,0.08818024786386953,0.0,0.0,exact
+Table 13,Rotation | Mean angular speed,DINOv3 ViT-L/16,rotation,omega_mean,test R2 (mean of 3 partitions),0.1,0.10039109871296303,0.10039109871296303,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,WoW-1 1.3B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.994,0.9939505568261451,0.9939505568261451,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,Cosmos-Predict2.5-2B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.991,0.9906253600043698,0.9906253600043698,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,MiniMax-H3,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.997,0.9972024300154531,0.9972024300154531,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,V-JEPA 2 ViT-g (256),rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.99,0.9899186451806036,0.9899186451806036,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,VideoMAEv2 ViT-g,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.995,0.9949913750313631,0.9949913750313631,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,VGGT-1B,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.051,0.05099667335368415,0.05099667335368415,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,SAM3,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.143,0.14281385218047626,0.14281385218047626,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,Qwen3-VL-8B (vision tower),rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.797,0.7968542414995126,0.7968542414995126,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,MoGe-2 ViT-L,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.077,0.07741678574941709,0.07741678574941709,0.0,0.0,exact
+Table 13,Rotation | Mean signed angular velocity,DINOv3 ViT-L/16,rotation,omega_signed_mean,test R2 (mean of 3 partitions),0.088,0.08768003207416113,0.08768003207416113,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,WoW-1 1.3B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.97,0.9700132210019842,0.9700132210019842,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,Cosmos-Predict2.5-2B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.964,0.9637133801371777,0.9637133801371777,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,MiniMax-H3,rotation,omega_terminal,test R2 (mean of 3 partitions),0.953,0.9525740075129713,0.9525740075129713,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,V-JEPA 2 ViT-g (256),rotation,omega_terminal,test R2 (mean of 3 partitions),0.958,0.957658775170822,0.957658775170822,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,VideoMAEv2 ViT-g,rotation,omega_terminal,test R2 (mean of 3 partitions),0.978,0.9780438088061763,0.9780438088061763,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,VGGT-1B,rotation,omega_terminal,test R2 (mean of 3 partitions),0.089,0.08942023981852916,0.08942023981852916,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,SAM3,rotation,omega_terminal,test R2 (mean of 3 partitions),0.181,0.1814709572183326,0.1814709572183326,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,Qwen3-VL-8B (vision tower),rotation,omega_terminal,test R2 (mean of 3 partitions),0.682,0.6819631258228925,0.6819631258228925,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,MoGe-2 ViT-L,rotation,omega_terminal,test R2 (mean of 3 partitions),0.115,0.11485767960366196,0.11485767960366196,0.0,0.0,exact
+Table 13,Rotation | Signed angular velocity at end,DINOv3 ViT-L/16,rotation,omega_terminal,test R2 (mean of 3 partitions),0.118,0.11820869085146712,0.11820869085146712,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,WoW-1 1.3B,rotation,damping,test R2 (mean of 3 partitions),0.996,0.9958353611761827,0.9958353611761827,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,Cosmos-Predict2.5-2B,rotation,damping,test R2 (mean of 3 partitions),0.989,0.9885984332366843,0.9885984332366843,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,MiniMax-H3,rotation,damping,test R2 (mean of 3 partitions),0.974,0.9740651523252439,0.9740651523252439,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,V-JEPA 2 ViT-g (256),rotation,damping,test R2 (mean of 3 partitions),0.978,0.9784338719861984,0.9784338719861984,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,VideoMAEv2 ViT-g,rotation,damping,test R2 (mean of 3 partitions),0.976,0.9757896694475234,0.9757896694475234,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,VGGT-1B,rotation,damping,test R2 (mean of 3 partitions),0.024,0.024399638217541837,0.024399638217541837,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,SAM3,rotation,damping,test R2 (mean of 3 partitions),0.077,0.07745304952438832,0.07745304952438832,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,Qwen3-VL-8B (vision tower),rotation,damping,test R2 (mean of 3 partitions),0.928,0.9278073761250795,0.9278073761250795,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,MoGe-2 ViT-L,rotation,damping,test R2 (mean of 3 partitions),0.063,0.06272065506989614,0.06272065506989614,0.0,0.0,exact
+Table 13,Rotation | Rotational damping coefficient,DINOv3 ViT-L/16,rotation,damping,test R2 (mean of 3 partitions),0.076,0.07586843809281711,0.07586843809281711,0.0,0.0,exact
+Table 4,"Position, lateral",WoW-1 1.3B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9858312721084986,0.9858312721084986,0.0,0.0,exact
+Table 4,"Position, lateral",Cosmos-Predict2.5-2B,kinematics,position_x,test R2 (mean of 3 partitions),0.986,0.9857429777002457,0.9857429777002457,0.0,0.0,exact
+Table 4,"Position, lateral",MiniMax-H3,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9851386647696881,0.9851386647696881,0.0,0.0,exact
+Table 4,"Position, lateral",V-JEPA 2 ViT-g (256),kinematics,position_x,test R2 (mean of 3 partitions),0.987,0.9874505564983816,0.9874505564983816,0.0,0.0,exact
+Table 4,"Position, lateral",VideoMAEv2 ViT-g,kinematics,position_x,test R2 (mean of 3 partitions),0.985,0.9850632440742855,0.9850632440742855,0.0,0.0,exact
+Table 4,"Position, lateral",VGGT-1B,kinematics,position_x,test R2 (mean of 3 partitions),0.984,0.9839618965348036,0.9839618965348036,0.0,0.0,exact
+Table 4,"Position, lateral",SAM3,kinematics,position_x,test R2 (mean of 3 partitions),0.982,0.9822682813665065,0.9822682813665065,0.0,0.0,exact
+Table 4,"Position, lateral",Qwen3-VL-8B (vision tower),kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9788006358393226,0.9788006358393226,0.0,0.0,exact
+Table 4,"Position, lateral",MoGe-2 ViT-L,kinematics,position_x,test R2 (mean of 3 partitions),0.979,0.9791156221175452,0.9791156221175452,0.0,0.0,exact
+Table 4,"Position, lateral",DINOv3 ViT-L/16,kinematics,position_x,test R2 (mean of 3 partitions),0.973,0.9732466583292038,0.9732466583292038,0.0,0.0,exact
+Table 4,"Position, depth",WoW-1 1.3B,kinematics,position_y,test R2 (mean of 3 partitions),0.95,0.9496397097822858,0.9496397097822858,0.0,0.0,exact
+Table 4,"Position, depth",Cosmos-Predict2.5-2B,kinematics,position_y,test R2 (mean of 3 partitions),0.947,0.9470352966946646,0.9470352966946646,0.0,0.0,exact
+Table 4,"Position, depth",MiniMax-H3,kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9421660136023161,0.9421660136023161,0.0,0.0,exact
+Table 4,"Position, depth",V-JEPA 2 ViT-g (256),kinematics,position_y,test R2 (mean of 3 partitions),0.942,0.9423600308615563,0.9423600308615563,0.0,0.0,exact
+Table 4,"Position, depth",VideoMAEv2 ViT-g,kinematics,position_y,test R2 (mean of 3 partitions),0.934,0.9338930378276148,0.9338930378276148,0.0,0.0,exact
+Table 4,"Position, depth",VGGT-1B,kinematics,position_y,test R2 (mean of 3 partitions),0.974,0.9742193952554876,0.9742193952554876,0.0,0.0,exact
+Table 4,"Position, depth",SAM3,kinematics,position_y,test R2 (mean of 3 partitions),0.943,0.943011861760055,0.943011861760055,0.0,0.0,exact
+Table 4,"Position, depth",Qwen3-VL-8B (vision tower),kinematics,position_y,test R2 (mean of 3 partitions),0.919,0.9188996526052521,0.9188996526052521,0.0,0.0,exact
+Table 4,"Position, depth",MoGe-2 ViT-L,kinematics,position_y,test R2 (mean of 3 partitions),0.94,0.9401308297025391,0.9401308297025391,0.0,0.0,exact
+Table 4,"Position, depth",DINOv3 ViT-L/16,kinematics,position_y,test R2 (mean of 3 partitions),0.938,0.9375512197771564,0.9375512197771564,0.0,0.0,exact
+Table 4,"Velocity, lateral",WoW-1 1.3B,kinematics,vx,test R2 (mean of 3 partitions),0.874,0.8738329067821669,0.8738329067821669,0.0,0.0,exact
+Table 4,"Velocity, lateral",Cosmos-Predict2.5-2B,kinematics,vx,test R2 (mean of 3 partitions),0.835,0.8346570499967693,0.8346570499967693,0.0,0.0,exact
+Table 4,"Velocity, lateral",MiniMax-H3,kinematics,vx,test R2 (mean of 3 partitions),0.825,0.8254721268859986,0.8254721268859986,0.0,0.0,exact
+Table 4,"Velocity, lateral",V-JEPA 2 ViT-g (256),kinematics,vx,test R2 (mean of 3 partitions),0.826,0.8264640517338174,0.8264640517338174,0.0,0.0,exact
+Table 4,"Velocity, lateral",VideoMAEv2 ViT-g,kinematics,vx,test R2 (mean of 3 partitions),0.804,0.8038525237540602,0.8038525237540602,0.0,0.0,exact
+Table 4,"Velocity, lateral",VGGT-1B,kinematics,vx,test R2 (mean of 3 partitions),0.314,0.31430103798071063,0.31430103798071063,0.0,0.0,exact
+Table 4,"Velocity, lateral",SAM3,kinematics,vx,test R2 (mean of 3 partitions),0.27,0.26985485524423886,0.26985485524423886,0.0,0.0,exact
+Table 4,"Velocity, lateral",Qwen3-VL-8B (vision tower),kinematics,vx,test R2 (mean of 3 partitions),0.101,0.10116276906644517,0.10116276906644517,0.0,0.0,exact
+Table 4,"Velocity, lateral",MoGe-2 ViT-L,kinematics,vx,test R2 (mean of 3 partitions),0.079,0.07856332090838991,0.07856332090838991,0.0,0.0,exact
+Table 4,"Velocity, lateral",DINOv3 ViT-L/16,kinematics,vx,test R2 (mean of 3 partitions),0.092,0.09205055377661146,0.09205055377661146,0.0,0.0,exact
+Table 4,"Velocity, depth",WoW-1 1.3B,kinematics,vy,test R2 (mean of 3 partitions),0.419,0.41926390817940545,0.41926390817940545,0.0,0.0,exact
+Table 4,"Velocity, depth",Cosmos-Predict2.5-2B,kinematics,vy,test R2 (mean of 3 partitions),0.385,0.38453604945538067,0.38453604945538067,0.0,0.0,exact
+Table 4,"Velocity, depth",MiniMax-H3,kinematics,vy,test R2 (mean of 3 partitions),0.396,0.39591064612996085,0.39591064612996085,0.0,0.0,exact
+Table 4,"Velocity, depth",V-JEPA 2 ViT-g (256),kinematics,vy,test R2 (mean of 3 partitions),0.307,0.3069566581678883,0.3069566581678883,0.0,0.0,exact
+Table 4,"Velocity, depth",VideoMAEv2 ViT-g,kinematics,vy,test R2 (mean of 3 partitions),0.301,0.30086194761192014,0.30086194761192014,0.0,0.0,exact
+Table 4,"Velocity, depth",VGGT-1B,kinematics,vy,test R2 (mean of 3 partitions),0.726,0.7260920600854467,0.7260920600854467,0.0,0.0,exact
+Table 4,"Velocity, depth",SAM3,kinematics,vy,test R2 (mean of 3 partitions),0.285,0.28489031209258614,0.28489031209258614,0.0,0.0,exact
+Table 4,"Velocity, depth",Qwen3-VL-8B (vision tower),kinematics,vy,test R2 (mean of 3 partitions),-0.091,-0.09111058329251287,-0.09111058329251287,0.0,0.0,exact
+Table 4,"Velocity, depth",MoGe-2 ViT-L,kinematics,vy,test R2 (mean of 3 partitions),0.388,0.38846842818735544,0.38846842818735544,0.0,0.0,exact
+Table 4,"Velocity, depth",DINOv3 ViT-L/16,kinematics,vy,test R2 (mean of 3 partitions),0.309,0.3086628146565699,0.3086628146565699,0.0,0.0,exact
+Table 4,"Accel., depth",WoW-1 1.3B,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.055,-0.05454643103165776,-0.05454643103165776,0.0,0.0,exact
+Table 4,"Accel., depth",Cosmos-Predict2.5-2B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.409,0.4085029043901874,0.4085029043901874,0.0,0.0,exact
+Table 4,"Accel., depth",MiniMax-H3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.69,-0.6901076138611192,-0.6901076138611192,0.0,0.0,exact
+Table 4,"Accel., depth",V-JEPA 2 ViT-g (256),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.665,-0.665194725293948,-0.665194725293948,0.0,0.0,exact
+Table 4,"Accel., depth",VideoMAEv2 ViT-g,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.513,-0.5127079300076561,-0.5127079300076561,0.0,0.0,exact
+Table 4,"Accel., depth",VGGT-1B,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.702,0.7018567716608294,0.7018567716608294,0.0,0.0,exact
+Table 4,"Accel., depth",SAM3,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.006,-0.005661437326007213,-0.005661437326007213,0.0,0.0,exact
+Table 4,"Accel., depth",Qwen3-VL-8B (vision tower),acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.727,-0.7273023094552796,-0.7273023094552796,0.0,0.0,exact
+Table 4,"Accel., depth",MoGe-2 ViT-L,acceleration,acceleration_y,test R2 (mean of 3 partitions),0.148,0.14847982059401696,0.14847982059401696,0.0,0.0,exact
+Table 4,"Accel., depth",DINOv3 ViT-L/16,acceleration,acceleration_y,test R2 (mean of 3 partitions),-0.323,-0.3231595615633807,-0.3231595615633807,0.0,0.0,exact
+Table 4,Angular speed,WoW-1 1.3B,rotation,omega_mean,test R2 (mean of 3 partitions),0.999,0.9992262031290565,0.9992262031290565,0.0,0.0,exact
+Table 4,Angular speed,Cosmos-Predict2.5-2B,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.998317593013302,0.998317593013302,0.0,0.0,exact
+Table 4,Angular speed,MiniMax-H3,rotation,omega_mean,test R2 (mean of 3 partitions),0.997,0.9974743849142835,0.9974743849142835,0.0,0.0,exact
+Table 4,Angular speed,V-JEPA 2 ViT-g (256),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.9984838178272595,0.9984838178272595,0.0,0.0,exact
+Table 4,Angular speed,VideoMAEv2 ViT-g,rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99805449442386,0.99805449442386,0.0,0.0,exact
+Table 4,Angular speed,VGGT-1B,rotation,omega_mean,test R2 (mean of 3 partitions),0.054,0.054047971536424454,0.054047971536424454,0.0,0.0,exact
+Table 4,Angular speed,SAM3,rotation,omega_mean,test R2 (mean of 3 partitions),0.113,0.11250412859295915,0.11250412859295915,0.0,0.0,exact
+Table 4,Angular speed,Qwen3-VL-8B (vision tower),rotation,omega_mean,test R2 (mean of 3 partitions),0.998,0.99820307255985,0.99820307255985,0.0,0.0,exact
+Table 4,Angular speed,MoGe-2 ViT-L,rotation,omega_mean,test R2 (mean of 3 partitions),0.088,0.08818024786386953,0.08818024786386953,0.0,0.0,exact
+Table 4,Angular speed,DINOv3 ViT-L/16,rotation,omega_mean,test R2 (mean of 3 partitions),0.1,0.10039109871296303,0.10039109871296303,0.0,0.0,exact
+Table 4,Gravity,WoW-1 1.3B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9982485478515727,0.9982485478515727,0.0,0.0,exact
+Table 4,Gravity,Cosmos-Predict2.5-2B,gravity,gravity,test R2 (mean of 3 partitions),0.998,0.9975100016926017,0.9975100016926017,0.0,0.0,exact
+Table 4,Gravity,MiniMax-H3,gravity,gravity,test R2 (mean of 3 partitions),0.997,0.9972651221578176,0.9972651221578176,0.0,0.0,exact
+Table 4,Gravity,V-JEPA 2 ViT-g (256),gravity,gravity,test R2 (mean of 3 partitions),0.987,0.9867166052793518,0.9867166052793518,0.0,0.0,exact
+Table 4,Gravity,VideoMAEv2 ViT-g,gravity,gravity,test R2 (mean of 3 partitions),0.986,0.9855957562901757,0.9855957562901757,0.0,0.0,exact
+Table 4,Gravity,VGGT-1B,gravity,gravity,test R2 (mean of 3 partitions),0.916,0.9164151756626425,0.9164151756626425,0.0,0.0,exact
+Table 4,Gravity,SAM3,gravity,gravity,test R2 (mean of 3 partitions),0.915,0.914578755152249,0.914578755152249,0.0,0.0,exact
+Table 4,Gravity,Qwen3-VL-8B (vision tower),gravity,gravity,test R2 (mean of 3 partitions),0.983,0.9830766514077371,0.9830766514077371,0.0,0.0,exact
+Table 4,Gravity,MoGe-2 ViT-L,gravity,gravity,test R2 (mean of 3 partitions),0.969,0.9693083026868373,0.9693083026868373,0.0,0.0,exact
+Table 4,Gravity,DINOv3 ViT-L/16,gravity,gravity,test R2 (mean of 3 partitions),0.924,0.9244606937842246,0.9244606937842246,0.0,0.0,exact
+Table 4,Friction coefficient,WoW-1 1.3B,friction,friction,test R2 (mean of 3 partitions),0.992,0.9921622949060289,0.9921622949060289,0.0,0.0,exact
+Table 4,Friction coefficient,Cosmos-Predict2.5-2B,friction,friction,test R2 (mean of 3 partitions),0.996,0.9958354641297563,0.9958354641297563,0.0,0.0,exact
+Table 4,Friction coefficient,MiniMax-H3,friction,friction,test R2 (mean of 3 partitions),0.997,0.9972045872076927,0.9972045872076927,0.0,0.0,exact
+Table 4,Friction coefficient,V-JEPA 2 ViT-g (256),friction,friction,test R2 (mean of 3 partitions),0.97,0.9695882126829077,0.9695882126829077,0.0,0.0,exact
+Table 4,Friction coefficient,VideoMAEv2 ViT-g,friction,friction,test R2 (mean of 3 partitions),0.959,0.9589333404116863,0.9589333404116863,0.0,0.0,exact
+Table 4,Friction coefficient,VGGT-1B,friction,friction,test R2 (mean of 3 partitions),0.937,0.9368858265911371,0.9368858265911371,0.0,0.0,exact
+Table 4,Friction coefficient,SAM3,friction,friction,test R2 (mean of 3 partitions),0.952,0.9523194486376606,0.9523194486376606,0.0,0.0,exact
+Table 4,Friction coefficient,Qwen3-VL-8B (vision tower),friction,friction,test R2 (mean of 3 partitions),0.967,0.9666903450795835,0.9666903450795835,0.0,0.0,exact
+Table 4,Friction coefficient,MoGe-2 ViT-L,friction,friction,test R2 (mean of 3 partitions),0.931,0.9311353238377671,0.9311353238377671,0.0,0.0,exact
+Table 4,Friction coefficient,DINOv3 ViT-L/16,friction,friction,test R2 (mean of 3 partitions),0.923,0.9231988479905741,0.9231988479905741,0.0,0.0,exact
+Table 4,Applied force,WoW-1 1.3B,force,force,test R2 (mean of 3 partitions),0.953,0.9527007209835087,0.9527007209835087,0.0,0.0,exact
+Table 4,Applied force,Cosmos-Predict2.5-2B,force,force,test R2 (mean of 3 partitions),0.957,0.9574824749716515,0.9574824749716515,0.0,0.0,exact
+Table 4,Applied force,MiniMax-H3,force,force,test R2 (mean of 3 partitions),0.953,0.952712365269455,0.952712365269455,0.0,0.0,exact
+Table 4,Applied force,V-JEPA 2 ViT-g (256),force,force,test R2 (mean of 3 partitions),0.935,0.9353898410624458,0.9353898410624458,0.0,0.0,exact
+Table 4,Applied force,VideoMAEv2 ViT-g,force,force,test R2 (mean of 3 partitions),0.935,0.9351503369051013,0.9351503369051013,0.0,0.0,exact
+Table 4,Applied force,VGGT-1B,force,force,test R2 (mean of 3 partitions),0.758,0.7577446420250297,0.7577446420250297,0.0,0.0,exact
+Table 4,Applied force,SAM3,force,force,test R2 (mean of 3 partitions),0.82,0.8199196970743436,0.8199196970743436,0.0,0.0,exact
+Table 4,Applied force,Qwen3-VL-8B (vision tower),force,force,test R2 (mean of 3 partitions),0.897,0.8974367467201825,0.8974367467201825,0.0,0.0,exact
+Table 4,Applied force,MoGe-2 ViT-L,force,force,test R2 (mean of 3 partitions),0.799,0.7989790982158147,0.7989790982158147,0.0,0.0,exact
+Table 4,Applied force,DINOv3 ViT-L/16,force,force,test R2 (mean of 3 partitions),0.687,0.6869082079457414,0.6869082079457414,0.0,0.0,exact
+Table 4,Mass (log10),WoW-1 1.3B,mass,mass_log10,test R2 (mean of 3 partitions),0.98,0.9797357489842566,0.9797357489842566,0.0,0.0,exact
+Table 4,Mass (log10),Cosmos-Predict2.5-2B,mass,mass_log10,test R2 (mean of 3 partitions),0.982,0.9818229466524802,0.9818229466524802,0.0,0.0,exact
+Table 4,Mass (log10),MiniMax-H3,mass,mass_log10,test R2 (mean of 3 partitions),0.977,0.977373796528779,0.977373796528779,0.0,0.0,exact
+Table 4,Mass (log10),V-JEPA 2 ViT-g (256),mass,mass_log10,test R2 (mean of 3 partitions),0.966,0.9656153230559829,0.9656153230559829,0.0,0.0,exact
+Table 4,Mass (log10),VideoMAEv2 ViT-g,mass,mass_log10,test R2 (mean of 3 partitions),0.975,0.9746957899782468,0.9746957899782468,0.0,0.0,exact
+Table 4,Mass (log10),VGGT-1B,mass,mass_log10,test R2 (mean of 3 partitions),0.71,0.7098634788659703,0.7098634788659703,0.0,0.0,exact
+Table 4,Mass (log10),SAM3,mass,mass_log10,test R2 (mean of 3 partitions),0.677,0.6772086338203467,0.6772086338203467,0.0,0.0,exact
+Table 4,Mass (log10),Qwen3-VL-8B (vision tower),mass,mass_log10,test R2 (mean of 3 partitions),0.931,0.9308566370314901,0.9308566370314901,0.0,0.0,exact
+Table 4,Mass (log10),MoGe-2 ViT-L,mass,mass_log10,test R2 (mean of 3 partitions),0.509,0.5086342005017405,0.5086342005017405,0.0,0.0,exact
+Table 4,Mass (log10),DINOv3 ViT-L/16,mass,mass_log10,test R2 (mean of 3 partitions),0.593,0.592741864701079,0.592741864701079,0.0,0.0,exact
+Table 4,Rotational damping,WoW-1 1.3B,rotation,damping,test R2 (mean of 3 partitions),0.996,0.9958353611761827,0.9958353611761827,0.0,0.0,exact
+Table 4,Rotational damping,Cosmos-Predict2.5-2B,rotation,damping,test R2 (mean of 3 partitions),0.989,0.9885984332366843,0.9885984332366843,0.0,0.0,exact
+Table 4,Rotational damping,MiniMax-H3,rotation,damping,test R2 (mean of 3 partitions),0.974,0.9740651523252439,0.9740651523252439,0.0,0.0,exact
+Table 4,Rotational damping,V-JEPA 2 ViT-g (256),rotation,damping,test R2 (mean of 3 partitions),0.978,0.9784338719861984,0.9784338719861984,0.0,0.0,exact
+Table 4,Rotational damping,VideoMAEv2 ViT-g,rotation,damping,test R2 (mean of 3 partitions),0.976,0.9757896694475234,0.9757896694475234,0.0,0.0,exact
+Table 4,Rotational damping,VGGT-1B,rotation,damping,test R2 (mean of 3 partitions),0.024,0.024399638217541837,0.024399638217541837,0.0,0.0,exact
+Table 4,Rotational damping,SAM3,rotation,damping,test R2 (mean of 3 partitions),0.077,0.07745304952438832,0.07745304952438832,0.0,0.0,exact
+Table 4,Rotational damping,Qwen3-VL-8B (vision tower),rotation,damping,test R2 (mean of 3 partitions),0.928,0.9278073761250795,0.9278073761250795,0.0,0.0,exact
+Table 4,Rotational damping,MoGe-2 ViT-L,rotation,damping,test R2 (mean of 3 partitions),0.063,0.06272065506989614,0.06272065506989614,0.0,0.0,exact
+Table 4,Rotational damping,DINOv3 ViT-L/16,rotation,damping,test R2 (mean of 3 partitions),0.076,0.07586843809281711,0.07586843809281711,0.0,0.0,exact
+Table 4,Group rank: Physical states (6 targets),WoW-1 1.3B,,,within-group rank of mean per-target rank (1 = best),1,1,,0,,exact
+Table 4,Group rank: Physical states (6 targets),Cosmos-Predict2.5-2B,,,within-group rank of mean per-target rank (1 = best),2,2,,0,,exact
+Table 4,Group rank: Physical states (6 targets),MiniMax-H3,,,within-group rank of mean per-target rank (1 = best),5,5,,0,,exact
+Table 4,Group rank: Physical states (6 targets),V-JEPA 2 ViT-g (256),,,within-group rank of mean per-target rank (1 = best),4,4,,0,,exact
+Table 4,Group rank: Physical states (6 targets),VideoMAEv2 ViT-g,,,within-group rank of mean per-target rank (1 = best),6,6,,0,,exact
+Table 4,Group rank: Physical states (6 targets),VGGT-1B,,,within-group rank of mean per-target rank (1 = best),3,3,,0,,exact
+Table 4,Group rank: Physical states (6 targets),SAM3,,,within-group rank of mean per-target rank (1 = best),7,7,,0,,exact
+Table 4,Group rank: Physical states (6 targets),Qwen3-VL-8B (vision tower),,,within-group rank of mean per-target rank (1 = best),10,10,,0,,exact
+Table 4,Group rank: Physical states (6 targets),MoGe-2 ViT-L,,,within-group rank of mean per-target rank (1 = best),8,8,,0,,exact
+Table 4,Group rank: Physical states (6 targets),DINOv3 ViT-L/16,,,within-group rank of mean per-target rank (1 = best),9,9,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),WoW-1 1.3B,,,within-group rank of mean per-target rank (1 = best),2,2,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),Cosmos-Predict2.5-2B,,,within-group rank of mean per-target rank (1 = best),1,1,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),MiniMax-H3,,,within-group rank of mean per-target rank (1 = best),3,3,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),V-JEPA 2 ViT-g (256),,,within-group rank of mean per-target rank (1 = best),4,4,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),VideoMAEv2 ViT-g,,,within-group rank of mean per-target rank (1 = best),5,5,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),VGGT-1B,,,within-group rank of mean per-target rank (1 = best),8,8,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),SAM3,,,within-group rank of mean per-target rank (1 = best),7,7,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),Qwen3-VL-8B (vision tower),,,within-group rank of mean per-target rank (1 = best),6,6,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),MoGe-2 ViT-L,,,within-group rank of mean per-target rank (1 = best),8,8,,0,,exact
+Table 4,Group rank: Dynamical parameters (5 targets),DINOv3 ViT-L/16,,,within-group rank of mean per-target rank (1 = best),10,10,,0,,exact
+Table 14,MAE,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,7.114,7.11427734683122,,0.0,,exact
+Table 14,CI low,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,6.53,6.530223573589486,,0.0,,exact
+Table 14,CI high,DINOv3 ViT-L/16,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,7.67,7.6695159480088675,,0.0,,exact
+Table 14,MAE,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.013,4.012813634857708,,0.0,,exact
+Table 14,CI low,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,3.639,3.63907714679396,,0.0,,exact
+Table 14,CI high,V-JEPA 2.1 ViT-L,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.45,4.450130815224964,,0.0,,exact
+Table 14,MAE,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,13.519,13.518606709576474,,0.0,,exact
+Table 14,CI low,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,12.064,12.064133643214522,,0.0,,exact
+Table 14,CI high,Qwen3-VL-8B (vision tower),direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,14.993,14.992740239500744,,0.0,,exact
+Table 14,MAE,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.35,4.349605230975537,,0.0,,exact
+Table 14,CI low,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,3.924,3.9243996649260677,,0.0,,exact
+Table 14,CI high,VGGT-1B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,4.77,4.769956885710958,,0.0,,exact
+Table 14,MAE,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.378,1.3783690021249255,,0.0,,exact
+Table 14,CI low,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.282,1.2815072001901089,,0.0,,exact
+Table 14,CI high,LTX-2.5,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.483,1.4834272388403433,,0.0,,exact
+Table 14,MAE,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,2.126,2.125546337446439,,0.0,,exact
+Table 14,CI low,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,1.918,1.9178446927528947,,0.0,,exact
+Table 14,CI high,Cosmos-Predict2.5-2B,direction,direction,angular MAE (deg); 95% group-bootstrap percentile CI,2.331,2.330766088914261,,0.0,,exact
 Table 8,Varying mass,,mass,Traj.,count / seconds,100,100,,0.0,,exact
 Table 8,Varying mass,,mass,Groups,count / seconds,25,25,,0.0,,exact
 Table 8,Varying mass,,mass,Obs. (s),count / seconds,1,1.0,,0.0,,exact

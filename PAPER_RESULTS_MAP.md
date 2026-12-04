@@ -9,14 +9,14 @@ Full per-sample predictions and generated result folders are produced by running
 Generate the required outputs before using a replay script, and configure their paths and schemas to match that script.
 The CPU observation-control example has its own bundled inputs under `examples/data/observation_controls/`.
 
-This map retains the original release numbering (Tables 1–23 and Figures 1–11). Figure numbers match the arXiv edition. The final-block readout comparison, labeled Table 20 here, is arXiv Table 19.
+Table and figure numbers follow the arXiv paper (Tables 1–22 and Figures 1–11). Experiment folders, script identifiers and ZIP members retain their released names. For example, `table15_direction` contains the motion-direction readouts for arXiv Table 14.
 
 ## Columns of `PAPER_RESULTS_MAP.csv`
 
 | Column | Meaning |
 |---|---|
 | `paper_item` | printed table / figure number, or `Text: <section>` for numbers quoted in the text |
-| `tex_file` | TeX file of the item in the paper source |
+| `tex_file` | Source TeX filename in the experiment record, or the table and page in the arXiv PDF |
 | `cell_scope` | the cells covered by the row (row / column / model / metric / condition); cells with the same source may share a row |
 | `paper_value` | value(s) as printed (for historical figure checks: value read from the paper figure; blank for released figure inputs) |
 | `reproduced_value` | value computed from the experiment outputs for the indicated item |
@@ -37,69 +37,68 @@ run layout; they are not an inventory of downloadable files. Full-PACO supplemen
 
 These counts summarize the paper comparisons and the released figure entries in the CSV.
 
-Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicable 5).
+Total rows: 2,535 (2,044 exact, 486 rounding, 0 mismatch, 0 untraced, 5 not applicable).
 
-| Paper item | Rows | exact | rounding | mismatch | untraced |
-|---|---|---|---|---|---|
-| Figure 1 | 1 | 0 | 0 | 0 | 0 |
-| Table 1 | 1 | 0 | 0 | 0 | 0 |
-| Table 2 | 180 | 22 | 158 | 0 | 0 |
-| Table 3 | 12 | 12 | 0 | 0 | 0 |
-| Table 4 | 37 | 14 | 23 | 0 | 0 |
-| Table 5 | 18 | 18 | 0 | 0 | 0 |
-| Figure 2 | 28 | 0 | 26 | 0 | 0 |
-| Figure 3 | 31 | 30 | 0 | 0 | 0 |
-| Figure 4 | 36 | 0 | 36 | 0 | 0 |
-| Figure 5 | 180 | 177 | 3 | 0 | 0 |
-| Figure 6(a) | 1 | 1 | 0 | 0 | 0 |
-| Figure 6(b) | 1 | 1 | 0 | 0 | 0 |
-| Figure 6(c) | 4 | 4 | 0 | 0 | 0 |
-| Table 6 | 19 | 19 | 0 | 0 | 0 |
-| Table 7 | 22 | 22 | 0 | 0 | 0 |
-| Table 8 | 11 | 11 | 0 | 0 | 0 |
-| Table 9 | 7 | 7 | 0 | 0 | 0 |
-| Table 10 | 39 | 12 | 27 | 0 | 0 |
-| Table 11 | 72 | 17 | 55 | 0 | 0 |
-| Table 12 | 22 | 6 | 16 | 0 | 0 |
-| Table 13 | 22 | 7 | 15 | 0 | 0 |
-| Table 14 | 10 | 10 | 0 | 0 | 0 |
-| Table 15 | 6 | 6 | 0 | 0 | 0 |
-| Table 16 | 7 | 7 | 0 | 0 | 0 |
-| Table 17 | 22 | 6 | 16 | 0 | 0 |
-| Table 18 | 6 | 6 | 0 | 0 | 0 |
-| Figure 7 | 1 | 1 | 0 | 0 | 0 |
-| Figure 8 | 1 | 1 | 0 | 0 | 0 |
-| Figure 9 | 1 | 1 | 0 | 0 | 0 |
-| Figure 10 | 1 | 1 | 0 | 0 | 0 |
-| Table 19 | 648 | 648 | 0 | 0 | 0 |
-| Table 20 | 48 | 0 | 48 | 0 | 0 |
-| Figure 11 | 72 | 0 | 72 | 0 | 0 |
-| Table 21 | 810 | 810 | 0 | 0 | 0 |
-| Table 22 | 100 | 100 | 0 | 0 | 0 |
-| Table 23 | 15 | 15 | 0 | 0 | 0 |
-| Text: Section 4 | 16 | 11 | 5 | 0 | 0 |
-| Text: Section 4 (Mass and Material from Vision) | 1 | 0 | 1 | 0 | 0 |
-| Text: Section 4 (Material from Touch and Sound) | 6 | 2 | 4 | 0 | 0 |
-| Text: Section 4 (Physical Consistency and Interaction) | 3 | 3 | 0 | 0 | 0 |
-| Text: Section 4 (Physical States and Dynamical Factors) | 1 | 1 | 0 | 0 | 0 |
-| Text: Section 4 (Probing techniques) | 1 | 0 | 1 | 0 | 0 |
-| Text: Section 4 (Temporal Cues) | 4 | 4 | 0 | 0 | 0 |
-| Text: Section 4 (Viewpoint, shape, and object identity) | 4 | 4 | 0 | 0 | 0 |
-| Text: Appendix (Feature-Space Visualizations) | 6 | 6 | 0 | 0 | 0 |
-| Text: Appendix (Physion++ mass) | 3 | 3 | 0 | 0 | 0 |
-| Text: Appendix (Physion++ speed) | 2 | 2 | 0 | 0 | 0 |
-| Text: Appendix (depth context and calibration) | 9 | 9 | 0 | 0 | 0 |
-| Text: Appendix C | 1 | 1 | 0 | 0 | 0 |
-| Text: Appendix C (Friction Trajectories) | 1 | 1 | 0 | 0 | 0 |
-| Text: Appendix C (Scenarios and Grouped Splits) | 1 | 1 | 0 | 0 | 0 |
-| Text: Appendix E | 1 | 1 | 0 | 0 | 0 |
-| Text: Appendix E (Synthetic Materials) | 2 | 2 | 0 | 0 | 0 |
-| Text: Appendix E (Temporal Transformations) | 1 | 1 | 0 | 0 | 0 |
-| Text: Appendix E (Viewpoint and Shape Transfer) | 1 | 1 | 0 | 0 | 0 |
-| Text: Appendix F | 11 | 9 | 2 | 0 | 0 |
-| Text: Appendix F.2 (direction paragraph) | 1 | 0 | 1 | 0 | 0 |
-| Text: Appendix Observation Controls (Temporal Cues) | 2 | 2 | 0 | 0 | 0 |
-| Text: Appendix Observation Controls (Viewpoint and Shape) | 2 | 2 | 0 | 0 | 0 |
+| Paper item | Rows | exact | rounding | mismatch | untraced | n/a |
+|---|---:|---:|---:|---:|---:|---:|
+| Figure 1 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Table 1 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Table 2 | 180 | 22 | 158 | 0 | 0 | 0 |
+| Table 3 | 72 | 17 | 55 | 0 | 0 | 0 |
+| Table 4 | 12 | 12 | 0 | 0 | 0 | 0 |
+| Table 5 | 18 | 18 | 0 | 0 | 0 | 0 |
+| Figure 2 | 28 | 0 | 26 | 0 | 0 | 2 |
+| Figure 3 | 31 | 30 | 0 | 0 | 0 | 1 |
+| Figure 4 | 36 | 0 | 36 | 0 | 0 | 0 |
+| Figure 5 | 180 | 177 | 3 | 0 | 0 | 0 |
+| Figure 6(a) | 1 | 1 | 0 | 0 | 0 | 0 |
+| Figure 6(b) | 1 | 1 | 0 | 0 | 0 | 0 |
+| Figure 6(c) | 4 | 4 | 0 | 0 | 0 | 0 |
+| Table 6 | 19 | 19 | 0 | 0 | 0 | 0 |
+| Table 7 | 22 | 22 | 0 | 0 | 0 | 0 |
+| Table 8 | 11 | 11 | 0 | 0 | 0 | 0 |
+| Table 9 | 7 | 7 | 0 | 0 | 0 | 0 |
+| Table 10 | 39 | 12 | 27 | 0 | 0 | 0 |
+| Table 11 | 22 | 6 | 16 | 0 | 0 | 0 |
+| Table 12 | 22 | 7 | 15 | 0 | 0 | 0 |
+| Table 13 | 10 | 10 | 0 | 0 | 0 | 0 |
+| Table 14 | 6 | 6 | 0 | 0 | 0 | 0 |
+| Table 15 | 7 | 7 | 0 | 0 | 0 | 0 |
+| Table 16 | 22 | 6 | 16 | 0 | 0 | 0 |
+| Table 17 | 6 | 6 | 0 | 0 | 0 | 0 |
+| Figure 7 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Figure 8 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Figure 9 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Figure 10 | 1 | 1 | 0 | 0 | 0 | 0 |
+| Table 18 | 648 | 648 | 0 | 0 | 0 | 0 |
+| Table 19 | 48 | 0 | 48 | 0 | 0 | 0 |
+| Figure 11 | 72 | 0 | 72 | 0 | 0 | 0 |
+| Table 20 | 810 | 810 | 0 | 0 | 0 | 0 |
+| Table 21 | 100 | 100 | 0 | 0 | 0 | 0 |
+| Table 22 | 15 | 15 | 0 | 0 | 0 | 0 |
+| Text: Section 4 | 16 | 11 | 5 | 0 | 0 | 0 |
+| Text: Section 4 (Mass and Material from Vision) | 1 | 0 | 1 | 0 | 0 | 0 |
+| Text: Section 4 (Material from Touch and Sound) | 6 | 2 | 4 | 0 | 0 | 0 |
+| Text: Section 4 (Physical Consistency and Interaction) | 3 | 3 | 0 | 0 | 0 | 0 |
+| Text: Section 4 (Physical States and Dynamical Factors) | 1 | 1 | 0 | 0 | 0 | 0 |
+| Text: Section 4 (Probing techniques) | 1 | 0 | 1 | 0 | 0 | 0 |
+| Text: Section 4 (Temporal Cues) | 4 | 4 | 0 | 0 | 0 | 0 |
+| Text: Section 4 (Viewpoint, shape, and object identity) | 4 | 4 | 0 | 0 | 0 | 0 |
+| Text: Appendix (Feature-Space Visualizations) | 6 | 6 | 0 | 0 | 0 | 0 |
+| Text: Appendix (Physion++ mass) | 3 | 3 | 0 | 0 | 0 | 0 |
+| Text: Appendix (Physion++ speed) | 2 | 2 | 0 | 0 | 0 | 0 |
+| Text: Appendix (depth context and calibration) | 9 | 9 | 0 | 0 | 0 | 0 |
+| Text: Appendix C | 1 | 1 | 0 | 0 | 0 | 0 |
+| Text: Appendix C (Friction Trajectories) | 1 | 1 | 0 | 0 | 0 | 0 |
+| Text: Appendix C (Scenarios and Grouped Splits) | 1 | 1 | 0 | 0 | 0 | 0 |
+| Text: Appendix E | 1 | 1 | 0 | 0 | 0 | 0 |
+| Text: Appendix E (Synthetic Materials) | 2 | 2 | 0 | 0 | 0 | 0 |
+| Text: Appendix E (Temporal Transformations) | 1 | 1 | 0 | 0 | 0 | 0 |
+| Text: Appendix E (Viewpoint and Shape Transfer) | 1 | 1 | 0 | 0 | 0 | 0 |
+| Text: Appendix F | 11 | 9 | 2 | 0 | 0 | 0 |
+| Text: Appendix F.2 (direction paragraph) | 1 | 0 | 1 | 0 | 0 | 0 |
+| Text: Appendix Observation Controls (Temporal Cues) | 2 | 2 | 0 | 0 | 0 | 0 |
+| Text: Appendix Observation Controls (Viewpoint and Shape) | 2 | 2 | 0 | 0 | 0 | 0 |
 
 ## Sources by paper item
 
@@ -110,10 +109,14 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 ### Table 1
 
+**Overview of datasets, physical targets, tasks, and evaluation metrics.**
+
 - TeX source: `tables/table_3.2.tex`; rows: 1 (n/a 1).
 - Descriptive overview of datasets, tasks and metrics; dataset sizes and splits are documented in `manifests/` and in the per-area `code/<area>/RUN_COMMANDS.md`.
 
 ### Table 2
+
+**Visual mass and material readouts.**
 
 - TeX source: `tables/table_visual_properties.tex`; rows: 180 (rounding 158, exact 22).
 - Mass: single-image ridge on ABO (random split and category held-out, log2-mass MAE); material: PCA-whitened LDA on PACO (seen-material and material held-out pairs, balanced accuracy). Retained and rank columns are computed from the displayed three-decimal scores.
@@ -129,28 +132,34 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 ### Table 3
 
+**Tactile material readouts on RCT.**
+
+- Published location: arXiv PDF, p. 8. The map covers both AUROCs for the 14 encoders and the pixel baseline (30 entries), the 14 combined ranks and 28 bars showing differences from the corresponding baseline (72 entries: 17 exact, 55 rounding).
+- Original run directories: `release_tactile_encoders/work/outputs/S1/runs/sparsh-dino-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-dino-small__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-dinov2-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-mae-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-ijepa-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-vjepa-base__video4__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/tvl-vitb__inofficial__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/unitouch__official__patch_mean__Llast/seed0/P1supcon`; and 22 more
+- Model configurations: sparsh-dino-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-dino-small__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-dinov2-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-mae-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-ijepa-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-vjepa-base__video4__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); tvl-vitb__inofficial__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); unitouch__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); anytouch__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); t3-large__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); and 5 more
+- Data splits: RCT first material partition (5 folds pooled; 13,770 positive / 68,850 negative test press pairs; manifests/audio_tactile/rct)
+- Readouts: bias-free linear projection to 128-d, supervised contrastive loss; cosine similarity (no training); cosine similarity (no training) + per-fold PCA to 768-d fitted on training materials; bias-free linear projection to 128-d, supervised contrastive loss + per-fold PCA to 768-d fitted on training materials
+- Readout files: `readouts/audio_tactile/tactile/sparsh-dino-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-dino-small__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-dinov2-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-mae-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-ijepa-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-vjepa-base__video4__patch_mean__L12/`; and 9 more
+- Prediction output reference paths: `predictions/audio_tactile/tactile/sparsh-dino-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-dino-small__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-dinov2-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-mae-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-ijepa-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-vjepa-base__video4__patch_mean__L12/`; and 9 more
+- Code: `code/audio_tactile/tactile/engine/`
+
+### Table 4
+
+**Physical states and parameters on Genesis.**
+
 - TeX source: `tables/table_dynamics.tex`; rows: 12 (exact 12).
 - Genesis physical states and dynamical parameters, test R2 over three grouped partitions; ranks are averaged within the two target groups.
-- Original run directories: `derived from the Table 3 values`; `dinov3/[first-round output]/results/genesis_probe/wow_1p3b/readouts`; `dinov3/[first-round output]/results/genesis_probe/cosmos25_2b/readouts`; `dinov3/[first-round output]/results/genesis_probe/minimax_h3/readouts`; `release_video_encoders/code/exp_genesis/readout/results/vjepa2_vitg_256/main/readouts`; `release_video_encoders/code/exp_genesis/readout/results/videomaev2_g/main/readouts`; `dinov3/[first-round output]/results/genesis_probe/vggt_1b_frame/readouts`; `dinov3/[first-round output]/results/genesis_probe/sam3_frame/readouts`; and 3 more
-- Model configurations: 10 models of Table 3; wow_1p3b; cosmos25_2b; minimax_h3; vjepa2_vitg_256; videomaev2_g; vggt_1b_frame; sam3_frame; qwen3vl_8b_vis; moge2_vitl_frame; and 1 more
+- Original run directories: `derived from the Table 4 values`; `dinov3/[first-round output]/results/genesis_probe/wow_1p3b/readouts`; `dinov3/[first-round output]/results/genesis_probe/cosmos25_2b/readouts`; `dinov3/[first-round output]/results/genesis_probe/minimax_h3/readouts`; `release_video_encoders/code/exp_genesis/readout/results/vjepa2_vitg_256/main/readouts`; `release_video_encoders/code/exp_genesis/readout/results/videomaev2_g/main/readouts`; `dinov3/[first-round output]/results/genesis_probe/vggt_1b_frame/readouts`; `dinov3/[first-round output]/results/genesis_probe/sam3_frame/readouts`; and 3 more
+- Model configurations: 10 models of Table 4; wow_1p3b; cosmos25_2b; minimax_h3; vjepa2_vitg_256; videomaev2_g; vggt_1b_frame; sam3_frame; qwen3vl_8b_vis; moge2_vitl_frame; and 1 more
 - Data splits: Genesis main set, 3 grouped partitions (seeds 91801/91802/91803; train/val/test 622/306/404, 622/314/396, 606/322/404); test rows only
 - Readouts: standardize + PCA16 + ridge (alpha 1e-3..1e3); layer (and noise level) and alpha selected on validation MSE; refit on train+val; rank: per target average rank (ties averaged) -> mean over group targets -> rank (tied means share the best rank), from the printed 3-decimal values
 - Readout files: `readouts/genesis_states_dynamics/table3_table14_first_round/wow_1p3b/`; `readouts/genesis_states_dynamics/table3_table14_first_round/cosmos25_2b/`; `readouts/genesis_states_dynamics/table3_table14_first_round/minimax_h3/`; `readouts/genesis_states_dynamics/table3_table14_first_round/vjepa2_vitg_256/`; `readouts/genesis_states_dynamics/table3_table14_first_round/videomaev2_g/`; `readouts/genesis_states_dynamics/table3_table14_first_round/vggt_1b_frame/`; and 4 more
 - Prediction output reference paths: `predictions/genesis_states_dynamics/table3_table14_per_sample_predictions.csv`
 - Code: `code/genesis_states_dynamics/first_round_pipeline/scripts/`; `replay/genesis_states_dynamics/replay_level1.py`; `code/genesis_states_dynamics/video_encoder_pipeline/exp_genesis/`
 
-### Table 4
-
-- TeX source: `tables/table_tactile_material.tex`; rows: 37 (rounding 23, exact 14).
-- Original run directories: `release_tactile_encoders/work/outputs/S1/runs/sparsh-dinov2-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-mae-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-ijepa-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-vjepa-base__video4__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/tvl-vitb__inofficial__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/unitouch__official__patch_mean__Llast/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/anytouch__official__patch_mean__Llast/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/t3-large__official__patch_mean__Llast/seed0/P1supcon`; and 17 more
-- Model configurations: sparsh-dinov2-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-mae-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-ijepa-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-vjepa-base__video4__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); tvl-vitb__inofficial__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); unitouch__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); anytouch__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); t3-large__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); dinov2-vitb14__bgsub__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); mae-vitb16__bgsub__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); and 3 more
-- Data splits: RCT first material partition (5 folds pooled; 13,770 positive / 68,850 negative test press pairs; manifests/audio_tactile/rct)
-- Readouts: bias-free linear projection to 128-d, supervised contrastive loss; cosine similarity (no training); bias-free linear projection to 128-d, supervised contrastive loss + per-fold PCA to 768-d fitted on training materials
-- Readout files: `readouts/audio_tactile/tactile/sparsh-dinov2-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-mae-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-ijepa-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-vjepa-base__video4__patch_mean__L12/`; `readouts/audio_tactile/tactile/tvl-vitb__inofficial__patch_mean__L12/`; `readouts/audio_tactile/tactile/unitouch__official__patch_mean__Llast/`; and 7 more
-- Prediction output reference paths: `predictions/audio_tactile/tactile/sparsh-dinov2-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-mae-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-ijepa-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-vjepa-base__video4__patch_mean__L12/`; `predictions/audio_tactile/tactile/tvl-vitb__inofficial__patch_mean__L12/`; `predictions/audio_tactile/tactile/unitouch__official__patch_mean__Llast/`; and 7 more
-- Code: `code/audio_tactile/tactile/engine/`
-
 ### Table 5
+
+**Physical-event judgments and future-state readouts.**
 
 - TeX source: `tables/table_events_future.tex`; rows: 18 (exact 18).
 - IntPhys2 (four physical laws, AUROC), SSv2 observed collisions (AUROC) and Genesis future states (test R2). The fixed future readouts used for the Genesis columns are released with the interventions area (`readouts/interventions_editors/fixed_future_heads/`).
@@ -238,6 +247,8 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 ### Table 6
 
+**Visual models and analysis coverage.**
+
 - TeX source: `appendix/b_models.tex`; rows: 19 (exact 19).
 - Visual model list and coverage; provenance (official entry, revision, loading configuration) is in `MODEL_SOURCES.csv` / `MODEL_SOURCES.md` and `model_loading/`.
 - Original run directories: -
@@ -250,6 +261,8 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 ### Table 7
 
+**Audio and tactile feature extractors.**
+
 - TeX source: `appendix/b_models.tex`; rows: 22 (exact 22).
 - Original run directories: `release_tactile_encoders/work/outputs/S1/runs/*/seed0/P1supcon/rows_train.csv (feat_dim) and outputs/setup_*/extract_meta.json`; `release_audio_encoders/work/audio_encoder/outputs/ri (extraction summaries)`
 - Model configurations: BEATs; AudioMAE; AST; Whisper-large-v3; Qwen2.5-Omni (audio); Random BEATs; SPARSH-DINO ViT-S; SPARSH-DINO ViT-B; SPARSH-DINOv2 ViT-B; SPARSH-MAE ViT-B; and 12 more
@@ -260,6 +273,8 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Code: `code/audio_tactile/tactile/engine/`; `code/audio_tactile/tactile/scripts/`; `code/audio_tactile/audio/src/`
 
 ### Table 8
+
+**Genesis scenarios.**
 
 - TeX source: `appendix/c_datasets.tex`; rows: 11 (exact 11).
 - Original run directories: `Genesis main data package (locked manifest)`
@@ -272,6 +287,8 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 ### Table 9
 
+**Target-mass readouts on Physion++.**
+
 - TeX source: `appendix/tables/F.1.tex`; rows: 7 (exact 7).
 - Original run directories: `release_video_encoders/tables_v2/scripts (control computation)`; `datasets/physionpp/meta/trials.parquet`; `release_video_encoders/code/exp_physionpp/results/vjepa2_vitl_256`; `release_video_encoders/code/exp_physionpp/results/vjepa21_vitl`; `release_video_encoders/code/exp_physionpp/results/videomaev2_g`; `release_video_encoders/code/exp_physionpp/results/videoprism_l`; `release_video_encoders/code/exp_physionpp/results/qwen3vl_8b_vis`
 - Model configurations: no model (label-only control); V-JEPA 2 ViT-L 256-res checkpoint, 32 frames at 384 px; V-JEPA 2.1 ViT-L, 32 frames at 384 px; VideoMAEv2 ViT-g, 32 frames at 392 px; VideoPrism Large, 32 frames padded to 396 px; Qwen3-VL-8B vision tower (pre-merger), 32 frames at 384 px
@@ -282,6 +299,8 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Code: `code/events_physion_depth/physion/readout_physionpp.py`; `code/events_physion_depth/physion/physion_controls.py`
 
 ### Table 10
+
+**ABO material-pair balanced accuracy.**
 
 - TeX source: `appendix/tables/F.2.tex`; rows: 39 (rounding 27, exact 12).
 - Original run directories: `dinov3/probe_repo/results/v2_fair/material/abo/dinov3_vitl16`; `dinov3/probe_repo/results/v2_fair/material/abo/mae_vitl16`; `dinov3/probe_repo/results/v2_fair/material/abo/siglip2_base_512`; `baseline_runs/results/A_v2f/material/abo/vjepa21_vitl`; `baseline_runs/results/A_v2f/material/abo/videomaev2_g`; `baseline_runs/results/A_v2f/material/abo/qwen3vl_8b_vis`; `dinov3/probe_repo/results/v2_fair/material/abo/moge2_vitl`; `dinov3/probe_repo/results/v2_fair/material/abo/vggt_1b`; and 1 more
@@ -294,16 +313,7 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 ### Table 11
 
-- TeX source: `appendix/tables/F.3.tex`; rows: 72 (rounding 55, exact 17).
-- Original run directories: `release_tactile_encoders/work/outputs/S1/runs/sparsh-dino-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-dino-small__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-dinov2-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-mae-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-ijepa-base__inmain__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/sparsh-vjepa-base__video4__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/tvl-vitb__inofficial__patch_mean__L12/seed0/P1supcon`; `release_tactile_encoders/work/outputs/S1/runs/unitouch__official__patch_mean__Llast/seed0/P1supcon`; and 22 more
-- Model configurations: sparsh-dino-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-dino-small__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-dinov2-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-mae-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-ijepa-base__inmain__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); sparsh-vjepa-base__video4__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); tvl-vitb__inofficial__patch_mean__L12 (final layer, patch-token mean, press = mean of 5 frames); unitouch__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); anytouch__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); t3-large__official__patch_mean__Llast (final layer, patch-token mean, press = mean of 5 frames); and 5 more
-- Data splits: RCT first material partition (5 folds pooled; 13,770 positive / 68,850 negative test press pairs; manifests/audio_tactile/rct)
-- Readouts: bias-free linear projection to 128-d, supervised contrastive loss; cosine similarity (no training); cosine similarity (no training) + per-fold PCA to 768-d fitted on training materials; bias-free linear projection to 128-d, supervised contrastive loss + per-fold PCA to 768-d fitted on training materials
-- Readout files: `readouts/audio_tactile/tactile/sparsh-dino-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-dino-small__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-dinov2-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-mae-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-ijepa-base__inmain__patch_mean__L12/`; `readouts/audio_tactile/tactile/sparsh-vjepa-base__video4__patch_mean__L12/`; and 9 more
-- Prediction output reference paths: `predictions/audio_tactile/tactile/sparsh-dino-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-dino-small__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-dinov2-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-mae-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-ijepa-base__inmain__patch_mean__L12/`; `predictions/audio_tactile/tactile/sparsh-vjepa-base__video4__patch_mean__L12/`; and 9 more
-- Code: `code/audio_tactile/tactile/engine/`
-
-### Table 12
+**Audio material comparison on RealImpact.**
 
 - TeX source: `appendix/tables/F.4.tex`; rows: 22 (rounding 16, exact 6).
 - Original run directories: `release_audio_encoders/extracted/audio_encoder/outputs/ri_probe/material_l4812_enc`; `release_audio_encoders/extracted/audio_encoder/outputs/ri_probe/material_l4812_enc2`; `release_audio_encoders/extracted/audio_encoder/outputs/ri_probe/material_l4812`
@@ -314,7 +324,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/audio_tactile/audio/material_heldout_linear_projection/`
 - Code: `code/audio_tactile/audio/src/`
 
-### Table 13
+### Table 12
+
+**RealImpact four-class material classification.**
 
 - TeX source: `appendix/tables/F.5.tex`; rows: 22 (rounding 15, exact 7).
 - Original run directories: `release_audio_encoders/work/audio_encoder/outputs/ri_probe_new/material_multiclass_enc`; `release_audio_encoders/extracted/audio_encoder/outputs/ri_probe/material_multiclass`
@@ -325,7 +337,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/audio_tactile/audio/material_multiclass_object_heldout_linear/`
 - Code: `code/audio_tactile/audio/src/`
 
-### Table 14
+### Table 13
+
+**Per-target physical-state and parameter readouts on Genesis.**
 
 - TeX source: `appendix/tables/F.6.tex`; rows: 10 (exact 10).
 - Original run directories: `dinov3/[first-round output]/results/genesis_probe/wow_1p3b/readouts`; `dinov3/[first-round output]/results/genesis_probe/cosmos25_2b/readouts`; `dinov3/[first-round output]/results/genesis_probe/minimax_h3/readouts`; `release_video_encoders/code/exp_genesis/readout/results/vjepa2_vitg_256/main/readouts`; `release_video_encoders/code/exp_genesis/readout/results/videomaev2_g/main/readouts`; `dinov3/[first-round output]/results/genesis_probe/vggt_1b_frame/readouts`; `dinov3/[first-round output]/results/genesis_probe/sam3_frame/readouts`; `release_video_encoders/code/exp_genesis/readout/results/qwen3vl_8b_vis/main/readouts`; and 2 more
@@ -336,7 +350,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/genesis_states_dynamics/table3_table14_per_sample_predictions.csv`
 - Code: `code/genesis_states_dynamics/first_round_pipeline/scripts/`; `replay/genesis_states_dynamics/replay_level1.py`; `code/genesis_states_dynamics/video_encoder_pipeline/exp_genesis/`
 
-### Table 15
+### Table 14
+
+**Genesis motion-direction readouts.**
 
 - TeX source: `appendix/tables/F.7.tex`; rows: 6 (exact 6).
 - Original run directories: `baseline_runs/results/P0-3/readouts/dinov3_vitl16/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_dinov3_vitl16.csv`; `baseline_runs/results/P0-3/readouts/vjepa21_vitl/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_vjepa21_vitl.csv`; `baseline_runs/results/P0-3/readouts/qwen3vl_8b_vis/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_qwen3vl_8b_vis.csv`; `baseline_runs/results/P0-3/readouts/vggt_1b/readouts (direction_*_pca16_ordered_delta)`; `CI file baseline_runs/results/P1-5/per_label_ci_vggt_1b.csv`; and 4 more
@@ -347,7 +363,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/genesis_states_dynamics/table15_direction_per_sample_predictions.csv`
 - Code: `code/genesis_states_dynamics/rerun_pipeline/readout/`; `code/genesis_states_dynamics/rerun_pipeline/analysis/`; `replay/genesis_states_dynamics/replay_level1.py`
 
-### Table 16
+### Table 15
+
+**Observed mean-speed readouts on Physion++.**
 
 - TeX source: `appendix/tables/F.8.tex`; rows: 7 (exact 7).
 - Original run directories: `release_video_encoders/tables_v2/scripts (control computation)`; `datasets/physionpp/meta/trials.parquet`; `release_video_encoders/code/exp_physionpp/results/vjepa2_vitl_256`; `release_video_encoders/code/exp_physionpp/results/vjepa21_vitl`; `release_video_encoders/code/exp_physionpp/results/videomaev2_g`; `release_video_encoders/code/exp_physionpp/results/videoprism_l`; `release_video_encoders/code/exp_physionpp/results/qwen3vl_8b_vis`
@@ -358,7 +376,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `manifests/events_physion_depth/physion/trials.parquet`; `predictions/events_physion_depth/physion/vjepa2_vitl_256/`; `predictions/events_physion_depth/physion/vjepa21_vitl/`; `predictions/events_physion_depth/physion/videomaev2_g/`; `predictions/events_physion_depth/physion/videoprism_l/`; `predictions/events_physion_depth/physion/qwen3vl_8b_vis/`
 - Code: `code/events_physion_depth/physion/readout_physionpp.py`; `code/events_physion_depth/physion/physion_controls.py`
 
-### Table 17
+### Table 16
+
+**RealImpact four-bin distance classification.**
 
 - TeX source: `appendix/tables/F.9.tex`; rows: 22 (rounding 16, exact 6).
 - Original run directories: `release_audio_encoders/extracted/audio_encoder/outputs/ri_probe/distance_l4812`; `release_audio_encoders/extracted/audio_encoder/outputs/ri_probe/distance_l4812_enc`; `release_audio_encoders/work/audio_encoder/outputs/ri_probe_new/distance_whisper_fill`; `release_audio_encoders/extracted/audio_encoder/outputs/ri_probe/distance_l4812_enc2`
@@ -369,7 +389,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/audio_tactile/audio/distance_central_mic_linear/`
 - Code: `code/audio_tactile/audio/src/`
 
-### Table 18
+### Table 17
+
+**IntPhys2 overall AUROC under different temporal readouts.**
 
 - TeX source: `appendix/tables/F.10.tex`; rows: 6 (exact 6).
 - Original run directories: `baseline_runs/results/P0-6/intphys_v3/dinov3_vitl16_frame (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/dinov3_vitl16_frame/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/vjepa21_vitl (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vjepa21_vitl/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/qwen3vl_8b_vis (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/qwen3vl_8b_vis/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/vggt_1b_frame (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/vggt_1b_frame/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/ltx25_22b (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/ltx25_22b/head_weights)`; `baseline_runs/results/P0-6/intphys_v3/cosmos25_2b (readout heads: baseline_runs/C/intphys/vroot/diffusion_encoder/results/intphys_v3/cosmos25_2b/head_weights)`
@@ -425,7 +447,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/events_physion_depth/intphys2_pca_features/`; `predictions/events_physion_depth/intphys2_pca_features/labels.csv`
 - Code: `code/events_physion_depth/figures/plot_intphys2_pca.py`; `code/events_physion_depth/figures/figure10_intphys2_pca_solidity_data.csv`; `code/events_physion_depth/intphys_pca/build_pca_data.py`
 
-### Table 19
+### Table 18
+
+**Physical readouts under observation changes on Genesis.**
 
 - TeX source: `appendix/tables/F.11.tex`; rows: 648 (exact 648).
 - Fixed readouts and condition-specific Refit readouts are released separately (`readouts/observation_controls/.../fixed/` and `.../refit/<condition>/`). For DINOv3 ViT-L/16 and VGGT-1B (per-frame encoders, time-averaged) the shuffled and reversed conditions equal the original by construction.
@@ -437,7 +461,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/observation_controls/genesis_regression_predictions.csv.gz`; `predictions/observation_controls/genesis_material_predictions.csv.gz`
 - Code: `code/observation_controls/project/temporal_and_shape_controls/`; `code/observation_controls/project/genesis_material_readouts/`; `code/observation_controls/project/reverse_view_and_material_controls/`
 
-### Table 20
+### Table 19
+
+**Final-block linear and MLP readouts.**
 
 - TeX source: `appendix/tables/F.12.tex`; rows: 48 (rounding 48).
 - Final-block features (not validation-selected layers). LTX-2.5 mass and material cells come from the full-PACO supplementary run.
@@ -460,7 +486,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/visual_properties_layers_scale/layerwise/vjepa21_vitl/`; `predictions/visual_properties_layers_scale/genesis_friction/dinov3_vits16/`; `predictions/visual_properties_layers_scale/genesis_friction/dinov3_vitb16/`; `predictions/visual_properties_layers_scale/genesis_friction/dinov3_vitl16/`; `predictions/visual_properties_layers_scale/genesis_friction/dinov3_vith16plus/`; `predictions/visual_properties_layers_scale/genesis_friction/dinov3_vit7b16/`; and 21 more
 - Code: `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `code/visual_properties_layers_scale/probe_repo/scripts/`; `code/visual_properties_layers_scale/single_image_video_encoders/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `code/visual_properties_layers_scale/dinov3_scale/`; `code/visual_properties_layers_scale/material_mlp_lastlayer/`
 
-### Table 21
+### Table 20
+
+**Deletion and exchange with fixed future readouts.**
 
 - TeX source: `appendix/tables/F.13.tex`; rows: 810 (exact 810).
 - Deletion and exchange with fixed future readouts; editors (LEACE erasers, PCA16 coordinates) in `editors/pooled_leace/`, fixed future and context heads in `readouts/interventions_editors/`.
@@ -472,7 +500,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/interventions_editors/pooled/main/`
 - Code: `code/interventions_editors/pooled/edits/`; `replay/interventions_editors/replay_pooled_level1.py`
 
-### Table 22
+### Table 21
+
+**Interventions on native predictions.**
 
 - TeX source: `appendix/tables/F.14.tex`; rows: 100 (exact 100).
 - Native V-JEPA 2.1-L predictor interventions; object / background token maps in `editors/native_vjepa21/`.
@@ -484,7 +514,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 - Prediction output reference paths: `predictions/interventions_editors/native/runs/`
 - Code: `code/interventions_editors/native/edit.py`; `code/interventions_editors/native/summarize.py`; `replay/interventions_editors/native/replay_native_level1.py`
 
-### Table 23
+### Table 22
+
+**Native Video Depth Anything-B evaluation with sequence-level disparity alignment.**
 
 - TeX source: `appendix/tables/F.15.tex`; rows: 15 (exact 15).
 - Original run directories: `release_geometry_seg/runs/R4/out`
@@ -498,7 +530,7 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Section 4
 
 - TeX source: `sections/4_results.tex`; rows: 16 (exact 11, rounding 5).
-- Original run directories: `as Table 3/14`; `baseline_runs/results/X2/x2_mean.csv`; `temporal_and_shape_controls/results/删除交换_全空间随机对照`; `baseline_runs/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `paper_runs_20261112_full_paco/results/ltx25_22b/v2f_paco_full`
+- Original run directories: `as Table 4/13`; `baseline_runs/results/X2/x2_mean.csv`; `temporal_and_shape_controls/results/删除交换_全空间随机对照`; `baseline_runs/results/P0-7 (edits_main/<scene>_<seed>/<var>/preds.npz, summary.json`; `expB_seedmean.csv weights=main`; `heads/`; `heads/leace/main_clsleace)`; `paper_runs_20261112_full_paco/results/ltx25_22b/v2f_paco_full`
 - Model configurations: -; 6 models, pooled edits; V-JEPA 2.1 ViT-L native encoder + frozen native predictor; LTX-2.5 22B video branch (bf16), single frame, input 512 (16x16 cells), empty text, noise seeds 1000-1003
 - Data splits: Genesis main set, 3 grouped partitions (seeds 91801/91802/91803; train/val/test 622/306/404, 622/314/396, 606/322/404); test rows only; Genesis main set, 48 eligible combinations; Genesis main set, friction task; test split of 3 grouped partitions (seeds 91801-91803), 32 test videos each; PACO common instance set (40,561 instances = 41,249 - 688 shared exclusions; pooling fallback for instances without a >=50%-covered cell); seen-material test 13,893 pairs; held-out material test 3 folds 11,658 pairs; identical pairs to DINOv3/MAE
 - Readouts: -; fixed future head; fixed future head future__future_displacement; PCA64 + LDA + cosine
@@ -520,7 +552,7 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Section 4 (Material from Touch and Sound)
 
 - TeX source: `sections/4_results.tex`; rows: 6 (rounding 4, exact 2).
-- Original run directories: `same as Table 4 / Table 12 rows`
+- Original run directories: `same as Table 3 / Table 11 rows`
 - Model configurations: -
 - Data splits: -
 - Readouts: -
@@ -542,7 +574,7 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Section 4 (Physical States and Dynamical Factors)
 
 - TeX source: `sections/4_results.tex`; rows: 1 (exact 1).
-- Original run directories: `as Table 3/14`
+- Original run directories: `as Table 4/13`
 - Model configurations: -
 - Data splits: Genesis main set, 3 grouped partitions (seeds 91801/91802/91803; train/val/test 622/306/404, 622/314/396, 606/322/404); test rows only
 - Readouts: -
@@ -564,9 +596,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Section 4 (Temporal Cues)
 
 - TeX source: `sections/4_results.tex`; rows: 4 (exact 4).
-- Original run directories: `see Table 19 rows`
+- Original run directories: `see Table 18 rows`
 - Model configurations: six control models, MLP, common validation-selected layer
-- Data splits: see Table 19 rows
+- Data splits: see Table 18 rows
 - Readouts: MLP readouts (Fixed/Refit)
 - Readout files: `readouts/observation_controls/`
 - Prediction output reference paths: `predictions/observation_controls/genesis_regression_predictions.csv.gz`
@@ -575,9 +607,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Section 4 (Viewpoint, shape, and object identity)
 
 - TeX source: `sections/4_results.tex`; rows: 4 (exact 4).
-- Original run directories: `see Table 19 rows`
+- Original run directories: `see Table 18 rows`
 - Model configurations: six control models, MLP, common validation-selected layer
-- Data splits: see Table 19 rows
+- Data splits: see Table 18 rows
 - Readouts: MLP readouts (Fixed/Refit)
 - Readout files: `readouts/observation_controls/`
 - Prediction output reference paths: `predictions/observation_controls/genesis_regression_predictions.csv.gz`
@@ -598,9 +630,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 - TeX source: `appendix/f_results_1.tex`; rows: 3 (exact 3).
 - Original run directories: `release_video_encoders/code/exp_physionpp/results`
-- Model configurations: as Table 9/16
+- Model configurations: as Table 9/15
 - Data splits: official test clips
-- Readouts: as Table 9/16
+- Readouts: as Table 9/15
 - Readout files: `readouts/events_physion_depth/physion/`
 - Prediction output reference paths: `predictions/events_physion_depth/physion/`
 - Code: `replay/events_physion_depth/physion/replay_physion_level1.py`
@@ -609,9 +641,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 - TeX source: `appendix/f_results_2.tex`; rows: 2 (exact 2).
 - Original run directories: `release_video_encoders/code/exp_physionpp/results`
-- Model configurations: as Table 9/16
+- Model configurations: as Table 9/15
 - Data splits: official test clips
-- Readouts: as Table 9/16
+- Readouts: as Table 9/15
 - Readout files: `readouts/events_physion_depth/physion/`
 - Prediction output reference paths: `predictions/events_physion_depth/physion/`
 - Code: `replay/events_physion_depth/physion/replay_physion_level1.py`
@@ -620,9 +652,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 
 - TeX source: `appendix/f_results_7.tex`; rows: 9 (exact 9).
 - Original run directories: `release_geometry_seg/runs/R4/out`
-- Model configurations: as Table 23
+- Model configurations: as Table 22
 - Data splits: Bonn crop; Bonn full; TUM full
-- Readouts: as Table 23
+- Readouts: as Table 22
 - Readout files: -
 - Prediction output reference paths: `predictions/events_physion_depth/depth/vda_native_out/`
 - Code: `replay/events_physion_depth/depth/replay_depth_level1.py`
@@ -718,7 +750,7 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Appendix F.2 (direction paragraph)
 
 - TeX source: `appendix/f_results_2.tex`; rows: 1 (rounding 1).
-- Original run directories: `as Table 15`
+- Original run directories: `as Table 14`
 - Model configurations: -
 - Data splits: -
 - Readouts: -
@@ -729,9 +761,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Appendix Observation Controls (Temporal Cues)
 
 - TeX source: `appendix/f_results_4.tex`; rows: 2 (exact 2).
-- Original run directories: `see Table 19 rows`
+- Original run directories: `see Table 18 rows`
 - Model configurations: six control models, MLP, common validation-selected layer
-- Data splits: see Table 19 rows
+- Data splits: see Table 18 rows
 - Readouts: MLP readouts (Fixed/Refit)
 - Readout files: `readouts/observation_controls/`
 - Prediction output reference paths: `predictions/observation_controls/genesis_regression_predictions.csv.gz`
@@ -740,9 +772,9 @@ Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicab
 ### Text: Appendix Observation Controls (Viewpoint and Shape)
 
 - TeX source: `appendix/f_results_4.tex`; rows: 2 (exact 2).
-- Original run directories: `see Table 19 rows`
+- Original run directories: `see Table 18 rows`
 - Model configurations: six control models, MLP, common validation-selected layer
-- Data splits: see Table 19 rows
+- Data splits: see Table 18 rows
 - Readouts: MLP readouts (Fixed/Refit)
 - Readout files: `readouts/observation_controls/`
 - Prediction output reference paths: `predictions/observation_controls/genesis_regression_predictions.csv.gz`
@@ -769,7 +801,7 @@ the `notes` column of the affected rows.
 4. **Rounded wording in the text (four places, interventions).** "At least 64%" of the oracle drop for parameter and speed
    deletion (smallest value 0.649); native friction deletion lowers future-displacement R2 "from 0.97 to 0.79" (0.970 to 0.794);
    "0.92 and 1.00 of the oracle drop" (0.923, 0.995); exchanges "reach 1.08 and 1.09 of the oracle slope" (1.076, 1.091).
-   These are rounded statements of the Table 22 / Table 21 values and are marked `rounding`.
+   These are rounded statements of the Table 21 / Table 20 values and are marked `rounding`.
 5. **WoW-1 conditioning latent.** The appendix describes the conditioning latent of WoW-1 as the encoding of an all-black video.
    The released code encodes an all-zero video in the [-1, 1] pixel range, i.e. a mid-gray video, which is the same padding as the
    official Wan image-to-video pipeline.

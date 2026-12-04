@@ -20,7 +20,7 @@ The main package refers to this folder instead of duplicating it. Paper cells pr
 package's results map, rows `paco_material_abo_mass/...`):
 * Table 2 (visual mass and material read-outs): the material Seen / held-out / Retained cells of VideoPrism Large, VideoMAEv2 ViT-g,
   MiniMax-H3 and LTX-2.5 (unified evaluation, LDA), and the LTX-2.5 mass cells (ridge; identical in the previous run).
-* Table 20 (final-block linear vs MLP read-outs): the LTX-2.5 row (mass ridge 1.577, mass MLP 1.110, material LDA 0.533, material MLP 0.622).
+* Table 19 (final-block linear vs MLP read-outs): the LTX-2.5 row (mass ridge 1.577, mass MLP 1.110, material LDA 0.533, material MLP 0.622).
 * In the released figures, Figure 2(a) uses the final-block ABO mass results for LTX-2.5.
   Figure 2(b) uses final-block PACO material LDA and MLP scores of 0.5332 and 0.6223.
   Figure 3(b) uses the 48 per-block LDA scores on the same 13,893 seen-material test pairs.

@@ -4,7 +4,7 @@ Before replay, run the experiment workflow in `code/genesis_states_dynamics/RUN_
 
 | script | level | what it does |
 |---|---|---|
-| `replay_level1.py` | 1 (CPU, seconds) | Recomputes Table 14 (260 cells), Table 3 (110 values + 20 group ranks), Table 15 (18 cells incl. bootstrap CIs, same random stream as the original CI script) and Table 8 (38 counts) from locally generated per-sample predictions and the manifest, using the released readout math. Writes `replay_cells.csv` (cell level) and `replay_errors.csv`. |
+| `replay_level1.py` | 1 (CPU, seconds) | Recomputes Table 13 (260 cells), Table 4 (110 values + 20 group ranks), Table 14 (18 cells incl. bootstrap CIs, same random stream as the original CI script) and Table 8 (38 counts) from locally generated per-sample predictions and the manifest, using the released readout math. Writes `replay_cells.csv` (cell level) and `replay_errors.csv`. |
 | `replay_level3_heads.py` | 3 (GPU extraction + CPU head application) | Applies the released locked heads to freshly extracted features of a few episodes and compares with local reference predictions. |
 | `paper_values.csv` | - | printed values parsed from the final LaTeX source. |
 

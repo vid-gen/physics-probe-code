@@ -8,10 +8,10 @@ Same computation as graded_edits.py:run_one (deletion part), on one (model, scen
 Controls (each: 100 draws per alpha, per-sample norm matched to the LEACE displacement at the same alpha,
 edit_math.random_delta = random rank-1 direction q, delta_i = sign((x_i - c) . q) * q * ||ref_i||, applied as x - delta):
   random_support  q uniform in the dev-feature support of z (basis = LeaceBasis.v)  -- = graded_edits.py control, same rng
-                  (Table 21 "Support random")
+                  (Table 20 "Support random")
   random_full     q uniform in the full PCA16 coordinate space (basis=None)  -- the original "random_full" definition
                   (genesis_protocol/physics_bl_comparison/interventions.py, fixed_readout_edits.py:
-                  random_delta(..., basis=None) on z)  (Table 21 "PCA16 full random")
+                  random_delta(..., basis=None) on z)  (Table 20 "PCA16 full random")
   random_raw      q uniform in the ORIGINAL full-dimensional standardized feature space of the head layer
                   (s = (x - pp_mean) / pp_scale, dimension D); ref lifted to that space (ref @ components, same norm because
                   the PCA components are orthonormal); the head only sees the part components @ q of the displacement.

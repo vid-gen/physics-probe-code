@@ -1,4 +1,4 @@
-# Manifests: observation controls (Figure 5, Table 19)
+# Manifests: observation controls (Figure 5, Table 18)
 
 Videos are not released. This directory lists the samples, labels, splits and condition definitions actually used, and the
 generation parameters of the three supplementary Genesis data packages (their generation code is in

@@ -35,15 +35,15 @@ filesystem**; case-insensitive extraction can merge different models. Project li
 
 Areas (`<area>`):
 
-| Area | Paper items | Commands |
+| Area | arXiv tables and figures | Commands |
 |---|---|---|
-| `visual_properties_layers_scale` | Tables 2, 10, 20; Figures 2, 3, 4, 11 | [`code/visual_properties_layers_scale/RUN_COMMANDS.md`](../code/visual_properties_layers_scale/RUN_COMMANDS.md) |
-| `genesis_states_dynamics` | Tables 3, 8, 14, 15 | [`code/genesis_states_dynamics/RUN_COMMANDS.md`](../code/genesis_states_dynamics/RUN_COMMANDS.md) |
-| `audio_tactile` | Tables 4, 7, 11, 12, 13, 17 | [`code/audio_tactile/RUN_COMMANDS.md`](../code/audio_tactile/RUN_COMMANDS.md) |
-| `events_physion_depth` | Tables 5, 9, 16, 18, 23; Figures 7-10 | [`code/events_physion_depth/RUN_COMMANDS.md`](../code/events_physion_depth/RUN_COMMANDS.md) |
-| `observation_controls` | Figure 5, Table 19 | [`code/observation_controls/RUN_COMMANDS.md`](../code/observation_controls/RUN_COMMANDS.md) |
-| `interventions_editors` | Figure 6, Tables 21, 22 | [`code/interventions_editors/RUN_COMMANDS.md`](../code/interventions_editors/RUN_COMMANDS.md), [`code/interventions_editors/native/RUN_COMMANDS_native.md`](../code/interventions_editors/native/RUN_COMMANDS_native.md) |
-| full-PACO supplement | Table 2 (PACO material of four models, LTX-2.5 mass), Table 20 (LTX-2.5), Figures 2 and 3 (LTX-2.5 mass) | [`paco_material_abo_mass/code/RUN_COMMANDS.md`](../paco_material_abo_mass/code/RUN_COMMANDS.md) |
+| `visual_properties_layers_scale` | Tables 2, 10, 19; Figures 2, 3, 4, 11 | [`code/visual_properties_layers_scale/RUN_COMMANDS.md`](../code/visual_properties_layers_scale/RUN_COMMANDS.md) |
+| `genesis_states_dynamics` | Tables 4, 8, 13, 14 | [`code/genesis_states_dynamics/RUN_COMMANDS.md`](../code/genesis_states_dynamics/RUN_COMMANDS.md) |
+| `audio_tactile` | Tables 3, 7, 11, 12, 16 | [`code/audio_tactile/RUN_COMMANDS.md`](../code/audio_tactile/RUN_COMMANDS.md) |
+| `events_physion_depth` | Tables 5, 9, 15, 17, 22; Figures 7-10 | [`code/events_physion_depth/RUN_COMMANDS.md`](../code/events_physion_depth/RUN_COMMANDS.md) |
+| `observation_controls` | Figure 5, Table 18 | [`code/observation_controls/RUN_COMMANDS.md`](../code/observation_controls/RUN_COMMANDS.md) |
+| `interventions_editors` | Figure 6, Tables 20, 21 | [`code/interventions_editors/RUN_COMMANDS.md`](../code/interventions_editors/RUN_COMMANDS.md), [`code/interventions_editors/native/RUN_COMMANDS_native.md`](../code/interventions_editors/native/RUN_COMMANDS_native.md) |
+| full-PACO supplement | Table 2 (PACO material of four models, LTX-2.5 mass), Table 19 (LTX-2.5), Figures 2 and 3 (LTX-2.5 mass and material) | [`paco_material_abo_mass/code/RUN_COMMANDS.md`](../paco_material_abo_mass/code/RUN_COMMANDS.md) |
 | model provenance | Table 6 | `MODEL_SOURCES.md` |
 
 ## Environment and installation
@@ -116,8 +116,7 @@ Download backbone checkpoints from the official sources in [the model catalog](.
 - The [results map](../PAPER_RESULTS_MAP.md) identifies the score records for layerwise comparisons. Audio class probabilities were stored in float16. Rounding can change the predicted class when two full-precision scores are nearly tied.
 - The [replay records](../replay/REPLAY_ERRORS.md) report comparisons on newly extracted features, including 2,261 DINOv3 ABO mass predictions. They also list the inputs and commands for individual GPU checks.
 - Reconstructed plotting scripts are labelled in the release and redraw their figures from the specified inputs.
-- Known differences between the paper and the released results (an LTX-2.5 material point and curves that use an earlier
-  instance set, a different layer-selection rule for the LTX-2.5 row of Table 2, a retained ratio computed from rounded scores,
+- Known differences between the paper and the released results (a different layer-selection rule for the LTX-2.5 row of Table 2, a retained ratio computed from rounded scores,
   three last-digit differences in Figure 5, rounded wording in the text, and the description of the WoW-1 conditioning
   latent) are listed in `PAPER_RESULTS_MAP.md`.
 - The original-run deletion notes report dropout-related variation for some MLP retraining. The full-PACO acceptance records

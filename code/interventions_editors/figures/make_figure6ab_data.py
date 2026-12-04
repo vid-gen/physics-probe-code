@@ -10,7 +10,7 @@ oracle (alpha = 1); ticks are medians over models; the gray deletion segment spa
 label-permutation control and the median of the PCA16 full-space random control; exchange values are clipped to
 [-0.13, 1.13] (clipped points drawn as triangles); exchange points with a near-zero oracle (terminal-y edits in the mass
 scene) are drawn gray.
-All values are the same three-seed means as Table 21 (no rounding here).
+All values are the same three-seed means as Table 20 (no rounding here).
 usage: python make_figure6ab_data.py   -> figure6ab_data.csv, figure6ab_medians.csv (next to this script)
 """
 import csv

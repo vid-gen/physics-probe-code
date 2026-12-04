@@ -1,6 +1,6 @@
 item,level,n_samples,max_abs_err,metric_paper,metric_replay,status,note
 966 cells with released per-sample predictions (of 1236 cells in the run summaries) vs original run summaries,1,126264,0,source summary (full precision),recomputed from released predictions,pass,"test-split metric per seed, 3-seed mean"
-"Table 19 (648 printed cells, MLP)",1,,0,printed 3-decimal value,"recomputed, rounded half-up to 3 decimals",exact=648 rounding=0 mismatch=0,
+"Table 18 (648 printed cells, MLP)",1,,0,printed 3-decimal value,"recomputed, rounded half-up to 3 decimals",exact=648 rounding=0 mismatch=0,
 Figure 5 annotated fixed-readout losses (48 printed values),1,,0.01,printed 2-decimal value,"Original minus Fixed, rounded to 2 decimals",exact=45 rounding=3 mismatch=0,differences are in the last printed digit only
 Readout heads applied to features (level 2),2,0,,,,not possible,intermediate features were deleted after the runs; see DELETED_MATERIALS_AND_REBUILD.md
 "Material, DINOv3-L, 12 re-extracted test videos x (normal, first frame, last frame) x (Fixed, Refit) x (MLP, ridge)",3,120,0.0731,released predicted class / scores,re-extracted on cpu with the released extractor + released heads,same class 120/120,score differences are consistent with CPU vs GPU numerical differences (original features were extracted on GPU)

@@ -1,12 +1,12 @@
 # code/audio_tactile
 
-Source code behind the audio (RealImpact) and tactile (RCT) results: Tables 4, 7, 11, 12, 13, 17 and the
+Source code behind the audio (RealImpact) and tactile (RCT) results: Tables 3, 7, 11, 12, 16 and the
 "Material from Touch and Sound" paragraph. Full commands: `RUN_COMMANDS.md`.
 
 - `audio/src/`, `audio/final/` - RealImpact pipeline: manifest (`ri_build_manifest.py`), 2-s clips (`ri_export_clips.py`), feature extraction
   (`ri_extract.py` for BEATs / random BEATs / log-mel, `ri_extract_audiomae.py`, `ri_extract_ast.py`, `ri_extract_whisper.py`,
-  `ri_extract_qwenomni.py`), readouts and evaluation (`ri_distance_probe.py` Table 17, `ri_material_probe.py` Table 12,
-  `ri_material_multiclass.py` Table 13), configuration selection and result tables (`../final/build_final.py`; its output
+  `ri_extract_qwenomni.py`), readouts and evaluation (`ri_distance_probe.py` Table 16, `ri_material_probe.py` Table 11,
+  `ri_material_multiclass.py` Table 12), configuration selection and result tables (`../final/build_final.py`; its output
   labels are Chinese, kept unchanged), batched L-BFGS (`probe_multi/lbfgs_batched.py`), shared helpers (`common.py`).
 - `tactile/` - RCT pipeline: `src/touch_probe/` (data, splits, pairs, encoder adapters, projection, metrics),
   `engine/` (feature extraction `extract.py`, per-unit evaluation `evaluate.py`, aggregation, config tables in `engine/tables/`),

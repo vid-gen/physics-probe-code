@@ -50,7 +50,7 @@ physics-probe-code/
 | [观测条件对照](../../code/observation_controls/RUN_COMMANDS.md) | 改变时间顺序、视角、形状或材质，比较固定读出与重新拟合的结果 | Genesis 各观测对照集 |
 | [表征干预](../../code/interventions_editors/RUN_COMMANDS.md) | 删除或交换特征成分，检验对固定读出头或[原生预测器](../../code/interventions_editors/native/RUN_COMMANDS_native.md)的影响 | Genesis 观测、训练好的读出头和编辑器 |
 
-完整 PACO 配置和相关的 LTX 质量实验见[PACO 材质与 ABO 质量实验指南](../../paco_material_abo_mass/code/RUN_COMMANDS.md)。要查论文中的某项结果，可按图号或表号查看[论文与代码对应表](../../PAPER_RESULTS_MAP.md)。
+完整 PACO 配置和相关的 LTX 质量实验见[PACO 材质与 ABO 质量实验指南](../../paco_material_abo_mass/code/RUN_COMMANDS.md)。要查论文中的某项结果，可按 arXiv 版的图号或表号查看[论文与代码对应表](../../PAPER_RESULTS_MAP.md)。
 
 <a id="installation"></a>
 <a id="first-run"></a>

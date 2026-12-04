@@ -1,5 +1,5 @@
 """Graded LEACE deletion vs matched random deletion, label-shuffle LEACE, and graded exchange, on the FIXED
-future readout (the computation behind Table 21 and Figure 6(a)(b)).
+future readout (the computation behind Table 20 and Figure 6(a)(b)).
 
 Per model x scene x split seed x future target (same heads / PCA16 space / donors as fixed_readout_edits.py):
   edits   P = scene parameter (mass_log10 / mu / damping), S = state (terminal_speed v / omega_terminal),

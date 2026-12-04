@@ -1,7 +1,7 @@
 # Run commands: physical events, Physion++, Genesis future states, native depth
 
-Area covered: Table 5 (IntPhys2, SSv2 collisions, Genesis future states), Table 9 and Table 16 (Physion++),
-Table 18 (IntPhys2 temporal readouts), Table 23 (native Video Depth Anything), Figures 7-10 (IntPhys2 PCA),
+Area covered: Table 5 (IntPhys2, SSv2 collisions, Genesis future states), Table 9 and Table 15 (Physion++),
+Table 17 (IntPhys2 temporal readouts), Table 22 (native Video Depth Anything), Figures 7-10 (IntPhys2 PCA),
 and the corresponding numbers in Sec. 4 and Appendix F.
 
 Paths below are relative to the release root `R` (the folder that contains `code/`, `readouts/`, ...).
@@ -22,7 +22,7 @@ Conda environments (versions in `env/`): `diffusion_encoder` (IntPhys v3 readout
 `ltx25_probe` (LTX-2.5 extraction), `videoprism_jax` (VideoPrism, Physion++ only).
 Always limit threads: `export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4`.
 
-## 1. IntPhys2 (Table 5 IntPhys2 columns, Table 18, Figures 7-10)
+## 1. IntPhys2 (Table 5 IntPhys2 columns, Table 17, Figures 7-10)
 
 Protocol: IntPhys v3 readout. Main evaluation set = IntPhys2 Main, 1,012 clips (253 quadruplets of 2 possible + 2 impossible clips);
 IntPhys 2019 dev (360 clips) is auxiliary. 5 outer folds grouped by quadruplet x 3 repetition seeds (0, 1, 2), splits in
@@ -70,7 +70,7 @@ The script originally checked the SHA-1 of the readout sources against the froze
 is optional here (`INTPHYS_V3_EXPECTED_VERSION`).
 
 Table numbers: Table 5 IntPhys2 = head `R2-LSE`, per-law AUROC (`per_law.csv`, difficulty `ALL`), mean of 3 seeds;
-Table 18 = `metrics.json` `results["intphys2/main/<head>"]["mean"]["auroc"]` for R0 (Mean linear), R1 (Stats MLP), R2-LSE (LSE), R3 (Attention).
+Table 17 = `metrics.json` `results["intphys2/main/<head>"]["mean"]["auroc"]` for R0 (Mean linear), R1 (Stats MLP), R2-LSE (LSE), R3 (Attention).
 
 Loading a released head: `python load_head.py readouts/events_physion_depth/intphys/<row>/head_weights/intphys2/main/<file>.pt`.
 
@@ -166,14 +166,14 @@ Use these after regenerating predictions and assembling them in the locations re
 
 ```bash
 conda activate diffusion_encoder
-python replay/events_physion_depth/replay_intphys.py         # Table 5 IntPhys2 + Table 18 (48 cells)
+python replay/events_physion_depth/replay_intphys.py         # Table 5 IntPhys2 + Table 17 (48 cells)
 python replay/events_physion_depth/replay_ssv2.py            # Table 5 SSv2 (6 cells)
 python replay/events_physion_depth/replay_genesis_future.py  # Table 5 Genesis future (18 cells)
 python replay/events_physion_depth/replay_intphys_pca.py     # Figures 7-10 labels, appendix PCA numbers, PCA refit (level 2)
 ```
 Physion++ and depth replays: see sections 5 and 6.
 
-## 5. Run commands: Physion++ (Tables 9 and 16)
+## 5. Run commands: Physion++ (Tables 9 and 15)
 
 Environment variables: `DATA_ROOT` (datasets; Physion++ under `$DATA_ROOT/physionpp`), `MODEL_ROOT` (encoder weights under
 `$MODEL_ROOT/venc_weights/<ckpt>`), `OUTPUT_ROOT` (features under `$OUTPUT_ROOT/features_venc/physionpp`, readouts under
@@ -206,11 +206,11 @@ python $C/physion_controls.py --trials $DATA_ROOT/physionpp/meta/trials.parquet
 # 5. Optional archived aggregation, after preparing the generated predictions at its expected paths (CPU)
 python replay/events_physion_depth/physion/replay_physion_level1.py
 ```
-Table 9 = `readout.json` -> `logmass` -> `ridge/best` -> `test_official` (`r2`, `r2_ci`); Table 16 = `speed` -> `ridge/best` ->
+Table 9 = `readout.json` -> `logmass` -> `ridge/best` -> `test_official` (`r2`, `r2_ci`); Table 15 = `speed` -> `ridge/best` ->
 `test_official` (`r2`, `r2_scenario_demeaned`). Controls: `logmass_official`, `logmass_from_speed_official`, `speed_official`.
 
 
-## 6. Run commands: native Video Depth Anything-B (Table 23)
+## 6. Run commands: native Video Depth Anything-B (Table 22)
 
 Conda environment: `diffusion_encoder` (versions in `env/`). Variables: `DATA_ROOT` (Bonn sequences under
 `$DATA_ROOT/depth/bonn/extracted/rgbd_bonn_<seq>`, TUM under `$DATA_ROOT/depth/tum/extracted/rgbd_dataset_freiburg3_<seq>`),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Level-1 replay for the native Video Depth Anything-B evaluation (Table 23 and the appendix text on context and
+"""Level-1 replay for the native Video Depth Anything-B evaluation (Table 22 and the appendix text on context and
 calibration).
 
 Step 1: per sequence, recompute the frame-averaged AbsRel / delta1 of every (setting, subset, domain, coef) row from the
@@ -61,7 +61,7 @@ for name, sets in SET.items():
     for ci, (col, v) in enumerate(VN.items()):
         for mi, key in enumerate(('abs_rel', 'delta1', 'tae')):
             val = float(np.mean([A.dmean(rows, v, seqs[v], key, setting=x, subset='all', domain='disp', coef='oracle_window') for x in sets]))
-            rec('Table 23', f'{name} / {col} / {key}', PAPER[name][ci][mi], val)
+            rec('Table 22', f'{name} / {col} / {key}', PAPER[name][ci][mi], val)
 TXT = {
     'bonn_lit': ((0.0498, 0.0503), 0.0448, (0.0553, 0.0617)),
     'bonn_full': ((0.0996, 0.1002), 0.0699, (0.0711, 0.0759)),

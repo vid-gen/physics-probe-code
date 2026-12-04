@@ -1,4 +1,4 @@
-"""Level-2 replay of the pooled-representation interventions (Table 21, Figure 6(a)(b)) from released editors.
+"""Level-2 replay of the pooled-representation interventions (Table 20, Figure 6(a)(b)) from released editors.
 
 The original layer features were deleted, but every released editor keeps the PCA16 coordinates of all rows
 (editors/pooled_leace/<model>/<cell>/leace.npz: z_pca16).  This script feeds those coordinates through the UNCHANGED

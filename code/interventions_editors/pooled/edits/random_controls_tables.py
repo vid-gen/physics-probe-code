@@ -1,7 +1,7 @@
 """Tables for the deletion experiment with full-space random controls.
 Reads T4/res/random_controls/{old_window_savedz, old_window_reextracted, new_window}/<m>/<cell>/summary.json and writes
 T4/results/deletion_full_space_random_controls/{deletion_per_seed_long.csv, deletion_seed_mean.csv,
-reproduction_check.csv, tables_raw.txt}.  Table 21 uses window=old_window_savedz, kind=random_full, alpha=1.
+reproduction_check.csv, tables_raw.txt}.  Table 20 uses window=old_window_savedz, kind=random_full, alpha=1.
 """
 from __future__ import annotations
 

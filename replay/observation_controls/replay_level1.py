@@ -1,9 +1,9 @@
-"""Level-1 replay for the observation-control results (Figure 5, Table 19).
+"""Level-1 replay for the observation-control results (Figure 5, Table 18).
 
 Recomputes every cell from the released per-sample predictions with the released metric code
 (R^2 = temporal_controls/readout/genesis_tc.r2; balanced accuracy = material_readout/readout/m_cls.balanced_accuracy),
 averages the three grouped splits (seeds 91801/91802/91803) and compares with
-  (a) the printed paper values (paper_values_table19.csv, paper_values_figure5_annotations.csv) and
+  (a) the printed paper values (paper_values_table18.csv, paper_values_figure5_annotations.csv) and
   (b) the original run summaries (source_summary_values.csv).
 Usage:  python replay_level1.py [--release-root <path to the release folder>]
 CPU only; a few seconds; < 1 GB RAM.
@@ -69,13 +69,13 @@ def cell(m, t, c, setting):
     if c == 'normal':
         return val[(m, t, 'normal', 'original', 'mlp')][0]
     return val[(m, t, c, setting.lower(), 'mlp')][0]
-out = []; t19 = {'exact': 0, 'rounding': 0, 'mismatch': 0}; t19_err = []
-with open(os.path.join(HERE, 'paper_values_table19.csv')) as f:
+out = []; t18 = {'exact': 0, 'rounding': 0, 'mismatch': 0}; t18_err = []
+with open(os.path.join(HERE, 'paper_values_table18.csv')) as f:
     for r in csv.DictReader(f):
         v = cell(r['model'], r['target'], r['condition'], r['setting'])
         st = 'exact' if q(v, '0.001') == r['paper_value'] else ('rounding' if abs(v - float(r['paper_value'])) <= 0.0015 else 'mismatch')
-        t19[st] += 1; t19_err.append(abs(float(q(v, '0.001')) - float(r['paper_value'])))
-        out.append(['Table 19', r['model'], r['target'], r['condition'], r['setting'], r['paper_value'], repr(v), st])
+        t18[st] += 1; t18_err.append(abs(float(q(v, '0.001')) - float(r['paper_value'])))
+        out.append(['Table 18', r['model'], r['target'], r['condition'], r['setting'], r['paper_value'], repr(v), st])
 f5 = {'exact': 0, 'rounding': 0, 'mismatch': 0}; f5_err = []
 with open(os.path.join(HERE, 'paper_values_figure5_annotations.csv')) as f:
     for r in csv.DictReader(f):
@@ -91,8 +91,8 @@ with open(os.path.join(HERE, 'replay_errors.csv'), 'w', newline='') as f:
     w.writerow(['966 cells with released per-sample predictions (of 1236 cells in the run summaries) vs original run summaries', 1, n_reg, f'{max(src_err):.3g}',
                 'source summary (full precision)', 'recomputed from released predictions', 'pass' if max(src_err) < 1e-9 else 'check',
                 'test-split metric per seed, 3-seed mean'])
-    w.writerow(['Table 19 (648 printed cells, MLP)', 1, '', f'{max(t19_err):.3g}', 'printed 3-decimal value', 'recomputed, rounded half-up to 3 decimals',
-                f"exact={t19['exact']} rounding={t19['rounding']} mismatch={t19['mismatch']}", ''])
+    w.writerow(['Table 18 (648 printed cells, MLP)', 1, '', f'{max(t18_err):.3g}', 'printed 3-decimal value', 'recomputed, rounded half-up to 3 decimals',
+                f"exact={t18['exact']} rounding={t18['rounding']} mismatch={t18['mismatch']}", ''])
     w.writerow(['Figure 5 annotated fixed-readout losses (48 printed values)', 1, '', f'{max(f5_err):.3g}', 'printed 2-decimal value', 'Original minus Fixed, rounded to 2 decimals',
                 f"exact={f5['exact']} rounding={f5['rounding']} mismatch={f5['mismatch']}", 'differences are in the last printed digit only'])
     w.writerow(['Readout heads applied to features (level 2)', 2, 0, '', '', '', 'not possible', 'intermediate features were deleted after the runs; see DELETED_MATERIALS_AND_REBUILD.md'])
@@ -105,4 +105,4 @@ with open(os.path.join(HERE, 'replay_errors.csv'), 'w', newline='') as f:
         w.writerow([f"Material, DINOv3-L, {len(J['episodes'])} re-extracted test videos x (normal, first frame, last frame) x (Fixed, Refit) x (MLP, ridge)", 3, n,
                     f'{mx:.3g}', 'released predicted class / scores', f"re-extracted on {J['device']} with the released extractor + released heads",
                     f'same class {same}/{n}', 'score differences are consistent with CPU vs GPU numerical differences (original features were extracted on GPU)'])
-print('source max abs err', max(src_err), 'n', len(src_err)); print('Table 19', t19, 'max', max(t19_err)); print('Figure 5', f5, 'max', max(f5_err))
+print('source max abs err', max(src_err), 'n', len(src_err)); print('Table 18', t18, 'max', max(t18_err)); print('Figure 5', f5, 'max', max(f5_err))

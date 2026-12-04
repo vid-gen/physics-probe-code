@@ -1,4 +1,4 @@
-# Run commands: Physion++ (Tables 9 and 16)
+# Run commands: Physion++ (Tables 9 and 15)
 
 Environment variables: `DATA_ROOT` (datasets; Physion++ under `$DATA_ROOT/physionpp`), `MODEL_ROOT` (encoder weights under
 `$MODEL_ROOT/venc_weights/<ckpt>`), `OUTPUT_ROOT` (features under `$OUTPUT_ROOT/features_venc/physionpp`, readouts under
@@ -31,5 +31,5 @@ python $C/physion_controls.py --trials $DATA_ROOT/physionpp/meta/trials.parquet
 # 5. paper numbers from released predictions (CPU)
 python replay/events_physion_depth/physion/replay_physion_level1.py
 ```
-Table 9 = `readout.json` -> `logmass` -> `ridge/best` -> `test_official` (`r2`, `r2_ci`); Table 16 = `speed` -> `ridge/best` ->
+Table 9 = `readout.json` -> `logmass` -> `ridge/best` -> `test_official` (`r2`, `r2_ci`); Table 15 = `speed` -> `ridge/best` ->
 `test_official` (`r2`, `r2_scenario_demeaned`). Controls: `logmass_official`, `logmass_from_speed_official`, `speed_official`.

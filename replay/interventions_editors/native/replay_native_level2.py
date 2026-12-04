@@ -6,7 +6,7 @@ pooled features, compared with the released per-sample predictions.
       pool = head['variant'])  -> stored head test predictions and the 'baseline' row of every run's preds.npz;
   (b) context heads (ctx__<var>.npz) applied to the pooled context features of the baseline -> stored test predictions;
   (c) future heads applied to the pooled predicted-token features saved for every deletion/exchange strength
-      (preds.npz keys pool__<condition>__<target>) -> the fut__<target> rows of preds.npz (incl. all Table 22 cells' inputs).
+      (preds.npz keys pool__<condition>__<target>) -> the fut__<target> rows of preds.npz (incl. all Table 21 cells' inputs).
 The edited token features themselves (9216 x 1024 per video) were not kept, so the token-level LEACE edit and the frozen
 predictor pass cannot be replayed on CPU (Level 3, GPU: see RUN_COMMANDS_native.md).
 usage: python replay_native_level2.py

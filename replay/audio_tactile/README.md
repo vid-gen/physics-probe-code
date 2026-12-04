@@ -2,7 +2,7 @@
 
 Before replay, run the experiment workflow in `code/audio_tactile/RUN_COMMANDS.md` and provide its generated predictions, features, or summaries at the paths expected by the selected script. Full generated outputs are not bundled with this release. Reference-based comparison scripts also need a local reference prediction set. The numerical results reported below are historical checks of the original experiments; they are not a fresh validation of a downloaded package.
 
-`replay_level1.py` (CPU, about one minute) aggregates the supported numbers of Tables 4, 11, 12, 13, 17 and of the
+`replay_level1.py` (CPU, about one minute) aggregates the supported numbers of Tables 3, 11, 12, 16 and of the
 "Material from Touch and Sound" paragraph from locally generated predictions, using the released metric code, and writes
 `replay_cells.csv` (one row per cell) and `replay_errors.csv` (summary). Status values: exact, rounding (within the
 3-decimal rounding of the paper), derived (bar lengths, recomputed from rounded values), float16_argmax (per-clip probabilities

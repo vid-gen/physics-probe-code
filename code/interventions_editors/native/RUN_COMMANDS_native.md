@@ -1,4 +1,4 @@
-# Run commands: native V-JEPA 2.1-L predictor interventions (Table 22, Figure 6(c))
+# Run commands: native V-JEPA 2.1-L predictor interventions (Table 21, Figure 6(c))
 
 Reconstructed from the original queue task scripts and logs. All GPU steps used one H100 (8-24 GB host RAM per task) and the conda
 environment `vjepa_probe` (PyTorch + the official facebookresearch/vjepa2 code; versions in `env/`). CPU-only steps (summaries, plots, replay) run in
@@ -30,7 +30,7 @@ mkdir -p "$GENESIS_DECORRELATED_ROOT"
 ln -s "$raw_decorrelated/01_数据" "$GENESIS_DECORRELATED_ROOT/data"
 ```
 
-The two conditions use separate video archives. For the full Table 22 comparison, install both selections. The [artifact guide](../../../ARTIFACTS.md) lists the raw input archives and retained readouts/editors.
+The two conditions use separate video archives. For the full Table 21 comparison, install both selections. The [artifact guide](../../../ARTIFACTS.md) lists the raw input archives and retained readouts/editors.
 
 ```
 source <conda>/etc/profile.d/conda.sh && conda activate vjepa_probe
@@ -59,7 +59,7 @@ done
 python select_apply.py --no-enqueue        # -> apply_choice.json (released as editors/native_vjepa21/selection/apply_rule_selection.json); chosen: clsleace
 ```
 
-## 3. Main edits (GPU, one task per scene x seed x variable; Table 22 and Figure 6(c))
+## 3. Main edits (GPU, one task per scene x seed x variable; Table 21 and Figure 6(c))
 ```
 # ITERS = 100 for seed 91801, 30 for 91802 and 91803 for param/state variables; 0 for control and oracle variables
 for S in 91801 91802 91803; do
@@ -87,7 +87,7 @@ python edit.py --scene friction --seed $S --var friction_mu --apply auto --dose-
 
 ## 5. Summaries and figures (CPU)
 ```
-python summarize.py                  # native_dose.csv, native_ctx.csv, native_controls.csv, native_seedmean.csv (Table 22 = weights main, dose 1)
+python summarize.py                  # native_dose.csv, native_ctx.csv, native_controls.csv, native_seedmean.csv (Table 21 = weights main, dose 1)
 python summarize_dose_controls.py    # dose_controls.csv, dose_controls_seedmean.csv
 python plot_dose.py obj ; python plot_dose_controls.py   # diagnostic dose-response figures (not the paper figure)
 python ../figures/plot_figure6c.py   # reconstructed plotting script for Figure 6(c) (original paper plotting script not found)

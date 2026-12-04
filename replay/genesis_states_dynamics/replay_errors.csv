@@ -1,8 +1,8 @@
 item,level,n_samples,max_abs_err,metric_paper,metric_replay,status,note
-Table 14,1,test rows of 10 models x 26 targets x 3 partitions,0,260 printed cells,260/260 equal after rounding to the printed precision,pass,max |replay - original summary.json| = 0.00e+00
-Table 3,1,subset of Table 14 predictions,0,110 printed cells,110/110 equal after rounding to the printed precision,pass,max |replay - original summary.json| = 0.00e+00
-Table 3 ranks,1,computed from printed values,0,20 printed cells,20/20 equal after rounding to the printed precision,pass,
-Table 15,1,test rows of 6 models x 3 partitions (128 each),0,18 printed cells,18/18 equal after rounding to the printed precision,pass,
+Table 13,1,test rows of 10 models x 26 targets x 3 partitions,0,260 printed cells,260/260 equal after rounding to the printed precision,pass,max |replay - original summary.json| = 0.00e+00
+Table 4,1,subset of Table 13 predictions,0,110 printed cells,110/110 equal after rounding to the printed precision,pass,max |replay - original summary.json| = 0.00e+00
+Table 4 ranks,1,computed from printed values,0,20 printed cells,20/20 equal after rounding to the printed precision,pass,
+Table 14,1,test rows of 6 models x 3 partitions (128 each),0,18 printed cells,18/18 equal after rounding to the printed precision,pass,
 Table 8,1,1332 manifest rows,0,38 printed cells,38/38 equal after rounding to the printed precision,pass,
 Appendix F.2 constant direction baseline,1,direction test rows,,about 90 deg,90.000 deg (mean over 6 models x 3 partitions),pass,constant = training+validation mean vector
 Level 3: DINOv3 ViT-L/16 re-extracted features + released mass heads,3,24 head applications (8 episodes x 3 partitions),1.39e-16,released per-sample predictions,predictions from re-extracted features,pass,GPU re-extraction with the released first-round pipeline

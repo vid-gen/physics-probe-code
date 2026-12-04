@@ -1,4 +1,4 @@
-"""Level-1 replay for IntPhys2 (Table 5 IntPhys2 columns, Table 18).
+"""Level-1 replay for IntPhys2 (Table 5 IntPhys2 columns, Table 17).
 
 Recomputes AUROC from the released out-of-fold predictions with the released evaluation code
 (mass_probe.intphys.readout_v3.metrics), averages over the three repetition seeds, and compares with
@@ -28,8 +28,8 @@ PAPER_T5 = {
     "ltx25_22b": [0.751, 0.749, 0.770, 0.552],
     "cosmos25_2b": [0.747, 0.786, 0.745, 0.585],
 }
-T18_HEADS = {"Mean linear": "R0", "Stats MLP": "R1", "LSE": "R2-LSE", "Attention": "R3"}
-PAPER_T18 = {
+T17_HEADS = {"Mean linear": "R0", "Stats MLP": "R1", "LSE": "R2-LSE", "Attention": "R3"}
+PAPER_T17 = {
     "dinov3_vitl16_frame": [0.511, 0.499, 0.506, 0.504],
     "vjepa21_vitl": [0.564, 0.500, 0.666, 0.596],
     "qwen3vl_8b_vis": [0.510, 0.500, 0.519, 0.603],
@@ -61,11 +61,11 @@ def main():
             out.append(dict(item="Table 5", cell=f"{m} IntPhys2 {col}", n_samples=int((lse.law == law).sum() // 3),
                             metric_paper=paper, metric_replay=round(value, 6), stored_summary=round(float(stored), 6),
                             max_abs_err=round(abs(value - stored), 9), status=status(paper, value)))
-        for (col, head), paper in zip(T18_HEADS.items(), PAPER_T18[m]):
+        for (col, head), paper in zip(T17_HEADS.items(), PAPER_T17[m]):
             z = f[f["head"] == head][["seed", "clip_id", "label", "logit", "threshold", "quad_id", "group_key"]]
             value = evaluate_repeated(z, n_boot=0, device="cpu")["auroc"]
             stored = metrics["results"][f"intphys2/main/{head}"]["mean"]["auroc"]
-            out.append(dict(item="Table 18", cell=f"{m} {col}", n_samples=int(len(z) // 3), metric_paper=paper,
+            out.append(dict(item="Table 17", cell=f"{m} {col}", n_samples=int(len(z) // 3), metric_paper=paper,
                             metric_replay=round(value, 6), stored_summary=round(float(stored), 6),
                             max_abs_err=round(abs(value - stored), 9), status=status(paper, value)))
     dst = Path(os.environ.get("REPLAY_OUT", Path(__file__).with_name("replay_intphys_cells.csv")))

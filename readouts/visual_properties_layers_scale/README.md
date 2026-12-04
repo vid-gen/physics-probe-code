@@ -7,11 +7,11 @@ We fitted these readouts on the standard inputs. To use a readout, extract featu
 |---|---|---|
 | `single_image/<model>/abo_mass_ridge/` | ridge on ABO mass (random split + 49 leave-one-category-out folds) | Table 2, Figures 4 / 11 |
 | `single_image/<model>/{abo,paco}_material_lda/` | LDA material-pair readout (also logistic regression and cosine) | Tables 2, 10, Figures 4 / 11 |
-| `layerwise/<model>/abo_mass_ridge/heads_all_layers/<key>/` | ridge, every block | Figure 3, Tables 2 / 20 |
-| `layerwise/<model>/abo_mass_mlp/heads_final_block/<key>/fold_random_split.pt` | mass MLP, final block | Table 20, Figure 2 |
+| `layerwise/<model>/abo_mass_ridge/heads_all_layers/<key>/` | ridge, every block | Figure 3, Tables 2 / 19 |
+| `layerwise/<model>/abo_mass_mlp/heads_final_block/<key>/fold_random_split.pt` | mass MLP, final block | Table 19, Figure 2 |
 | `layerwise/<model>/paco_material_lda/heads_selected_layer/<key>/` | LDA at the validation-selected block | Table 2 |
-| `layerwise/<model>/paco_material_mlp/heads_final_block/<key>/S1/weights/` | material MLP, final block, seen-material split | Table 20, Figure 2 |
-| `genesis_friction/<model>/` | Genesis friction set, ridge and MLP for every layer, 3 splits | Tables 20, Figures 2-4, 11 |
+| `layerwise/<model>/paco_material_mlp/heads_final_block/<key>/S1/weights/` | material MLP, final block, seen-material split | Table 19, Figure 2 |
+| `genesis_friction/<model>/` | Genesis friction set, ridge and MLP for every layer, 3 splits | Table 19, Figures 2-4, 11 |
 | `model_size/<model>/` | final-block readouts for the size comparison (DINOv3 S/B/H+/7B mass ridge, mass MLP and material MLP, plus V-JEPA 2.1 B/g/G mass and material MLP) | Figures 4 / 11 |
 | `*/selection/` | selection logs: `selected.json` (selected key and rule), `candidates.csv` (validation score of every candidate key and its test score, reported only) | layer / noise selection |
 

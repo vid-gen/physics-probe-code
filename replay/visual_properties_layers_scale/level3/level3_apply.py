@@ -31,7 +31,7 @@ idx = np.array([names.index(f) for f in fold])
 p = np.einsum('nd,nd->n', (X - head['mean'][idx]) / head['scale'][idx], head['coef'][idx]) + head['intercept'][idx]
 err = np.abs(p - pred.pred_log2.values)
 n_test = int((pred.protocol == 'in_domain_test').sum())
-row = dict(item='Table 2 / Table 20 / Figure 3: DINOv3 ViT-L/16 block 24 ABO mass ridge', level=3, n_samples=len(pred), max_abs_err=float(err.max()),
+row = dict(item='Table 2 / Table 19 / Figure 3: DINOv3 ViT-L/16 block 24 ABO mass ridge', level=3, n_samples=len(pred), max_abs_err=float(err.max()),
            metric_paper='0.716 (random-split MAE, full test set)', metric_replay='%d random-split test + %d held-out-category predictions; mean |new - released| = %.2e' % (n_test, len(pred) - n_test, err.mean()),
            status='pass' if err.max() < 1e-3 else 'check', note='fresh feature extraction with the released code + released ridge head of the matching fold; error = |new - released per-image prediction| in log2 kg')
 with open(a.out, 'w', newline='') as fh:

@@ -6,7 +6,7 @@ Small-sample and summary replay scripts use the generated files described below 
 
 | script | level | what is recomputed |
 |---|---|---|
-| `replay_intphys.py` | 1 | IntPhys2 AUROC per law (Table 5) and per head (Table 18) from `predictions/.../intphys/*/oof_predictions.csv` with the released metrics code |
+| `replay_intphys.py` | 1 | IntPhys2 AUROC per law (Table 5) and per head (Table 17) from `predictions/.../intphys/*/oof_predictions.csv` with the released metrics code |
 | `replay_ssv2.py` | 1 | SSv2 attention-readout test AUROC (Table 5) from locally generated probabilities |
 | `replay_genesis_future.py` | 1 | Genesis future-state test R2 (Table 5) from the fixed future readouts' predictions |
 | `replay_intphys_pca.py` | 1 + 2 | Figures 7-10 variance labels and appendix PCA numbers; PCA refit from locally generated pooled features |

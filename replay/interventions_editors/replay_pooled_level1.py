@@ -1,9 +1,9 @@
-"""Level-1 replay of Table 21 (pooled-representation deletion/exchange with fixed future readouts).
+"""Level-1 replay of Table 20 (pooled-representation deletion/exchange with fixed future readouts).
 
-Recomputes every Table 21 cell from the released per-seed result files, using the released aggregation code
+Recomputes every Table 20 cell from the released per-seed result files, using the released aggregation code
 (code/interventions_editors/pooled/edits/graded_edits_tables.py: collect + mean_rows) and the three-seed mean of the
 PCA16 full-space random control (same aggregation as random_controls_tables.py).  Compares with the printed values
-(paper_values_table21.csv) and with the released seed-mean table.
+(paper_values_table20.csv) and with the released seed-mean table.
 usage: python replay_pooled_level1.py      (run from anywhere; paths are relative to the release root)
 """
 import csv
@@ -58,7 +58,7 @@ def fmt(v, nd):
 ref = {(r['model'], r['task'], r['future'], r['edit'], r['kind'], float(r['alpha'])): r
        for r in csv.DictReader(open(PRED / 'seed_mean_table.csv'))}
 rows, counts, maxerr, maxref = [], defaultdict(int), 0.0, 0.0
-for r in csv.DictReader(open(HERE / 'paper_values_table21.csv')):
+for r in csv.DictReader(open(HERE / 'paper_values_table20.csv')):
     nd = len(r['paper_value'].split('.')[1])
     v = value(r['model'], r['scene'], r['edit_tag'], r['future'], r['column'])
     pv = float(r['paper_value'])
@@ -74,7 +74,7 @@ for r in csv.DictReader(open(HERE / 'paper_values_table21.csv')):
     if v is not None:
         maxerr = max(maxerr, abs(round(v, nd) - pv))
     rows.append(dict(r, reproduced_value=repr(v), reproduced_rounded=fmt(v, nd) if v is not None else '', match=st))
-with open(HERE / 'replay_table21_level1.csv', 'w', newline='') as f:
+with open(HERE / 'replay_table20_level1.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)

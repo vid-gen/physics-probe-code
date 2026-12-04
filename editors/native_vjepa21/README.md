@@ -1,6 +1,6 @@
 # Native V-JEPA 2.1-L predictor interventions: editors
 
-Editors used for the native-predictor interventions (paper Table 22, Figure 6(c), and the native-predictor numbers in Section 4 and Appendix F).
+Editors used for the native-predictor interventions (paper Table 21, Figure 6(c), and the native-predictor numbers in Section 4 and Appendix F).
 Edits are applied to the **context tokens** of V-JEPA 2.1 ViT-L before its **frozen native predictor**; effects are read with
 **fixed readout heads** (released in `readouts/interventions_editors/native_vjepa21/`).
 
@@ -27,7 +27,7 @@ c(x) = ((x - bg_mean)  @ bg_a)  * bg_b     if cov == 0
 deletion  (strength s): x' = x - s * c(x)
 exchange  (strength s): x' = x + s * (c(x_donor) - c(x))        same token index in the donor video
 ```
-Strengths s in {0, 0.25, 0.5, 0.75, 1}; Table 22 uses s = 1. The edited tokens (float32) are passed to the frozen predictor
+Strengths s in {0, 0.25, 0.5, 0.75, 1}; Table 21 uses s = 1. The edited tokens (float32) are passed to the frozen predictor
 (`predictor(z', [context_mask], [future_mask], mask_index=1)`); the predicted future tokens are pooled and read by the fixed future head.
 The edited context tokens themselves are pooled and read by the fixed context heads (own and non-target readouts).
 
@@ -36,7 +36,7 @@ The edited context tokens themselves are pooled and read by the fixed context he
 - **Deletion oracle**: the same pathway with the eraser of the future target itself (`future_displacement`, `future_angle`, `future_angle_abs` files).
   Deletion/oracle = (R2_base - R2_edit) / (R2_base - R2_oracle), computed per seed, then averaged.
 - **Exchange oracle**: exchange of the future-target component with the oracle run's donors; Ex. slope/oracle = slope(variable) / slope(oracle) per seed.
-- **Controls** (param/state variables, strength 1; not printed in Table 22): norm-matched random directions in R^1024, in the token-covariance support,
+- **Controls** (param/state variables, strength 1; not printed in Table 21): norm-matched random directions in R^1024, in the token-covariance support,
   and in its top-16 principal directions; LEACE refitted on within-group and on global label permutations (100 draws for seed 91801, 30 for 91802/91803).
   Per-dose controls (10 random + 1 shuffled-label draw per strength) were run separately. Definitions in `native_configs.json`.
 
@@ -45,7 +45,7 @@ The edited context tokens themselves are pooled and read by the fixed context he
    then run the edits and summaries. The original context-token cache was deleted. `save_erasers.py` can refit the
    erasers from re-extracted tokens; `edit.py --apply clsleace --out-root edits_main` generates the condition outputs.
 2. After placing the generated outputs at the paths expected by the replay scripts, run
-   `python replay/interventions_editors/native/replay_native_level1.py` to aggregate the 100 Table 22 cells,
+   `python replay/interventions_editors/native/replay_native_level1.py` to aggregate the 100 Table 21 cells,
    Figure 6(c) values, and native prose numbers. `replay_native_level2.py` applies the fixed heads to local pooled
    features and compares them with local reference predictions.
 3. `replay/interventions_editors/native/replay_errors_native.csv` records the historical checks against the original

@@ -61,7 +61,7 @@ def audio_part():
         h = torch.load(f"{RA}/distance_central_mic_linear/{k}_linear_s0_f0.pt", map_location="cpu", weights_only=False)
         p = softmax(((X - h["feat_mean"]) / h["feat_std"]) @ h["coef"].T + h["intercept"])
         ref = dist[k].set_index(["seed", "manifest_row"]).loc[[(0, r) for r in mrows], ["prob_bin0", "prob_bin1", "prob_bin2", "prob_bin3"]].to_numpy()
-        rows.append(dict(item=f"Table 17 ({k}, fold 0 seed 0)", level=3, n_samples=len(mrows), max_abs_err=float(np.abs(p - ref).max()),
+        rows.append(dict(item=f"Table 16 ({k}, fold 0 seed 0)", level=3, n_samples=len(mrows), max_abs_err=float(np.abs(p - ref).max()),
                          metric_paper="released float16 class probabilities", metric_replay="re-extracted feature + released head",
                          status="ok" if np.abs(p - ref).max() < 5e-3 and (p.argmax(1) == ref.argmax(1)).all() else "check",
                          note=f"argmax agreement {(p.argmax(1) == ref.argmax(1)).mean():.3f}; reference probabilities are float16"))
@@ -75,7 +75,7 @@ def audio_part():
     f = [x for x in h["folds"] if x["fold"] == 0][0]
     p = softmax((((torch.from_numpy(X) - f["mean"]) / f["std"]) @ f["W"].T + f["b"]).numpy())
     ref = m0[[f"prob_{m}" for m in h["materials"]]].to_numpy()
-    rows.append(dict(item="Table 13 (BEATs onset L4, fold 0)", level=3, n_samples=len(mrows), max_abs_err=float(np.abs(p - ref).max()),
+    rows.append(dict(item="Table 12 (BEATs onset L4, fold 0)", level=3, n_samples=len(mrows), max_abs_err=float(np.abs(p - ref).max()),
                      metric_paper="released float16 class probabilities", metric_replay="re-extracted feature + released head",
                      status="ok" if np.abs(p - ref).max() < 5e-3 and (p.argmax(1) == ref.argmax(1)).all() else "check",
                      note=f"argmax agreement {(p.argmax(1) == ref.argmax(1)).mean():.3f}"))
@@ -108,7 +108,7 @@ def tactile_part():
     feats = np.zeros((len(index), Z.shape[1]), dtype=np.float32); feats[fr.feat_row.to_numpy()] = Z
     out = PJ.pair_sims(W["weight"], feats, index, sub[["a_id", "b_id", "label", "fold"]], "seq")
     err = np.abs(out.sim.to_numpy(np.float64) - sub.sim.to_numpy(np.float64))
-    rows.append(dict(item="Tables 4/11 (pixel baseline, projection, partition 0 fold 0)", level=3, n_samples=len(sel), max_abs_err=float(err.max()),
+    rows.append(dict(item="Table 3 (pixel baseline, projection, partition 0 fold 0)", level=3, n_samples=len(sel), max_abs_err=float(err.max()),
                      metric_paper="released pair scores", metric_replay="re-extracted pixel features + released PCA + W",
                      status="ok" if err.max() < 1e-4 else "check", note=f"{len(sub)} test pairs among {len(sel)} presses ({len(fr)} frames)"))
 
@@ -143,7 +143,7 @@ def tactile_sparsh_part():
     feats = np.zeros((len(index), X.shape[1]), dtype=np.float32); feats[fr.feat_row.to_numpy()] = X
     out = PJ.pair_sims(W["weight"], feats, index, sub[["a_id", "b_id", "label", "fold"]], "seq")
     err = np.abs(out.sim.to_numpy(np.float64) - sub.sim.to_numpy(np.float64))
-    rows.append(dict(item="Tables 4/11 (SPARSH-MAE ViT-B, projection, partition 0 fold 0)", level=3, n_samples=len(sel), max_abs_err=float(err.max()),
+    rows.append(dict(item="Table 3 (SPARSH-MAE ViT-B, projection, partition 0 fold 0)", level=3, n_samples=len(sel), max_abs_err=float(err.max()),
                      metric_paper="released pair scores", metric_replay="re-extracted SPARSH-MAE features (CPU) + released W",
                      status="ok" if err.max() < 1e-3 else "check", note=f"{len(sub)} test pairs among {len(sel)} presses ({len(fr)} frames)"))
 
@@ -152,6 +152,6 @@ def tactile_sparsh_part():
 df = pd.DataFrame(rows); print(df.to_string())
 p = os.path.join(HERE, "replay_errors.csv")
 old = pd.read_csv(p)
-key = {"audio": "Table 1", "tactile": "Tables 4/11 (pixel", "tactile_sparsh": "Tables 4/11 (SPARSH"}[PART]
+key = {"audio": "Table 1", "tactile": "Table 3 (pixel", "tactile_sparsh": "Table 3 (SPARSH"}[PART]
 old = old[~((old.level == 3) & old["item"].str.startswith(key))]
 pd.concat([old, df]).to_csv(p, index=False)

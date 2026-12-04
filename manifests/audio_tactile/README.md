@@ -13,9 +13,9 @@ Sample lists, splits and pairs actually used. No audio or image files are includ
 - `splits_material.json` - material splits: `lomo` = material held-out, 4 folds (Ceramic, Metal, Plastic, Glass; initialisations
   0/1/2 share these splits); `looobj` = object held-out, 5 material-stratified folds (also the four-class classification folds).
 - `object_split_membership.csv` - the same splits as a long table (task, split, seed, fold, held_material, object, role).
-- `subset_distance_central_mic.csv` - the 1,360 central-microphone clips of Table 17 (34 objects x 40).
-- `subset_material_28objects.csv` - the 16,800 clips of the 28 material objects (Tables 12, 13).
-- `material_heldout_test_pairs.npz` - the 1,600,000 test pairs of Table 12 (i, j = manifest rows, same, fold), shared by all
+- `subset_distance_central_mic.csv` - the 1,360 central-microphone clips of Table 16 (34 objects x 40).
+- `subset_material_28objects.csv` - the 16,800 clips of the 28 material objects (Tables 11, 12).
+- `material_heldout_test_pairs.npz` - the 1,600,000 test pairs of Table 11 (i, j = manifest rows, same, fold), shared by all
   encoders, heads and seeds. `material_heldout_val_pairs.npz` - the 400,000 validation pairs (same format). Training pairs are
   drawn by `ri_material_probe.py` with fixed random seeds (not stored).
 These are the only versions of the manifest and split files that were used: all distance runs share one `splits.json`
@@ -29,6 +29,6 @@ These are the only versions of the manifest and split files that were used: all 
 - `vjepa_clip_index.parquet` - 4-frame clip composition used by SPARSH-VJEPA.
 - `press_index.csv` - 1,819 presses from 122 materials.
 - `material_partitions/partition{0,1,2}_mat5fold_seed{0,1,2}.csv` - material partitions (fold, role train/val/test);
-  partition 0 is the one reported in Tables 4 and 11.
+  partition 0 is the one reported in Table 3.
 - `pairs/test_pairs_press_partition{p}.csv`, `pairs/val_pairs_press_partition{p}.csv` - press-level test and validation pair IDs
   (a_id, b_id, label, same_sensor, same_category7, fold). Partition 0 test pairs: 13,770 positive, 68,850 negative.

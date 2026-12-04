@@ -1,7 +1,7 @@
 # Fixed readouts for the native V-JEPA 2.1-L predictor interventions
 
-Used by paper Table 22, Figure 6(c) and the native-predictor numbers in Section 4 / Appendix F. All heads were fitted once on
-**unedited** features and then frozen; edits never refit them. (Pooled-feature future heads used by Table 21, Figure 6(a)(b) and the Genesis
+Used by paper Table 21, Figure 6(c) and the native-predictor numbers in Section 4 / Appendix F. All heads were fitted once on
+**unedited** features and then frozen; edits never refit them. (Pooled-feature future heads used by Table 20, Figure 6(a)(b) and the Genesis
 future columns of Table 5 are documented separately in `readouts/interventions_editors/README.md`.)
 
 ## Layout

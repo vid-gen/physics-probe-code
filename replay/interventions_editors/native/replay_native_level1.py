@@ -1,10 +1,10 @@
-"""Level-1 replay of the native V-JEPA 2.1-L predictor interventions (paper Table 22, Figure 6(c), native prose numbers).
+"""Level-1 replay of the native V-JEPA 2.1-L predictor interventions (paper Table 21, Figure 6(c), native prose numbers).
 
 Recomputes every number from the released per-sample predictions
   <release>/predictions/interventions_editors/native/runs/<scene>_<seed>/<edited_var>/preds.npz
 with the released metric code (code/interventions_editors/native/core.py: r2, swap_metrics) and the aggregation
 rule of code/interventions_editors/native/summarize.py (ratios within each split seed, then mean over 3 seeds).
-Compares with the paper values (paper_values_table22.csv, paper_values_figure6c.csv, paper_values_text.csv) and with the
+Compares with the paper values (paper_values_table21.csv, paper_values_figure6c.csv, paper_values_text.csv) and with the
 original seed-mean table shipped in predictions/interventions_editors/native/summary_tables/native_seedmean.csv.
 usage: python replay_native_level1.py   (run from anywhere; CPU, numpy only, < 1 min)
 """
@@ -81,7 +81,7 @@ FUT = {'friction': 'future_displacement', 'friction_decorrelated': 'future_displ
 
 def main():
     errs, rows = [], []
-    paper = list(csv.DictReader(open(HERE / 'paper_values_table22.csv')))
+    paper = list(csv.DictReader(open(HERE / 'paper_values_table21.csv')))
     cache = {}
     for p in paper:
         sc, var, col, rv = p['scene'], p['edit_var'], p['column'], p['readout_var']
@@ -98,7 +98,7 @@ def main():
                 vals.append(cache[key][0][col])
         v = float(np.mean(vals))
         pv = float(p['paper_value'])
-        rows.append(dict(item='Table 22', scene=sc, edit_var=var, column=col, readout_var=rv, paper=pv, replay=v,
+        rows.append(dict(item='Table 21', scene=sc, edit_var=var, column=col, readout_var=rv, paper=pv, replay=v,
                          abs_err=abs(round(v, 3) - pv), raw_err=abs(v - pv)))
     for var in ('friction_mu', 'end_position_y'):
         curves = [seed_metrics('friction', s, var, 'future_displacement')[1] for s in SEEDS]
@@ -131,7 +131,7 @@ def main():
         orig = {(r['scene'], r['var'], r['target'], r['op']): r for r in csv.DictReader(open(sm)) if r['weights'] == 'main'}
         mx = 0.
         for r in rows:
-            if r['item'] != 'Table 22':
+            if r['item'] != 'Table 21':
                 continue
             key = {'future_after': ('future', 'erase', 'r2_mean'), 'deletion_over_oracle': ('future', 'erase', 'frac_of_oracle_mean'),
                    'exchange_slope': ('future', 'swap', 'redirect_slope_mean'),

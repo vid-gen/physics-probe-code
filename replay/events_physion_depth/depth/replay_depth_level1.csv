@@ -1,49 +1,49 @@
 item,cell,paper,replay,status
-Table 23,Offline / Bonn crop / abs_rel,0.0505,0.050525320000000006,exact
-Table 23,Offline / Bonn crop / delta1,0.984,0.9839971999999999,exact
-Table 23,Offline / Bonn crop / tae,0.0139,0.013865140000000001,exact
-Table 23,Offline / Bonn full / abs_rel,0.0688,0.06883164,exact
-Table 23,Offline / Bonn full / delta1,0.9665,0.9665433999999999,exact
-Table 23,Offline / Bonn full / tae,0.0142,0.014150593999999999,exact
-Table 23,Offline / TUM full / abs_rel,0.1131,0.11308264999999998,exact
-Table 23,Offline / TUM full / delta1,0.9121,0.912131,exact
-Table 23,Offline / TUM full / tae,0.0212,0.021209174999999997,exact
-Table 23,Streaming / Bonn crop / abs_rel,0.0566,0.05664973999999999,exact
-Table 23,Streaming / Bonn crop / delta1,0.9836,0.9835954000000001,exact
-Table 23,Streaming / Bonn crop / tae,0.0158,0.015772797999999998,exact
-Table 23,Streaming / Bonn full / abs_rel,0.0986,0.09864493999999999,exact
-Table 23,Streaming / Bonn full / delta1,0.9319,0.9318694000000001,exact
-Table 23,Streaming / Bonn full / tae,0.0171,0.0170817,exact
-Table 23,Streaming / TUM full / abs_rel,0.1454,0.145385,exact
-Table 23,Streaming / TUM full / delta1,0.8581,0.8580885,exact
-Table 23,Streaming / TUM full / tae,0.0247,0.024714675,exact
-Table 23,Single frame / Bonn crop / abs_rel,0.0602,0.06024744,exact
-Table 23,Single frame / Bonn crop / delta1,0.9835,0.9835291999999999,exact
-Table 23,Single frame / Bonn crop / tae,0.0197,0.0197254,exact
-Table 23,Single frame / Bonn full / abs_rel,0.1026,0.10260717999999999,exact
-Table 23,Single frame / Bonn full / delta1,0.9189,0.9188868000000001,exact
-Table 23,Single frame / Bonn full / tae,0.022,0.02199204,exact
-Table 23,Single frame / TUM full / abs_rel,0.1523,0.15231775,exact
-Table 23,Single frame / TUM full / delta1,0.8341,0.834097,exact
-Table 23,Single frame / TUM full / tae,0.0371,0.037063325,exact
-Table 23,Reversed / Bonn crop / abs_rel,0.0528,0.05283724000000001,exact
-Table 23,Reversed / Bonn crop / delta1,0.9841,0.9840714,exact
-Table 23,Reversed / Bonn crop / tae,0.0139,0.013921405999999997,exact
-Table 23,Reversed / Bonn full / abs_rel,0.0732,0.0732165,exact
-Table 23,Reversed / Bonn full / delta1,0.9652,0.9652298,exact
-Table 23,Reversed / Bonn full / tae,0.0137,0.013709946,exact
-Table 23,Reversed / TUM full / abs_rel,0.1127,0.11274204999999998,exact
-Table 23,Reversed / TUM full / delta1,0.9122,0.9122147500000001,exact
-Table 23,Reversed / TUM full / tae,0.0213,0.021274124999999998,exact
-Table 23,Shuffled / Bonn crop / abs_rel,0.055,0.05496477333333333,exact
-Table 23,Shuffled / Bonn crop / delta1,0.9829,0.9829198666666666,exact
-Table 23,Shuffled / Bonn crop / tae,0.0225,0.02246992,exact
-Table 23,Shuffled / Bonn full / abs_rel,0.0748,0.07478856666666667,exact
-Table 23,Shuffled / Bonn full / delta1,0.9648,0.9647836666666666,exact
-Table 23,Shuffled / Bonn full / tae,0.0306,0.030569766666666668,exact
-Table 23,Shuffled / TUM full / abs_rel,0.1307,0.13072283333333332,exact
-Table 23,Shuffled / TUM full / delta1,0.8962,0.8962276666666668,exact
-Table 23,Shuffled / TUM full / tae,0.0521,0.05211743333333333,exact
+Table 22,Offline / Bonn crop / abs_rel,0.0505,0.050525320000000006,exact
+Table 22,Offline / Bonn crop / delta1,0.984,0.9839971999999999,exact
+Table 22,Offline / Bonn crop / tae,0.0139,0.013865140000000001,exact
+Table 22,Offline / Bonn full / abs_rel,0.0688,0.06883164,exact
+Table 22,Offline / Bonn full / delta1,0.9665,0.9665433999999999,exact
+Table 22,Offline / Bonn full / tae,0.0142,0.014150593999999999,exact
+Table 22,Offline / TUM full / abs_rel,0.1131,0.11308264999999998,exact
+Table 22,Offline / TUM full / delta1,0.9121,0.912131,exact
+Table 22,Offline / TUM full / tae,0.0212,0.021209174999999997,exact
+Table 22,Streaming / Bonn crop / abs_rel,0.0566,0.05664973999999999,exact
+Table 22,Streaming / Bonn crop / delta1,0.9836,0.9835954000000001,exact
+Table 22,Streaming / Bonn crop / tae,0.0158,0.015772797999999998,exact
+Table 22,Streaming / Bonn full / abs_rel,0.0986,0.09864493999999999,exact
+Table 22,Streaming / Bonn full / delta1,0.9319,0.9318694000000001,exact
+Table 22,Streaming / Bonn full / tae,0.0171,0.0170817,exact
+Table 22,Streaming / TUM full / abs_rel,0.1454,0.145385,exact
+Table 22,Streaming / TUM full / delta1,0.8581,0.8580885,exact
+Table 22,Streaming / TUM full / tae,0.0247,0.024714675,exact
+Table 22,Single frame / Bonn crop / abs_rel,0.0602,0.06024744,exact
+Table 22,Single frame / Bonn crop / delta1,0.9835,0.9835291999999999,exact
+Table 22,Single frame / Bonn crop / tae,0.0197,0.0197254,exact
+Table 22,Single frame / Bonn full / abs_rel,0.1026,0.10260717999999999,exact
+Table 22,Single frame / Bonn full / delta1,0.9189,0.9188868000000001,exact
+Table 22,Single frame / Bonn full / tae,0.022,0.02199204,exact
+Table 22,Single frame / TUM full / abs_rel,0.1523,0.15231775,exact
+Table 22,Single frame / TUM full / delta1,0.8341,0.834097,exact
+Table 22,Single frame / TUM full / tae,0.0371,0.037063325,exact
+Table 22,Reversed / Bonn crop / abs_rel,0.0528,0.05283724000000001,exact
+Table 22,Reversed / Bonn crop / delta1,0.9841,0.9840714,exact
+Table 22,Reversed / Bonn crop / tae,0.0139,0.013921405999999997,exact
+Table 22,Reversed / Bonn full / abs_rel,0.0732,0.0732165,exact
+Table 22,Reversed / Bonn full / delta1,0.9652,0.9652298,exact
+Table 22,Reversed / Bonn full / tae,0.0137,0.013709946,exact
+Table 22,Reversed / TUM full / abs_rel,0.1127,0.11274204999999998,exact
+Table 22,Reversed / TUM full / delta1,0.9122,0.9122147500000001,exact
+Table 22,Reversed / TUM full / tae,0.0213,0.021274124999999998,exact
+Table 22,Shuffled / Bonn crop / abs_rel,0.055,0.05496477333333333,exact
+Table 22,Shuffled / Bonn crop / delta1,0.9829,0.9829198666666666,exact
+Table 22,Shuffled / Bonn crop / tae,0.0225,0.02246992,exact
+Table 22,Shuffled / Bonn full / abs_rel,0.0748,0.07478856666666667,exact
+Table 22,Shuffled / Bonn full / delta1,0.9648,0.9647836666666666,exact
+Table 22,Shuffled / Bonn full / tae,0.0306,0.030569766666666668,exact
+Table 22,Shuffled / TUM full / abs_rel,0.1307,0.13072283333333332,exact
+Table 22,Shuffled / TUM full / delta1,0.8962,0.8962276666666668,exact
+Table 22,Shuffled / TUM full / tae,0.0521,0.05211743333333333,exact
 Appendix text (depth context),bonn_lit streaming 0/8/32 context min,0.0498,0.049835840000000006,exact
 Appendix text (depth context),bonn_lit streaming 0/8/32 context max,0.0503,0.050265779999999996,exact
 Appendix text (depth context),bonn_lit offline frames>=32,0.0448,0.04484038,exact

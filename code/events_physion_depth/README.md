@@ -1,7 +1,7 @@
 # code/events_physion_depth
 
-Source code for physical-event judgments and future states (Table 5), Physion++ (Tables 9, 16),
-IntPhys2 temporal readouts (Table 18), IntPhys2 PCA figures (Figures 7-10) and native depth (Table 23).
+Source code for physical-event judgments and future states (Table 5), Physion++ (Tables 9, 15),
+IntPhys2 temporal readouts (Table 17), IntPhys2 PCA figures (Figures 7-10) and native depth (Table 22).
 Full commands, environments and seeds: `RUN_COMMANDS.md`.
 
 | folder | content |

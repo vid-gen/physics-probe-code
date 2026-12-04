@@ -1,4 +1,4 @@
-# Native Video Depth Anything-B evaluation (Table 23 and appendix "Context and Calibration")
+# Native Video Depth Anything-B evaluation (Table 22 and appendix "Context and Calibration")
 
 The official Video-Depth-Anything-Base model (checkpoint `video_depth_anything_vitb.pth`, HF revision 7231d0c,
 official repository commit 4f5ae23) is run on Bonn RGB-D dynamic (5 sequences; crop = frames 30-139,
@@ -15,7 +15,7 @@ sequence-level affine alignment in disparity space.
 | `vn_aggregate_core.py` | concatenated summary.csv and dataset means (mean of per-sequence means) |
 | `test_vn.py`, `fake_raw.py`, `metrics_src.py` | CPU unit tests against reference implementations (`python test_vn.py` -> PASS) |
 
-Table 23 rows: offline = `offline`, streaming = `stream`, single frame = `current`, reversed = `reverse`, shuffled = mean
+Table 22 rows: offline = `offline`, streaming = `stream`, single frame = `current`, reversed = `reverse`, shuffled = mean
 of `shuffle_s0..2`; columns AbsRel / delta1 / TAE (masked) from rows `subset=all, domain=disp, coef=oracle_window`.
 Appendix text: streaming with 32/8/0 context frames = `stream` / `stream_from24` / `stream_from32` and offline on
 `subset=from32`; alignment fitted on the first 1/8/32 scored frames = `coef=prefix_1/8/32` of `offline`, `subset=all`.

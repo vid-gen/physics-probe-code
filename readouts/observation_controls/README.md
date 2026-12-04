@@ -1,6 +1,6 @@
-# Readouts: observation controls (Figure 5, Table 19)
+# Readouts: observation controls (Figure 5, Table 18)
 
-Readout heads behind every Fixed / Refit cell of Figure 5 and Table 19 (six control models: DINOv3 ViT-L/16,
+Readout heads behind every Fixed / Refit cell of Figure 5 and Table 18 (six control models: DINOv3 ViT-L/16,
 V-JEPA 2.1 ViT-L, Qwen3-VL-8B vision tower before the merger, VGGT-1B, LTX-2.5, Cosmos-Predict2.5-2B post-trained).
 The paper reports the MLP readouts; the ridge readouts trained in the same runs are included for completeness.
 

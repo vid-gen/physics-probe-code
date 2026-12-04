@@ -1,6 +1,6 @@
 """Level-1 replay for the visual object-property, readout, layer and model-size results.
 
-Recomputes every owned number of Tables 2, 10, 20 and Figures 2, 4, 11 from the released
+Recomputes every owned number of Tables 2, 10, 19 and Figures 2, 4, 11 from the released
 per-sample prediction files (and, where no per-sample file exists for a layer, from the
 released per-layer result file). The LTX-2.5 material panels use the full-PACO run.
 
@@ -115,12 +115,12 @@ PRINTED = {'DINOv3 ViT-L/16': (1, .81, .55), 'SAM3': (2, .77, .57), 'Qwen3-VL-8B
            'Video Depth Anything-B': (15, .61, .46), 'WoW-1-Wan-1.3B': (16, .62, .51)}
 nd = sum(1 for d in derived if (d['rank'], d['mass_retained'], d['material_retained']) != PRINTED[d['model']])
 
-t20 = {}
+final_block_scores = {}
 for r in rows:
-    if r['item'] == 'Table 20' or r['item'].startswith('Figure 2 (LTX'): t20.setdefault(r['row'], {})[r['col']] = r['replay']
+    if r['item'] == 'Table 19' or r['item'].startswith('Figure 2 (LTX'): final_block_scores.setdefault(r['row'], {})[r['col']] = r['replay']
 corr = {}
 for panel, a, b in [('mass', 'Mass Ridge', 'Mass MLP'), ('material', 'Material LDA', 'Material MLP'), ('mean speed', 'Mean speed Ridge', 'Mean speed MLP'), ('friction', 'Friction Ridge', 'Friction MLP')]:
-    pairs = [(scores[a], scores[b]) for scores in t20.values() if a in scores and b in scores]
+    pairs = [(scores[a], scores[b]) for scores in final_block_scores.values() if a in scores and b in scores]
     if panel != 'material':
         pairs = [(round(x, 4), round(y, 4)) for x, y in pairs]
     xs, ys = zip(*pairs)
@@ -137,7 +137,7 @@ def group(name, sel, note):
                      status='pass' if all(r['matches_paper_at_printed_precision'] for r in g if r['paper'] is not None) and max(r['abs_err_vs_original'] for r in g) < 1e-9 else 'check', note=note))
 group('Table 2 (mass ridge, material LDA, constant baseline)', lambda r: r['item'] == 'Table 2', 'per-image / per-pair predictions; LTX-2.5 mass and four PACO material rows are in the full-PACO supplement')
 group('Table 10 (ABO material pairs, LDA)', lambda r: r['item'] == 'Table 10', 'per-pair predictions')
-group('Table 20 (final-block linear and MLP readouts)', lambda r: r['item'] == 'Table 20', 'final-block ridge for Genesis and some LDA cells from per-layer result files')
+group('Table 19 (final-block linear and MLP readouts)', lambda r: r['item'] == 'Table 19', 'final-block ridge for Genesis and some LDA cells from per-layer result files')
 group('Figure 2 LTX-2.5 mass and material points', lambda r: r['item'].startswith('Figure 2 (LTX'),
       'ABO random-split mass and full-PACO S1 material readouts at block 48')
 group('Figures 4 and 11 (model size, final block)', lambda r: r['item'] == 'Figure 4/11', 'compared with the values recomputed from the original run files; printed numbers do not exist (plotted points)')

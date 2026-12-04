@@ -1,5 +1,5 @@
 """Aggregation of the VDA-B native-depth evaluation: reads OUT/<variant>/<seq>/seq_summary.csv and writes the
-concatenated summary.csv (all rows) plus the dataset means used in Table 23 and in the appendix text.
+concatenated summary.csv (all rows) plus the dataset means used in Table 22 and in the appendix text.
 
 load(), get() and dmean() are the functions of the original aggregation script, unchanged; the original script
 additionally rendered an internal Markdown report, which is omitted here. The dataset-mean CSV writer at the end is

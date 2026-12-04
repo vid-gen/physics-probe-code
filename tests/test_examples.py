@@ -42,7 +42,7 @@ class Examples(unittest.TestCase):
         report = json.loads((self.work/'obs/summary.json').read_text())
         self.assertEqual(report['source_cells'], 966)
         self.assertLess(report['source_max_abs_error'], 1e-9)
-        self.assertEqual(report['table19'], {'exact':648,'rounding':0,'mismatch':0})
+        self.assertEqual(report['table18'], {'exact':648,'rounding':0,'mismatch':0})
         self.assertEqual(report['figure5'], {'exact':45,'rounding':3,'mismatch':0})
         after = {p.name:p.read_bytes() for p in (DATA/'observation_controls').iterdir() if p.is_file()}
         self.assertEqual(before, after)
@@ -82,7 +82,7 @@ class Examples(unittest.TestCase):
 
     def test_unexpected_table_disagreement_fails(self):
         inputs = self.work/'input';shutil.copytree(DATA/'observation_controls', inputs)
-        p = inputs/'paper_values_table19.csv'
+        p = inputs/'paper_values_table18.csv'
         with p.open(encoding='utf-8', newline='') as f:
             reader = csv.DictReader(f);fields=reader.fieldnames;rows=list(reader)
         rows[0]['paper_value'] = str(float(rows[0]['paper_value'])+0.1)
@@ -91,7 +91,7 @@ class Examples(unittest.TestCase):
         result=self.run_example('replay_observation_controls.py','--data-dir',inputs,'--output-dir',self.work/'out')
         self.assertEqual(result.returncode,1,result.stderr+result.stdout)
         report=json.loads((self.work/'out/summary.json').read_text())
-        self.assertEqual(report['table19']['mismatch'],1)
+        self.assertEqual(report['table18']['mismatch'],1)
         self.assertFalse(report['passed'])
 
     def test_output_cannot_overwrite_input_directory(self):

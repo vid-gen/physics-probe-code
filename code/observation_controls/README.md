@@ -1,4 +1,4 @@
-# Code: observation controls (Figure 5, Table 19, Sec. 4 "Temporal Cues" and "Viewpoint, shape, and object identity", Appendix F observation controls)
+# Code: observation controls (Figure 5, Table 18, Sec. 4 "Temporal Cues" and "Viewpoint, shape, and object identity", Appendix F observation controls)
 
 - `project/` - the code that produced the results, copied from the original run folders with the original layout (folder names
   translated to ASCII English). Only path parameterisation (`DATA_ROOT`, see RUN_COMMANDS.md) and sanitisation were applied; the logic is unchanged.

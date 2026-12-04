@@ -1,4 +1,4 @@
-"""Level-1 replay for Genesis physical states / dynamical parameters (Tables 3, 8, 14, 15).
+"""Level-1 replay for Genesis physical states / dynamical parameters (Tables 4, 8, 13, 14).
 
 Recomputes every paper number of these tables from the released per-sample predictions and manifest,
 using the released readout math (data_generation/high_contrast_motion/probe_math.py), and the
@@ -9,6 +9,7 @@ Outputs: replay_cells.csv (cell-level), replay_errors.csv (summary per item).
 import csv, importlib.util, json, os, sys
 from collections import defaultdict
 import numpy as np
+from prediction_files import prediction_file
 from scipy.stats import rankdata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +24,7 @@ B = 1000
 def main():
     paper = list(csv.DictReader(open(f'{HERE}/paper_values.csv')))
     P = defaultdict(lambda: defaultdict(lambda: ([], [])))
-    for r in csv.DictReader(open(f'{REL}/predictions/{A}/table3_table14_per_sample_predictions.csv')):
+    for r in csv.DictReader(open(prediction_file(f'{REL}/predictions/{A}', 'states'))):
         if r['split'] == 'test':
             t, p = P[(r['model'], r['task'], r['target'])][int(r['partition_seed'])]
             t.append(float(r['truth'])); p.append(float(r['prediction']))
@@ -35,20 +36,20 @@ def main():
     for r in idx: summ[(r['model'], r['task'], r['target'])].append(float(r['test_r2']))
     cells = []
     for p in paper:
-        if p['table'] in ('Table 14', 'Table 3') and p['task']:
+        if p['table'] in ('Table 13', 'Table 4') and p['task']:
             k = (p['model'], p['task'], p['target']); v = val[k]; s = float(np.mean(summ[k]))
             cells.append(dict(p, replay_value=v, original_summary_value=s, abs_err_vs_paper=abs(round(v, 3) - float(p['paper_value'])),
                               abs_err_vs_summary=abs(v - s), status='exact' if abs(round(v, 3) - float(p['paper_value'])) < 1e-9 else 'mismatch'))
     models = []
     for p in paper:
-        if p['model'] and p['model'] not in models and p['table'] == 'Table 3': models.append(p['model'])
-    t3 = [c for c in cells if c['table'] == 'Table 3']
+        if p['model'] and p['model'] not in models and p['table'] == 'Table 4': models.append(p['model'])
+    summary_cells = [c for c in cells if c['table'] == 'Table 4']
     rows3 = []
-    for c in t3:
+    for c in summary_cells:
         if c['row'] not in rows3: rows3.append(c['row'])
     groups = {'Group rank: Physical states (6 targets)': rows3[:6], 'Group rank: Dynamical parameters (5 targets)': rows3[6:]}
     for g, rs in groups.items():
-        V = np.array([[round(next(c['replay_value'] for c in t3 if c['row'] == r and c['model'] == m), 3) for m in models] for r in rs])
+        V = np.array([[round(next(c['replay_value'] for c in summary_cells if c['row'] == r and c['model'] == m), 3) for m in models] for r in rs])
         mean = np.vstack([rankdata(-x, method='average') for x in V]).mean(0)
         final = rankdata(np.round(mean, 9), method='min')
         for m, f in zip(models, final):
@@ -58,7 +59,7 @@ def main():
     man = list(csv.DictReader(open(f'{REL}/manifests/{A}/genesis_main_manifest.csv')))
     ntest = {(t, s): len({r['group'] for r in man if r['task'] == t and r['split_' + str(s)] == 'test'}) for t in TASKS_CI for s in SEEDS}
     D = defaultdict(lambda: defaultdict(list))
-    for r in csv.DictReader(open(f'{REL}/predictions/{A}/table15_direction_per_sample_predictions.csv')):
+    for r in csv.DictReader(open(prediction_file(f'{REL}/predictions/{A}', 'direction'))):
         if r['split'] == 'test':
             D[r['model']][int(r['partition_seed'])].append(r)
     const_mae = []
@@ -81,7 +82,7 @@ def main():
         bs = np.array([np.nanmean([PM.angular_errors(y[dr[b]], p[dr[b]]).mean() for y, p, dr in seeds]) for b in range(B)])
         lo, hi = np.nanquantile(bs, [.025, .975])
         for k, v in (('MAE', point), ('CI low', lo), ('CI high', hi)):
-            pp = next(x for x in paper if x['table'] == 'Table 15' and x['model'] == m and x['row'] == k)
+            pp = next(x for x in paper if x['table'] == 'Table 14' and x['model'] == m and x['row'] == k)
             e = abs(round(float(v), 3) - float(pp['paper_value']))
             cells.append(dict(pp, replay_value=float(v), original_summary_value='', abs_err_vs_paper=e, abs_err_vs_summary='', status='exact' if e < 1e-9 else 'mismatch'))
     for pp in [x for x in paper if x['table'] == 'Table 8']:
@@ -96,8 +97,8 @@ def main():
     for c in cells: items[c['table'] + (' ranks' if 'rank' in c['row'] else '')].append(c)
     with open(f'{HERE}/replay_errors.csv', 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['item', 'level', 'n_samples', 'max_abs_err', 'metric_paper', 'metric_replay', 'status', 'note'])
-        npred = {'Table 14': 'test rows of 10 models x 26 targets x 3 partitions', 'Table 3': 'subset of Table 14 predictions', 'Table 3 ranks': 'computed from printed values',
-                 'Table 15': 'test rows of 6 models x 3 partitions (128 each)', 'Table 8': '1332 manifest rows'}
+        npred = {'Table 13': 'test rows of 10 models x 26 targets x 3 partitions', 'Table 4': 'subset of Table 13 predictions', 'Table 4 ranks': 'computed from printed values',
+                 'Table 14': 'test rows of 6 models x 3 partitions (128 each)', 'Table 8': '1332 manifest rows'}
         for it, cs in items.items():
             ok = sum(c['status'] == 'exact' for c in cs)
             me = max(float(c['abs_err_vs_paper']) for c in cs)

@@ -3,47 +3,47 @@ Table 5,dinov3_vitl16_frame IntPhys2 OP,240,0.492,0.492176,0.492176,0.0,exact
 Table 5,dinov3_vitl16_frame IntPhys2 PC,240,0.487,0.487361,0.487361,0.0,exact
 Table 5,dinov3_vitl16_frame IntPhys2 STC,240,0.522,0.52162,0.52162,0.0,exact
 Table 5,dinov3_vitl16_frame IntPhys2 NP,292,0.518,0.518437,0.518437,0.0,exact
-Table 18,dinov3_vitl16_frame Mean linear,1012,0.511,0.511311,0.511311,0.0,exact
-Table 18,dinov3_vitl16_frame Stats MLP,1012,0.499,0.499202,0.499202,0.0,exact
-Table 18,dinov3_vitl16_frame LSE,1012,0.506,0.505779,0.505779,0.0,exact
-Table 18,dinov3_vitl16_frame Attention,1012,0.504,0.503916,0.503916,0.0,exact
+Table 17,dinov3_vitl16_frame Mean linear,1012,0.511,0.511311,0.511311,0.0,exact
+Table 17,dinov3_vitl16_frame Stats MLP,1012,0.499,0.499202,0.499202,0.0,exact
+Table 17,dinov3_vitl16_frame LSE,1012,0.506,0.505779,0.505779,0.0,exact
+Table 17,dinov3_vitl16_frame Attention,1012,0.504,0.503916,0.503916,0.0,exact
 Table 5,vjepa21_vitl IntPhys2 OP,240,0.707,0.706667,0.706667,0.0,exact
 Table 5,vjepa21_vitl IntPhys2 PC,240,0.714,0.714167,0.714167,0.0,exact
 Table 5,vjepa21_vitl IntPhys2 STC,240,0.7,0.700486,0.700486,0.0,exact
 Table 5,vjepa21_vitl IntPhys2 NP,292,0.547,0.547351,0.547351,0.0,exact
-Table 18,vjepa21_vitl Mean linear,1012,0.564,0.563906,0.563906,0.0,exact
-Table 18,vjepa21_vitl Stats MLP,1012,0.5,0.499615,0.499615,0.0,exact
-Table 18,vjepa21_vitl LSE,1012,0.666,0.665938,0.665938,0.0,exact
-Table 18,vjepa21_vitl Attention,1012,0.596,0.595993,0.595993,0.0,exact
+Table 17,vjepa21_vitl Mean linear,1012,0.564,0.563906,0.563906,0.0,exact
+Table 17,vjepa21_vitl Stats MLP,1012,0.5,0.499615,0.499615,0.0,exact
+Table 17,vjepa21_vitl LSE,1012,0.666,0.665938,0.665938,0.0,exact
+Table 17,vjepa21_vitl Attention,1012,0.596,0.595993,0.595993,0.0,exact
 Table 5,qwen3vl_8b_vis IntPhys2 OP,240,0.504,0.504352,0.504352,0.0,exact
 Table 5,qwen3vl_8b_vis IntPhys2 PC,240,0.516,0.516042,0.516042,0.0,exact
 Table 5,qwen3vl_8b_vis IntPhys2 STC,240,0.513,0.512778,0.512778,0.0,exact
 Table 5,qwen3vl_8b_vis IntPhys2 NP,292,0.54,0.539516,0.539516,0.0,exact
-Table 18,qwen3vl_8b_vis Mean linear,1012,0.51,0.510445,0.510445,0.0,exact
-Table 18,qwen3vl_8b_vis Stats MLP,1012,0.5,0.500217,0.500217,0.0,exact
-Table 18,qwen3vl_8b_vis LSE,1012,0.519,0.519241,0.519241,0.0,exact
-Table 18,qwen3vl_8b_vis Attention,1012,0.603,0.603065,0.603065,0.0,exact
+Table 17,qwen3vl_8b_vis Mean linear,1012,0.51,0.510445,0.510445,0.0,exact
+Table 17,qwen3vl_8b_vis Stats MLP,1012,0.5,0.500217,0.500217,0.0,exact
+Table 17,qwen3vl_8b_vis LSE,1012,0.519,0.519241,0.519241,0.0,exact
+Table 17,qwen3vl_8b_vis Attention,1012,0.603,0.603065,0.603065,0.0,exact
 Table 5,vggt_1b_frame IntPhys2 OP,240,0.503,0.503472,0.503472,0.0,exact
 Table 5,vggt_1b_frame IntPhys2 PC,240,0.503,0.50287,0.50287,0.0,exact
 Table 5,vggt_1b_frame IntPhys2 STC,240,0.518,0.518356,0.518356,0.0,exact
 Table 5,vggt_1b_frame IntPhys2 NP,292,0.549,0.548586,0.548586,0.0,exact
-Table 18,vggt_1b_frame Mean linear,1012,0.505,0.505398,0.505398,0.0,exact
-Table 18,vggt_1b_frame Stats MLP,1012,0.501,0.501174,0.501174,0.0,exact
-Table 18,vggt_1b_frame LSE,1012,0.519,0.519116,0.519116,0.0,exact
-Table 18,vggt_1b_frame Attention,1012,0.523,0.523113,0.523113,0.0,exact
+Table 17,vggt_1b_frame Mean linear,1012,0.505,0.505398,0.505398,0.0,exact
+Table 17,vggt_1b_frame Stats MLP,1012,0.501,0.501174,0.501174,0.0,exact
+Table 17,vggt_1b_frame LSE,1012,0.519,0.519116,0.519116,0.0,exact
+Table 17,vggt_1b_frame Attention,1012,0.523,0.523113,0.523113,0.0,exact
 Table 5,ltx25_22b IntPhys2 OP,240,0.751,0.75125,0.75125,0.0,exact
 Table 5,ltx25_22b IntPhys2 PC,240,0.749,0.749144,0.749144,0.0,exact
 Table 5,ltx25_22b IntPhys2 STC,240,0.77,0.769931,0.769931,0.0,exact
 Table 5,ltx25_22b IntPhys2 NP,292,0.552,0.552324,0.552324,0.0,exact
-Table 18,ltx25_22b Mean linear,1012,0.639,0.63865,0.63865,0.0,exact
-Table 18,ltx25_22b Stats MLP,1012,0.505,0.505222,0.505222,0.0,exact
-Table 18,ltx25_22b LSE,1012,0.707,0.707188,0.707188,0.0,exact
-Table 18,ltx25_22b Attention,1012,0.769,0.769273,0.769273,0.0,exact
+Table 17,ltx25_22b Mean linear,1012,0.639,0.63865,0.63865,0.0,exact
+Table 17,ltx25_22b Stats MLP,1012,0.505,0.505222,0.505222,0.0,exact
+Table 17,ltx25_22b LSE,1012,0.707,0.707188,0.707188,0.0,exact
+Table 17,ltx25_22b Attention,1012,0.769,0.769273,0.769273,0.0,exact
 Table 5,cosmos25_2b IntPhys2 OP,240,0.747,0.746759,0.746759,0.0,exact
 Table 5,cosmos25_2b IntPhys2 PC,240,0.786,0.785532,0.785532,0.0,exact
 Table 5,cosmos25_2b IntPhys2 STC,240,0.745,0.744838,0.744838,0.0,exact
 Table 5,cosmos25_2b IntPhys2 NP,292,0.585,0.584975,0.584975,0.0,exact
-Table 18,cosmos25_2b Mean linear,1012,0.621,0.62081,0.62081,0.0,exact
-Table 18,cosmos25_2b Stats MLP,1012,0.513,0.51294,0.51294,0.0,exact
-Table 18,cosmos25_2b LSE,1012,0.716,0.716402,0.716402,0.0,exact
-Table 18,cosmos25_2b Attention,1012,0.757,0.756765,0.756765,0.0,exact
+Table 17,cosmos25_2b Mean linear,1012,0.621,0.62081,0.62081,0.0,exact
+Table 17,cosmos25_2b Stats MLP,1012,0.513,0.51294,0.51294,0.0,exact
+Table 17,cosmos25_2b LSE,1012,0.716,0.716402,0.716402,0.0,exact
+Table 17,cosmos25_2b Attention,1012,0.757,0.756765,0.756765,0.0,exact

@@ -1,4 +1,4 @@
-# Physion++ readouts (Tables 9 and 16)
+# Physion++ readouts (Tables 9 and 15)
 
 One directory per encoder used in the paper: `vjepa2_vitl_256` (V-JEPA 2 ViT-L, 256-resolution checkpoint, 384-pixel
 input), `vjepa21_vitl` (V-JEPA 2.1 ViT-L), `videomaev2_g` (VideoMAEv2 ViT-g), `videoprism_l` (VideoPrism Large),
