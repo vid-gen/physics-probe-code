@@ -351,8 +351,6 @@ manifests/visual_properties_layers_scale/abo_material_pairs.parquet,2243091,arti
 manifests/visual_properties_layers_scale/canon/features/material_pair/abo/vitl16/index.parquet,203129,artifacts,manifests-001.zip
 manifests/visual_properties_layers_scale/canon/features/material_pair/paco/vitl16/index.parquet,1717048,artifacts,manifests-001.zip
 manifests/visual_properties_layers_scale/genesis_friction_samples_and_splits.csv,12822,artifacts,manifests-001.zip
-manifests/visual_properties_layers_scale/paco_ltx25_layerwise_own_subset_test_instances.csv,83642,artifacts,manifests-001.zip
-manifests/visual_properties_layers_scale/paco_ltx25_layerwise_own_subset_test_pairs.csv,3316021,artifacts,manifests-001.zip
 paco_material_abo_mass/code/shared/data/manifests/abo_mass136.parquet,500188,artifacts,manifests-001.zip
 paco_material_abo_mass/code/shared/data/manifests/material_invalid_union_v2.json,286643,artifacts,manifests-001.zip
 paco_material_abo_mass/code/shared/data/manifests/material_pair_paco.parquet,1380571,artifacts,manifests-001.zip
