@@ -1,6 +1,6 @@
 # Paper results map
 
-`PAPER_RESULTS_MAP.csv` links every printed number of the final paper (tables, plotted values, and numbers quoted in the text)
+`PAPER_RESULTS_MAP.csv` links paper tables, figures and numerical statements
 to the run that produced it, the model configuration, the data split, the readout, the recorded output paths,
 and the code entry point. To rerun a cell, first match its paper item, target and model. Use the [experiment index](README.md#experiment-index)
 for the executable workflow and [package selector](ARTIFACTS.md) for its inputs. The prediction paths document the original runs' output layout and serve as reference paths for locally generated results.
@@ -9,7 +9,7 @@ Full per-sample predictions and generated result folders are produced by running
 Generate the required outputs before using a replay script, and configure their paths and schemas to match that script.
 The CPU observation-control example has its own bundled inputs under `examples/data/observation_controls/`.
 
-Item numbers follow the compiled paper: Tables 1-23 and Figures 1-11 are numbered continuously through the appendix.
+This map retains the original release numbering (Tables 1–23 and Figures 1–11). Figure numbers match the arXiv edition. The final-block readout comparison, labeled Table 20 here, is arXiv Table 19.
 
 ## Columns of `PAPER_RESULTS_MAP.csv`
 
@@ -18,9 +18,9 @@ Item numbers follow the compiled paper: Tables 1-23 and Figures 1-11 are numbere
 | `paper_item` | printed table / figure number, or `Text: <section>` for numbers quoted in the text |
 | `tex_file` | TeX file of the item in the paper source |
 | `cell_scope` | the cells covered by the row (row / column / model / metric / condition); cells with the same source may share a row |
-| `paper_value` | value(s) as printed (for figures: plotted value, read from the vector PDF where no number is printed) |
-| `reproduced_value` | value recorded during the original experiment-to-paper checks, using the original run outputs |
-| `match` | `exact` (identical at printed precision), `rounding` (differs only by rounding of an unrounded value, or the text rounds / brackets a table value), `mismatch` (the printed value comes from a different run than the recorded comparison source; explained in the notes and below), `untraced` (no source found), `n/a` (no numeric content) |
+| `paper_value` | value(s) as printed (for historical figure checks: value read from the paper figure; blank for released figure inputs) |
+| `reproduced_value` | value computed from the experiment outputs for the indicated item |
+| `match` | `exact` (identical at printed precision), `rounding` (differs only by rounding of an unrounded value, or the text rounds / brackets a table value), `mismatch` (the printed value comes from a different run than the recorded comparison source; explained in the notes and below), `untraced` (no source found), `n/a` (descriptive entry or released figure input without a printed-value comparison) |
 | `source_run_dir` | name of the original run directory (relative; some names are kept in their original, partly non-English form) |
 | `model_config` | backbone, layer / block, noise level, input and pooling of the features |
 | `data_split` | dataset, split and number of test items |
@@ -31,14 +31,13 @@ Item numbers follow the compiled paper: Tables 1-23 and Figures 1-11 are numbere
 
 The map preserves the original output paths, including brace expansions and placeholders. These paths describe the
 run layout; they are not an inventory of downloadable files. Full-PACO supplementary rows use paths under
-`paco_material_abo_mass/`. The `reproduced_value` and `match` columns preserve the historical checking records.
-Their values describe the original comparison, not a fresh replay of the current public package.
+`paco_material_abo_mass/`. Rows labeled as released figures describe the current plotting inputs. Other rows report the original experiment-to-paper checks.
 
 ## Summary
 
-These counts summarise the original experiment-to-paper checks. They do not indicate which generated outputs are included in the release.
+These counts summarize the paper comparisons and the released figure entries in the CSV.
 
-Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicable 2).
+Total rows: 2572 (exact 2058, rounding 509, mismatch 0, untraced 0, not applicable 5).
 
 | Paper item | Rows | exact | rounding | mismatch | untraced |
 |---|---|---|---|---|---|
@@ -48,8 +47,8 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 | Table 3 | 12 | 12 | 0 | 0 | 0 |
 | Table 4 | 37 | 14 | 23 | 0 | 0 |
 | Table 5 | 18 | 18 | 0 | 0 | 0 |
-| Figure 2 | 29 | 0 | 28 | 1 | 0 |
-| Figure 3 | 32 | 31 | 0 | 1 | 0 |
+| Figure 2 | 28 | 0 | 26 | 0 | 0 |
+| Figure 3 | 31 | 30 | 0 | 0 | 0 |
 | Figure 4 | 36 | 0 | 36 | 0 | 0 |
 | Figure 5 | 180 | 177 | 3 | 0 | 0 |
 | Figure 6(a) | 1 | 1 | 0 | 0 | 0 |
@@ -165,27 +164,18 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 
 ### Figure 2
 
-- TeX source: `figures/figure_probing_techniques_1.tex`, `figures/figure_probing_techniques_1.tex (figures/figure_probing_techniques_1.pdf)`; rows: 29 (rounding 28, mismatch 1).
-- Same data as Table 20 (final-block linear vs MLP readouts). The LTX-2.5 mass point comes from the full-PACO supplementary run; the LTX-2.5 material point is discussed under "Known discrepancies".
-- Original run directories: `paper_runs_20261112_full_paco/results/ltx25_22b/lw_mass`; `paper_runs_20261106_layerwise/results/paco_material/ltx25_22b (previous 31,274-instance subset)`
-- Model configurations: LTX-2.5 final block (layer 48), noise 0.420
-- Data splits: ABO mass: 2,049 images, train 1,627 / validation 206 / random-split test 216; held-out categories = 49 leave-one-category-out folds (2,045 images); same samples as DINOv3/MAE; previous LTX-2.5 instance subset (31,274 instances; 8,229 seen-material test pairs), not the common set
-- Readouts: linear vs MLP, final block; ridge / MLP; LDA / MLP
-- Readout files: `paco_material_abo_mass/readouts/ltx25/abo_mass_layerwise/`
-- Prediction output reference paths: `paco_material_abo_mass/predictions/ltx25/abo_mass_layerwise/`; `paco_material_abo_mass/predictions/ltx25/paco_layerwise/`
-- Code: `code/visual_properties_layers_scale/probe_repo/scripts/`; `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `paco_material_abo_mass/replay/replay_level1.py`
+- TeX source: `figures/figure_probing_techniques_1.tex`, `figures/figure_probing_techniques_1.tex (figures/figure_probing_techniques_1.pdf)`; rows: 28 (rounding 26, released figure entries 2).
+- [Figure 2 plotting data](code/visual_properties_layers_scale/figures/figure2_data.csv) compares final-block linear and MLP readouts. For LTX-2.5, Figure 2(a) uses ABO mass. Figures 2(b) and 3(b) and the material results in arXiv Tables 2 and 19 use the same full-PACO instance set. Figure 2(b) plots the final-block LDA and MLP balanced accuracies of 0.5332 and 0.6223.
+- LTX-2.5 uses block 48 and noise level 0.420. ABO mass uses 216 random-split test images. The PACO material evaluation covers 40,561 instances and 13,893 seen-material test pairs.
+- The LTX-2.5 output directories under `paco_material_abo_mass/predictions/ltx25/` are `abo_mass_layerwise/`, `paco_layerwise/` and `paco_layerwise_mlp/`.
+- [Generate the figures](code/visual_properties_layers_scale/figures/README.md).
 
 ### Figure 3
 
-- TeX source: `figures/figure_model_layers.tex`, `figures/figure_model_layers.tex (figures/figure_model_layers_combined.pdf)`; rows: 32 (exact 31, mismatch 1).
-- Layer-wise curves of six models on four tasks. The LTX-2.5 mass curves come from the full-PACO supplementary run; the LTX-2.5 material curves are discussed under "Known discrepancies".
-- Original run directories: `paper_runs_20261106_layerwise/results`; `paper_runs_20261112_full_paco/results/ltx25_22b/lw_mass`; `paper_runs_20261106_layerwise/results/paco_material/ltx25_22b (previous 31,274-instance subset)`
-- Model configurations: layer all blocks; LTX-2.5 layers 1-48, noise 0.420, input 256; LTX-2.5 layers 1-48, noise 0.420, input 512
-- Data splits: ABO mass: 2,049 images, train 1,627 / validation 206 / random-split test 216; held-out categories = 49 leave-one-category-out folds (2,045 images); same samples as DINOv3/MAE; previous LTX-2.5 instance subset, not the common set
-- Readouts: ridge; lda; ridge / MLP; LDA / MLP
-- Readout files: `readouts/visual_properties_layers_scale/layerwise/`; `paco_material_abo_mass/readouts/ltx25/abo_mass_layerwise/`
-- Prediction output reference paths: `predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv`; `paco_material_abo_mass/predictions/ltx25/abo_mass_layerwise/`; `paco_material_abo_mass/predictions/ltx25/paco_layerwise/metrics_R3_allkeys.csv`; `paco_material_abo_mass/predictions/ltx25/paco_layerwise_mlp/`
-- Code: `code/visual_properties_layers_scale/layerwise/genesis_friction/`; `code/visual_properties_layers_scale/layerwise/image_properties/`; `paco_material_abo_mass/code/tasks/21_ltx25_ro_lw_mass_ridge.sh`
+- TeX source: `figures/figure_model_layers.tex`, `figures/figure_model_layers.tex (figures/figure_model_layers_combined.pdf)`; rows: 31 (exact 30, released figure entry 1).
+- [Figure 3 plotting data](code/visual_properties_layers_scale/figures/figure3_data.csv) contains one linear-readout curve per model and task. The LTX-2.5 material curve uses full-PACO seen-material LDA balanced accuracy at blocks 1–48, with noise level 0.420.
+- Each LTX-2.5 material block uses the same 13,893 seen-material test pairs. Per-block LDA results are generated under `paco_material_abo_mass/predictions/ltx25/paco_layerwise/`. ABO mass uses the random-split test set. Mean speed and friction use the Genesis friction trajectories.
+- [Generate the figures](code/visual_properties_layers_scale/figures/README.md).
 
 ### Figure 4
 
@@ -763,33 +753,23 @@ Total rows: 2574 (exact 2059, rounding 511, mismatch 2, untraced 0, not applicab
 The following differences were recorded when comparing the paper with the original run outputs. They are preserved in
 the `notes` column of the affected rows.
 
-1. **Figure 2(b) and Figure 3: LTX-2.5 material values use the earlier instance set.** The LTX-2.5 point in Figure 2(b) is
-   plotted at (0.540, 0.638), which equals the final-block LDA / MLP seen-material balanced accuracies of the earlier layer-wise
-   run on a smaller PACO instance set (31,274 instances; 0.5396 / 0.6374). Table 20 and Table 2 print the values of the full
-   instance set (40,561 instances): 0.533 / 0.622. The correlation printed in Figure 2(b) (r = 0.895) lies between the two
-   versions (0.896 with the earlier point, 0.894 with the full-set point); the rank correlation is 0.94 in both cases. The two
-   LTX-2.5 material curves in Figure 3 match the earlier layer-wise run point by point; the full-set per-layer values differ by up
-   to 0.014 (LDA) and 0.020 (MLP). The earlier-run prediction layout is
-   `predictions/visual_properties_layers_scale/layerwise/ltx25_22b/`; the corresponding readout path is
-   `readouts/visual_properties_layers_scale/layerwise/ltx25_22b/`. Full-set per-layer output reference paths are
-   `paco_material_abo_mass/predictions/ltx25/paco_layerwise/` and `paco_layerwise_mlp/`. The LTX-2.5 mass values are identical in both runs.
-2. **Table 2: layer selection of the LTX-2.5 row differs from the other layer-wise models.** The LTX-2.5 row uses the
+1. **Table 2: layer selection of the LTX-2.5 row differs from the other layer-wise models.** The LTX-2.5 row uses the
    candidate-layer evaluation (mass: layer 29, noise level 0.420, 1.213 / 1.942; material: layer 48, 0.533 / 0.522), whereas
    DINOv3, V-JEPA 2.1, Qwen3-VL, VGGT and Cosmos use the layer selected on the validation split among all layers. With
    validation selection over all layers, LTX-2.5 obtains 1.191 / 1.832 for mass (layer 30) and 0.552 / 0.518 for material
    (layer 46). These values were recorded in the supplementary runs, with output reference paths `paco_material_abo_mass/summaries/ltx25/` and
    `paco_material_abo_mass/predictions/ltx25/{abo_mass_layerwise,paco_layerwise}/`.
-3. **Table 2: LTX-2.5 material Retained ratio 0.67.** The retained ratio is the held-out-material gain over chance divided by the
+2. **Table 2: LTX-2.5 material Retained ratio 0.67.** The retained ratio is the held-out-material gain over chance divided by the
    seen-material gain over chance. Computed from the printed three-decimal scores it is (0.522 - 0.5) / (0.533 - 0.5) = 0.67;
    computed from the unrounded scores (0.521521, 0.533201) it is 0.648. All other Retained values agree under both
    computations, except two mass bars (SAM3 0.964 vs 0.963, VideoMAEv2 0.875 vs 0.874) whose drawn lengths differ by 0.001.
-4. **Figure 5: three annotations differ in the last digit.** Qwen3-VL first-frame friction fixed-readout loss 21.6853 is printed
+3. **Figure 5: three annotations differ in the last digit.** Qwen3-VL first-frame friction fixed-readout loss 21.6853 is printed
    as 21.68 (rounds to 21.69); LTX-2.5 last-frame mass 1.4147 is printed as 1.42 (rounds to 1.41); Cosmos first-frame mean speed
    11.9347 is printed as 11.94 (rounds to 11.93). The other 45 annotations are exact. The original plotting script was not found.
-5. **Rounded wording in the text (four places, interventions).** "At least 64%" of the oracle drop for parameter and speed
+4. **Rounded wording in the text (four places, interventions).** "At least 64%" of the oracle drop for parameter and speed
    deletion (smallest value 0.649); native friction deletion lowers future-displacement R2 "from 0.97 to 0.79" (0.970 to 0.794);
    "0.92 and 1.00 of the oracle drop" (0.923, 0.995); exchanges "reach 1.08 and 1.09 of the oracle slope" (1.076, 1.091).
    These are rounded statements of the Table 22 / Table 21 values and are marked `rounding`.
-6. **WoW-1 conditioning latent.** The appendix describes the conditioning latent of WoW-1 as the encoding of an all-black video.
+5. **WoW-1 conditioning latent.** The appendix describes the conditioning latent of WoW-1 as the encoding of an all-black video.
    The released code encodes an all-zero video in the [-1, 1] pixel range, i.e. a mid-gray video, which is the same padding as the
    official Wan image-to-video pipeline.

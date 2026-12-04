@@ -5,12 +5,12 @@ mass,Qwen3-VL-8B (visual),0.774,0.5862,2.0,3.0,predictions/visual_properties_lay
 mass,LTX-2.5,1.5768,1.1097,6.0,6.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
 mass,VGGT-1B,1.0326,0.7517,4.0,4.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
 mass,Cosmos-Predict2.5-2B,1.5347,1.0645,5.0,5.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
-material,DINOv3 ViT-L/16,0.834,0.8782,1.0,1.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
-material,V-JEPA 2.1 ViT-L,0.7882,0.8524,2.0,3.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
-material,Qwen3-VL-8B (visual),0.7062,0.8583,3.0,2.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
-material,LTX-2.5,0.5396,0.6374,6.0,6.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
-material,VGGT-1B,0.5965,0.7844,4.0,4.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
-material,Cosmos-Predict2.5-2B,0.5922,0.7078,5.0,5.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
+material,DINOv3 ViT-L/16,0.8339977327407783,0.8782045211060439,1.0,1.0,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,V-JEPA 2.1 ViT-L,0.7881536451719009,0.8523652285943739,2.0,3.0,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Qwen3-VL-8B (visual),0.7061733988678542,0.8583386579509833,3.0,2.0,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,LTX-2.5,0.5332013051972468,0.622331809088998,6.0,6.0,results/ltx25_22b/summary/lw_paco_full_long.csv
+material,VGGT-1B,0.5965476831530313,0.7844329787861928,4.0,4.0,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
+material,Cosmos-Predict2.5-2B,0.592213677182607,0.7077949065873617,5.0,5.0,predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv
 speed_mean,DINOv3 ViT-L/16,0.9878,0.9925,6.0,5.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
 speed_mean,V-JEPA 2.1 ViT-L,0.9927,0.994,4.0,3.5,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)
 speed_mean,Qwen3-VL-8B (visual),0.9905,0.9902,5.0,6.0,predictions/visual_properties_layers_scale/layerwise/<model>/ (final block)

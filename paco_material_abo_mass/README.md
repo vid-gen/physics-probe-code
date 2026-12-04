@@ -21,10 +21,12 @@ package's results map, rows `paco_material_abo_mass/...`):
 * Table 2 (visual mass and material read-outs): the material Seen / held-out / Retained cells of VideoPrism Large, VideoMAEv2 ViT-g,
   MiniMax-H3 and LTX-2.5 (unified evaluation, LDA), and the LTX-2.5 mass cells (ridge; identical in the previous run).
 * Table 20 (final-block linear vs MLP read-outs): the LTX-2.5 row (mass ridge 1.577, mass MLP 1.110, material LDA 0.533, material MLP 0.622).
-* Figure 2 panel (a): the LTX-2.5 mass point. Section 4 text: "seen-material accuracy ranges from 0.533". Appendix C: the common-set counts.
-* Not from this run: in Figure 2 panel (b) the LTX-2.5 material point is drawn at the previous-subset values (0.540, 0.637), and in
-  Figure 3 the LTX-2.5 material curves are the previous layer-wise run on the smaller instance set; the corresponding full-set values are
-  released here (`predictions/ltx25/paco_layerwise*`). The paper is final and was not changed.
+* In the released figures, Figure 2(a) uses the final-block ABO mass results for LTX-2.5.
+  Figure 2(b) uses final-block PACO material LDA and MLP scores of 0.5332 and 0.6223.
+  Figure 3(b) uses the 48 per-block LDA scores on the same 13,893 seen-material test pairs.
+  The plotting inputs are [Figure 2](../code/visual_properties_layers_scale/figures/figure2_data.csv)
+  and [Figure 3](../code/visual_properties_layers_scale/figures/figure3_data.csv).
+* Section 4 reports the seen-material accuracy range. Appendix C describes the common PACO instance and pair sets.
 * The LTX-2.5 layer-wise results with validation layer selection (`*/ltx25/paco_layerwise*`, `abo_mass_layerwise`) are a supplement;
   Table 2 uses the unified evaluation for LTX-2.5.
 

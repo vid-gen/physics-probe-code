@@ -1253,27 +1253,30 @@
   "protocol": "in_domain_test"
  },
  {
-  "item": "Figure 2 (LTX-2.5 point, layer-wise run)",
+  "item": "Figure 2 (LTX-2.5 material, release figure)",
   "row": "LTX-2.5",
   "col": "Material LDA",
   "paper": null,
-  "orig": 0.5395693358006562,
-  "file": "predictions/visual_properties_layers_scale/layerwise/ltx25_22b/paco_material_lda_metrics_R3_allkeys.csv",
+  "orig": 0.5332013051972468,
+  "file": "paco_material_abo_mass/predictions/ltx25/paco_layerwise/metrics_R3_allkeys.csv",
   "metric": "csv_select",
   "filters": {
    "key": "L48_s0.420",
    "split_name": "S1",
-   "group": "all"
+   "group": "all",
+   "readout": "R3",
+   "model": "ltx25_22b"
   },
-  "column": "bacc"
+  "column": "bacc",
+  "count_column": "n_pairs"
  },
  {
-  "item": "Figure 2 (LTX-2.5 point, layer-wise run)",
+  "item": "Figure 2 (LTX-2.5 material, release figure)",
   "row": "LTX-2.5",
   "col": "Material MLP",
   "paper": null,
-  "orig": 0.6373940563068561,
-  "file": "predictions/visual_properties_layers_scale/layerwise/ltx25_22b/paco_material_mlp_final_block/L48_s0.420/S1/predictions.parquet",
+  "orig": 0.622331809088998,
+  "file": "paco_material_abo_mass/predictions/ltx25/paco_layerwise_mlp/L48_s0.420/S1/predictions.parquet",
   "metric": "mat_mlp_seen"
  },
  {

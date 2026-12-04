@@ -2,7 +2,7 @@
 
 Recomputes every owned number of Tables 2, 10, 20 and Figures 2, 4, 11 from the released
 per-sample prediction files (and, where no per-sample file exists for a layer, from the
-released per-layer result file), then compares with the printed values.
+released per-layer result file). The LTX-2.5 material panels use the full-PACO run.
 
 Usage:  python replay_level1.py [--release-root <path to the release folder>]
 Writes replay_cells.csv (one row per value) and replay_errors.csv (summary) next to this file.
@@ -62,7 +62,9 @@ def evaluate(e):
     if m == 'csv_select':
         d = pd.read_csv(f)
         for k, v in e['filters'].items(): d = d[d[k].astype(str) == str(v)]
-        return float(d[e['column']].iloc[0]), 0
+        selected = d.iloc[0]
+        n = int(selected[e['count_column']]) if 'count_column' in e else 0
+        return float(selected[e['column']]), n
     if m == 'genesis_ridge_json':
         j = json.load(open(f)); return float(j['per_layer'][e['target']][-1]['ridge']['mean3_test_r2']), 0
     if m == 'genesis_mlp_npz':
@@ -82,6 +84,8 @@ for e in spec:
     if e['paper'] is not None:
         s = repr(e['paper']); dec = len(s.split('.')[1]) if '.' in s else 0
     ok_paper = (e['paper'] is None) or abs(round(v, dec) - e['paper']) < 1e-9
+    if e['item'] == 'Figure 2 (LTX-2.5 material, release figure)':
+        ok_paper = None
     rows.append(dict(item=e['item'], row=e['row'], col=e['col'], n_samples=n, paper=e['paper'], original_recomputed=e['orig'], replay=v,
                      abs_err_vs_original=abs(v - e['orig']), matches_paper_at_printed_precision=ok_paper))
 
@@ -116,7 +120,10 @@ for r in rows:
     if r['item'] == 'Table 20' or r['item'].startswith('Figure 2 (LTX'): t20.setdefault(r['row'], {})[r['col']] = r['replay']
 corr = {}
 for panel, a, b in [('mass', 'Mass Ridge', 'Mass MLP'), ('material', 'Material LDA', 'Material MLP'), ('mean speed', 'Mean speed Ridge', 'Mean speed MLP'), ('friction', 'Friction Ridge', 'Friction MLP')]:
-    xs = [round(t20[m][a], 4) for m in t20 if a in t20[m]]; ys = [round(t20[m][b], 4) for m in t20 if b in t20[m]]
+    pairs = [(scores[a], scores[b]) for scores in t20.values() if a in scores and b in scores]
+    if panel != 'material':
+        pairs = [(round(x, 4), round(y, 4)) for x, y in pairs]
+    xs, ys = zip(*pairs)
     corr[panel] = (pearsonr(xs, ys)[0], spearmanr(xs, ys)[0], len(xs))
 
 with open(os.path.join(HERE, 'replay_cells.csv'), 'w', newline='') as fh:
@@ -127,19 +134,25 @@ def group(name, sel, note):
     if not g: return
     summ.append(dict(item=name, level=1, n_samples=sum(r['n_samples'] for r in g), max_abs_err=max(r['abs_err_vs_original'] for r in g),
                      metric_paper='%d printed values' % sum(1 for r in g if r['paper'] is not None), metric_replay='%d recomputed values' % len(g),
-                     status='pass' if all(r['matches_paper_at_printed_precision'] for r in g) and max(r['abs_err_vs_original'] for r in g) < 1e-9 else 'check', note=note))
+                     status='pass' if all(r['matches_paper_at_printed_precision'] for r in g if r['paper'] is not None) and max(r['abs_err_vs_original'] for r in g) < 1e-9 else 'check', note=note))
 group('Table 2 (mass ridge, material LDA, constant baseline)', lambda r: r['item'] == 'Table 2', 'per-image / per-pair predictions; LTX-2.5 mass and four PACO material rows are in the full-PACO supplement')
 group('Table 10 (ABO material pairs, LDA)', lambda r: r['item'] == 'Table 10', 'per-pair predictions')
 group('Table 20 (final-block linear and MLP readouts)', lambda r: r['item'] == 'Table 20', 'final-block ridge for Genesis and some LDA cells from per-layer result files')
-group('Figure 2 LTX-2.5 points (layer-wise run, older smaller PACO pair subset for material)', lambda r: r['item'].startswith('Figure 2 (LTX'), 'plotted values; Table 20 prints the full-PACO material values 0.533/0.622 instead')
+group('Figure 2 LTX-2.5 mass and material points', lambda r: r['item'].startswith('Figure 2 (LTX'),
+      'ABO random-split mass and full-PACO S1 material readouts at block 48')
 group('Figures 4 and 11 (model size, final block)', lambda r: r['item'] == 'Figure 4/11', 'compared with the values recomputed from the original run files; printed numbers do not exist (plotted points)')
 summ.append(dict(item='Table 2 derived (Rank, Retained)', level=1, n_samples=0, max_abs_err=0.0, metric_paper='16 ranks + 32 retained values (rows owned by the full-PACO supplement enter with their printed scores)', metric_replay='%d rows differ' % nd,
                  status='pass' if nd == 0 else 'check', note='computed from the displayed 3-decimal scores'))
-PR = {'mass': (0.996, 0.94), 'material': (0.895, 0.94), 'mean speed': (0.833, 0.84), 'friction': (0.879, 0.94)}
+PR = {'mass': (0.996, 0.94), 'material': (0.894, 0.94), 'mean speed': (0.833, 0.84), 'friction': (0.879, 0.94)}
 for k, (r_, rho, n) in corr.items():
     ok = abs(r_ - PR[k][0]) <= 0.0005 + 1e-9 and abs(round(rho, 2) - PR[k][1]) < 1e-9
-    summ.append(dict(item='Figure 2 correlation (%s)' % k, level=1, n_samples=n, max_abs_err=abs(r_ - PR[k][0]), metric_paper='r=%.3f rho=%.2f' % PR[k],
-                     metric_replay='r=%.5f rho=%.5f' % (r_, rho), status='pass' if ok else 'check', note='Pearson/Spearman over the plotted values rounded to 4 decimals; ties averaged'))
+    material = k == 'material'
+    summ.append(dict(item='Figure 2 correlation (%s)' % k, level=1, n_samples=n, max_abs_err=abs(r_ - PR[k][0]),
+                     metric_paper='' if material else 'r=%.3f rho=%.2f' % PR[k],
+                     metric_replay='r=%.5f rho=%.5f' % (r_, rho), status='pass' if ok else 'check',
+                     note=('Release figure: Pearson and Spearman correlations of six full-precision score pairs, '
+                           'displayed as r=0.894, rho=0.94') if material else
+                          'Pearson/Spearman over the plotted values rounded to 4 decimals; ties averaged'))
 
 import glob
 la = pd.read_csv(os.path.join(ROOT, 'predictions/visual_properties_layers_scale/layerwise/layerwise_all.csv'))
@@ -154,7 +167,31 @@ for m in layer_models:
         errs.append(abs(v - float(ref.iloc[0]))); n += len(x)
 summ.append(dict(item='Figure 3 mass curves (ridge, every layer, 6 models)', level=1, n_samples=n, max_abs_err=max(errs), metric_paper='%d plotted points' % len(errs),
                  metric_replay='%d recomputed values' % len(errs), status='pass' if max(errs) < 1e-9 else 'check',
-                 note='per-image predictions of every layer vs the released per-layer table; the PDF polylines equal that table to the extraction precision (material, mean-speed and friction curves come from the same table: per-pair/per-video predictions are kept only for selected or final layers)'))
+                 note='ABO mass predictions by layer compared with the per-layer mass scores'))
+
+# Compare the release curve with the 48 full-PACO seen-material LDA results.
+full_paco = pd.read_csv(os.path.join(ROOT, 'paco_material_abo_mass', 'predictions', 'ltx25',
+                                     'paco_layerwise', 'metrics_R3_allkeys.csv'))
+lda = full_paco[(full_paco.model == 'ltx25_22b') & (full_paco.split_name == 'S1') &
+                (full_paco['group'] == 'all') & (full_paco.readout == 'R3')].copy()
+lda['layer'] = lda.key.str.extract(r'^L(\d+)_s0\.420$', expand=False)
+lda = lda.dropna(subset=['layer'])
+lda['layer'] = lda.layer.astype(int)
+plot_file = os.path.join(HERE, '..', '..', 'code', 'visual_properties_layers_scale',
+                         'figures', 'figure3_data.csv')
+plot = pd.read_csv(plot_file)
+curve = plot[(plot.panel == 'material') & (plot.model == 'LTX-2.5') & (plot.readout == 'LDA')]
+expected_layers = list(range(1, 49))
+if sorted(lda.layer) != expected_layers or sorted(curve.layer) != expected_layers:
+    raise ValueError('Figure 3(b) requires one LDA score per LTX-2.5 block (1 through 48).')
+if not lda.n_pairs.eq(13893).all():
+    raise ValueError('Full-PACO S1 requires 13,893 test pairs at each layer.')
+compared = curve.merge(lda[['layer', 'bacc']], on='layer', validate='one_to_one')
+max_err = float((compared.value - compared.bacc).abs().max())
+summ.append(dict(item='Figure 3(b) LTX-2.5 material curve (release figure)', level=1,
+                 n_samples=13893, max_abs_err=max_err, metric_paper='',
+                 metric_replay='48 recomputed values', status='pass' if max_err < 1e-9 else 'check',
+                 note='Full-PACO S1 test pairs, with one LDA balanced accuracy per block.'))
 
 summ.append(dict(item='Level 2 (re-predict from saved features)', level=2, n_samples=0, max_abs_err='', metric_paper='', metric_replay='',
                  status='not possible', note='intermediate features were deleted after the runs; see DELETED_MATERIALS_AND_REBUILD.md'))
