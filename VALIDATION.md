@@ -42,11 +42,12 @@ Find the table or figure, model and target in the [paper-to-code map](PAPER_RESU
 
 ## Run the repository tests
 
-From the repository root, run dependency and unit checks with the same interpreter used for the CPU example.
+From the repository root, install the test dependencies and run dependency and unit checks with the same interpreter used for the CPU example. The tests use pandas, PyArrow, and Pillow to check the ABO image, mask, and manifest preparation.
 
 **Linux or macOS**
 
 ```sh
+.venv/bin/python -m pip install -r requirements-test.txt
 .venv/bin/python -m pip check
 .venv/bin/python -m unittest discover -s tests -v
 ```
@@ -54,6 +55,7 @@ From the repository root, run dependency and unit checks with the same interpret
 **Windows PowerShell**
 
 ```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```

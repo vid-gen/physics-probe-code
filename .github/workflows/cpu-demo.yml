@@ -27,7 +27,8 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             requirements-demo.txt
-      - run: python -m pip install -r requirements.txt
+            requirements-test.txt
+      - run: python -m pip install -r requirements-test.txt
       - run: python -m pip check
       - run: python examples/native_readout.py --output-dir outputs/native
       - run: python examples/replay_observation_controls.py --output-dir outputs/observation

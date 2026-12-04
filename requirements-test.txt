@@ -1,0 +1,5 @@
+# CPU examples and repository tests.
+-r requirements.txt
+pandas==3.0.5
+pyarrow==26.0.1
+Pillow==12.3.0
