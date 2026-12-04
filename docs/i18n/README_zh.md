@@ -2,8 +2,6 @@
 
 # What Do Foundation Models Know About Physics?
 
-**基础模型了解多少物理？从冻结表征中读出物理量，并检验模型如何利用这些信息预测未来。**
-
 [English](../../README.md) | 简体中文
 
 <p>
