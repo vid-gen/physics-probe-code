@@ -43,7 +43,7 @@ SEEDS = (0, 1, 2)
 H_GRID = (256, 1024)
 P_GRID = (0.0, 0.3)
 WD_GRID = (1e-4, 1e-2)
-OUT = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise/results/paco_material"
+OUT = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs/results/paco_material"
 LOCKS = mlib.M / "locks"
 
 

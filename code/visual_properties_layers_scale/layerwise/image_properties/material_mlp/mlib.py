@@ -15,8 +15,8 @@ import numpy as np
 
 ROOT = Path(os.environ.get("MASS_PROBE_ROOT", os.environ.get("DATA_ROOT", "")))
 C_REPO = Path(os.environ.get("PROBE_REPO", ""))
-M = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise/H/material_mlp"
-FEAT = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise/features"
+M = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs/H/material_mlp"
+FEAT = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs/features"
 V2 = C_REPO / "results/v2_fair"
 CANON = {ds: Path(os.environ.get("CANON_ROOT", str(ROOT / "canon"))) / f"features/material_pair/{ds}/vitl16/index.parquet"
          for ds in ("abo", "paco")}

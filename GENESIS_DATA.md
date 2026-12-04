@@ -4,17 +4,21 @@
 
 ## Select the inputs for your experiment
 
-| Archive | Videos | Original package directory under `data/genesis/` |
+| Archive | Videos | Package directory under `data/genesis/` |
 |---|---:|---|
-| `raw-genesis-main-001.zip` | 1332 | `Genesis_受控实验对应包_20261009` |
-| `raw-genesis-viewpoints-001.zip` | 840 | `Genesis_四套扩展数据补充包_20261024` |
-| `raw-genesis-new-shapes-001.zip` | 840 | `Genesis_新形状补充包_方块与圆柱_20261107` |
-| `raw-genesis-materials-001.zip` | 1440 | `Genesis_材质补充包_20261109` |
-| `raw-genesis-decorrelated-friction-001.zip` | 128 | `Genesis_P1-4去相关补充包_20261106` |
+| `raw-genesis-main-001.zip` | 1332 | `main` |
+| `raw-genesis-viewpoints-001.zip` | 840 | `viewpoints` |
+| `raw-genesis-new-shapes-001.zip` | 840 | `new_shapes` |
+| `raw-genesis-materials-001.zip` | 1440 | `materials` |
+| `raw-genesis-decorrelated-friction-001.zip` | 128 | `decorrelated_friction` |
 
 All five ZIPs extract at the code repository root. Use `SAMPLES.csv` within each package, or the combined `GENESIS_SAMPLES.csv`, to locate clips and their states. These indexes use paths relative to the repository root. The three `split_91801`, `split_91802` and `split_91803` columns retain the experimental grouped partitions.
 
-The viewpoint package contains the paper's mass/friction/constant-velocity subset. Its saved clips contain the observation prefix; associated simulator states are copied from their main-set trajectories. The shape package includes its 200-video mass supplement under `05_质量批补充_20261108/`. The decorrelated package contains the 128 friction videos used by the paper.
+The viewpoint package contains the paper's mass/friction/constant-velocity subset. Its saved clips contain the observation prefix; associated simulator states are copied from their main-set trajectories. The shape package includes its 200-video mass supplement under `mass_supplement/`. The decorrelated package contains the 128 friction videos used by the paper.
+
+## Reproduce the main cohort
+
+The initial plan contains 1,312 trajectories. The selection procedure excludes 108 trajectories in groups with near-duplicate physical states and adds 128 held-out direction trajectories, yielding the 1,332 trajectories in Table 8. Run the [selection replay](code/genesis_states_dynamics/selection/README.md) to reproduce the episode IDs, grouped partitions and scenario counts.
 
 ## Load a clip with NumPy
 
@@ -26,7 +30,7 @@ from pathlib import Path
 import numpy as np
 
 root = Path.cwd()
-index = root / "data/genesis/Genesis_受控实验对应包_20261009/SAMPLES.csv"
+index = root / "data/genesis/main/SAMPLES.csv"
 with index.open(encoding="utf-8", newline="") as stream:
     sample = next(csv.DictReader(stream))
 
@@ -55,22 +59,24 @@ For the main state/parameter pipeline, set `DATA_ROOT` to the absolute `data/gen
 
 ```text
 DATA_ROOT/
-  Genesis_受控实验对应包_20261009/
-    01_数据/<task>/<episode_id>/video.npz
-    01_数据/<task>/<episode_id>/states.npz
-    04_索引与验收/原始锁定清单.json
+  main/
+    data/<task>/<episode_id>/video.npz
+    data/<task>/<episode_id>/states.npz
+    indices_and_checks/locked_manifest.json
 ```
 
-The existing [main-set run commands](code/genesis_states_dynamics/RUN_COMMANDS.md) also describe placing/linking the code checkout's `code/genesis_states_dynamics/data_generation/` at `03_代码与协议/` when needed by the original pipeline.
+The existing [main-set run commands](code/genesis_states_dynamics/RUN_COMMANDS.md) also describe placing/linking the code checkout's `code/genesis_states_dynamics/data_generation/` at `code_and_protocol/` when needed by the original pipeline.
+
+For the optional viewpoint renderer, set `GENESIS_DATA_ROOT` to the absolute path of `data/genesis/` so the source RGB arrays and simulation states are read from `main/data/`.
 
 Observation-control scripts use the prepared project layout described in their [run commands](code/observation_controls/RUN_COMMANDS.md). The raw package names map as follows:
 
 | Released package | Archived project alias |
 |---|---|
-| `Genesis_受控实验对应包_20261009` | `genesis_controlled_pack` |
-| `Genesis_四套扩展数据补充包_20261024` | `genesis_extension_pack` |
-| `Genesis_新形状补充包_方块与圆柱_20261107` | `genesis_new_shapes_pack` |
-| `Genesis_材质补充包_20261109` | `genesis_material_pack` |
+| `main` | `genesis_controlled_pack` |
+| `viewpoints` | `genesis_extension_pack` |
+| `new_shapes` | `genesis_new_shapes_pack` |
+| `materials` | `genesis_material_pack` |
 
 That project uses `01_data`, `02_labels_and_splits`, `03_code_and_protocol` and `04_index_and_audit` aliases for the corresponding original subdirectories. Its `DATA_ROOT` points to the prepared project root, including code and feature/result outputs. Resolve raw sample locations through `SAMPLES.csv` when constructing those aliases. Resource paths in the release are relative to the corresponding package root. Use the released indexes to locate samples.
 

@@ -17,7 +17,7 @@ def main():
         ax.set_title(f'V-JEPA 2.1-{model}：原读取器固定，无新机位训练或校准')
     axes[-1].set_xticks(xx,[r['label'] for r in rr],rotation=42,ha='right')
     fig.suptitle('同一测试轨迹，只改机位｜3套重叠划分的均值（不是独立重复）',fontsize=15)
-    fig.tight_layout();fig.savefig(ROOT/'新机位_主要结果.png',dpi=160);plt.close(fig)
+    fig.tight_layout();fig.savefig(ROOT/'viewpoint_results.png',dpi=160);plt.close(fig)
     fig,axes=plt.subplots(1,3,figsize=(15,4.5))
     for ax,t in zip(axes[:2],['direction','future_contact']):
         row=next(r for r in rows if r['target']==t)
@@ -34,6 +34,6 @@ def main():
         ax.plot(range(3),vals,marker='o',label='V-JEPA '+model)
     ax.set_xticks(range(3),['原机位','水平+35°','俯视+15°']);ax.set_ylim(.45,1.04);ax.axhline(.5,c='gray',ls='--')
     ax.set_title('未来碰墙：原0.5阈值下并非始终正确');ax.set_ylabel('平衡准确率（正常前缀）');ax.legend();ax.grid(axis='y',alpha=.2)
-    fig.tight_layout();fig.savefig(ROOT/'新机位_方向与接触.png',dpi=160);plt.close(fig)
+    fig.tight_layout();fig.savefig(ROOT/'viewpoint_direction_and_contact.png',dpi=160);plt.close(fig)
 
 if __name__=='__main__':main()

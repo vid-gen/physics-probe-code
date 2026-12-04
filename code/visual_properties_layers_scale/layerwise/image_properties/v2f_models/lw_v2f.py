@@ -1,4 +1,4 @@
-"""All-layer (every transformer block output) single-image specs for paper_runs_20261106_layerwise.
+"""All-layer (every transformer block output) single-image specs for layerwise_runs.
 
 Used through 00_extract.py's ``--model lw_v2f:<name>`` hook.  Each spec = the frozen v2_fair / baseline_runs spec
 of the same model with (a) positions = every block output, (b) for the generative models a single sigma = the sigma
@@ -59,7 +59,7 @@ def make_spec(name: str):
         kw["noise_grid"] = (SIGMA[name],)
         kw["noise_grid_material"] = (SIGMA[name],)
     extra = dict(s.extra)
-    extra["layerwise"] = "paper_runs_20261106_layerwise: all block outputs, 1-based; " + (
+    extra["layerwise"] = "layerwise_runs: all block outputs, 1-based; " + (
         f"single sigma {SIGMA[name]} (previous round val-selected)" if name in SIGMA else "noise-free")
     kw["extra"] = extra
     return dataclasses.replace(s, **kw)

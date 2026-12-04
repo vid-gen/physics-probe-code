@@ -10,7 +10,7 @@ def render_one(gs,row,save_examples=False):
     from genesis.utils.misc import tensor_to_array as arr
     source=states_path(row);
     with np.load(source) as data:p=data['position'].copy();q=data['quaternion'].copy();tt=data['time'].copy()
-    with np.load(Path(row['episode_dir'])/'video.npz') as old:
+    with np.load(main_episode(row)/'video.npz') as old:
         old_rgb=old['rgb'][:row['prefix_frames']].copy();old_mask=old['target_mask'][:row['prefix_frames']].copy()
     count=row['prefix_frames'];rgb={v:[] for v in VIEWS};masks={v:[] for v in VIEWS};checks=[]
     indices={0,count//2,count-1};cams=row['cameras_new'];pos_error=0.;quat_error=0.

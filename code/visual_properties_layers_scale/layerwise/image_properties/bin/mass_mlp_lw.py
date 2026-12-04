@@ -1,4 +1,4 @@
-"""ABO mass136 MLP-head readout, batched on GPU, for many layers (paper_runs_20261106_layerwise).
+"""ABO mass136 MLP-head readout, batched on GPU, for many layers (layerwise_runs).
 
 Protocol = frozen v1 MLP-head protocol (mass_probe.experiments.abo_mass_mlp_head + probes.mlp_head.fit_mlp_head):
   head Linear(D,h)-GELU-Dropout(p)-Linear(h,h)-GELU-Dropout(p)-Linear(h,1); grid h{256,1024} x p{0,0.3} x wd{1e-4,1e-2},
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 C = Path(os.environ.get("PROBE_REPO", ""))
-T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise"
+T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs"
 sys.path.insert(0, str(C / "src"))
 os.environ.setdefault("MASS_PROBE_ROOT", str(ROOT))
 

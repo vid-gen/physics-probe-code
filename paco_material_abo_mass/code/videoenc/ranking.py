@@ -7,7 +7,7 @@ Protocols:
      (+ MLP for rows that have a selected-layer MLP);
   T2 last layer: protocol of image-encoder Table 4 (PACO rows of the image-encoder last-layer material table in release_image_encoders/final_csv)
      + the 2 rows of this run;
-  T3 layer-wise: layer chosen on validation among all layers (paper_runs_20261106_layerwise/results/H_best.csv) + the 2 rows of this run;
+  T3 layer-wise: layer chosen on validation among all layers (layerwise_runs/results/H_best.csv) + the 2 rows of this run;
   T4 sensitivity (at least 4 hard cells, no fallback): main-table rows + the 2 rows of this run (these 2 rows additionally drop their own
      invalid instances, so their pair set differs; they are not ranked and the footnote gives their pair counts).
 usage: python ranking.py --out <dir>
@@ -125,7 +125,7 @@ def main():
            "MLP is given only for rows with a selected-layer MLP result (video encoders and DINOv3 ViT-L/16); other rows are empty, and MLP ranks are computed only among rows with values.",
            f"Rows not included because their test pair counts differ from the main leaderboard: {excl}.",
            "The two rows of this run: previously 17 / 21 small objects were additionally dropped because no cell of this model's grid was more than half covered; this run uses the highest-coverage cell for these instances, so instances and pairs are identical to the main leaderboard entry by entry."])
-    t4 = pd.read_csv(ROOT / "release_image_encoders/final_csv/表4_材质_最后一层.csv", encoding="utf-8-sig")
+    t4 = pd.read_csv(ROOT / "release_image_encoders/final_csv/material_final_layer.csv", encoding="utf-8-sig")
     image_labels = {label for key, label in NAME.items() if key.startswith(("dinov3_", "mae_"))}
     image_labels.add("SigLIP2 Base（固定 512 输入）")
     t4 = t4[(t4["数据集"] == "PACO") & t4["模型"].isin(image_labels)].copy()
@@ -148,7 +148,7 @@ def main():
     write(t2, out, "T2_last_layer", "Supplementary Table T2  PACO pairwise material judgement · last layer (image-encoder Table 4 protocol) · balanced accuracy and rank",
           ["Image-encoder rows use the three-decimal scores from the last-layer material table.",
            "Test pairs are the same as the main leaderboard (seen 13893 / unseen 11658 / same category 9686)."])
-    hb = pd.read_csv(ROOT / "paper_runs_20261106_layerwise/results/H_best.csv")
+    hb = pd.read_csv(ROOT / "layerwise_runs/results/H_best.csv")
     hb = hb[(hb.task == "paco_material") & hb.model.isin(NAME) & (hb.model != "ltx25_22b")]
     rows = []
     for m, g in hb.groupby("model", sort=False):
@@ -167,7 +167,7 @@ def main():
     C3 = [f"{s}·{t}" for s in ("seen", "unseen", "same_cat") for t in ("LDA", "MLP")]
     t3 = add_ranks(pd.DataFrame(rows), C3).sort_values("seen·MLP", ascending=False)
     write(t3, out, "T3_layerwise_all_layers_val_selected", "Supplementary Table T3  PACO pairwise material judgement · layer-wise probing (every layer read out, layer chosen on validation) · balanced accuracy and rank",
-          ["Reference rows from paper_runs_20261106_layerwise/results/H_best.csv (LTX-2.5 not included: its pair set differs); sorted by seen·MLP (the layer-wise section focuses on seen materials)."])
+          ["Reference rows from layerwise_runs/results/H_best.csv (LTX-2.5 not included: its pair set differs); sorted by seen·MLP (the layer-wise section focuses on seen materials)."])
     rows = []
     for d in sorted((FROZEN / "valid4/material/paco").iterdir()):
         if d.name not in NAME or not (d / "summary.json").is_file():

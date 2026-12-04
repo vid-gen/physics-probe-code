@@ -59,17 +59,19 @@ class ArtifactInstaller(unittest.TestCase):
             installer.install(self.root, self.downloads)
         self.assertEqual(dest.read_bytes(), different)
 
-    def test_published_paco_archive_installs_under_current_directory(self):
-        old = 'supplement_full_paco_20261112/readouts/example.txt'
-        current = 'paco_material_abo_mass/readouts/example.txt'
-        for member in (old, current):
-            with self.subTest(member=member):
-                _, payload = self.bundle(current, member=member)
-                installer.install(self.root, self.downloads, check_only=True)
-                installer.install(self.root, self.downloads)
-                self.assertEqual((self.root / current).read_bytes(), payload)
-                self.assertFalse((self.root / old).exists())
-                (self.root / current).unlink()
+    def test_published_paco_archive_uses_catalogued_path(self):
+        name = 'paco_material_abo_mass/readouts/example.txt'
+        _, payload = self.bundle(name)
+        installer.install(self.root, self.downloads, check_only=True)
+        installer.install(self.root, self.downloads)
+        self.assertEqual((self.root / name).read_bytes(), payload)
+
+    def test_unlisted_member_is_rejected(self):
+        name = 'paco_material_abo_mass/readouts/example.txt'
+        self.bundle(name, member='other/readouts/example.txt')
+        with self.assertRaisesRegex(ValueError, 'Unexpected archive members'):
+            installer.install(self.root, self.downloads)
+        self.assertFalse((self.root / name).exists())
 
     def test_parent_path_is_rejected(self):
         self.bundle('../escaped.txt')

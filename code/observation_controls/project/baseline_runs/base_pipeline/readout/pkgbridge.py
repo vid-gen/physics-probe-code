@@ -80,8 +80,9 @@ class Collapse:
 def _is_foreign(p) -> bool:
     if not isinstance(p, PurePath):
         return False
-    s = str(p)
-    return s.startswith('/original_workdir') or s.startswith('/home/<original_author>') or s.startswith(str(PKG)) or s.startswith(str(SUP))
+    roots = [PKG, SUP]
+    roots.extend(Path(os.environ[name]) for name in ('DATA_ROOT', 'OUTPUT_ROOT') if os.environ.get(name))
+    return any(p == root or root in p.parents for root in roots)
 
 
 def _load(name, path):
@@ -169,7 +170,7 @@ def pkg():
 
 
 def predict_head(x, h):
-    """Fixed-head formula: genesis_core/evaluate_camera.py:predict == physics_qwen3vl_20261001/run_temporal.py:7-11."""
+    """Fixed-head formula: genesis_core/evaluate_camera.py:predict == qwen3vl_motion/run_temporal.py:7-11."""
     from scipy.special import expit
     z = (x - h['pp_mean']) / h['pp_scale']
     if h['components'].size:

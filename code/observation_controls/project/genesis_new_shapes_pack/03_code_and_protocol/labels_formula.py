@@ -1,4 +1,4 @@
-"""labels(): verbatim copy of labels() from Genesis_P1-4去相关补充包_20261106/03_code_and_protocol/build_manifest.py (main-set labels.py formulas)."""
+"""labels(): verbatim copy of labels() from decorrelated_friction/03_code_and_protocol/build_manifest.py (main-set labels.py formulas)."""
 import numpy as np
 FPS = 32
 

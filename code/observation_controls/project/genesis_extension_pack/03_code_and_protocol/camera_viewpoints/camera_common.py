@@ -5,7 +5,7 @@ for key in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS']:os.envir
 import sys, json, time, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-PARENT=ROOT.parent/'base_large_comparison'
+PARENT=ROOT.parents[2]/'genesis_controlled_pack'/'03_code_and_protocol'/'base_large_comparison'
 sys.path.insert(0,str(PARENT))
 import experiment_common as C
 import numpy as np
@@ -25,10 +25,14 @@ def camera_configs(row):
         result[name]=dict(pos=new.tolist(),lookat=look.tolist(),fov=original['fov'],
                           yaw_change_deg=dy,elevation_change_deg=de,distance=float(distance))
     return result
-def records():return read(ROOT/'manifest.json')
+def records():
+    return read(ROOT/'manifest.json')
+
+def main_episode(row):
+    main_root = Path(os.environ.get('GENESIS_DATA_ROOT', Path('data') / 'genesis'))
+    return main_root / 'main' / 'data' / row['task'] / row['episode_id']
 def state(stage,**kw):dump(ROOT/'job_state.json',dict(status='running',stage=stage,updated_unix=time.time(),**kw))
 def ep_path(row,view):return DATA/'episodes'/view/row['episode_id']
 def feature_path(model,row,view):return DATA/'features'/model/view/(row['episode_id']+'.npz')
 def states_path(row):
-    root=C.FRESH_DATA if row['source']=='fresh' else C.OLD_DATA
-    return root/'physics'/row['trajectory_id']/'states.npz'
+    return main_episode(row) / 'states.npz'

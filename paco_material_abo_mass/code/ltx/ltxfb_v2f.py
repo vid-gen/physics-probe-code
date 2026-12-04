@@ -19,7 +19,7 @@ Specs (spec.name is always "ltx25_22b", so readout model names, union rules and 
   all_nofb       = same without fallback (used for mass136, where the material fallback is irrelevant)
   v2f            = registry ltx25_22b (L10/L19/L29/L38/L48 x sigma grid) + fallback
   v2f_nofb       = registry ltx25_22b unchanged (smoke comparison only)
-  lw_s<sigma>    = paper_runs_20261106_layerwise lw_v2f spec (L1..L48), single sigma, + fallback
+  lw_s<sigma>    = layerwise_runs lw_v2f spec (L1..L48), single sigma, + fallback
   lw_s<sigma>_nofb = same without fallback (smoke comparison only)
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ FALLBACK_EXTRA = {
     "material_zero_hard_fallback_rule": ("n_hard>=1: hard(occ>=0.5) patches (unchanged); n_hard==0: argmax-occupancy "
                                          "patch(es), ties averaged, occ==0 never counts; store valid column unchanged "
                                          "(n_hard>=1); readout switch LTX_ZERO_HARD_FALLBACK=max_cover"),
-    "full_paco_run": "paper_runs_20261112_full_paco (LTX-2.5 run)",
+    "full_paco_run": "full_paco_runs (LTX-2.5 run)",
 }
 
 
@@ -78,7 +78,7 @@ def _lw(sigma: float, fallback: bool):
     s = lw_v2f.make_spec("ltx25_22b")
     extra = dict(s.extra)
     if abs(sigma - 0.42) > 1e-12:
-        extra["layerwise"] = ("paper_runs_20261106_layerwise: all block outputs, 1-based; single sigma "
+        extra["layerwise"] = ("layerwise_runs: all block outputs, 1-based; single sigma "
                               f"{sigma} (val-selected by the v2_fair readout on the full PACO set)")
     if fallback:
         extra.update(FALLBACK_EXTRA)
@@ -88,7 +88,7 @@ def _lw(sigma: float, fallback: bool):
 def _all(fallback: bool):
     s = _v2f(fallback)
     extra = dict(s.extra)
-    extra["all_blocks"] = "paper_runs_20261112_full_paco: positions = every block output L1..L48 (1-based), sigma grids unchanged"
+    extra["all_blocks"] = "full_paco_runs: positions = every block output L1..L48 (1-based), sigma grids unchanged"
     return dataclasses.replace(s, positions=tuple(f"L{l}" for l in range(1, 49)), extra=extra)
 
 

@@ -1,6 +1,6 @@
 """DINOv3 size series on ABO mass: scale table, per-layer table, figures.
 -> T4/results/dinov3_scale_abo_mass/{scale_table.csv, per_layer_table.csv, fig_scale_performance.{png,pdf}, fig_per_layer.{png,pdf}, tables_raw.txt}
-DINOv3-L numbers are the layerwise round's (paper_runs_20261106_layerwise/results/abo_mass/dinov3_vitl16), reproduced here
+DINOv3-L numbers are the layerwise round's (layerwise_runs/results/abo_mass/dinov3_vitl16), reproduced here
 as an anchor (ridge all 24 layers + MLP in-domain at L21)."""
 import os
 import csv
@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 T4 = Path(os.environ.get("OUTPUT_ROOT", "")) / "temporal_and_shape_controls"
 RN = T4 / "R/res/abo_mass"
-LW = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise/results/abo_mass"
+LW = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs/results/abo_mass"
 OUT = T4 / "results/dinov3_scale_abo_mass"
 MODELS = [("dinov3_vits16", "ViT-S/16", 21.6, 12), ("dinov3_vitb16", "ViT-B/16", 85.7, 12),
           ("dinov3_vitl16", "ViT-L/16", 303.1, 24), ("dinov3_vith16plus", "ViT-H+/16", 840.6, 32),

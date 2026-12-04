@@ -33,9 +33,9 @@ QUOTAS = [
                       (40, 40), (75, 40)]),
 ]
 EXCLUSION_FILES = [
-    'collision_rules_review_20261013/samples.json',
-    'collision_recognition_20261013/samples/visual_review.csv',
-    'physics_review_20261013/review_manifest.csv',
+    'collision_rules_review/samples.json',
+    'collision_recognition/samples/visual_review.csv',
+    'physics_review/review_manifest.csv',
 ]
 FIELDS = ['id', 'set', 'orig_split', 'class_id', 'candidate_label', 'y',
           'template', 'targets', 'seed', 'rule_version', 'source_csv_sha256']
@@ -89,7 +89,7 @@ def load_exclusions(data_root):
 
 def make_splits(data_root, output_dir):
     started = time.perf_counter()
-    source = data_root / 'collision_rules_review_20261013/filtered_candidates.csv'
+    source = data_root / 'collision_rules_review/filtered_candidates.csv'
     raw = source.read_bytes()
     source_hash = hashlib.sha256(raw).hexdigest()
     records = list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'), newline='')))

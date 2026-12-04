@@ -9,7 +9,7 @@ import numpy as np
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--package', required=True)
-    ap.add_argument('--data-subdir', default='01_数据')
+    ap.add_argument('--data-subdir', default='data')
     ap.add_argument('--manifest', required=True)
     ap.add_argument('--out', required=True)
     a = ap.parse_args()

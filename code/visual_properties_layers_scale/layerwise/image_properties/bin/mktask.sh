@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-T2=${OUTPUT_ROOT}/paper_runs_20261106_layerwise
+T2=${OUTPUT_ROOT}/layerwise_runs
 N=$1; G=$2; H=$3; X=$4; CMD=$5
 for d in pending running done; do [ -e $T2/queue/$d/$N.sh ] && { echo "exists in $d: $N"; exit 0; }; done
 tmp=$T2/queue/tmp_H/$N.sh

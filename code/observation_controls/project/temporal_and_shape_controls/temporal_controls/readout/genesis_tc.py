@@ -49,7 +49,7 @@ CONDS = ('ordered', 'static', 'terminal', 'shuffle')
 COND_DIR = {'ordered': 'normal', 'static': 'static', 'terminal': 'terminal', 'shuffle': 'shuffle'}
 SEEDS = FL.SEEDS
 OLD_SEC5 = ROOT / 'layerwise_readouts/results/cosmos_temporal/sec5/per_label_long.csv'
-OLD_FRIC = ROOT / 'paper_runs_20261106_layerwise/results/genesis_friction'
+OLD_FRIC = ROOT / 'layerwise_runs/results/genesis_friction'
 OLD_KIN = ROOT / 'layerwise_readouts/results/genesis_shape'
 FL.TARGET_DESC.update(mass_log10='log10 of the mass (kg)')
 CTX = dict(win=None, mode='ordered', positions=None)

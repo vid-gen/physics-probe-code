@@ -1,7 +1,7 @@
 """New-shape Genesis MASS batch plan (2026-11-08, an earlier pipeline stage): the main-set mass batch rendered with the two new shapes.
 
 Design = main-set mass batch (genesis_controlled_pack/03_code_and_protocol/high_contrast_motion/plan.py, task 'mass'):
-  groups   : the 25 groups that remain in the locked main manifest (04_index_and_audit/原始锁定清单.json; plan.py made 32 groups =
+  groups   : the 25 groups that remain in the locked main manifest (04_index_and_audit/locked_manifest.json; plan.py made 32 groups =
              8 pulse durations x 4 onsets, 7 were removed by the historical near-duplicate exclusion).  Each new group gNNN keeps
              the main group's index, pulse duration (pulse_steps, in 1/256 s steps) and onset (pulse_start_step) exactly,
              and copies the main group's split for each seed 91801/91802/91803.
@@ -12,7 +12,7 @@ Design = main-set mass batch (genesis_controlled_pack/03_code_and_protocol/high_
   shapes   : box = Box (0.45,0.45,0.45) (= main object); cylinder = upright Cylinder r = 0.45/sqrt(pi), h = 0.45 (same base area,
              height and volume); set_mass(mass) as in the main generator.  Every (group, branch) is rendered with both shapes.
 Writes plan_mass_shape.json (locked: refuses to overwrite with different content).
-usage: python build_plan_mass_shape.py --main-manifest <原始锁定清单.json> [--out plan_mass_shape.json]
+usage: python build_plan_mass_shape.py --main-manifest <locked_manifest.json> [--out plan_mass_shape.json]
 """
 import argparse
 import json

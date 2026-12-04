@@ -10,7 +10,7 @@ def main():
         'kinematics':'三维运动','direction':'方向','acceleration':'加速度'}
     for i,row in enumerate(rows):
         frame=row['prefix_frames']-1
-        with np.load(Path(row['episode_dir'])/'video.npz') as d:old=d['rgb'][frame]
+        with np.load(main_episode(row)/'video.npz') as d:old=d['rgb'][frame]
         ims=[old]
         for view in VIEWS:
             meta=read(ep_path(row,view)/'complete.json');assert meta['visibility_passed']
@@ -20,7 +20,7 @@ def main():
         for j,(img,title) in enumerate(zip(ims,['原机位','水平角度 +35°','俯视角度 +15°'])):
             draw.text((j*384+6,i*424+6),names[row['task']]+'｜'+title,fill='black',font=font)
             panel.paste(Image.fromarray(img),(j*384,i*424+36))
-    panel.save(ROOT/'机位检查_九类任务.png')
+    panel.save(ROOT/'viewpoint_task_checks.png')
     dump(ROOT/'results/smoke_audit.json',dict(status='passed',checks=checks))
     print(json.dumps(dict(status='passed',checks=len(checks),max_replay_rgb_mae=max(c['rgb_mae'] for r in checks for c in r['checks']),
         min_replay_mask_iou=min(c['mask_iou'] for r in checks for c in r['checks']))),flush=True)

@@ -3,7 +3,7 @@ Labels = labels_formula.labels() (verbatim main-set formulas; observation end = 
 mass_log10 (window independent).  Audit per episode: completeness/sha, tilt (body z vs world z), max |omega|, yaw drift,
 border margin, mask pixels, measured mass; plus box-vs-cylinder pairing (same condition -> trajectories should coincide).
 usage: python build_manifest_mass_shape.py --plan plan_mass_shape.json --sub <pack>/05_mass_batch_supplement
-writes <sub>/02_labels_and_splits/{manifest_mass_shape.json, labels_mass_shape.csv} and <sub>/04_index_and_audit/{audit.json, 逐条审计.jsonl}
+writes <sub>/02_labels_and_splits/{manifest_mass_shape.json, labels_mass_shape.csv} and <sub>/04_index_and_audit/{audit.json, sample_audit.jsonl}
 """
 import argparse
 import csv
@@ -82,7 +82,7 @@ def main():
                                    max_vel_diff_mps=max(x[1] for x in pair) if pair else None)
     pa = sub / '04_index_and_audit'
     pa.mkdir(parents=True, exist_ok=True)
-    with (pa / '逐条审计.jsonl').open('w') as f:
+    with (pa / 'sample_audit.jsonl').open('w') as f:
         for x in per:
             f.write(json.dumps(x) + '\n')
     tmp = out / 'manifest_mass_shape.json.tmp'

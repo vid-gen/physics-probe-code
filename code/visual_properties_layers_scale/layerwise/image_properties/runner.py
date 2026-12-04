@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Queue runner for paper_runs_20261106_layerwise (copied from baseline_runs/A/runner.py).
+"""Queue runner for layerwise_runs (copied from baseline_runs/A/runner.py).
 
 Protocol (plan.txt section 3):
   pending/*.sh with header lines
@@ -22,7 +22,7 @@ Robustness:
 """
 import json, os, platform, re, shutil, signal, subprocess, sys, time
 
-T = os.environ.get("PR_T", os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261106_layerwise"))
+T = os.environ.get("PR_T", os.path.join(os.environ.get("OUTPUT_ROOT", ""), "layerwise_runs"))
 Q = os.path.join(T, "queue")
 P, R, D, F, S = (os.path.join(Q, x) for x in ("pending", "running", "done", "failed", "state"))
 LOGS = os.path.join(T, "logs")

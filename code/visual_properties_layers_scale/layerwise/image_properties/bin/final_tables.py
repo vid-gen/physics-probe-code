@@ -1,10 +1,10 @@
-"""Final deliverables of paper_runs_20261106_layerwise (CPU only).
+"""Final deliverables of layerwise_runs (CPU only).
 
 inputs : results/H_layerwise_long.csv + results/{abo_mass,paco_material}/<m>/layerwise.json (summarize_H.py),
          results/genesis_friction/{layerwise_friction.csv,single_cell.csv,scale/scale_table.csv},
          results/abo_spins*/ (turntable protocol), previous-round tables (baseline_runs/results/video_encoders_single_image).
 outputs: results/layerwise_all.csv, results/fig_layerwise_*.{pdf,png}, results/summary.txt,
-         results/supplementary_tables_20261106/{T1..T4 csv+md, supplementary_tables_20261106.xlsx, README.txt}
+         results/supplementary_tables/{T1..T4 csv+md, supplementary_tables.xlsx, README.txt}
 """
 import os
 import json
@@ -17,9 +17,9 @@ import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 T = Path(os.environ.get("OUTPUT_ROOT", "")) / "baseline_runs"
-T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise"
+T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs"
 R = T2 / "results"
-SUP = R / "supplementary_tables_20261106"
+SUP = R / "supplementary_tables"
 SUP.mkdir(parents=True, exist_ok=True)
 MODELS = ["dinov3_vitl16", "vjepa21_vitl", "qwen3vl_8b_vis", "ltx25_22b", "vggt_1b", "cosmos25_2b"]
 NICE = {"dinov3_vitl16": "DINOv3-L", "vjepa21_vitl": "V-JEPA 2.1-L", "qwen3vl_8b_vis": "Qwen3-VL-8B vision tower (before merger)",
@@ -320,7 +320,7 @@ def main():
     to_md(t41, SUP / "T1_table4.1_extra_rows_PACO.md", "Table 4.1 extra rows: PACO material for 4 video models (previous round, single image)")
     to_md(tl, SUP / "T3_per_layer.md", "Per-layer data: 6 models x 4 tasks x every layer x MLP / ridge(LDA), validation and test", nd=4)
     to_md(sc, SUP / "T4_scale_table_Genesis_mean_speed.md", "Scale table: Genesis friction batch, mean speed", nd=4)
-    write_xlsx(SUP / "supplementary_tables_20261106.xlsx", [("T1_table4.1_extra", t41), ("T2_table4.3_completed", t43), ("T3_per_layer", tl), ("T4_scale", sc)])
+    write_xlsx(SUP / "supplementary_tables.xlsx", [("T1_table4.1_extra", t41), ("T2_table4.3_completed", t43), ("T3_per_layer", tl), ("T4_scale", sc)])
     print(t43[["model", "mass_ridge", "mass_ridge_layer", "mass_mlp", "mass_mlp_layer", "mat_lda_seen", "mat_lda_layer",
                "mat_mlp_seen", "mat_mlp_layer", "speed_ridge", "speed_mlp", "mu_ridge", "mu_mlp"]].to_string())
 

@@ -21,7 +21,7 @@ MODELS = ('dinov3_vitl16', 'vjepa21_vitl', 'qwen3vl_8b_vis', 'ltx25_22b', 'vggt_
 SEEDS = (91801, 91802, 91803)
 DROP = [4, 6, 12, 15, 22, 23, 28, 38, 41, 43, 47]
 DEFAULT_INPUT = RESULTS / 'sensitivity_cylinder_drop11'
-DEFAULT_OUTPUT = RESULTS / '附表_圆柱剔除11组.csv'
+DEFAULT_OUTPUT = RESULTS / 'cylinder_group_exclusions.csv'
 COLUMNS = ['模型', '读出器', '设置', '主结果均值'] + [f'主结果_{s}' for s in SEEDS] + ['剔除后均值'] + [f'剔除后_{s}' for s in SEEDS] + [
     '差值', '对照（主头·仅保留组测试）'] + [f'对照_{s}' for s in SEEDS] + [
     '主公共层', '剔除后公共层'] + [f'测试条数_{s}' for s in SEEDS]

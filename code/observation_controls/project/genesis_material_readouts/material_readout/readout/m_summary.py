@@ -135,25 +135,25 @@ def merged(out,rows,old,new,models):
                         ABO_指标='配对判断平衡准确率（随机 0.5）' if reader=='mlp' else '8 类 ridge 分类平衡准确率（随机 0.125）',
                         ABO_LDA配对判断=lda.get('value','') or ('未完成' if reader=='ridge' else ''),
                         ABO_来源=ar.get('source',''),note='两者不是同一数据；Genesis 为 K 类分类、三个按组划分，ABO 配对判断或 8 类 ridge 分类、单一物体划分。机位定义不对应；新形状无 ABO 对应。'))
-    write_csv(out/'合并大表_材质并列.csv',joined)
+    write_csv(out/'material_comparison.csv',joined)
     md=['# 材质读出并列表','', 'Genesis 与 ABO 不是同一数据：前者是 K 类合成滑动物体分类（随机 1/K），三个按组划分；后者来自真实商品环绕视频、单一物体划分。ABO 的 MLP 是配对判断（随机 0.5），ridge 是补充的 8 类分类（随机 0.125）；线性配对参照为 LDA。数值只并列，不计算跨数据差值。', '',
         '机位 yaw35 / elev15 与 ABO 起始方位角 +180°（view180）分别列出；方块和圆柱没有 ABO 对应。缺失项目写“未完成”。','',
         '| 模型 | 条件 | 读出器 | 模式 | Genesis 材质 | ABO 材质 | ABO 线性配对 LDA |','|---|---|---|---|---|---|---|']
     fmt=lambda v:f'{float(v):.4f}' if v not in ('','未完成',None) else v or '—'
     for r in joined:
         md.append('| '+' | '.join(map(str,[r['model_name'],r['condition_name'],r['readout'],r['mode'].capitalize(),fmt(r['Genesis_材质']),fmt(r['ABO_材质']),fmt(r['ABO_LDA配对判断'])]))+' |')
-    (out/'合并大表_材质并列.md').write_text('\n'.join(md)+'\n')
+    (out/'material_comparison.md').write_text('\n'.join(md)+'\n')
 
 def cylinder_sensitivity_appendix(out):
     """Append conclusions only for a complete, internally consistent 24-cell table."""
     from decimal import Decimal, InvalidOperation
 
-    path=out/'附表_圆柱剔除11组.csv'
+    path=out/'cylinder_group_exclusions.csv'
     if not path.is_file(): return []
     lines=['', '附录：圆柱列剔除 11 组的敏感性检查',
         '仅对新形状·圆柱剔除设计 B 的 11 组、66 条视频，保留 37 组；沿用种子 91801/91802/91803 的原组划分删除，不重新划分。',
         'Fixed 的正常序列读出头与公共层不变；Refit 在保留的训练/验证组上按完整协议重新选择公共层、超参数并拟合，主 Refit 头只在保留组测试的结果另作对照。',
-        '附表：附表_圆柱剔除11组.csv；差值定义为剔除后均值减主结果均值，稳健阈值为绝对差不超过 0.05。']
+        '附表：cylinder_group_exclusions.csv；差值定义为剔除后均值减主结果均值，稳健阈值为绝对差不超过 0.05。']
     required=['模型','读出器','设置','主结果均值','剔除后均值','差值']
     required += [f'{prefix}_{seed}' for prefix in ('主结果','剔除后') for seed in SEEDS]
     expected={(m,r,s) for m in MODELS for r in ('MLP','ridge') for s in ('Fixed','Refit')}
@@ -244,7 +244,7 @@ def summary(out,rows,an,fd,info):
     else:
         for r in fd: lines.append(f"  {NAME.get(r.get('model'),r.get('model'))} {r.get('cond','')}：最大绝对差 {r.get('max_abs','未完成')}，相对范数差中位数 {r.get('rel_norm_median','未完成')}。")
     lines += ['像素统计和运动基线：见 baselines.csv；只有完成同协议拟合后才能判断颜色统计或运动是否足以决定类别。',
-        'ABO 并列：见合并大表_材质并列.md/.csv；两者不是同一数据，ABO 配对判断与这里 K 类分类的指标语义不同，不直接相减。',
+        'ABO 并列：见material_comparison.md/.csv；两者不是同一数据，ABO 配对判断与这里 K 类分类的指标语义不同，不直接相减。',
         '文件：cells.csv 含每格三个划分与均值、公共层、窗口、类别数和随机水平；selected_layers.csv、anchors.csv、feature_diff.csv；confusion/ 为三个测试划分合计混淆矩阵（行是真值、列是预测）。',
         '未完成格子保留在表中；读出头、逐层结果和预测保留，中间特征完成核验后按模型清理，记录在 deletion_log.txt。']
     measured=[b for b in csvrows(out/'baselines.csv') if b.get('status')=='完成']
@@ -256,7 +256,7 @@ def summary(out,rows,an,fd,info):
         lines.append('接近随机水平表示该组统计量在当前协议下区分能力有限；接近1则说明这些统计量已能高度预测类别，解读模型结果时需一并考虑。')
     lines += cylinder_sensitivity_appendix(out)
     (out/'summary.txt').write_text('\n'.join(lines)+'\n')
-    (out/'README_读出头.txt').write_text('读出头在 per_model/<模型>/<条件>/heads/，逐层逐划分保存预处理与头参数。\nlayerwise_<模型>.json 记录所选超参数、验证/测试指标及头与预测文件路径。\n重放：import m_cls; scores=m_cls.predict(head_path, X_该层, device=头文件记录的原设备)；分类取 argmax。同设备重放已逐位核验，跨 CPU/GPU 设备不保证逐位。\nFixed 原样使用正常条件的公共层与同种子读出头；固定条件测试预测保存在 fixed_predictions/。\nHEADS_VERIFIED 表示保存头重放已逐位核验；ANCHOR_OK 表示回归锚点及分类独立核验通过；FIXED_DONE 表示所有迁移条件完成。\n层和超参数不得使用测试集选择。完整路径与元数据见对应 JSON。\n')
+    (out/'readout_guide.txt').write_text('读出头在 per_model/<模型>/<条件>/heads/，逐层逐划分保存预处理与头参数。\nlayerwise_<模型>.json 记录所选超参数、验证/测试指标及头与预测文件路径。\n重放：import m_cls; scores=m_cls.predict(head_path, X_该层, device=头文件记录的原设备)；分类取 argmax。同设备重放已逐位核验，跨 CPU/GPU 设备不保证逐位。\nFixed 原样使用正常条件的公共层与同种子读出头；固定条件测试预测保存在 fixed_predictions/。\nHEADS_VERIFIED 表示保存头重放已逐位核验；ANCHOR_OK 表示回归锚点及分类独立核验通过；FIXED_DONE 表示所有迁移条件完成。\n层和超参数不得使用测试集选择。完整路径与元数据见对应 JSON。\n')
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)

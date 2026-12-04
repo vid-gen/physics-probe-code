@@ -149,3 +149,5 @@ logs/
 /ABO/
 ABO_derived/
 mass136_dataset/
+
+!/code/genesis_states_dynamics/selection/selection_inputs.npz

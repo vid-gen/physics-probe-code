@@ -26,7 +26,7 @@ import numpy as np
 import gdata as G
 
 ROOT = G.ROOT
-OUT_ROOT = Path((os.environ.get('OUTPUT_ROOT', '<OUTPUT_ROOT>') + '/rerun_20261105/features/genesis'))
+OUT_ROOT = Path((os.environ.get('OUTPUT_ROOT', '<OUTPUT_ROOT>') + '/baseline_rerun/features/genesis'))
 POOLS = ('target', 'global', 'delta')
 VOLATILE_SPEC_KEYS = ('load_info', 'load_seconds')
 PROTOCOL_VERSION = 'genesis-venc-v1'

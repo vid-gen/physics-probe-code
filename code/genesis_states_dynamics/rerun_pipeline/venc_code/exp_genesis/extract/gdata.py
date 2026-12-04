@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path((os.environ.get('DATA_ROOT', '<DATA_ROOT>') + ''))
-PKG = ROOT / 'Genesis_受控实验对应包_20261009'
-SUP = ROOT / 'Genesis_四套扩展数据补充包_20261024'
+PKG = ROOT / 'main'
+SUP = ROOT / 'viewpoints'
 CO_SRC = ROOT / 'first_round' / 'src'
 DATASETS = ('main', 'camera', 'shape', 'p14')
 FRAMES, SIZE = 32, 384
@@ -45,10 +45,10 @@ def _read_json(p):
 
 
 def _resolve(ref: dict) -> Path:
-    """Same rule as SUP/tools/read_dataset.py resolve_file (supplement | base_20261009), no escaping."""
+    """Same rule as SUP/tools/read_dataset.py resolve_file (supplement | controlled_baseline), no escaping."""
     if ref['root'] == 'supplement':
         root = SUP.resolve()
-    elif ref['root'] == 'base_20261009':
+    elif ref['root'] == 'controlled_baseline':
         root = PKG.resolve()
     else:
         raise ValueError(ref['root'])
@@ -75,7 +75,7 @@ def _main_rows():
 
 def _camera_rows():
     out = []
-    for r in _read_json(SUP / '02_标签与划分' / 'camera' / 'samples.json'):
+    for r in _read_json(SUP / 'labels_and_splits' / 'camera' / 'samples.json'):
         view, ep = r['view'], r['source_episode_id']
         assert r['sample_id'] == f'{view}::{ep}', r['sample_id']
         out.append(dict(sample_id=r['sample_id'], file_id=f'{view}/{ep}', dataset='camera', task=r['task'],
@@ -90,7 +90,7 @@ def _camera_rows():
 
 def _shape_rows():
     out = []
-    for r in _read_json(SUP / '02_标签与划分' / 'shape' / 'samples.json'):
+    for r in _read_json(SUP / 'labels_and_splits' / 'shape' / 'samples.json'):
         out.append(dict(sample_id=r['sample_id'], file_id=r['sample_id'], dataset='shape', task=r['task'],
                         prefix_frames=int(r['prefix_frames']), video_path=str(_resolve(r['video_ref'])),
                         video_sha=r['video_ref']['sha256'], encoder_source_indices=list(r['encoder_source_indices']),
@@ -103,7 +103,7 @@ def _shape_rows():
 
 
 def _p14_rows():
-    T = Path((os.environ.get('OUTPUT_ROOT', '<OUTPUT_ROOT>') + '/rerun_20261105'))
+    T = Path((os.environ.get('OUTPUT_ROOT', '<OUTPUT_ROOT>') + '/baseline_rerun'))
     out = []
     for r in _read_json(T / 'B/p14/manifest_p14.json'):
         c = int(r['prefix_frames'])

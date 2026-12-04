@@ -1,7 +1,7 @@
 """New-shape generator = main-set generator (genesis_controlled_pack/03_code_and_protocol/high_contrast_motion/
 generate.py: same scene, ground, surfaces, colours, cameras, DT=1/256, 8 substeps/frame, 32 fps, 384x384 Rasterizer, entity
 segmentation mask, 'sliding' = no gravity compensation + 32 settle steps, other modes gravity-compensated) with the output
-format of the decorrelated supplement (Genesis_P1-4去相关补充包_20261106/03_code_and_protocol/generate_p14.py:
+format of the decorrelated supplement (decorrelated_friction/03_code_and_protocol/generate_p14.py:
 <data>/<task>/<episode_id>/{video.npz, states.npz, physics_complete.json, episode_complete.json}).
 Only change: the target morph is built from row['geometry'] (box size or upright cylinder radius/height); set_mass(1 kg).
 usage: python generate_shape.py --plan plan_shape.json --data <dir> [--shard k/n] [--limit N] [--ids a,b]

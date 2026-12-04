@@ -170,7 +170,7 @@ def pkg():
 
 
 def predict_head(x, h):
-    """Fixed-head formula: genesis_core/evaluate_camera.py:predict == physics_qwen3vl_20261001/run_temporal.py:7-11."""
+    """Fixed-head formula: genesis_core/evaluate_camera.py:predict == qwen3vl_motion/run_temporal.py:7-11."""
     from scipy.special import expit
     z = (x - h['pp_mean']) / h['pp_scale']
     if h['components'].size:

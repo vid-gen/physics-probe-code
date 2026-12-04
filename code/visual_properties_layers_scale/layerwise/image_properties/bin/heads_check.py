@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 C = Path(os.environ.get("PROBE_REPO", ""))
-T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise"
+T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs"
 sys.path.insert(0, str(C / "src"))
 os.environ.setdefault("MASS_PROBE_ROOT", str(ROOT))
 import numpy as np

@@ -8,7 +8,7 @@ A. Unified candidate-layer protocol (v2_fair): the frozen summary.mass_leaderboa
    table: original rule, no fallback; LTX keeps its own (smaller) pair set and is listed unranked (frozen naflex rule).
 B. Neural-network readout on the candidate-layer selected key (PACO material MLP; ABO mass MLP): ranking over the rows that
    exist on disk with the same test pairs / samples.
-C. Layerwise (all blocks, validation-selected layer): paper_runs_20261106_layerwise H_best rows, LTX replaced by the new run.
+C. Layerwise (all blocks, validation-selected layer): layerwise_runs H_best rows, LTX replaced by the new run.
 """
 import json, os, sys
 from pathlib import Path
@@ -130,8 +130,8 @@ def part_b():
 
 
 def part_c():
-    hb = pd.read_csv(ROOT / "paper_runs_20261106_layerwise/results/H_best.csv")
-    hb = hb[hb.model.isin(LAYER_MODELS - {"ltx25_22b"})].assign(source="paper_runs_20261106_layerwise")
+    hb = pd.read_csv(ROOT / "layerwise_runs/results/H_best.csv")
+    hb = hb[hb.model.isin(LAYER_MODELS - {"ltx25_22b"})].assign(source="layerwise_runs")
     new = []
     for name, task in (("lw_mass", "abo_mass"), ("lw_paco_full", "paco_material")):
         f = RES / name / f"results/{task}/ltx25_22b/layerwise.json"

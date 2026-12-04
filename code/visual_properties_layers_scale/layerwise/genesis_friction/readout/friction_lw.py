@@ -31,7 +31,7 @@ import numpy as np
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 T = Path(os.environ.get("OUTPUT_ROOT", "")) / 'baseline_runs'
-T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / 'paper_runs_20261106_layerwise'
+T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / 'layerwise_runs'
 sys.path.insert(0, str(Path(os.environ.get("GENESIS_CODE", "")) / 'rerun_pipeline/readout'))
 import tfeats as TF
 from pkgbridge import pkg
@@ -257,7 +257,7 @@ OLD_MLP = {
     'cosmos25_2b': ROOT / 'first_round/results/genesis_probe/cosmos25_2b/mlp',
     'ltx25_22b': ROOT / 'first_round/results/genesis_probe/ltx25_22b/mlp',
     'vjepa21_vitl': ROOT / 'release_video_encoders/code/exp_genesis/readout/results/vjepa21_vitl/main/mlp',
-    'qwen3vl_8b_vis': ROOT / 'Genesis_受控实验对应包_20261009/02_结果/Qwen_MLP/Qwen3-VL-8B-Instruct-visual',
+    'qwen3vl_8b_vis': ROOT / 'main/results/Qwen_MLP/Qwen3-VL-8B-Instruct-visual',
     'dinov3_vits16': ROOT / 'first_round/results/genesis_probe/dinov3_vits16_frame/mlp',
     'dinov3_vitb16': ROOT / 'first_round/results/genesis_probe/dinov3_vitb16_frame/mlp',
     'dinov3_vith16plus': ROOT / 'first_round/results/genesis_probe/dinov3_vith16plus_frame/mlp',
@@ -474,7 +474,7 @@ def verify_heads(model, out):
     return ok
 
 
-HEADS_README = """Readout heads, Genesis friction batch, model {model} (paper_runs_20261106_layerwise)
+HEADS_README = """Readout heads, Genesis friction batch, model {model} (layerwise_runs)
 sigma: {sigma} (None = no noise level; LTX/Cosmos use sigma* = t671 from the previous round)
 layers: {nb} transformer blocks; axis from {axis0} to {axisn}.
 LAYER NUMBERING: `layer` = 1-based block index (blocks.i -> i+1; DINOv3 Lnn -> nn; VGGT Lk -> aggregator block-pair k);

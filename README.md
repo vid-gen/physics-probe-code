@@ -106,7 +106,7 @@ conda activate audio_enc
 
 | Download | Contents | Used for |
 |---|---|---|
-| [Genesis main ZIP · 453 MB](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/84f95c6052575059138b615a61b519210086d81b/raw-genesis-main-001.zip?download=true) | Videos, target masks, states and grouped splits for 1,332 trajectories | Main Genesis experiments |
+| [Genesis main ZIP](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/main/raw-genesis-main-001.zip?download=true) | Videos, target masks, states and grouped splits for 1,332 trajectories | Main Genesis experiments |
 | [Genesis control sets](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) | Separate ZIPs for viewpoint, new shape, material and decorrelated friction | The corresponding observation or intervention experiment |
 | [ABO construction guide](ABO_DATA.md) | Match official catalog images to the released sample IDs and generate foreground masks locally | ABO mass and material experiments |
 | [Trained readouts and editors](ARTIFACTS.md) | Fitted task heads and representation edits, packaged by experiment | Evaluation and interventions |

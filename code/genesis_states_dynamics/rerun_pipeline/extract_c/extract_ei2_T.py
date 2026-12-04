@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, (os.environ.get('CODE_ROOT', '<CODE_ROOT>') + '/first_round_pipeline/scripts/genesis/imgenc'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tstore
-sys.path.append((os.environ.get('OUTPUT_ROOT', '<OUTPUT_ROOT>') + '/rerun_20261105/B/third_party/vggt_src'))
+sys.path.append((os.environ.get('OUTPUT_ROOT', '<OUTPUT_ROOT>') + '/baseline_rerun/B/third_party/vggt_src'))
 import ei2_core as C
 import torch
 

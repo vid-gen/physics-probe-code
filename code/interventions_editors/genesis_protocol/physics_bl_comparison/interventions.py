@@ -1,7 +1,7 @@
 """On the same cleaned data and fixed future heads, compare concept deletion, donor exchange and random controls of the two models."""
 from experiment_common import *
 import numpy as np
-E=load_module('bl22_edits',ROOT.parent/'physics_extra_interventions_20260918/edit_math.py')
+E=load_module('bl22_edits',ROOT.parent/'additional_interventions/edit_math.py')
 SPECS=[('mass','mass_log10','future_displacement','terminal_speed'),
        ('force','force','future_displacement','terminal_speed'),
        ('friction','friction','future_displacement','terminal_speed'),

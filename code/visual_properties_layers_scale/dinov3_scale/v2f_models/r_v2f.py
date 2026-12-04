@@ -5,7 +5,7 @@ DINOv3 variant (mass_probe.v2_fair.models.dinov3: 256 letterbox, fp32 weights + 
 patch tokens, same pooling) with only positions = every block output (1-based, "L01".."L<n>").  The previous
 candidate layers {ceil(L/4), ceil(L/2), ceil(3L/4), L} keep their key names, so the frozen v2_fair ridge results in
 $PROBE_REPO/results/v2_fair/mass136/<model>/candidates.csv are the per-model anchors.
-Copied from paper_runs_20261106_layerwise/H/v2f_models/lw_v2f.py (DINOv3-L spec identical to that round).
+Copied from layerwise_runs/H/v2f_models/lw_v2f.py (DINOv3-L spec identical to that round).
 """
 from __future__ import annotations
 

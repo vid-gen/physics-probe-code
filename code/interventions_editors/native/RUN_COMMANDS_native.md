@@ -17,17 +17,17 @@ Install the original friction and rotation inputs with `python tools/prepare_exp
 
 ```bash
 # Main friction and rotation
-raw_main="$PWD/data/genesis/Genesis_受控实验对应包_20261009"
+raw_main="$PWD/data/genesis/main"
 export GENESIS_MAIN_ROOT="$PWD/outputs/native_inputs/main"
 mkdir -p "$GENESIS_MAIN_ROOT"
-ln -s "$raw_main/01_数据" "$GENESIS_MAIN_ROOT/data"
-ln -s "$raw_main/04_索引与验收/原始锁定清单.json" "$GENESIS_MAIN_ROOT/locked_manifest.json"
+ln -s "$raw_main/data" "$GENESIS_MAIN_ROOT/data"
+ln -s "$raw_main/indices_and_checks/locked_manifest.json" "$GENESIS_MAIN_ROOT/locked_manifest.json"
 
 # Decorrelated friction
-raw_decorrelated="$PWD/data/genesis/Genesis_P1-4去相关补充包_20261106"
+raw_decorrelated="$PWD/data/genesis/decorrelated_friction"
 export GENESIS_DECORRELATED_ROOT="$PWD/outputs/native_inputs/decorrelated"
 mkdir -p "$GENESIS_DECORRELATED_ROOT"
-ln -s "$raw_decorrelated/01_数据" "$GENESIS_DECORRELATED_ROOT/data"
+ln -s "$raw_decorrelated/data" "$GENESIS_DECORRELATED_ROOT/data"
 ```
 
 The two conditions use separate video archives. For the full Table 21 comparison, install both selections. The [artifact guide](../../../ARTIFACTS.md) lists the raw input archives and retained readouts/editors.

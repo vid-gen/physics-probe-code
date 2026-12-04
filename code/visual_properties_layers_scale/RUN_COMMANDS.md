@@ -34,7 +34,7 @@ names). Mapping to the original result directories referenced in PAPER_RESULTS_M
 | `bootstrap_ci` | `results/P1-5` |
 | `genesis_rerun` (read only, Genesis area) | `results/P0-3` |
 
-Layer-wise results keep their original names (`paper_runs_20261106_layerwise/results/{abo_mass,paco_material,genesis_friction}`);
+Layer-wise results keep their original names (`layerwise_runs/results/{abo_mass,paco_material,genesis_friction}`);
 the DINOv3 size-series summary is written to `temporal_and_shape_controls/results/dinov3_scale_abo_mass` (original directory name was a
 Chinese name meaning "DINOv3 scale, ABO mass").
 
@@ -158,7 +158,7 @@ Genesis mean-speed and friction cells of Table 19 come from section 3b.
 
 ### 3a. ABO mass and PACO material, every layer (DINOv3-L, V-JEPA 2.1-L, Qwen3-VL-8B, VGGT, Cosmos-Predict2.5, LTX-2.5)
 ```bash
-B=${VPLS_CODE}/layerwise/image_properties/bin       # outputs under ${OUTPUT_ROOT}/paper_runs_20261106_layerwise
+B=${VPLS_CODE}/layerwise/image_properties/bin       # outputs under ${OUTPUT_ROOT}/layerwise_runs
 bash $B/lw_extract.sh <model> mass136                                   # env chosen inside (see script)
 bash $B/lw_extract.sh <model> paco_material --part i/n                  # n = 1, 2 or 4 depending on model size
 bash $B/lw_readout.sh mass <model>                                      # ridge, all layers
@@ -182,7 +182,7 @@ conda activate diffusion_encoder; cd $X/extract; $MW <model>-s0of1 python -I ext
 # video encoders (vjepa21_vitb/vitl/vitg/vitG, qwen3vl_8b_vis) with the Genesis-area extractor
 conda activate vjepa_probe; cd ${GENESIS_CODE}/video_encoder_pipeline/exp_genesis/extract
 python -B extract_genesis.py --ckpt <ckpt> --dataset main --tasks friction --modes ordered --shard 0/1 \
-    --out-root ${OUTPUT_ROOT}/paper_runs_20261106_layerwise/features/genesis_friction
+    --out-root ${OUTPUT_ROOT}/layerwise_runs/features/genesis_friction
 conda activate cosmos_probe; cd $X/extract; python -I extract_cosmos_T.py --model cosmos25_2b --group e0 --modes ordered --sigmas t671 --shard 0/1
 conda activate ltx25_probe;  cd $X/extract; python run_ltx_genesis_T.py --group e0 --modes ordered --sigma selected --shard 0/1
 # readouts: ridge + MLP per layer, 3 seeds, then assemble; finally the summary

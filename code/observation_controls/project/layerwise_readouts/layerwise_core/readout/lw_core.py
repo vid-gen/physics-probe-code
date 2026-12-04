@@ -1,4 +1,4 @@
-"""an earlier pipeline stage (layerwise_readouts): generalised copy of an earlier pipeline stage's friction_lw.py (paper_runs_20261106_layerwise/I/readout).
+"""an earlier pipeline stage (layerwise_readouts): generalised copy of an earlier pipeline stage's friction_lw.py (layerwise_runs/I/readout).
 Only changes: TASK / TARGETS / RES / feature root / row source are set by configure() (friction or kinematics, original
 manifest or the new-shape subsets), the 128-row assertion is replaced by the row source, README/json texts are generic.
 Numerics (ridge, MLP grid, seeds, selection rules) are unchanged.
@@ -36,7 +36,7 @@ import numpy as np
 
 ROOT = Path(os.environ.get('DATA_ROOT', '.'))
 T = ROOT / 'baseline_runs'
-T2 = ROOT / 'paper_runs_20261106_layerwise'
+T2 = ROOT / 'layerwise_runs'
 T3 = ROOT / 'layerwise_readouts'
 sys.path.insert(0, str(T / 'base_pipeline/readout'))
 import tfeats as TF
@@ -274,7 +274,7 @@ OLD_MLP = {
     'cosmos25_2b': ROOT / 'dinov3/core/results/genesis_probe/cosmos25_2b/mlp',
     'ltx25_22b': ROOT / 'dinov3/core/results/genesis_probe/ltx25_22b/mlp',
     'vjepa21_vitl': ROOT / 'release_video_encoders/code/exp_genesis/readout/results/vjepa21_vitl/main/mlp',
-    'qwen3vl_8b_vis': ROOT / 'genesis_controlled_pack/02_结果/Qwen_MLP/Qwen3-VL-8B-Instruct-visual',
+    'qwen3vl_8b_vis': ROOT / 'genesis_controlled_pack/results/Qwen_MLP/Qwen3-VL-8B-Instruct-visual',
     'dinov3_vits16': ROOT / 'dinov3/core/results/genesis_probe/dinov3_vits16_frame/mlp',
     'dinov3_vitb16': ROOT / 'dinov3/core/results/genesis_probe/dinov3_vitb16_frame/mlp',
     'dinov3_vith16plus': ROOT / 'dinov3/core/results/genesis_probe/dinov3_vith16plus_frame/mlp',

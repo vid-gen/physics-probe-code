@@ -11,14 +11,14 @@ from pathlib import Path, PurePath
 import numpy as np
 
 ROOT = Path((os.environ.get('DATA_ROOT', '<DATA_ROOT>') + ''))
-PKG = ROOT / 'Genesis_受控实验对应包_20261009'
-SUP = ROOT / 'Genesis_四套扩展数据补充包_20261024'
-CODE = PKG / '03_代码与协议'
+PKG = ROOT / 'main'
+SUP = ROOT / 'viewpoints'
+CODE = PKG / 'code_and_protocol'
 SOURCE = CODE / 'high_contrast_motion'
 PARENT = CODE / 'base_large_comparison'
 CORE = CODE / 'motion_encoders_32x384/genesis_core'
 TEMPORAL = CODE / 'motion_encoders_32x384/temporal_capacity'
-FDIR = SUP / '03_代码与协议/motion_encoders_32x384/target_camera_adaptation/readout_runtime_v1'
+FDIR = SUP / 'code_and_protocol/motion_encoders_32x384/target_camera_adaptation/readout_runtime_v1'
 SEED_PLAN = FDIR.parent / 'seed_identity_plan.draft.json'
 HERE = Path(__file__).resolve().parent
 LOG_DIR = HERE / 'logs'
@@ -69,8 +69,9 @@ class Collapse:
 def _is_foreign(p) -> bool:
     if not isinstance(p, PurePath):
         return False
-    s = str(p)
-    return s.startswith('/mnt/c') or s.startswith('/home/<original_user>') or s.startswith(str(PKG)) or s.startswith(str(SUP))
+    roots = [PKG, SUP]
+    roots.extend(Path(os.environ[name]) for name in ('DATA_ROOT', 'OUTPUT_ROOT') if os.environ.get(name))
+    return any(p == root or root in p.parents for root in roots)
 
 
 def _load(name, path):
@@ -158,7 +159,7 @@ def pkg():
 
 
 def predict_head(x, h):
-    """Fixed-head formula: genesis_core/evaluate_camera.py:predict == physics_qwen3vl_20261001/run_temporal.py:7-11."""
+    """Fixed-head formula: genesis_core/evaluate_camera.py:predict == qwen3vl_motion/run_temporal.py:7-11."""
     from scipy.special import expit
     z = (x - h['pp_mean']) / h['pp_scale']
     if h['components'].size:

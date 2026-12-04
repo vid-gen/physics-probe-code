@@ -1,4 +1,4 @@
-"""Aggregate the layerwise ABO mass / PACO material results (paper_runs_20261106_layerwise).
+"""Aggregate the layerwise ABO mass / PACO material results (layerwise_runs).
 
 writes  T2/results/H_layerwise_long.csv           (model, task, key, layer, depth_pct, readout, set, protocol, metric, value)
         T2/results/<task>/<model>/layerwise.json   (every layer, every number, selections)
@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
-T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise"
+T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs"
 sys.path.insert(0, str(Path(os.environ.get("PROBE_REPO", "")) / "src"))
 from mass_probe.v2_fair.readout.config import S2_UU_FOLDS
 

@@ -1,4 +1,4 @@
-"""Layer-wise friction run (paper_runs_20261106_layerwise): route the Genesis rerun store (rerun_pipeline/extract_c/tstore.py, imported read-only)
+"""Layer-wise friction run (layerwise_runs): route the Genesis rerun store (rerun_pipeline/extract_c/tstore.py, imported read-only)
 to T2 and restrict the manifest to the friction batch.
 
   * S.FEATURE_ROOT -> T2/features/genesis_friction   (layout <row>/<group>/<episode>.npz, same as T)
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 T = Path(os.environ.get("OUTPUT_ROOT", "")) / 'baseline_runs'
-T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / 'paper_runs_20261106_layerwise'
+T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / 'layerwise_runs'
 _BEXT = str(Path(os.environ.get("GENESIS_CODE", "")) / 'rerun_pipeline/extract_c')
 if _BEXT not in sys.path:
     sys.path.append(_BEXT)

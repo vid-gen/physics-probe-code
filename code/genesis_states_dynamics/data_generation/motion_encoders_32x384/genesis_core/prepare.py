@@ -24,7 +24,7 @@ def main():
     source_paths = [PARENT/'manifest.json', PARENT/'protocol.json', PARENT/'interventions.py',
         PARENT/'experiment_common.py', PARENT/'extract_base.py', CAMERA/'manifest.json',
         CAMERA/'protocol.json', CAMERA/'evaluate.py', C.SOURCE/'readouts.py', C.SOURCE/'probe_math.py',
-        C.SOURCE/'feature_integrity.py', C.CORE, WORK/'physics_extra_interventions_20260918/edit_math.py']
+        C.SOURCE/'feature_integrity.py', C.CORE, WORK/'additional_interventions/edit_math.py']
     source_paths += list(ROOT.glob('*.py'))
     protocol = dict(version='vjepa-matched32x384-v1',
         manifest_sha=sha(ROOT/'manifest.json'), camera_manifest_sha=sha(ROOT/'camera_manifest.json'),

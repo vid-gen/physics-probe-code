@@ -17,7 +17,7 @@ import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 T = Path(os.environ.get("OUTPUT_ROOT", "")) / "baseline_runs"
-T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise"
+T2 = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs"
 OLD_MASS_KEY = {"dinov3_vitl16": "L24", "vjepa21_vitl": "L24", "qwen3vl_8b_vis": "L27", "ltx25_22b": "L29_s0.420",
                 "vggt_1b": "enc", "cosmos25_2b": "L14_s0.255"}
 OLD_PACO_R3 = {

@@ -1,4 +1,4 @@
-Readout heads, Genesis friction batch, model dinov3_vith16plus (paper_runs_20261106_layerwise)
+Readout heads, Genesis friction batch, model dinov3_vith16plus (layerwise_runs)
 sigma: None (None = no noise level; LTX/Cosmos use sigma* = t671 from the previous round)
 layers: 32 transformer blocks; axis from L01 to L32.
 LAYER NUMBERING: `layer` = 1-based block index (blocks.i -> i+1; DINOv3 Lnn -> nn; VGGT Lk -> aggregator block-pair k);

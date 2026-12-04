@@ -46,7 +46,7 @@ def collect_records(model_id: str) -> list[dict]:
     def rec(family, task, seed, target, mode, summary, future=None, metrics=()):
         out.append(dict(family=family, model=full, task=task, seed=int(seed), target=target, mode=mode,
                         directory=str(summary.parent.relative_to(RESULT_ROOT)), summary=str(summary.relative_to(RESULT_ROOT)),
-                        data_manifest='04_索引与验收/实际样本清单.json', data_filter={'task': task, f'split_{seed}': 'test'},
+                        data_manifest='indices_and_checks/sample_manifest.json', data_filter={'task': task, f'split_{seed}': 'test'},
                         train_val_rule=TRAIN_VAL_RULE, future=future, metrics=list(metrics), model_id=model_id,
                         summary_abs=str(summary)))
     for sub in sorted(p for p in base.iterdir() if p.is_dir()) if base.exists() else []:

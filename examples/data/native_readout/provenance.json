@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "source_release": "physical_probing_release_20261126",
+  "source_release": "physics_probe_release",
   "sample_bundle_bytes": 517959,
   "total_samples": 8,
   "original_implementation": "code/interventions_editors/native/core.py:head_predict",

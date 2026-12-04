@@ -9,9 +9,9 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path((os.environ.get('DATA_ROOT', '<DATA_ROOT>') + ''))
-PKG = ROOT / 'Genesis_受控实验对应包_20261009'
-CODE = PKG / '03_代码与协议'
-MANIFEST = PKG / '04_索引与验收' / '原始锁定清单.json'
+PKG = ROOT / 'main'
+CODE = PKG / 'code_and_protocol'
+MANIFEST = PKG / 'indices_and_checks' / 'locked_manifest.json'
 MANIFEST_SHA = 'f43e6c45c50457dbcbab00f7dee6657f6101c67491cad9d7865dafa52b7f84f8'
 TASKS = ['mass', 'force', 'friction', 'gravity', 'rotation', 'contact', 'kinematics', 'acceleration', 'direction']
 SEEDS = [91801, 91802, 91803]
@@ -54,7 +54,7 @@ def smoke_rows() -> list[dict]:
 
 def episode_dir(row: dict) -> Path:
     """(Original non-English docstring omitted in the public release.)"""
-    return PKG / '01_数据' / row['task'] / row['episode_id']
+    return PKG / 'data' / row['task'] / row['episode_id']
 
 
 def load_visible(row: dict, verify: bool = True, future: str | None = None):

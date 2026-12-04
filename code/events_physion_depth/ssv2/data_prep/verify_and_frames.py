@@ -30,7 +30,7 @@ import time
 sys.dont_write_bytecode = True
 
 PROJECT = Path(__file__).resolve().parents[2]
-PYAV_DEPS = Path(os.environ.get("DATA_ROOT", ".")) / "ssv2/physics_review_20261013/.deps"
+PYAV_DEPS = Path(os.environ.get("DATA_ROOT", ".")) / "ssv2/physics_review/.deps"
 CV2_PYTHON = Path.home() / "miniforge3/envs/diffusion_encoder/bin/python"
 MANIFEST_FIELDS = ["id", "set", "frames", "fps", "duration", "width", "height",
                    "codec", "bytes", "sha256", "decode_ok"]

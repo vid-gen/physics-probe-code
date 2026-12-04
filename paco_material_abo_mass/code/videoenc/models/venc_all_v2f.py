@@ -19,7 +19,7 @@ def make_spec(name):
     assert tuple(s.positions) == tuple(layer_key(l) for l in candidate_layers(L))
     extra = dict(s.extra)
     extra["candidate_positions_v2_fair"] = list(s.positions)
-    extra["all_layers"] = "paper_runs_20261112_full_paco videoenc: positions = every block output L01..L%02d (one extraction)" % L
+    extra["all_layers"] = "full_paco_runs videoenc: positions = every block output L01..L%02d (one extraction)" % L
     return dataclasses.replace(s, positions=tuple(layer_key(l) for l in range(1, L + 1)), extra=extra)
 
 

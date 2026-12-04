@@ -1,6 +1,6 @@
 #!/bin/bash
 set -uo pipefail
-T2=${OUTPUT_ROOT}/paper_runs_20261106_layerwise
+T2=${OUTPUT_ROOT}/layerwise_runs
 FEAT=$(realpath -e $T2/features) || exit 2
 REL=$1; shift
 case "$REL" in /*|*..*|"") echo "refuse: bad relative path '$REL'"; exit 2;; esac

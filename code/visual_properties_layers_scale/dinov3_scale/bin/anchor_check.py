@@ -3,7 +3,7 @@
 usage: anchor_check.py <model>
   ridge (frozen v2_fair readout): new R/res/abo_mass/<m>/ridge/mass136/<m>/candidates.csv vs the previous store at the
     common keys (S/B/H+/7B: $PROBE_REPO/results/v2_fair/mass136/<m>/candidates.csv = 4 candidate layers;
-    L: paper_runs_20261106_layerwise all 24 layers).  Columns val / in-domain test / LOCO, tolerance 0.01 (expected bitwise).
+    L: layerwise_runs all 24 layers).  Columns val / in-domain test / LOCO, tolerance 0.01 (expected bitwise).
   L only: MLP in-domain at L21 (the layerwise round's val-selected MLP layer) vs that round, tolerance 0.03
     (batched GPU MLP; only dropout masks / summation order differ).
 writes R/res/abo_mass/<m>/anchor.json and ANCHOR_OK or ANCHOR_FAIL; exit 0 when inputs exist.
@@ -17,7 +17,7 @@ import pandas as pd
 
 ROOT = Path(os.environ.get("DATA_ROOT", ""))
 T4 = Path(os.environ.get("OUTPUT_ROOT", "")) / "temporal_and_shape_controls"
-LW = Path(os.environ.get("OUTPUT_ROOT", "")) / "paper_runs_20261106_layerwise/results/abo_mass"
+LW = Path(os.environ.get("OUTPUT_ROOT", "")) / "layerwise_runs/results/abo_mass"
 V2F = Path(os.environ.get("PROBE_REPO", "")) / "results/v2_fair/mass136"
 TOL_EXACT, TOL_MLP = 0.01, 0.03
 

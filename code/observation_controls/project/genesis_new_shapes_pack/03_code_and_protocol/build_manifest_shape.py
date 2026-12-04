@@ -1,5 +1,5 @@
 """Manifest + labels for the new-shape set (after generate_shape.py).
-Labels = labels() of Genesis_P1-4去相关补充包_20261106/03_code_and_protocol/build_manifest.py (= main-set labels.py:one formulas, frame
+Labels = labels() of decorrelated_friction/03_code_and_protocol/build_manifest.py (= main-set labels.py:one formulas, frame
 c-1 = observation end, plus end_x/end_y/terminal_speed ...), imported read-only from a copy kept next to this file
 (labels_formula.py).  Also audits every episode: completeness, tilt (upright check), border margin, mask pixels.
 usage: python build_manifest_shape.py --plan plan_shape.json --pkg <package dir>

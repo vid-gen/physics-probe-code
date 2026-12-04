@@ -213,7 +213,7 @@ def main():
         for ro, d in e.items():
             rows.append({"key": k, "layer": layer_of(k), "readout": {"lda": "LDA", "mlp": "MLP"}[ro], **d})
     t5 = pd.DataFrame(rows)
-    hb = pd.read_csv(ROOT / "paper_runs_20261106_layerwise/results/H_best.csv")
+    hb = pd.read_csv(ROOT / "layerwise_runs/results/H_best.csv")
     hb = hb[(hb.task == "paco_material") & hb.model.isin(NICE)]
     lines = [f"Supplementary Table T5  MiniMax-H3 PACO material · layerwise probe (all 50 layers @ noise {sig[1:]}, the level selected on validation by the unified evaluation; same method as the 2026-11-06 layerwise probe)",
              "Layer and hyperparameters are both selected on validation: LDA selects the layer by the S2 validation mean (built into the frozen readout), the neural network by the S2 validation mean, then by S1 validation.",
@@ -223,7 +223,7 @@ def main():
         if k and ro in layers[k]:
             d = layers[k][ro]
             lines.append(f"{'MiniMax-H3 (full set, fallback rule)':<34}{RO[ro]:<10}{k:<14}{f3(d['seen']):<8}{f3(d['unseen']):<8}{f3(d['samecat']):<8}")
-    lines.append("Existing layerwise results (paper_runs_20261106_layerwise/results/H_best.csv; LTX-2.5 on its own pair subset):")
+    lines.append("Existing layerwise results (layerwise_runs/results/H_best.csv; LTX-2.5 on its own pair subset):")
     for _, r in hb.iterrows():
         lines.append(f"{NICE.get(r.model, r.model):<34}{RO.get(r.readout, r.readout):<10}{str(r.selected_key):<14}"
                      f"{f3(r.test_seen_S1):<8}{f3(r.test_unseen_S2uu):<8}{f3(r.test_S3):<8}")

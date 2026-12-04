@@ -1,5 +1,5 @@
 """an earlier pipeline stage: assemble the Genesis main-set temporal-control table (T4/results/genesis_temporal/).
-Outputs: cells.csv, selected_layers.csv, old_vs_new.csv, anchors.csv, summary.txt (Chinese), README_读出头.txt.
+Outputs: cells.csv, selected_layers.csv, old_vs_new.csv, anchors.csv, summary.txt (Chinese), readout_guide.txt.
 Reads only result files (no features)."""
 from __future__ import annotations
 
@@ -213,10 +213,10 @@ def main():
     A('    3 个划分的测试 R² 及平均、各划分各自选层的层号和平均）。selected_layers.csv：每格选中的层号。old_vs_new.csv：新旧口径对照。anchors.csv：锚点。')
     A('  per_model/<模型>/<批次>/<normal|static|terminal|shuffle>/：layerwise_<模型>.json（每层验证/测试 R²、超参数、选层）、heads/（读出头）。')
     A('  per_model/<模型>/<批次>/fixed.json：Fixed 各格及逐层曲线；fixed_pred_*.npz：Fixed 的逐视频预测。')
-    A('  正常序列的读出头（Fixed 用，新形状实验也用它）：per_model/<模型>/<批次>/normal/heads/，说明见 README_读出头.txt。')
+    A('  正常序列的读出头（Fixed 用，新形状实验也用它）：per_model/<模型>/<批次>/normal/heads/，说明见 readout_guide.txt。')
     A('  标签：labels/labels_genesis_w32.csv、labels_genesis_w33.csv、w32_vs_previous_labels.txt。')
     (OUT / 'summary.txt').write_text('\n'.join(L) + '\n')
-    (OUT / 'README_读出头.txt').write_text(
+    (OUT / 'readout_guide.txt').write_text(
         '正常序列读出头（Genesis 主集，本轮窗口）\n'
         '位置：per_model/<模型>/<mass|friction|kinematics>/normal/heads/\n'
         '  ridge/<批次>_<划分种子>_pca16_ordered_target/layer_preprocessing.npz：每层的标准化均值 pp_mean (L,D)、尺度 pp_scale (L,D)、PCA 主成分 components (L,16,D)\n'

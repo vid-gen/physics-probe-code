@@ -45,7 +45,7 @@ def main():
         shutil.copy2(readme, dest / 'code/README_source_history.md')
     readme.write_text(
         '# Genesis material supplement generation\n\n'
-        'The release instructions are in `../../00_先读我.txt`. Run `../reproduce.sh` '
+        'The release instructions are in `../../README.txt`. Run `../reproduce.sh` '
         'with prepare, render and audit to regenerate from the archived code and selection. '
         'Rendering uses the explicitly assigned NVIDIA GPU with EGL on <node>.\n\n'
         '`README_source_history.md` preserves the source-stage instructions as historical '

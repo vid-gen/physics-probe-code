@@ -106,7 +106,7 @@ conda activate audio_enc
 
 | 下载入口 | 内容 | 用途 |
 |---|---|---|
-| [Genesis 主数据包 · 453 MB](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/84f95c6052575059138b615a61b519210086d81b/raw-genesis-main-001.zip?download=true) | 1,332 条轨迹的视频、目标掩码、物理状态和分组划分 | Genesis 主实验 |
+| [Genesis 主数据包](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/main/raw-genesis-main-001.zip?download=true) | 1,332 条轨迹的视频、目标掩码、物理状态和分组划分 | Genesis 主实验 |
 | [Genesis 对照数据](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) | 视角、新形状、材质和去相关摩擦各有独立 ZIP | 对应的观测对照或干预实验 |
 | [ABO 数据构建指南](../../ABO_DATA.md) | 按实验样本 ID 匹配官方商品图，在本地生成前景掩码 | ABO 质量和材质实验 |
 | [训练好的读出头与编辑器](../../ARTIFACTS.md) | 按实验打包的任务读出头和表征编辑参数 | 评估与干预 |

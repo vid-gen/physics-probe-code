@@ -2,7 +2,7 @@
 
 Only reads. Protocol sources (read-only, see report.md section 1):
   PKG/03_code_and_protocol/motion_encoders_32x384/genesis_core/extract.py  (sampling, prefix, modes, pooling)
-  CO/src/mass_probe/genesis/data.py  (copy of the same rules; manifest = 04_index_and_audit/原始锁定清单.json)
+  CO/src/mass_probe/genesis/data.py  (copy of the same rules; manifest = 04_index_and_audit/locked_manifest.json)
   SUP/tools/read_dataset.py           (file references, visible prefix)
 
 Every sample dict has:
@@ -56,10 +56,10 @@ def _read_json(p):
 
 
 def _resolve(ref: dict) -> Path:
-    """Same rule as SUP/tools/read_dataset.py resolve_file (supplement | base_20261009), no escaping."""
+    """Same rule as SUP/tools/read_dataset.py resolve_file (supplement | controlled_baseline), no escaping."""
     if ref['root'] == 'supplement':
         root = SUP.resolve()
-    elif ref['root'] == 'base_20261009':
+    elif ref['root'] == 'controlled_baseline':
         root = PKG.resolve()
     else:
         raise ValueError(ref['root'])

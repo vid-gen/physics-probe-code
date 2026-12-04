@@ -4,6 +4,7 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import os
 import sys
 import time
 from pathlib import Path, PurePath
@@ -17,7 +18,7 @@ SOURCE = CODE / 'high_contrast_motion'
 PARENT = CODE / 'base_large_comparison'
 CORE = CODE / 'motion_encoders_32x384/genesis_core'
 TEMPORAL = CODE / 'motion_encoders_32x384/temporal_capacity'
-QWEN = CODE / 'physics_qwen3vl_20261001'
+QWEN = CODE / 'qwen3vl_motion'
 LEACE_SPECS_USED = ('mass', 'rotation')
 
 
@@ -89,8 +90,9 @@ def _extract_function(path: Path, name: str, lineno: int, namespace: dict):
 def _is_foreign(p) -> bool:
     if not isinstance(p, PurePath):
         return False
-    s = str(p)
-    return s.startswith('/mnt/c') or s.startswith('/home/<original_user>') or s.startswith(str(PKG))
+    roots = [PKG,]
+    roots.extend(Path(os.environ[name]) for name in ('DATA_ROOT', 'OUTPUT_ROOT') if os.environ.get(name))
+    return any(p == root or root in p.parents for root in roots)
 
 
 def pkg():

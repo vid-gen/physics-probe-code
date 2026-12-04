@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Final LTX-2.5 check: all compare/*.json must PASS -> RES/ALL_OK (else RES/NOT_OK); writes RES/summary/.
-Layerwise numbers use a verbatim copy of paper_runs_20261106_layerwise/H/bin/summarize_H.py (mass(), paco()), with T2
+Layerwise numbers use a verbatim copy of layerwise_runs/H/bin/summarize_H.py (mass(), paco()), with T2
 pointed at each variant root in-process.  CIs: frozen readout.ci (mass: per-image bootstrap; material: image-cluster
 bootstrap on the unseen-material test pairs of folds 0-2), B=2000, seed 0."""
 import json, os, sys

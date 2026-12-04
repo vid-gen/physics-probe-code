@@ -1,7 +1,7 @@
 """Genesis 数据读取与输入采样（模型无关）。PKG 只读。
 
 源码约定（PKG/03_code_and_protocol 下，行号为原文件）：
-- 清单 = 04_index_and_audit/原始锁定清单.json（SHA f43e6c45…，即原 manifest），按原顺序；标签取顶层字段（I1 §2）。
+- 清单 = 04_index_and_audit/locked_manifest.json（SHA f43e6c45…，即原 manifest），按原顺序；标签取顶层字段（I1 §2）。
 - 截取可见前缀 rgb[:prefix_frames]：motion_encoders_32x384/genesis_core/extract.py:83-94 load_visible
   （原 view 断言 prefix < len(rgb)，:93）。
 - 采样 ix=np.rint(np.linspace(0,len-1,32)).astype(int64)：extract.py:38。
@@ -23,7 +23,7 @@ import numpy as np
 ROOT = Path(os.environ.get('DATA_ROOT', '.'))
 PKG = ROOT / 'genesis_controlled_pack'
 CODE = PKG / '03_code_and_protocol'
-MANIFEST = PKG / '04_index_and_audit' / '原始锁定清单.json'
+MANIFEST = PKG / '04_index_and_audit' / 'locked_manifest.json'
 MANIFEST_SHA = 'f43e6c45c50457dbcbab00f7dee6657f6101c67491cad9d7865dafa52b7f84f8'
 TASKS = ['mass', 'force', 'friction', 'gravity', 'rotation', 'contact', 'kinematics', 'acceleration', 'direction']
 SEEDS = [91801, 91802, 91803]
@@ -106,7 +106,7 @@ def source_indices(prefix: int, mode: str, n: int = FRAMES) -> np.ndarray:
 
     ordered/shuffle/reverse 与 b_common.indices 完全一致（shuffle 仅 n=32 有定义）；
     static=[0]*n、terminal=[prefix-1]*n（extract.py:138-141：单帧送入后 linspace(0,0,n) 全 0）。
-    与 实际样本清单.json 的 source_indices_by_condition 一致（自测已核）。
+    与 sample_manifest.json 的 source_indices_by_condition 一致（自测已核）。
     """
     original = sample_indices(prefix, n)
     if mode == 'ordered':

@@ -1,8 +1,7 @@
 """Export the Genesis main-set sample manifest (1,332 trajectories) from the locked manifest of the
 original data package into an ID-level CSV plus a splits JSON.
 
-Inputs : ${DATA_ROOT}/Genesis_controlled_package_20261009/04_index/locked_manifest.json
-         (pass the actual file with --locked; the original package uses non-ASCII folder names)
+Input: pass ${DATA_ROOT}/main/indices_and_checks/locked_manifest.json with --locked.
 Outputs: genesis_main_manifest.csv, genesis_main_splits.json
 Machine-specific fields (absolute episode / feature paths) are dropped.
 """

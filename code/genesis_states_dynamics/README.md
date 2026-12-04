@@ -15,4 +15,3 @@ Notes
 * No figure is owned by this area (Tables 4, 8, 13, 14 only), so there is no plotting script.
 * Third-party model code (VGGT, MoGe, SAM3, Cosmos, Wan/WoW, MiniMax-H3 diffusers, V-JEPA, VideoMAEv2, Qwen3-VL) is not included; see `MODEL_SOURCES.*` at the release root for official repositories and revisions.
 * Paths were parameterized (`DATA_ROOT`, `OUTPUT_ROOT`, `MODEL_ROOT`, `CODE_ROOT`); internal run labels in identifiers were replaced by neutral names (e.g. pid/log names). Docstrings written in Chinese were replaced by a placeholder; logic is unchanged.
-* `readout_bridge.py` / `pkgbridge.py` keep a guard that refuses to write to paths of the original generation machine; that machine's home prefix was anonymized to `/home/<original_user>`.

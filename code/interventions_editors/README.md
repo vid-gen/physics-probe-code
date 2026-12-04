@@ -7,7 +7,7 @@ Only path parameterisation, module renaming (no logic change) and docstring clea
 
 | path | content |
 |---|---|
-| `edit_math.py` | NumPy-only multi-target LEACE (`LeaceBasis`, `RankREdit`), frozen ridge readout (`LinearHead`) and norm-matched random perturbations (`random_delta`). This is the file the pooled experiments load dynamically (originally from the Genesis package code folder `physics_extra_interventions_20260918/`); it is now importable directly (`import edit_math` with this folder on `sys.path`) and is loaded by `pooled/edits/fixed_readout_edits.py:_E()` from this location. |
+| `edit_math.py` | NumPy-only multi-target LEACE (`LeaceBasis`, `RankREdit`), frozen ridge readout (`LinearHead`) and norm-matched random perturbations (`random_delta`). This is the file the pooled experiments load dynamically (originally from the Genesis package code folder `additional_interventions/`); it is now importable directly (`import edit_math` with this folder on `sys.path`) and is loaded by `pooled/edits/fixed_readout_edits.py:_E()` from this location. |
 | `pooled/edits/fixed_readout_edits.py` | Base protocol and shared helpers (scenes, labelled rows, donor pairing, swap metrics, oracle fractions, future-head lookup, `edit_math` loader). Its `ensure_extra_heads` creates the `|future angle|` heads. |
 | `pooled/edits/graded_edits.py` | Graded LEACE deletion, support-random and within-group-shuffle controls, graded exchange, readouts (Table 20). Writes the editors. |
 | `pooled/edits/graded_edits_global_permutation.py` | Global label-permutation control (Table 20 "Global label perm."). |

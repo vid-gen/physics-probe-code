@@ -4,7 +4,7 @@ from camera_common import *
 def main():
     data=read(ROOT/'results/comparison.json');review=read(ROOT/'results/independent_review.json')
     assert review['status']=='passed';audit=read(ROOT/'results/final_audit.json');assert audit['status']=='passed'
-    original=(ROOT/'新机位结果_中文.md').read_text(encoding='utf-8')
+    original=(ROOT/'viewpoint_results_zh.md').read_text(encoding='utf-8')
     intro='''# 9.23｜新机位测试：B与L读得出的信息，能否换视角继续用
 
 ## 先用几句话说明结果
@@ -15,7 +15,7 @@ def main():
 
 特别要避免两种误读：质量R²变差，不一定连轻重顺序也丢了；接触AUROC等于1，也不等于按原来的概率阈值每次都判断正确。下文把这两个新发现单独解释。
 
-![B与L新机位主要结果](新机位_主要结果.png)
+![B与L新机位主要结果](viewpoint_results.png)
 
 本图B/L共用纵轴。数字是三套重叠划分的均值，不是三批独立采集，也不是模型理解物理的百分比。
 
@@ -55,7 +55,7 @@ def main():
 
 水平机位转35度后，B方向误差从5.71度升到35.59度，L从4.01度升到33.64度。俯视增加15度时，两者分别为6.27度与4.65度，变化小得多。这个现象与世界运动到图像运动的坐标映射变化相符，但没有单独做坐标校准来验证因果解释。这里没有给模型相机标定，因此不能把全部误差叫作“不懂运动方向”。
 
-![方向与接触指标区别](新机位_方向与接触.png)
+![方向与接触指标区别](viewpoint_direction_and_contact.png)
 
 ## 重点四：不能忽略池化方式与分组不确定性
 
@@ -75,7 +75,7 @@ def main():
 
 每行同一轨迹、同一时刻；左为原机位，中为水平转35度，右为俯视增15度。以下是输入检查图，不是视频生成预测。
 
-![九类任务机位检查](assets/机位检查_九类任务-20260923031028-2ge7zze.png)
+![九类任务机位检查](assets/viewpoint_task_checks.png)
 
 ---
 
@@ -83,7 +83,7 @@ def main():
 
 '''
     body='\n'.join(original.splitlines()[2:])
-    (ROOT/'发布笔记_中文.md').write_text(intro+body+'\n',encoding='utf-8')
+    (ROOT/'release_notes_zh.md').write_text(intro+body+'\n',encoding='utf-8')
     print(json.dumps(dict(status='assembled',characters=len(intro+body))),flush=True)
 
 if __name__=='__main__':main()

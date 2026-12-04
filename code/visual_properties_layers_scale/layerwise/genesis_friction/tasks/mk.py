@@ -2,7 +2,7 @@
 """write a queue task (tmp outside pending/, then mv in). usage from python: mk(name, gpu, host, body, desc, depends=None, after=None)"""
 import os, sys, time
 from pathlib import Path
-T2 = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261106_layerwise"))
+T2 = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "layerwise_runs"))
 TASKS = Path(os.environ.get("VPLS_CODE", "")) / 'layerwise/genesis_friction/tasks'
 MW = TASKS / 'memwatch.sh'
 ENV = 'source ~/miniforge3/etc/profile.d/conda.sh && conda activate {env}'

@@ -2,7 +2,7 @@
 """音频编码器 x RealImpact 正式结果表生成脚本。
 
 只读：R/extracted/audio_encoder/outputs/ri_probe/*（旧结果）与 R/work/audio_encoder/outputs/ri_probe_new/*（新结果，存在时）。
-写出：R/音频编码器_结果总表.txt、R/final/*.csv、R/final/selected_configs.csv、R/final/核对记录.md。
+写出：R/audio_encoder_results.txt、R/final/*.csv、R/final/selected_configs.csv、R/final/validation_notes.md。
 口径：每个格子 (编码器, 输入版本, 麦克风子集或划分, 读出方式) 在候选 (池化, 层) 中按全部运行的验证指标均值取最大，
       平局取更浅层、再取 mean 池化；报告该配置测试指标的均值与样本标准差（ddof=1，跨全部运行）。
 新旧合并：Whisper 距离除 峰值归一化/单麦克风 外的格子只用 ri_probe_new/distance_whisper_fill；材质四类的 AudioMAE/AST/
@@ -24,9 +24,9 @@ R = (os.environ.get("OUTPUT_ROOT", ".") + "/audio_release")
 OLD = os.path.join(R, "extracted/audio_encoder/outputs/ri_probe")
 NEW = os.environ.get("BUILD_FINAL_NEW", os.path.join(R, "work/audio_encoder/outputs/ri_probe_new"))
 FIN = os.environ.get("BUILD_FINAL_OUT", os.path.join(R, "final"))
-OUT_TXT = os.path.join(FIN, "音频编码器_结果总表.txt") if "BUILD_FINAL_OUT" in os.environ else os.path.join(R, "音频编码器_结果总表.txt")
-CHECK_MD = os.path.join(FIN, "核对记录.md")
-ORACLE_CELLS = os.path.join(OLD, "enc_compare/tables_multi/cells_big_table_20261001.csv")
+OUT_TXT = os.path.join(FIN, "audio_encoder_results.txt") if "BUILD_FINAL_OUT" in os.environ else os.path.join(R, "audio_encoder_results.txt")
+CHECK_MD = os.path.join(FIN, "validation_notes.md")
+ORACLE_CELLS = os.path.join(OLD, "enc_compare/tables_multi/result_cells.csv")
 TOL = 1e-12
 
 ENCS = ["beats", "audiomae", "ast", "whisper", "qwenomni", "beats_rand", "logmel", "rms"]
@@ -549,7 +549,7 @@ def main():
         df["选中的层"] = df["选中的层"].astype("Int64")
         return df
 
-    dist_df().to_csv(os.path.join(FIN, "表2_表3_距离四档分类.csv"), index=False)
+    dist_df().to_csv(os.path.join(FIN, "distance_classification.csv"), index=False)
     prow = []
     for enc in PRETRAINED:
         p = P[enc]
@@ -560,7 +560,7 @@ def main():
                                                          and p["layer"] == c["layer"]) else "否",
                          "打乱次数": p["n_perm"], "用真实标签的正确率": p["observed"], "打乱后的平均正确率": p["null_mean"],
                          "打乱后正确率的第95百分位数": p["null_q95"], "打乱标签检验p值": p["p"]})
-    pd.DataFrame(prow).to_csv(os.path.join(FIN, "表2附_打乱标签显著性检验.csv"), index=False)
+    pd.DataFrame(prow).to_csv(os.path.join(FIN, "shuffled_label_test.csv"), index=False)
     mrows = []
     for (enc, split, ver, head), c in M.items():
         mrows.append({"模型": DISP[enc], "测试方式": SPLIT_LONG[split], "输入": VER_CN[ver], "比较方式": HEAD_CN[head],
@@ -569,7 +569,7 @@ def main():
                       "测试同异材质区分度标准差": c.get("test_std"), "训练测试次数": c.get("n_runs_cell")})
     mdf = pd.DataFrame(mrows)
     mdf["选中的层"] = mdf["选中的层"].astype("Int64")
-    mdf.to_csv(os.path.join(FIN, "表4_表5_材质成对判断.csv"), index=False)
+    mdf.to_csv(os.path.join(FIN, "material_pair_classification.csv"), index=False)
     crow = []
     for (enc, ver, probe), c in C.items():
         crow.append({"模型": DISP[enc], "输入": VER_CN[ver], "读出器": PROBE_CN[probe], "完成情况": STATUS_CN[c["status"]],
@@ -585,7 +585,7 @@ def main():
                  "四类平均综合分": maj["macro_f1"], "逐物体正确率": maj["obj_acc"]})
     cdf = pd.DataFrame(crow)
     cdf["选中的层"] = cdf["选中的层"].astype("Int64")
-    cdf.to_csv(os.path.join(FIN, "表8_材质四类分类.csv"), index=False)
+    cdf.to_csv(os.path.join(FIN, "material_classification.csv"), index=False)
 
     lrows = []
     LAY = {}
@@ -607,7 +607,7 @@ def main():
                               "按验证物体选的池化": POOL_CN[r["pool"]] if r else "", "验证物体上的成绩": r["val"] if r else None,
                               "测试成绩平均值": r["test"] if r else None, "测试成绩标准差": r["std"] if r else None,
                               "训练测试次数": r["n"] if r else None})
-    pd.DataFrame(lrows).to_csv(os.path.join(FIN, "表9_按层拆开.csv"), index=False)
+    pd.DataFrame(lrows).to_csv(os.path.join(FIN, "layerwise_readouts.csv"), index=False)
 
     pending_any = any(c["status"] in ("待补", "不完整") for c in cells)
     T = []
@@ -1045,7 +1045,7 @@ def write_checks(D, M, C, P, sel, now):
 
     A("## 5 新口径（验证集选配置）与旧汇总大表（测试集 oracle）的差")
     A("")
-    A("旧表 = 汇总大表_多编码器材质与距离_20261001.txt（cells_big_table_20261001.csv）。差 = 新 − 旧。层号为真实层。")
+    A("旧表 = material_and_distance_summary.txt（result_cells.csv）。差 = 新 − 旧。层号为真实层。")
     A("旧表材质列是在 version×pool×层 上按测试取最大，这里与“同 version”的新格子比较，并列出另一 version 的新值。")
     A("")
     oc = pd.read_csv(ORACLE_CELLS)
@@ -1093,7 +1093,7 @@ def write_checks(D, M, C, P, sel, now):
                               new=c["test_mean"], new_cfg=newcfg, diff=c["test_mean"] - r.mean,
                               oracle_recomputed=max(c["oracle_test"], c2["oracle_test"])))
     cr = pd.DataFrame(comp_rows)
-    cr.to_csv(os.path.join(FIN, "核对_新口径与旧oracle.csv"), index=False)
+    cr.to_csv(os.path.join(FIN, "oracle_comparison.csv"), index=False)
     ok = cr.dropna(subset=["oracle", "oracle_recomputed"])
     A("")
     A(f"- 旧 oracle 数字用本脚本从同一 results.csv 复算（按测试取最大）：{len(ok)} 格，最大绝对差 {np.abs(ok.oracle - ok.oracle_recomputed).max():.2e}。")
@@ -1102,7 +1102,7 @@ def write_checks(D, M, C, P, sel, now):
         A(f"- {k}：可比 {len(g)} 格，差的均值 {g['diff'].mean():+.4f}，最小 {g['diff'].min():+.4f}，最大 {g['diff'].max():+.4f}；"
           f"配置与 oracle 相同的 {int((g.new_cfg == g.oracle_cfg).sum())} 格。")
     A("- 注：材质成对 H0（余弦，不训练）的 val_auroc 是在验证对上算的余弦 AUROC；四类分类的报告值为 5 折拼接后的指标（summary.csv），"
-      "表8_材质四类分类.csv 另给逐折均值。")
+      "material_classification.csv 另给逐折均值。")
     A("")
     old20 = load_csv(os.path.join(OLD, "distance_l4812_enc2", "results.csv"))
     old20 = old20[(old20.encoder == "whisper") & (old20.version == "raw") & (old20.subset == "mic7")]

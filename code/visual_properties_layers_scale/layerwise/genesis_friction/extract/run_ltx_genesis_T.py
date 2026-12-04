@@ -41,7 +41,7 @@ from mass_probe.genesis import data as D, pool as P, store as S
 
 ROW = "ltx25_22b"
 SIZE = 384
-PID_DIR = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261106_layerwise/I/pids"))
+PID_DIR = Path(os.path.join(os.environ.get("OUTPUT_ROOT", ""), "layerwise_runs/I/pids"))
 T_OF = dict(zip(LC.SIGMA_NAMES, LC.SIGMA_T))
 
 

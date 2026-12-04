@@ -22,11 +22,11 @@ TARGETS = {
 
 
 def load_rows(artifact_root, targets):
-    manifests = list((artifact_root / "data" / "genesis").glob("*/metadata/genesis_main_manifest.csv"))
-    if len(manifests) != 1:
-        raise ValueError("Expected one Genesis main manifest under --artifact-root/data/genesis. "
-                         "Install raw-genesis-main-001.zip in the artifact root.")
-    with manifests[0].open(encoding="utf-8-sig", newline="") as stream:
+    package = artifact_root / "data" / "genesis" / "main"
+    manifest = package / "metadata" / "genesis_main_manifest.csv"
+    if not manifest.is_file():
+        raise ValueError(f"Install raw-genesis-main-001.zip under {artifact_root} to provide {manifest}.")
+    with manifest.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     scenes = {TARGETS[t][0] for t in targets}
     rows = [r for r in rows if r["task"] in scenes and any(r[f"split_{s}"] == "test" for s in SEEDS)]
@@ -37,7 +37,7 @@ def load_rows(artifact_root, targets):
         counts = tuple(sum(r[f"split_{s}"] == "test" for r in rows if r["task"] == scene) for s in SEEDS)
         if counts != expected_counts:
             raise ValueError(f"{scene}: expected test counts {expected_counts}, found {counts}.")
-    return manifests[0].parents[1], rows
+    return package, rows
 
 
 def feature_file(directory, row):
@@ -118,7 +118,7 @@ def extract_features(rows, package, features_dir, weights, device):
     encoder = dinov3.build(spec, device)
     print(f"Extracting {len(pending)} clips on {device} ({len(rows) - len(pending)} already present).", flush=True)
     for index, row in enumerate(pending, 1):
-        path = package / "01_数据" / row["task"] / row["episode_id"] / "video.npz"
+        path = package / "data" / row["task"] / row["episode_id"] / "video.npz"
         with np.load(path, allow_pickle=False) as clip:
             prefix = int(row["prefix_frames"])
             rgb = clip["rgb"][:prefix]

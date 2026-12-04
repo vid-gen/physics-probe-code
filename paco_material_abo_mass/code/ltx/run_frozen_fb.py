@@ -1,5 +1,5 @@
 """usage: python run_frozen_fb.py <frozen script> [args...]
-= paper_runs_20261106_layerwise/H/bin/run_frozen.py (canon index -> read-only copy under CANON_ROOT; save_heads from env)
+= layerwise_runs/H/bin/run_frozen.py (canon index -> read-only copy under CANON_ROOT; save_heads from env)
 + fbpatch.install() (no-op unless LTX_ZERO_HARD_FALLBACK=max_cover) + key-view restriction (LTX_KEY_VIEW=1).  Then runs the frozen script unchanged as __main__."""
 import os, runpy, sys
 from pathlib import Path

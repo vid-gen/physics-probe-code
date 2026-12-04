@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.environ.get("VPLS_CODE", ""), "layerwise/gene
 from mk import mk, MW, ENV
 EX = os.path.join(os.environ.get("VPLS_CODE", ""), "layerwise/genesis_friction/extract")
 VENC = os.path.join(os.environ.get("GENESIS_CODE", ""), "video_encoder_pipeline/exp_genesis/extract")
-FR = os.path.join(os.environ.get("OUTPUT_ROOT", ""), "paper_runs_20261106_layerwise/features/genesis_friction")
+FR = os.path.join(os.environ.get("OUTPUT_ROOT", ""), "layerwise_runs/features/genesis_friction")
 
 
 def ei2(model, shards, gpu, host, prefix='0_LW'):

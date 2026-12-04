@@ -1,4 +1,4 @@
-"""Qwen3-VL vision tower adapter (transformers Qwen3VLVisionModel; Genesis physics_qwen3vl_20261001/qvl_extract.py).
+"""Qwen3-VL vision tower adapter (transformers Qwen3VLVisionModel; Genesis qwen3vl_motion/qvl_extract.py).
 
   * vision_only.safetensors (model.visual.* fetched by HTTP Range, prefix stripped) loaded strict into
     Qwen3VLVisionModel(Qwen3VLVisionConfig(**config['vision_config'])), sdpa, weights bf16 + autocast bf16.

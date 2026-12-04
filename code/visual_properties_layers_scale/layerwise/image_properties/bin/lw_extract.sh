@@ -3,7 +3,7 @@ set -uo pipefail
 MODEL=$1; TASKS=$2; shift 2
 ROOT=${DATA_ROOT}
 C=${PROBE_REPO}
-T2=${OUTPUT_ROOT}/paper_runs_20261106_layerwise
+T2=${OUTPUT_ROOT}/layerwise_runs
 case $MODEL in
   dinov3_vitl16) ENV=diffusion_encoder;;
   vjepa21_vitl|qwen3vl_8b_vis) ENV=vjepa_probe;;

@@ -50,7 +50,7 @@ PY
     python "$code/audit_material.py" --all --mass-atol 0 --plan "$out/plan_material.json" \
       --data "$out/01_data" --out "$out/04_index_and_audit"
     cp -- "$out/04_index_and_audit/trial_audit_summary.json" "$out/04_index_and_audit/audit.json"
-    cp -- "$out/04_index_and_audit/trial_audit.jsonl" "$out/04_index_and_audit/逐条审计.jsonl"
+    cp -- "$out/04_index_and_audit/trial_audit.jsonl" "$out/04_index_and_audit/sample_audit.jsonl"
     ;;
   *) echo 'Mode must be prepare, render or audit.' >&2; exit 2 ;;
 esac

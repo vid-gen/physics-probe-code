@@ -4,9 +4,9 @@ for _name in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS']:
     os.environ[_name]='2'
 from pathlib import Path
 import hashlib, importlib.util, json, sys, time
-ROOT=Path('/original_workdir/high_contrast_motion')
+ROOT=Path(__file__).resolve().parent
 DATA=Path(os.environ.get('DATA_ROOT', '.'), 'high_contrast_motion')
-OLD=Path('/original_workdir/genesis_physics_probe')
+OLD=ROOT.parent/'genesis_physics_probe'
 GEN=Path(os.environ.get('DATA_ROOT', '.'), 'genesis_physics_probe')
 SEEDS=[91801,91802,91803]
 FPS=32; DT=1/256; RES=384

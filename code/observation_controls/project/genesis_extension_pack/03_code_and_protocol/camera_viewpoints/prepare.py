@@ -18,8 +18,11 @@ def main():
                         path=C.result_dir(model,task,seed,mode)/target/'locked_head.npz'
                         heads.append(dict(model=model,task=task,seed=seed,mode=mode,target=target,path=str(path),sha=sha(path)))
     rows=[dict(r,cameras_new=camera_configs(r)) for r in C.records() if r['episode_id'] in test_ids]
+    for row in rows:
+        row['episode_dir'] = f"main/data/{row['task']}/{row['episode_id']}"
+        row.pop('l_feature', None)
     dump(ROOT/'manifest.json',rows)
-    protocol=dict(version='20260923-camera-only-locked-v1',sources={str(p):sha(p) for p in [
+    protocol=dict(version='viewpoint-transfer-v1',sources={str(p):sha(p) for p in [
         PARENT/'manifest.json',PARENT/'protocol.json',PARENT/'extract_base.py',PARENT/'experiment_common.py',C.SOURCE/'generate.py']},
         manifest_sha=sha(ROOT/'manifest.json'),heads=heads,test_splits=splits,models=['B','L'],views=VIEWS,modes=MODES,
         new_angles=dict(yaw35='azimuth +35deg only',elev15='elevation +15deg only'),

@@ -92,7 +92,7 @@ def main():
       '代码位于本报告对应的 `camera_viewpoints/` 目录。`prepare.py`准备清单与读出头；`render.py`重放轨迹；`extract.py`提取冻结特征；`evaluate.py`应用读出头；`report.py`汇总结果。',
       '先后发现并修正CUDA库进程路径缺失，以及未指定相机up导致累计滚转。后者在模型评分前由原机位像素核对发现；固定世界竖直方向后重新生成。没有放宽任何验收门槛。',
       '详尽数值：`results/comparison.json`；每项原始预测：`results/predictions`；来源与完整性：`results/final_audit.json`。']
-    (ROOT/'新机位结果_中文.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (ROOT/'viewpoint_results_zh.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     font_manager.fontManager.addfont(os.environ.get('CJK_FONT', 'msyh.ttc'));plt.rcParams['font.family']='Microsoft YaHei';plt.rcParams['axes.unicode_minus']=False
     selected=[r for r in short if r['metric']=='r2'];fig,axes=plt.subplots(2,1,figsize=(14,10),sharex=True)
     xx=np.arange(len(selected))
@@ -100,7 +100,7 @@ def main():
         for offset,v,name in [(-.25,'original','原机位'),(0,'yaw35','水平转35°'),(.25,'elev15','俯视增15°')]:
             ax.bar(xx+offset,[r[model][v] for r in selected],.25,label=name)
         ax.set_ylabel('R²');ax.set_title(f'V-JEPA 2.1-{model}：原读取器固定，不训练／校准');ax.axhline(0,c='gray',lw=.8);ax.legend()
-    axes[-1].set_xticks(xx,[r['label'] for r in selected],rotation=42,ha='right');fig.tight_layout();fig.savefig(ROOT/'新机位_主要结果.png',dpi=160);plt.close(fig)
+    axes[-1].set_xticks(xx,[r['label'] for r in selected],rotation=42,ha='right');fig.tight_layout();fig.savefig(ROOT/'viewpoint_results.png',dpi=160);plt.close(fig)
     audit=dict(status='passed',renderings=len(renders),features=features,comparisons=len(comparisons),locked_heads=len(proto['heads']),
         original_prediction_reproductions=read(ROOT/'results/evaluation_complete.json')['original_prediction_reproductions'],
         max_replay_rgb_mae=max(c['rgb_mae'] for r in renders for c in r['replay_checks']),

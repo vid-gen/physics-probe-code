@@ -46,8 +46,8 @@
    "mass_probe/v2_fair/common.py",
    "mass_probe_scripts/genesis/ei2_core.py",
    "mass_probe_scripts/genesis/extract_ei2.py",
-   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
-   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+   "layerwise_runs/v2f_models/lw_v2f.py",
+   "layerwise_runs/extract/extract_ei2_T.py"
   ],
   "conda_env": "diffusion_encoder",
   "third_party_code": "transformers==5.15.1 (pip)"
@@ -99,8 +99,8 @@
    "mass_probe/v2_fair/common.py",
    "mass_probe_scripts/genesis/ei2_core.py",
    "mass_probe_scripts/genesis/extract_ei2.py",
-   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
-   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+   "layerwise_runs/v2f_models/lw_v2f.py",
+   "layerwise_runs/extract/extract_ei2_T.py"
   ],
   "conda_env": "diffusion_encoder",
   "third_party_code": "transformers==5.15.1 (pip)"
@@ -152,8 +152,8 @@
    "mass_probe/v2_fair/common.py",
    "mass_probe_scripts/genesis/ei2_core.py",
    "mass_probe_scripts/genesis/extract_ei2.py",
-   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
-   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py",
+   "layerwise_runs/v2f_models/lw_v2f.py",
+   "layerwise_runs/extract/extract_ei2_T.py",
    "mass_probe_scripts/intphys/T04/run_row.py",
    "mass_probe/intphys/frame_io.py"
   ],
@@ -207,8 +207,8 @@
    "mass_probe/v2_fair/common.py",
    "mass_probe_scripts/genesis/ei2_core.py",
    "mass_probe_scripts/genesis/extract_ei2.py",
-   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
-   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+   "layerwise_runs/v2f_models/lw_v2f.py",
+   "layerwise_runs/extract/extract_ei2_T.py"
   ],
   "conda_env": "diffusion_encoder",
   "third_party_code": "transformers==5.15.1 (pip)"
@@ -265,8 +265,8 @@
    "mass_probe/v2_fair/common.py",
    "mass_probe_scripts/genesis/ei2_core.py",
    "mass_probe_scripts/genesis/extract_ei2.py",
-   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
-   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py"
+   "layerwise_runs/v2f_models/lw_v2f.py",
+   "layerwise_runs/extract/extract_ei2_T.py"
   ],
   "conda_env": "diffusion_encoder",
   "third_party_code": "transformers==5.15.1 (pip)"
@@ -513,8 +513,8 @@
    "mass_probe/v2_fair/common.py",
    "mass_probe_scripts/genesis/ei2_core.py",
    "mass_probe_scripts/genesis/extract_ei2.py",
-   "paper_runs_20261106_layerwise/v2f_models/lw_v2f.py",
-   "paper_runs_20261106_layerwise/extract/extract_ei2_T.py",
+   "layerwise_runs/v2f_models/lw_v2f.py",
+   "layerwise_runs/extract/extract_ei2_T.py",
    "mass_probe_scripts/intphys/T04/run_row.py",
    "mass_probe/intphys/frame_io.py",
    "release_geometry_seg/code/r2_intphys/extract_t04.py"

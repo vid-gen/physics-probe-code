@@ -1,6 +1,6 @@
 """v2_fair single-frame extractor for VDA-B (Video-Depth-Anything-Base) (not in the shared registry; 00_extract calls it with --model gs_vda_v2f:vda_b).
 
-* model / layers: adapter vda_gs.py (load('batch') + forward_tokens); candidate layers = the original package physics_vda_b_20261008
+* model / layers: adapter vda_gs.py (load('batch') + forward_tokens); candidate layers = the original package video_depth_motion
   extractor.py 4 branches (128-channel feature maps after the 4 temporal modules of the DPT temporal head):
     post_motion0_layer3_rn (28x28), post_motion1_layer4_rn (14x14), post_motion2_path4 (28x28), post_motion3_path3 (56x56).
 * single-frame input (decided 2026-10-24): each image is forwarded independently as a video of length T=1 (temporal attention length 1, = official streaming first-frame path), not replicated to 32 frames;
@@ -42,7 +42,7 @@ SPECS = {
                "hf_id": "depth-anything/Video-Depth-Anything-Base@7231d0c (video_depth_anything_vitb.pth sha256 775e578e…)",
                "repo_commit": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
                "single_frame_input": "T=1 (each image is forwarded independently as a 1-frame video; not replicated to 32 frames)",
-               "layer_source": "original package physics_vda_b_20261008/extractor.py BRANCHES (after the 4 temporal modules of the DPT temporal head, 128 channels)",
+               "layer_source": "original package video_depth_motion/extractor.py BRANCHES (after the 4 temporal modules of the DPT temporal head, 128 channels)",
                "geometry_note": "v2 white-background letterbox -> 504 (nearest usable side to the official 518; at 518 the layer4_rn grid 19 does not divide); original Genesis package uses 384+reflect4=392"},
     ),
 }
