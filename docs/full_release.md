@@ -9,7 +9,7 @@ properties (mass, material), physical states and dynamical parameters in simulat
 changes (temporal order, viewpoint, shape, material) and on targeted interventions in representation space.
 
 The GitHub repository contains the released project code, environment exports, result map, and replay/provenance documentation.
-The [artifact guide](../ARTIFACTS.md) lists Genesis videos and states, split manifests, trained readouts and fitted editors. The [ABO input guide](../ABO_DATA.md) covers the saved original images and masks, package availability, and installation. Choose the inputs for your experiment, then extract features with the official backbone and generate predictions. The two [bundled CPU examples](../README.md) include their own test inputs.
+The [artifact guide](../ARTIFACTS.md) lists Genesis videos and states, split manifests, trained readouts and fitted editors. The [ABO input guide](../ABO_DATA.md) covers upstream catalog images, local foreground segmentation and the experiment manifests. Choose the inputs for your experiment, then extract features with the official backbone and generate predictions. The two [bundled CPU examples](../README.md) include their own test inputs.
 
 The artifacts preserve distinct `vjepa21_vitg` and `vjepa21_vitG` paths. Extract and run them on a **case-sensitive Linux
 filesystem**; case-insensitive extraction can merge different models. Project license: [MIT](../LICENSE).
@@ -109,7 +109,7 @@ original implementation; they are kept unchanged so that the code runs against t
 
 The five Genesis archives provide the main videos and states, changed viewpoints, new shapes, material controls and decorrelated friction. Use the [artifact guide](../ARTIFACTS.md) to identify the inputs for the selected experiment. The sample index gives each clip's scenario, split and repository-relative path. Simulation scripts in `code/genesis_states_dynamics/data_generation/`, `code/observation_controls/` and `code/interventions_editors/decorrelated_supplement/` are available for optional regeneration.
 
-Install the saved ABO images and masks using [ABO_DATA.md](../ABO_DATA.md). Obtain the other benchmark inputs (PACO, RealImpact, RCT, IntPhys2 / IntPhys 2019, Something-Something v2, Physion++, Bonn RGB-D Dynamic and TUM RGB-D) from their official sources. The area guides above describe their expected data layouts.
+Build the ABO inputs locally using [ABO_DATA.md](../ABO_DATA.md). Obtain the other benchmark inputs (PACO, RealImpact, RCT, IntPhys2 / IntPhys 2019, Something-Something v2, Physion++, Bonn RGB-D Dynamic and TUM RGB-D) from their official sources. The area guides above describe their expected data layouts.
 
 ## Models and licences
 

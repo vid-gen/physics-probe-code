@@ -24,7 +24,7 @@ Exact package versions of these environments are listed in the main package (`en
 
 ## 0. Setup
 
-For ABO mass, first follow [the ABO input guide](../../ABO_DATA.md) from the repository root. `python tools/prepare_abo.py --task mass --archive-dir /path/to/abo-zips` installs the saved images, masks, and frozen mass manifest. Set `DATA_ROOT` to that installation root, which contains `data/ABO_derived/`; the same root must also contain the PACO inputs for PACO tasks. Obtain PACO media separately. Then enter `paco_material_abo_mass/` for the commands below.
+Build the mass inputs from the official ABO images using the [ABO construction guide](../../ABO_DATA.md). Set `DATA_ROOT` to the directory containing `data/ABO_derived/`. Prepare PACO inputs under the same root for PACO tasks, then enter `paco_material_abo_mass/` for the commands below.
 
 Sourcing `code/env.sh` sets `MATERIAL_MASK_DIR` to the released ABO/PACO masks under `code/visual_properties_layers_scale/probe_repo/data/manifests/` in the repository root. All models use its main mask for the paper comparison and its `valid4` mask for the four-hard-patch sensitivity analysis.
 ```bash

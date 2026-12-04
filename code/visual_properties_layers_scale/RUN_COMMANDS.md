@@ -41,20 +41,9 @@ Chinese name meaning "DINOv3 scale, ABO mass").
 
 Use the two material masks in `$PROBE_REPO/data/manifests/` for the paper results. `material_invalid_union_v2.json` fixes the main ABO and PACO sample sets. `material_invalid_union_v2_valid4.json` fixes the sensitivity sample sets that require at least four hard patches. The readout commands below use these files directly for every model.
 
-### ABO images, masks, and frozen manifests
+### Build ABO mass and material inputs
 
-From the repository root, install the original ABO inputs with the [ABO data guide](../../ABO_DATA.md):
-
-```bash
-python -m pip install pandas pyarrow Pillow huggingface_hub
-python tools/prepare_abo.py --task all --archive-dir /path/to/abo-zips
-export DATA_ROOT="$PWD"
-export MASS_PROBE_ROOT="$DATA_ROOT"
-```
-
-The data root contains `data/ABO_derived/`. The mass set has 2,145 rows, with 2,049 selected by the original `valid` flag. The material set has 3,183 selected images and its original 94,398 pair records. The installer places the frozen Parquet files in `$PROBE_REPO/data/manifests/`. Use their saved assignments and the supplied invalid-instance unions for the paper comparisons.
-
-The ABO data ZIPs are available in the artifact repository; `--archive-dir` also accepts local copies. The original image and mask bytes are retained. Some historical `my_code` construction modules remain unavailable, including mass-set construction and the SAM3 wrapper. Rebuilding ABO with `23_material_pair_build_abo.py --stage all` still requires those modules. The installation above starts from the saved experiment inputs.
+Follow the [ABO construction guide](../../ABO_DATA.md) from the repository root. It covers the official catalog images, the experiment manifests and foreground mask generation. Set `DATA_ROOT` to the directory containing `data/ABO_derived/`. Feature extraction reads the valid mass rows and the material instances from the published manifests.
 
 ### PACO preparation from source data
 

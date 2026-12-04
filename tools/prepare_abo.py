@@ -1,8 +1,9 @@
-"""Install the original ABO images and masks and check the published manifests."""
+"""Build the paper's ABO inputs from official images and published manifests."""
 import argparse
 import math
 from pathlib import Path
 import shlex
+import sys
 import zipfile
 
 from install_artifacts import install, read_catalog, safe_path
@@ -11,13 +12,13 @@ from install_artifacts import install, read_catalog, safe_path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_DIR = Path("code/visual_properties_layers_scale/probe_repo/data/manifests")
 DATA_DIR = Path("data/ABO_derived")
-ARCHIVES = {"mass": "raw-abo-mass-001.zip", "material": "raw-abo-material-001.zip"}
+TASKS = ("mass", "material")
 
 
 def selected_tasks(task):
     if task == "all":
         return ("mass", "material")
-    if task not in ARCHIVES:
+    if task not in TASKS:
         raise ValueError(f"Unknown ABO task: {task}")
     return (task,)
 
@@ -179,19 +180,29 @@ def print_environment(root):
     print('source "$DATA_ROOT/code/visual_properties_layers_scale/env.sh"')
 
 
-def prepare(root, archive_dir=None, task="all", revision="main", check_only=False):
+def prepare(root, archive_dir=None, task="all", revision="main", check_only=False,
+            abo_root=None, sam3_model=None, device="cuda"):
     root = Path(root).resolve()
     if not check_only:
-        from prepare_experiment import fetch_missing
+        if abo_root is None:
+            raise ValueError("Pass --abo-root pointing to the extracted official ABO data.")
+        manifest_dir = safe_path(root, MANIFEST_DIR.as_posix())
+        required = ["abo_mass136.parquet"]
+        if "material" in selected_tasks(task):
+            required.extend(["material_pair_abo.parquet", "material_pair_abo_pairs.parquet"])
+        if not all((manifest_dir / name).is_file() for name in required):
+            from prepare_experiment import fetch_missing
 
-        names = ["manifests-001.zip"] + [ARCHIVES[name] for name in selected_tasks(task)]
-        catalog = {row["archive"]: int(row["bytes"]) for row in read_catalog(root / "ARCHIVES.csv")}
-        missing_entries = set(names) - catalog.keys()
-        if missing_entries:
-            raise ValueError(f"Update ARCHIVES.csv for these ABO packages: {', '.join(sorted(missing_entries))}")
-        archive_dir = Path(archive_dir).resolve() if archive_dir else root / "artifacts_download"
-        fetch_missing(archive_dir, names, catalog, revision)
-        install(root, archive_dir, names)
+            names = ["manifests-001.zip"]
+            catalog = {row["archive"]: int(row["bytes"]) for row in read_catalog(root / "ARCHIVES.csv")}
+            archive_dir = Path(archive_dir).resolve() if archive_dir else root / "artifacts_download"
+            fetch_missing(archive_dir, names, catalog, revision)
+            install(root, archive_dir, names)
+        sys.path.insert(0, str(ROOT / "code/visual_properties_layers_scale/probe_repo/src"))
+        from abo_masks import rebuild
+
+        rebuild(abo_root, manifest_dir, safe_path(root, DATA_DIR.as_posix()), selected_tasks(task),
+                sam3_model, device, _check_image_mask)
     result = check_inputs(root, task)
     print_environment(root)
     return result
@@ -202,12 +213,16 @@ def main():
     parser.add_argument("--task", choices=("mass", "material", "all"), default="all")
     parser.add_argument("--root", type=Path, default=ROOT, help="Repository installation root containing the release catalogs.")
     parser.add_argument("--archive-dir", type=Path, help="Read or cache the required ZIPs here.")
+    parser.add_argument("--abo-root", type=Path, help="Extracted official ABO root containing images/small and images/metadata.")
+    parser.add_argument("--sam3-model", help="A SAM3 checkpoint directory or Hugging Face ID (default: facebook/sam3).")
+    parser.add_argument("--device", default="cuda", help="PyTorch device for SAM3, e.g. cuda, cuda:1 or cpu.")
     parser.add_argument("--revision", default="main", help="Hugging Face dataset branch, tag, or commit.")
     parser.add_argument("--check-only", action="store_true", help="Check installed ABO inputs without downloading or installing.")
     args = parser.parse_args()
     try:
-        prepare(args.root, args.archive_dir, args.task, args.revision, args.check_only)
-    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
+        prepare(args.root, args.archive_dir, args.task, args.revision, args.check_only,
+                args.abo_root, args.sam3_model, args.device)
+    except (OSError, ImportError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         parser.exit(2, f"ABO preparation error: {exc}\n")
 
 

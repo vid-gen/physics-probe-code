@@ -1,4 +1,5 @@
 """Check paper-task selections against the filenames in the public release."""
+import csv
 from pathlib import Path
 import subprocess
 import sys
@@ -27,6 +28,19 @@ class PrepareExperimentTests(unittest.TestCase):
     def test_ltx_unified_mass_uses_the_second_part(self):
         self.assertEqual(self.archives("abo-mass-unified", "--model", "ltx25"),
                          {SPLITS, "readouts-full-paco-002.zip"})
+
+    def test_abo_images_are_built_locally(self):
+        help_text = self.run_selector("--help").stdout
+        self.assertIn("prepare_abo.py", help_text)
+        self.assertNotIn("abo-mass-data", help_text)
+        self.assertNotIn("abo-material-data", help_text)
+        with (ROOT / "ARCHIVES.csv").open(encoding="utf-8", newline="") as stream:
+            published = {row["archive"] for row in csv.DictReader(stream)}
+        self.assertFalse(any(name.startswith("raw-abo-") for name in published))
+        with (ROOT / "RELEASE_MANIFEST.csv").open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                self.assertIn(row["archive"], published)
+                self.assertFalse(row["path"].startswith("data/ABO_derived/"))
 
     def test_intphys_selects_each_part_of_the_model(self):
         for model, numbers in (("ltx25_22b", (1, 2)), ("qwen3vl_8b_vis", (2, 3))):

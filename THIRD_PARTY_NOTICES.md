@@ -8,4 +8,4 @@ Download third-party backbone weights from the publishers listed in [MODEL_SOURC
 
 ## ABO images
 
-ABO source images are credited to Amazon.com, Inc. or its affiliates and distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [official ABO attribution page](https://amazon-berkeley-objects.s3.amazonaws.com/index.html). Each ABO data ZIP preserves a `SOURCE.md` notice. The original images retain their source license.
+ABO source images are credited to Amazon.com, Inc. or its affiliates and distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [official ABO attribution page](https://amazon-berkeley-objects.s3.amazonaws.com/index.html). Follow the [ABO construction guide](ABO_DATA.md) to obtain the official images and generate masks locally.

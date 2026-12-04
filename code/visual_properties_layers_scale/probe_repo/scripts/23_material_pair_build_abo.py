@@ -11,9 +11,6 @@ Stages (``--stage``, default ``all``; every stage is resumable):
 * ``pairs``    -- S1 / S2(4 folds) / S3 cross-image pair table.
 * ``audit``    -- 16 orig+mask overlays per material.
 
-Interpreter:  ``CUDA_VISIBLE_DEVICES=1 PYTHONPATH=src \
-  /legacy_project_root/virtualenvs/dino/bin/python scripts/23_material_pair_build_abo.py --stage all``
-(``/legacy_project_root/dinov3`` is added to ``sys.path`` for the ``my_code`` tree).
 """
 
 from __future__ import annotations
@@ -28,11 +25,11 @@ from typing import Any, Dict, List
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, "/legacy_project_root/dinov3")
+from my_code.config import PathsConfig
 
-DATA_ROOT = Path("/legacy_project_root/data/ABO_derived/material_pair")
+DATA_ROOT = Path(PathsConfig().derived_root) / "material_pair"
 RESULTS = REPO / "results" / "runs" / "material_pair" / "abo_build"
-MANIFEST_DIR = REPO / "data" / "manifests"
+MANIFEST_DIR = RESULTS / "manifests"
 MANIFEST_ABO = MANIFEST_DIR / "material_pair_abo.parquet"
 MANIFEST_PAIRS = MANIFEST_DIR / "material_pair_abo_pairs.parquet"
 

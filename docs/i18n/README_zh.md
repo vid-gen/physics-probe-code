@@ -108,7 +108,7 @@ conda activate audio_enc
 |---|---|---|
 | [Genesis 主数据包 · 453 MB](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/84f95c6052575059138b615a61b519210086d81b/raw-genesis-main-001.zip?download=true) | 1,332 条轨迹的视频、目标掩码、物理状态和分组划分 | Genesis 主实验 |
 | [Genesis 对照数据](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) | 视角、新形状、材质和去相关摩擦各有独立 ZIP | 对应的观测对照或干预实验 |
-| [ABO 原图与原实验掩码](../../ABO_DATA.md) | 质量包 16.464 MB；材质包 25.002 MB。包含冻结的实验图片、前景掩码和样本索引 | ABO 质量与材质实验 |
+| [ABO 数据构建指南](../../ABO_DATA.md) | 按实验样本 ID 匹配官方商品图，在本地生成前景掩码 | ABO 质量和材质实验 |
 | [训练好的读出头与编辑器](../../ARTIFACTS.md) | 按实验打包的任务读出头和表征编辑参数 | 评估与干预 |
 | [官方骨干权重](../../MODEL_SOURCES.md) | 模型来源、权重版本、特征层和池化方式 | 特征提取 |
 
@@ -122,15 +122,7 @@ python tools/prepare_experiment.py genesis-states --model vggt_1b_frame --instal
 
 安装后，Genesis 样本位于 `data/genesis/`，划分文件位于 `manifests/`，训练好的读出头位于 `readouts/`。读取视频、掩码和仿真状态的方法见 [Genesis 数据结构](../../GENESIS_DATA.md)。
 
-两个 ABO 数据包已在 [Hugging Face](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) 发布。请按 [ABO 数据准备指南](../../ABO_DATA.md) 下载，或通过 `--archive-dir` 安装已有压缩包。质量包保留原清单全部 2,145 行，其中 96 行为 `valid=false`，特征提取沿用原来的 2,049 个有效样本。材质包包含最终 3,183 张图片及掩码，与原有 94,398 对的配对清单一致。尚未安装对应清单时，按需使用现有的 `manifests-001.zip`（45.253 MB）。其他基准按各模块的数据指南准备。
-
-将本地 ABO ZIP 放到 `artifacts_download/`，然后运行所需任务对应的命令：
-
-```bash
-python -m pip install pandas pyarrow Pillow huggingface_hub
-python tools/prepare_abo.py --task mass --archive-dir artifacts_download
-python tools/prepare_abo.py --task material --archive-dir artifacts_download
-```
+复现 ABO 实验时，从 Amazon 下载官方商品图，再按任务在本地构建输入。[ABO 数据构建指南](../../ABO_DATA.md) 给出了下载入口、生成掩码的命令，以及核对样本和材质配对的方法。
 
 <a id="evaluation"></a>
 
@@ -172,4 +164,6 @@ python src/ri_distance_probe.py --stage linear --encoders audiomae --probes line
 
 ## License
 
-[MIT](../../LICENSE)
+[MIT](../../LICENSE)（项目原创内容）。
+
+第三方代码、数据集和预训练模型遵循各自的原始许可证。ABO 原始图片采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；来源和署名说明见[第三方材料](../../THIRD_PARTY_NOTICES.md)。

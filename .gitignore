@@ -143,4 +143,9 @@ logs/
 /code/observation_controls/project/baseline_runs/base_pipeline/venc_code/venc/READY/vjepa21_vitg.json
 /code/observation_controls/project/baseline_runs/base_pipeline/venc_code/venc/READY/vjepa21_vitG.json
 
-/data/ABO_derived/
+# Keep local ABO downloads and reconstructed samples outside the release.
+/data/ABO/
+/data/abo/
+/ABO/
+ABO_derived/
+mass136_dataset/

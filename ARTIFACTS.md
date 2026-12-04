@@ -1,6 +1,6 @@
 # Download data for one experiment
 
-The [artifact release](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) organizes inputs and trained components into independently downloadable archives. The repository catalogs include the two ABO input packages; their installation is described below. The package selector downloads published packages from a single dataset commit and reports its ID. To repeat a download, pass that ID to `tools/prepare_experiment.py` with `--revision` and use the matching repository catalogs.
+The [artifact release](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) organizes inputs and trained components into independently downloadable archives. The package selector downloads published packages from a single dataset commit and reports its ID. To repeat a download, pass that ID to `tools/prepare_experiment.py` with `--revision` and use the matching repository catalogs.
 
 ## Start with the paper task
 
@@ -39,21 +39,13 @@ The [experiment index](README.md#experiment-index) maps paper items to package s
 | [Archive sizes](ARCHIVES.csv) | Compressed and unpacked sizes |
 | [Dataset viewer](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts) | Purpose of each ZIP and when to download it |
 | [Genesis data layout](GENESIS_DATA.md) | How to open RGB observations, masks, states and split metadata |
-| [ABO data setup](ABO_DATA.md) | How to install the frozen experimental images, original masks and matching manifests |
+| [ABO data setup](ABO_DATA.md) | How to build local inputs from official Amazon images and the released experiment manifests |
 | [Model sources](MODEL_SOURCES.csv) | Official pretrained weight source, revision, input specification and model environment |
 
 Genesis has five raw-data packages. Select the main package for the nine original scenarios (1,332 clips). Viewpoint and new-shape controls each add 840 clips. Material controls use their own 1,440-clip package with an original-condition baseline. Native predictor interventions on decorrelated friction use the 128-clip decorrelated package. The selector includes `manifests-001.zip` for workflows that use the separate split, pairing or configuration records.
 
-## ABO frozen experimental inputs
+## ABO mass and material
 
-The following packages are available in the artifact repository. Download them or install local copies with `--archive-dir` using the [ABO input guide](ABO_DATA.md).
-
-| ZIP | Size | Contents |
-|---|---:|---|
-| `raw-abo-mass-001.zip` | 16.464 MB | Original images and masks for all 2,145 mass manifest rows, including 96 rows with `valid=false`; the original valid subset has 2,049 samples |
-| `raw-abo-material-001.zip` | 25.002 MB | Original images and masks for the final 3,183 material instances used by the unchanged 94,398-pair manifest |
-| `manifests-001.zip` | 45.253 MB | Existing package with the original sample, split and pair manifests; install it when the relevant manifests are absent |
-
-The two raw packages include their own sample indexes and source-attribution notices. Use the package for the selected task and retain the existing manifests and validity flags.
+Use `manifests-001.zip` for the sample IDs, labels, split assignments and material pairs. Obtain the `images-small` release from Amazon, then generate the foreground masks locally using the [ABO construction guide](ABO_DATA.md).
 
 For PACO, IntPhys2, Something-Something v2, Physion++, RealImpact, RCT, Bonn and TUM RGB-D, prepare the media from the dataset's own source. Use the selected experiment guide for the required paths and sample IDs. Features, per-episode predictions and metrics are generated during the full runs. The two small CPU examples carry their own inputs. See [reproduction details](REPRODUCE.md) for task-specific preprocessing and components that require retraining.

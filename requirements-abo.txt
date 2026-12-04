@@ -1,0 +1,11 @@
+# ABO metadata, catalog images and foreground segmentation
+pandas
+pyarrow
+numpy
+scipy
+Pillow
+opencv-python-headless
+huggingface_hub
+torch
+torchvision
+transformers>=5

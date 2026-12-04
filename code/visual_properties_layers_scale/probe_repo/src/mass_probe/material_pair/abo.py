@@ -28,6 +28,7 @@ without the ``my_code`` tree or OpenCV on the path.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -39,7 +40,7 @@ import numpy as np
 from mass_probe.material_pair.pairs import MATERIALS_8, image_split, material_fold
 
 SEED: int = 20260909
-DERIVED_ROOT: str = "/legacy_project_root/data/ABO_derived/material_pair"
+DERIVED_ROOT: str = str(Path(os.getenv("ABO_DERIVED_ROOT", "data/ABO_derived")) / "material_pair")
 
 PT_CAP: int = 60
 PER_MATERIAL_DEFAULT: int = 500

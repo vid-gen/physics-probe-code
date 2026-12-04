@@ -1,57 +1,64 @@
-# ABO experiment inputs
+# Rebuild the ABO experiment inputs
 
-The ABO packages preserve the images and object masks used for feature pooling in the original experiments. The installer uses the frozen sample, split, and pair manifests already supplied in `manifests-001.zip`.
+The mass and material experiments use product images from Amazon Berkeley Objects (ABO). The released manifests identify the images, labels, and evaluation splits. The commands below use the official images to build the inputs and foreground masks on your machine.
 
-**Download:** the two ABO ZIPs are available in the [artifact repository](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main). Install locally downloaded copies with `--archive-dir`.
+| To reproduce | Manifest used by the experiment |
+|---|---|
+| Mass estimation | `abo_mass136.parquet` lists 2,145 candidate images. The `valid` flag selects the 2,049 used for feature extraction. |
+| Material recognition | `material_pair_abo.parquet` identifies 3,183 images. `material_pair_abo_pairs.parquet` defines 94,398 same- and different-material pairs and their evaluation assignments. |
 
-| Package | Compressed size | Contents | Download when |
-|---|---:|---|---|
-| `raw-abo-mass-001.zip` | 16.464 MB | 2,145 original images and masks; the frozen `valid` flag selects 2,049 samples | Running ABO mass extraction, including layer/scale comparisons and LTX-2.5 |
-| `raw-abo-material-001.zip` | 25.002 MB | 3,183 final selected images and masks | Running the ABO material-pair experiments |
-| `manifests-001.zip` | 45.253 MB | Original sample IDs, labels, splits, material pairs, and experiment configurations | Required by either ABO task; reusable across tasks |
+## 1. Obtain the original images
 
-The material package covers the 3,183 images referenced by the original 94,398-row pair table. Earlier segmentation attempts outside that final selection are omitted. The mass package retains all 2,145 manifest rows, including the 96 excluded by `valid`, so the original selection remains explicit. Both image sets contain unique image IDs.
-
-## Install and check
-
-Run from the repository root in a Python environment with the following dependencies:
-
-```bash
-python -m pip install pandas pyarrow Pillow huggingface_hub
-python tools/prepare_abo.py --task mass --archive-dir /path/to/abo-zips
-```
-
-Use `--task material` for ABO material pairs, or `--task all` for both. The tool reuses ZIPs in that directory, downloads any missing required packages, installs them, and checks image/mask dimensions, binary masks, labels, sample membership, and material-pair references. Existing identical files can be reused; conflicting files cause installation to stop.
-
-To install both sets from local ZIPs:
-
-```bash
-python tools/prepare_abo.py --task all --archive-dir /path/to/abo-zips
-```
-
-Place the two raw-data ZIPs in that directory. Omitting `--archive-dir` downloads them to `artifacts_download/`. The tool fetches `manifests-001.zip` if it is missing. To check an installed dataset again:
-
-```bash
-python tools/prepare_abo.py --task all --check-only
-```
-
-## Installed layout
+Download `abo-images-small.tar` (3 GB) from the [official ABO download page](https://amazon-berkeley-objects.s3.amazonaws.com/index.html). This archive contains both the downscaled catalog images and their index. Extract it so that the following two paths exist.
 
 ```text
-data/ABO_derived/
-├── mass136_dataset/
-│   ├── samples.csv
-│   ├── SOURCE.md
-│   └── <category>/<image_id>/{orig.jpg,mask.png}
-└── material_pair/
-    ├── samples.csv
-    ├── SOURCE.md
-    └── <image_id>/{orig.jpg,mask.png}
+ABO/
+└── images/
+    ├── metadata/images.csv.gz
+    └── small/
 ```
 
-`samples.csv` is a readable index of the original labels and assignments. Extraction and readout code continues to use the frozen Parquet manifests in `code/visual_properties_layers_scale/probe_repo/data/manifests/`: `abo_mass136.parquet`, `material_pair_abo.parquet`, and `material_pair_abo_pairs.parquet`. Keep the supplied material invalid-instance unions for the corresponding evaluations.
+The index maps each `image_id` to a file under `small/`. The frozen manifests already contain the experiment labels. The product listings are useful if you also want to explore the original candidate-selection procedure.
 
-For the Linux/GPU extraction commands, `DATA_ROOT` is the directory **containing** `data/ABO_derived`, normally this checkout. Set `MODEL_ROOT` to the downloaded backbone directory and `OUTPUT_ROOT` to your run directory before sourcing the module environment:
+## 2. Install the build environment
+
+From the repository root, run:
+
+```bash
+python -m pip install -r requirements-abo.txt
+```
+
+Obtain access to the [official SAM 3 checkpoint](https://huggingface.co/facebook/sam3), sign in to Hugging Face, and download it once:
+
+```bash
+hf auth login
+hf download facebook/sam3 --local-dir /path/to/sam3
+```
+
+## 3. Build the task you want
+
+Replace the two paths below with your ABO and SAM 3 directories. For mass estimation, run:
+
+```bash
+python tools/prepare_abo.py --task mass --abo-root /path/to/ABO --sam3-model /path/to/sam3 --device cuda
+```
+
+Use `--task material` for material pairs or `--task all` for both. The builder obtains the frozen manifests from the [project artifacts](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts). If you already downloaded `manifests-001.zip`, pass its containing directory with `--archive-dir`. It looks up each image by its recorded ID. The mass task uses SAM 3. The material task follows each sample’s recorded mask source, including SAM 3, white-background flood fill, and masks from earlier selection steps.
+
+| Task | Local inputs for feature extraction |
+|---|---|
+| Mass | `data/ABO_derived/mass136_dataset/<category>/<image_id>/` |
+| Material | `data/ABO_derived/material_pair/<image_id>/` |
+
+Each sample directory contains an image and its foreground mask. The Parquet files in `code/visual_properties_layers_scale/probe_repo/data/manifests/` determine the labels, splits, and pairs used downstream. To check an existing build, select the task you have prepared:
+
+```bash
+python tools/prepare_abo.py --task mass --check-only
+```
+
+## 4. Run the probe
+
+For the Linux feature-extraction commands, set the checkout, backbone, and output locations before loading the experiment environment:
 
 ```bash
 export DATA_ROOT="$PWD"
@@ -61,10 +68,4 @@ export OUTPUT_ROOT=/path/to/run
 source code/visual_properties_layers_scale/env.sh
 ```
 
-Continue with the [visual-property commands](code/visual_properties_layers_scale/RUN_COMMANDS.md) or [PACO and LTX ABO commands](paco_material_abo_mass/code/RUN_COMMANDS.md). PACO images and annotations are a separate input. Backbone weights, extracted features, and trained readouts are obtained or generated as described by the selected workflow.
-
-## Construction history and attribution
-
-The saved masks supply the exact object regions used by the experiment's pooling code. Some original construction helpers for label processing, mass-set construction, and SAM3 segmentation remain unavailable. The supplied inputs support extraction from the saved experimental dataset; rebuilding that dataset from the full upstream ABO collection still requires those helpers. The legacy `23_material_pair_build_abo.py --stage all` command is therefore outside the installation workflow above.
-
-Source images come from the Amazon Berkeley Objects `images-small` release (maximum side 256 pixels). Image credit: Amazon.com, Inc. or its affiliates. See the [official ABO attribution and dataset page](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) and its [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). Original image bytes are preserved; sample selection, masks, and experiment indexes are derived annotations. Each ZIP includes its source notice.
+Continue with the [visual-property extraction and readout commands](code/visual_properties_layers_scale/RUN_COMMANDS.md) or the [LTX ABO and PACO experiment commands](paco_material_abo_mass/code/RUN_COMMANDS.md). The original ABO images are credited to Amazon.com, Inc. or its affiliates. See the [official dataset page](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) for attribution and terms.
