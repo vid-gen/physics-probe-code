@@ -6,7 +6,8 @@ queue task files, driver scripts and logs; only paths were parameterised. Every 
 GPU commands were run one task per H100; `--part i/n` / `--fold-shard i/10` / `--shard i/n` only split work, results are merged by the
 next step.
 
-Conda environments (versions: see `R/env/`): `diffusion_encoder` (image encoders, diffusion models, VGGT, all CPU/GPU readouts),
+See the [environment catalog](../../env/README.md) for package versions. Use `v2f_diffusion` for MiniMax-H3 and FLUX.1-schnell feature extraction. Other environments used below include
+`diffusion_encoder` (image encoders, VGGT and readouts),
 `vjepa_probe` (V-JEPA 2.1, VideoMAEv2, Qwen3-VL vision tower), `videoprism_jax` (VideoPrism), `ltx25_probe` (LTX-2.5),
 `cosmos_probe` (Cosmos-Predict2.5), `wow_probe` (WoW-1).
 
@@ -67,12 +68,20 @@ python scripts/v2_fair/e_r_build_invalid_union.py --v2-root "${OUTPUT_ROOT}/prob
 
 ### 1a. Image encoders, diffusion models, VGGT, DINOv3 S/B/H+/7B (v2_fair protocol)
 ```bash
-conda activate diffusion_encoder; cd ${PROBE_REPO}; export PYTHONPATH=src MASS_PROBE_ROOT=${DATA_ROOT}
-# feature extraction, one model per GPU (models: sam3 siglip2_base_512 moge2_vitl flux_schnell mae_vitl16 vggt_1b
+cd "${PROBE_REPO}"
+export PYTHONPATH=src MASS_PROBE_ROOT="${DATA_ROOT}"
+# Feature extraction, one model per GPU (models: sam3 siglip2_base_512 moge2_vitl flux_schnell mae_vitl16 vggt_1b
 #   dinov3_vits16 dinov3_vitb16 dinov3_vith16plus dinov3_vit7b16 ...; vggt_1b additionally needs PYTHONPATH+=:${VGGT_SRC})
-python scripts/v2_fair/00_extract.py --model <model> --task mass136 abo_material paco_material --device cuda:0 --num-workers 4 \
-    --out-root ${OUTPUT_ROOT}/probe_repo_features/v2_fair --report ${OUTPUT_ROOT}/logs/<model>_report.json
+model=dinov3_vits16  # Set this to the encoder you want to run.
+if [ "$model" = flux_schnell ] || [ "$model" = minimax_h3 ]; then
+    conda activate v2f_diffusion
+else
+    conda activate diffusion_encoder
+fi
+python scripts/v2_fair/00_extract.py --model "$model" --task mass136 abo_material paco_material --device cuda:0 --num-workers 4 \
+    --out-root ${OUTPUT_ROOT}/probe_repo_features/v2_fair --report "${OUTPUT_ROOT}/logs/${model}_report.json"
 # readouts (ridge for mass, R3 -> key selection -> R0/R1/R3 for material); output ${OUTPUT_ROOT}/probe_repo_results/v2_fair
+conda activate diffusion_encoder
 python scripts/v2_fair/e_r_run_readout.py --tasks mass --models <m1,m2,...> --features-root ${OUTPUT_ROOT}/probe_repo_features/v2_fair \
     --out-root ${OUTPUT_ROOT}/probe_repo_results/v2_fair --log ${OUTPUT_ROOT}/probe_repo_results/v2_fair/readout_log.txt
 python scripts/v2_fair/e_r_run_readout.py --tasks abo   --models <...> --union data/manifests/material_invalid_union_v2.json \
@@ -95,7 +104,7 @@ CUDA_VISIBLE_DEVICES=1 bash ${PROBE_REPO}/scripts/v2_fair_drivers/generative/sf_
 `${OUTPUT_ROOT}/generative_sf/work/results/v2_fair`.)
 
 ### 1c. MiniMax-H3 (mass)
-The ABO mass experiment used the `minimax_h3` adapter in the `diffusion_encoder` environment. The [feature extractor](probe_repo/scripts/v2_fair/00_extract.py) uses the [MiniMax-H3 adapter](probe_repo/src/mass_probe/v2_fair/models/minimax_h3.py) for the `mass136` task. The [mass readout](probe_repo/scripts/v2_fair/e_r_run_readout.py) fits ridge regression. Validation selected block 40 with noise level 0.420 for both the random-split and held-out-category evaluations. See the [Table 2 results map](../../PAPER_RESULTS_MAP.csv) for the split definitions and scores.
+Activate `v2f_diffusion` to [extract features](probe_repo/scripts/v2_fair/00_extract.py) for `mass136` with the [MiniMax-H3 adapter](probe_repo/src/mass_probe/v2_fair/models/minimax_h3.py). Then activate `diffusion_encoder` to [fit and evaluate the ridge readout](probe_repo/scripts/v2_fair/e_r_run_readout.py) on the extracted features. Validation selected block 40 with noise level 0.420 for both the random-split and held-out-category evaluations. See the [Table 2 results map](../../PAPER_RESULTS_MAP.csv) for the split definitions and scores.
 
 ### 1d. Video Depth Anything-B (single image)
 ```bash
