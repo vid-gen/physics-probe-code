@@ -2,6 +2,10 @@
 
 # What Do Foundation Models Know About Physics?
 
+<p>Meng Wang<sup>1</sup> &nbsp; Mingyang Bao<sup>1</sup> &nbsp; Jason Li<sup>2</sup> &nbsp; Shengqiong Wu<sup>3</sup> &nbsp; Hao Fei<sup>3</sup></p>
+
+<p><sup>1</sup> National University of Singapore &nbsp; <sup>2</sup> Nanyang Technological University &nbsp; <sup>3</sup> University of Oxford</p>
+
 [English](../../README.md) | 简体中文
 
 <p>
@@ -9,8 +13,6 @@
   <img src="../../assets/badges/arxiv.svg" alt="arXiv 论文">
   <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts"><img src="../../assets/badges/huggingface.svg" alt="下载数据和训练好的读出头"></a>
 </p>
-
-[仓库结构](#layout) · [安装环境](#installation) · [数据与权重](#downloads) · [评估](#evaluation) · [训练](#training)
 
 </div>
 
