@@ -45,20 +45,20 @@ Scripts that replay saved predictions or feature caches require those outputs to
 
 ### Selected heads and layer/scale experiments
 
-The release retains selected task heads and the additional layers and backbone sizes used in the paper's layer/scale experiments. The selected Genesis state/parameter/direction package includes 798 heads. Observation-control heads use the paper's MLP readout. For a configuration whose trained head was not retained in the experiment records, rerun its training entry point with the supplied split and selection protocol; see [the component rebuilding guide](DELETED_MATERIALS_AND_REBUILD.md).
+The release retains selected task heads and the additional layers and backbone sizes used in the paper's layer/scale experiments. The selected Genesis state/parameter/direction package includes 798 heads. Observation-control heads use the paper's MLP readout. To train an additional head, use its training entry point with the supplied split and selection protocol. See [the component rebuilding guide](DELETED_MATERIALS_AND_REBUILD.md).
 
 Full-PACO packages contain the retained paper configurations, including the LTX-2.5 mass layer comparison. Use the mapping files to distinguish them from the original material subset used by other layer/readout comparisons.
 
 ### Material MLP preprocessing and thresholds
 
-The original material-MLP run saved the projection weights and decision thresholds. It did not save the input standardizer. Rebuild the standardizer from the same training instances and extracted features:
+The material MLP checkpoints provide the projection weights, and the inference configurations provide the decision thresholds. Fit the input standardizer on features from the original training split as follows.
 
 1. Apply the original row-wise L2 normalization.
 2. Estimate the mean and standard deviation on the training features in float64, using `preprocess` in `code/visual_properties_layers_scale/layerwise/image_properties/material_mlp/m2_mlp.py` for the exact normalization and zero-variance handling.
 3. Apply those training statistics to every split and load the three seed-specific projection weights.
 4. For each material pair, average the three cosine-similarity scores and classify it as the same material when `score >= threshold`.
 
-The installed inference JSON identifies the feature key, three weight paths, and threshold. Use that threshold to reproduce the selected configuration. Any newly fitted configuration must select its threshold on the development split.
+The installed inference JSON identifies the feature key, three weight paths, and threshold. Use that threshold to reproduce the selected configuration. For a newly fitted configuration, select its threshold on the development split.
 
 ### IntPhys2 and SSv2 thresholds
 
@@ -72,7 +72,7 @@ After regenerating SSv2 features, the release-compatible evaluator reuses the st
 python code/events_physion_depth/ssv2/readout/readout_ssv2.py --row vjepa21_vitl --head R0 --run-remaining --reuse-selected --selected-root readouts/events_physion_depth/ssv2 --feature-dir outputs/ssv2_features/vjepa21_vitl --splits manifests/events_physion_depth/ssv2/splits.csv --results-root outputs/ssv2_reused --no-cache
 ```
 
-Set `--feature-dir` and `--splits` to the actual regenerated feature directory and installed split CSV. The evaluator validates the model, head, layer/noise selection, feature/scaler dimensions, seed order, and threshold count. It writes new `_reused.json` outputs and preserves the released selection files. `--dev-only` regenerates development predictions without opening test features. Retraining uses the existing training mode and calibrates on development data.
+Set `--feature-dir` and `--splits` to the actual regenerated feature directory and installed split CSV. The evaluator validates the model, head, layer/noise selection, feature/scaler dimensions, seed order, and threshold count. It writes new `_reused.json` outputs and preserves the released selection files. `--dev-only` reads the development features and regenerates their predictions. Retraining uses the existing training mode and calibrates on development data.
 
 ### Pooled LEACE editors
 

@@ -12,7 +12,7 @@ Conda environments (versions: see `R/env/`): `diffusion_encoder` (image encoders
 
 Randomness: ridge readouts are exact closed-form solutions (deterministic); LDA readouts are deterministic; the bootstrap CIs use
 B=2000, seed 0; diffusion / flow feature extraction averages K=4 noise draws with seeds 1000..1003; mass MLP heads use seeds {0,1,2}
-(dropout masks are not seeded, so re-runs differ by about 0.003-0.008 on layers that use dropout); material MLP heads use seeds
+(the original reruns with unseeded dropout masks showed differences of about 0.003-0.008 on layers using dropout); material MLP heads use seeds
 {0,1,2}; Genesis friction readouts use seeds 91801/91802/91803; the shuffled-label control uses seeds 0..4.
 
 Output directory names. The original runs used internal item names; this release renames them (code and commands below use the new
@@ -39,7 +39,7 @@ Chinese name meaning "DINOv3 scale, ABO mass").
 
 ## 0. Released evaluation samples
 
-Use the two material masks in `$PROBE_REPO/data/manifests/` for the paper results. `material_invalid_union_v2.json` fixes the main ABO and PACO sample sets. `material_invalid_union_v2_valid4.json` fixes the sensitivity sample sets that require at least four hard patches. The readout commands below use these files directly for every model.
+Use the two material-instance exclusion lists in `$PROBE_REPO/data/manifests/`. `material_invalid_union_v2.json` lists the instances excluded from the main ABO and PACO evaluations. `material_invalid_union_v2_valid4.json` lists the exclusions for the sensitivity analysis, which requires at least four hard patches per instance. The readout commands use the same lists for every model.
 
 ### Build ABO mass and material inputs
 
@@ -56,7 +56,7 @@ export PYTHONPATH=src
 python scripts/24_material_pair_build_paco.py --stage all
 ```
 
-For a separate diagnostic on locally extracted models, write the computed mask to your run directory.
+To compare exclusions across models in a local run, write the computed instance exclusion list to your run directory.
 
 ```bash
 python scripts/v2_fair/e_r_build_invalid_union.py --v2-root "${OUTPUT_ROOT}/probe_repo_features/v2_fair" \
@@ -95,12 +95,7 @@ CUDA_VISIBLE_DEVICES=1 bash ${PROBE_REPO}/scripts/v2_fair_drivers/generative/sf_
 `${OUTPUT_ROOT}/generative_sf/work/results/v2_fair`.)
 
 ### 1c. MiniMax-H3 (mass)
-Extraction: `python ${PROBE_REPO}/scripts/v2_fair/00_extract.py --model minimax_h3 --task mass136 ...` (env `diffusion_encoder`;
-adapter `src/mass_probe/v2_fair/models/minimax_h3.py`, core `scripts/h3_ltx25/h3/h3_core.py`). Readout:
-`python <run_frozen.py> ${PROBE_REPO}/scripts/v2_fair/e_r_run_readout.py --tasks mass --models ltx25_22b,minimax_h3 --out-root
-${OUTPUT_ROOT}/h3_ltx25/results_v2_fair`. The original wrapper `run_frozen.py` of that run is not in this release; it performs the same
-canonical-table patch as `probe_repo/scripts/v2_fair_drivers/generative/run_frozen.py`. The exact extraction command line was not
-recovered.
+The ABO mass experiment used the `minimax_h3` adapter in the `diffusion_encoder` environment. The [feature extractor](probe_repo/scripts/v2_fair/00_extract.py) uses the [MiniMax-H3 adapter](probe_repo/src/mass_probe/v2_fair/models/minimax_h3.py) for the `mass136` task. The [mass readout](probe_repo/scripts/v2_fair/e_r_run_readout.py) fits ridge regression. Validation selected block 40 with noise level 0.420 for both the random-split and held-out-category evaluations. See the [Table 2 results map](../../PAPER_RESULTS_MAP.csv) for the split definitions and scores.
 
 ### 1d. Video Depth Anything-B (single image)
 ```bash

@@ -18,7 +18,7 @@ ABO/
     └── small/
 ```
 
-The index maps each `image_id` to a file under `small/`. The frozen manifests already contain the experiment labels. The product listings are useful if you also want to explore the original candidate-selection procedure.
+The index maps each `image_id` to a file under `small/`. The released manifests supply the experiment labels. To repeat the original candidate selection, also download the product listings (`abo-listings.tar`).
 
 ## 2. Install the build environment
 
@@ -43,14 +43,24 @@ Replace the two paths below with your ABO and SAM 3 directories. For mass estima
 python tools/prepare_abo.py --task mass --abo-root /path/to/ABO --sam3-model /path/to/sam3 --device cuda
 ```
 
-Use `--task material` for material pairs or `--task all` for both. The builder obtains the frozen manifests from the [project artifacts](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts). If you already downloaded `manifests-001.zip`, pass its containing directory with `--archive-dir`. It looks up each image by its recorded ID. The mass task uses SAM 3. The material task follows each sample’s recorded mask source, including SAM 3, white-background flood fill, and masks from earlier selection steps.
+Use `--task material` for material pairs or `--task all` for both. The builder obtains the frozen manifests from the [project artifacts](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts). If you already downloaded `manifests-001.zip`, pass its containing directory with `--archive-dir`. The builder looks up each official image by its recorded ID.
+
+For mass, the builder derives the SAM 3 prompt from the product category. For material, the builder reads each image's `mask_source` field.
+
+| Material mask source | How the builder obtains the mask |
+|---|---|
+| `sam3`, `reuse_mass_material` | Run SAM 3 with the category prompt used for the corresponding dataset. |
+| `reuse_mass136` | Copy the matching local mass mask if available, or generate it with the mass-task SAM 3 prompt. |
+| `floodfill`, `reuse_masks_final` | Apply flood fill to the white background. For `reuse_masks_final`, apply mask cleanup after flood fill. |
+
+We rebuilt 904 direct flood-fill masks and 16 masks from the earlier `final/` set. All 920 matched the material experiment masks pixel for pixel. For the 402 images that reused a mass mask, we compared the archived mass and material PNGs. Each pair was byte-identical.
 
 | Task | Local inputs for feature extraction |
 |---|---|
 | Mass | `data/ABO_derived/mass136_dataset/<category>/<image_id>/` |
 | Material | `data/ABO_derived/material_pair/<image_id>/` |
 
-Each sample directory contains an image and its foreground mask. The Parquet files in `code/visual_properties_layers_scale/probe_repo/data/manifests/` determine the labels, splits, and pairs used downstream. To check an existing build, select the task you have prepared:
+Each sample directory contains an image and its foreground mask. The Parquet files in `code/visual_properties_layers_scale/probe_repo/data/manifests/` determine the labels, splits, and pairs used downstream. Run `--check-only` on the task you prepared to check image and mask dimensions, binary mask values, and manifest entries. For material, it also checks pair membership and labels.
 
 ```bash
 python tools/prepare_abo.py --task mass --check-only

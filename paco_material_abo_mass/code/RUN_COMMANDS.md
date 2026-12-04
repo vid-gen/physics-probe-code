@@ -26,7 +26,7 @@ Exact package versions of these environments are listed in the main package (`en
 
 Build the mass inputs from the official ABO images using the [ABO construction guide](../../ABO_DATA.md). Set `DATA_ROOT` to the directory containing `data/ABO_derived/`. Prepare PACO inputs under the same root for PACO tasks, then enter `paco_material_abo_mass/` for the commands below.
 
-Sourcing `code/env.sh` sets `MATERIAL_MASK_DIR` to the released ABO/PACO masks under `code/visual_properties_layers_scale/probe_repo/data/manifests/` in the repository root. All models use its main mask for the paper comparison and its `valid4` mask for the four-hard-patch sensitivity analysis.
+Sourcing `code/env.sh` sets `MATERIAL_MASK_DIR` to the directory containing the ABO and PACO instance exclusion lists. All models use `material_invalid_union_v2.json` for the main comparison and `material_invalid_union_v2_valid4.json` for the sensitivity analysis that requires at least four hard patches per instance. The lists are in `code/visual_properties_layers_scale/probe_repo/data/manifests/` at the repository root.
 ```bash
 export DATA_ROOT=/path/to/data          # data/PACO/{images,masks,annotations}, data/ABO_derived/mass136_dataset, cache/venc_weights (video-encoder checkpoints)
 export MODEL_ROOT=/path/to/hf_cache     # hub/models--Lightricks--LTX-2.5, hub/models--MiniMaxAI--MiniMax-H3, ...

@@ -42,7 +42,7 @@ Find the table or figure, model and target in the [paper-to-code map](PAPER_RESU
 
 ## Run the repository tests
 
-From the repository root, install the test dependencies and run dependency and unit checks with the same interpreter used for the CPU example. The tests use pandas, PyArrow, and Pillow to check the ABO image, mask, and manifest preparation.
+From the repository root, install the test dependencies and run dependency and unit checks with the same interpreter used for the CPU example. The ABO tests check image lookup, mask generation, and consistency between the labels and pair manifests. The [ABO construction guide](ABO_DATA.md) reports the pixel comparisons with the original experiment masks.
 
 **Linux or macOS**
 

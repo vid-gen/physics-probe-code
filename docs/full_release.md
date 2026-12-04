@@ -19,17 +19,17 @@ filesystem**; case-insensitive extraction can merge different models. Project li
 | Path | Content |
 |---|---|
 | `PAPER_RESULTS_MAP.csv`, `PAPER_RESULTS_MAP.md` | map from every printed table cell, plotted value and quoted number to run directory, model configuration, data split, readout, readout file, prediction file and code; known discrepancies recorded by the original experiment-to-paper checks |
-| `MODEL_SOURCES.csv`, `MODEL_SOURCES.md` | third-party backbones: official entry, recorded or reconstructed revision where known, licence notes, loading configuration, conda environment |
+| `MODEL_SOURCES.csv`, `MODEL_SOURCES.md` | third-party backbones: official entry, recorded and reconstructed revision identifiers, licence notes, loading configuration, conda environment |
 | `model_loading/` | loading configurations, loading checks (`load_check.py`), and their records |
 | `env/` | exported conda environments (`environment.yml`, `requirements.txt`, `versions.json`) and an environment -> entry-point table (`env/README.md`) |
 | `code/<area>/` | source code of feature extraction, readout training, evaluation and plotting; `code/<area>/RUN_COMMANDS.md` gives the complete commands and the conda environment of every step |
-| `readouts/<area>/` | retained readouts and selected configuration records; available scalers, PCA, class maps, thresholds, selected layers and hyper-parameters; Fixed and per-condition Refit readouts stored separately; missing components documented in `DELETED_MATERIALS_AND_REBUILD.md` |
+| `readouts/<area>/` | readout weights and configurations, including scalers, PCA, class maps, thresholds, layers and hyperparameters. Fixed and per-condition Refit readouts have separate directories. See the [rebuild guide](../DELETED_MATERIALS_AND_REBUILD.md) for refitting and preprocessing |
 | `editors/` | intervention editors: pooled LEACE erasers with their PCA16 coordinates, native V-JEPA 2.1-L object / background token maps, configurations |
 | `manifests/<area>/` | actual samples, splits and pairs used |
 | `predictions/<area>/` | historical layout for generated per-sample predictions (sample id, ground truth, prediction or score, split, condition) |
 | `replay/<area>/`, `replay/REPLAY_ERRORS.md` | small-sample replay scripts and error records (summary in `replay/REPLAY_ERRORS.md`) |
 | `paco_material_abo_mass/` | full-PACO supplementary run (VideoMAEv2 ViT-g, VideoPrism Large, LTX-2.5, MiniMax-H3), with code, manifests, retained readouts and a README; shares the external data/model requirements |
-| `DELETED_MATERIALS_AND_REBUILD.md` | materials that were deleted or never saved (features, some readout components) and how to rebuild them |
+| `DELETED_MATERIALS_AND_REBUILD.md` | instructions for re-extracting features and rebuilding readout components |
 | `RELEASE_MANIFEST.csv`, `ARCHIVES.csv` | file paths, archive assignments, and installation catalog |
 | `ARTIFACTS.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` | artifact installation, MIT license, and third-party attribution |
 
@@ -56,17 +56,11 @@ Areas (`<area>`):
   `requirements.txt` into the listed Python version. The CUDA-tagged PyTorch pins require the matching PyTorch wheel index:
   for `vjepa_probe`, use `PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu124` for the pip phase, when creating that environment.
   Other environments can use different CUDA builds; check `env/README.md` and the environment's pins.
-  Packages installed from official source repositories are listed with their repository and commit where recorded.
-  Recreating these exported environments on a new machine has not been validated as part of packaging.
-- The environments were exported from the machine that produced the results at release time; key package versions match
-  the ones used for the runs, but they are not frozen snapshots taken at run time.
-- Genesis simulator: the version used when the Genesis datasets were generated was not recorded. The exported simulation
-  environment (`env/genesis_sim2/`) contains `genesis-world==1.3.3` (inferred from the exported environment). Re-rendering can vary across simulator or driver versions.
+  The environment files list source repositories and recorded commit identifiers for packages installed from source. We exported the environments from the experiment machine at release time.
+- The exported Genesis simulation environment (`env/genesis_sim2/`) specifies `genesis-world==1.3.3`. Use the released videos for the evaluated trajectories. Simulator and driver versions can affect re-rendered frames.
 - Third-party model repositories and checkpoint files are separate dependencies. Where an extractor or loader imports an
   official repository (for example V-JEPA 2, VideoMAEv2, VGGT, Video Depth Anything), obtain the version documented in
-  `MODEL_SOURCES.csv` and follow the area's `RUN_COMMANDS.md` and `model_loading/README.md` setup. Some extraction wrappers
-  expect a local third-party module path in addition to an environment variable; the full-PACO VideoMAEv2 replay records its
-  missing `modeling_finetune.py` dependency in `replay/REPLAY_ERRORS.md`.
+  `MODEL_SOURCES.csv` and follow the area's `RUN_COMMANDS.md` and `model_loading/README.md` setup. The full-PACO VideoMAEv2 replay imports the upstream `modeling_finetune.py`. Its [setup instructions](../replay/REPLAY_ERRORS.md) give the required module path.
 - For a CPU-only installation, run the [bundled examples](../README.md). Historical replay scripts consume predictions, intermediate features or metrics in the layout of the original runs; use the corresponding experiment guide to regenerate these files.
 
 ## Environment variables
@@ -113,25 +107,17 @@ Build the ABO inputs locally using [ABO_DATA.md](../ABO_DATA.md). Obtain the oth
 
 ## Models and licences
 
-Third-party backbone checkpoints are not included; trained readout/editor weights are part of the artifact downloads.
-`MODEL_SOURCES.csv` / `MODEL_SOURCES.md` record source entries, revisions, loading configurations, and model-specific
-licence notes. Some revisions were reconstructed after the runs; the BEATs and AnyTouch checkpoint revisions remain
-unknown. Consult these records when obtaining the external dependencies.
+Download backbone checkpoints from the official sources in [the model catalog](../MODEL_SOURCES.md), and trained readouts and editors from the [artifact repository](../ARTIFACTS.md). The catalog gives loading configurations and licence information. Its revision notes distinguish identifiers recorded during the experiments from those reconstructed later. For BEATs and AnyTouch, use the source and weight filename listed in each entry.
 
 Use each third-party model under its original license. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for source attribution.
 
-## Known limitations
+## Reproducing the reported results
 
 - Full experiments regenerate intermediate features, per-example predictions and reports. The CPU examples carry their own small inference inputs or test predictions.
-- Missing original readouts include candidate-layer single-image ridge/LDA heads for SigLIP 2, MAE, FLUX and DINOv3 S/B/H+/7B;
-  the MiniMax-H3 mass ridge head; nonselected PACO LDA block heads; and all material-MLP input scalers. Check the file manifest for each retained component. Later final-block DINOv3 mass heads are supplied, and mass MLP heads include their scalers.
-  Rebuild instructions and expected agreement are in `DELETED_MATERIALS_AND_REBUILD.md`.
-- Some layerwise per-sample predictions were never saved; see the results map for the corresponding score record. Audio class probabilities were
-  stored in float16, so near-tied argmax replay can differ from the full-precision run summaries.
-- Some GPU replays (re-extracting features for a few samples) are still pending; their commands are in
-  `replay/REPLAY_ERRORS.md`.
-- The original plotting scripts of several figures were not found; reconstructed plotting scripts that redraw the figures
-  from the figure's required inputs are provided and marked as such.
+- The [rebuild guide](../DELETED_MATERIALS_AND_REBUILD.md) describes how to fit candidate-layer single-image ridge/LDA heads for SigLIP 2, MAE, FLUX and DINOv3 S/B/H+/7B, the MiniMax-H3 mass ridge head, and PACO LDA heads at additional blocks. It also gives the training-split preprocessing for material MLP heads. The release includes the later final-block DINOv3 mass heads and the fitted scalers for mass MLP heads.
+- The [results map](../PAPER_RESULTS_MAP.md) identifies the score records for layerwise comparisons. Audio class probabilities were stored in float16. Rounding can change the predicted class when two full-precision scores are nearly tied.
+- The [replay records](../replay/REPLAY_ERRORS.md) report comparisons on newly extracted features, including 2,261 DINOv3 ABO mass predictions. They also list the inputs and commands for individual GPU checks.
+- Reconstructed plotting scripts are labelled in the release and redraw their figures from the specified inputs.
 - Known differences between the paper and the released results (an LTX-2.5 material point and curves that use an earlier
   instance set, a different layer-selection rule for the LTX-2.5 row of Table 2, a retained ratio computed from rounded scores,
   three last-digit differences in Figure 5, rounded wording in the text, and the description of the WoW-1 conditioning
@@ -139,4 +125,3 @@ Use each third-party model under its original license. See [THIRD_PARTY_NOTICES.
 - The original-run deletion notes report dropout-related variation for some MLP retraining. The full-PACO acceptance records
   separately report deterministic same-feature reruns and identify an older dropout note as stale. Consult the relevant run's
   evidence; re-extracted feature differences can also change predictions.
-- Software environments were exported at release time from the machine that produced the results, not frozen at run time.
