@@ -1,6 +1,6 @@
 # Download data for one experiment
 
-The [artifact release](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) organizes inputs and trained components into independently downloadable archives. The repository catalogs also list two prepared ABO input packages whose Hugging Face upload is pending; their local installation is described below. The package selector downloads published packages from a single dataset commit and reports its ID. To repeat a download, pass that ID to `tools/prepare_experiment.py` with `--revision` and use the matching repository catalogs.
+The [artifact release](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) organizes inputs and trained components into independently downloadable archives. The repository catalogs include the two ABO input packages; their installation is described below. The package selector downloads published packages from a single dataset commit and reports its ID. To repeat a download, pass that ID to `tools/prepare_experiment.py` with `--revision` and use the matching repository catalogs.
 
 ## Start with the paper task
 
@@ -46,7 +46,7 @@ Genesis has five raw-data packages. Select the main package for the nine origina
 
 ## ABO frozen experimental inputs
 
-The following packages have been prepared and checked. Their Hugging Face upload is pending. Until the files appear in **Files and versions**, install local copies with `--archive-dir` using the [ABO input guide](ABO_DATA.md).
+The following packages are available in the artifact repository. Download them or install local copies with `--archive-dir` using the [ABO input guide](ABO_DATA.md).
 
 | ZIP | Size | Contents |
 |---|---:|---|

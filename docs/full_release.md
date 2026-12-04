@@ -12,14 +12,13 @@ The GitHub repository contains the released project code, environment exports, r
 The [artifact guide](../ARTIFACTS.md) lists Genesis videos and states, split manifests, trained readouts and fitted editors. The [ABO input guide](../ABO_DATA.md) covers the saved original images and masks, package availability, and installation. Choose the inputs for your experiment, then extract features with the official backbone and generate predictions. The two [bundled CPU examples](../README.md) include their own test inputs.
 
 The artifacts preserve distinct `vjepa21_vitg` and `vjepa21_vitG` paths. Extract and run them on a **case-sensitive Linux
-filesystem**; case-insensitive extraction can merge different models. A project license has not yet been supplied; see
-[LICENSE_STATUS.md](../LICENSE_STATUS.md).
+filesystem**; case-insensitive extraction can merge different models. Project license: [MIT](../LICENSE).
 
 ## Directory layout
 
 | Path | Content |
 |---|---|
-| `PAPER_RESULTS_MAP.csv`, `PAPER_RESULTS_MAP.md` | map from every printed table cell, plotted value and quoted number to run directory, model configuration, data split, readout, readout file, prediction file and code; known discrepancies between the paper and the released results |
+| `PAPER_RESULTS_MAP.csv`, `PAPER_RESULTS_MAP.md` | map from every printed table cell, plotted value and quoted number to run directory, model configuration, data split, readout, readout file, prediction file and code; known discrepancies recorded by the original experiment-to-paper checks |
 | `MODEL_SOURCES.csv`, `MODEL_SOURCES.md` | third-party backbones: official entry, recorded or reconstructed revision where known, licence notes, loading configuration, conda environment |
 | `model_loading/` | loading configurations, loading checks (`load_check.py`), and their records |
 | `env/` | exported conda environments (`environment.yml`, `requirements.txt`, `versions.json`) and an environment -> entry-point table (`env/README.md`) |
@@ -32,7 +31,7 @@ filesystem**; case-insensitive extraction can merge different models. A project 
 | `paco_material_abo_mass/` | full-PACO supplementary run (VideoMAEv2 ViT-g, VideoPrism Large, LTX-2.5, MiniMax-H3), with code, manifests, retained readouts and a README; shares the external data/model requirements |
 | `DELETED_MATERIALS_AND_REBUILD.md` | materials that were deleted or never saved (features, some readout components) and how to rebuild them |
 | `RELEASE_MANIFEST.csv`, `ARCHIVES.csv` | file paths, archive assignments, and installation catalog |
-| `ARTIFACTS.md`, `LICENSE_STATUS.md` | artifact installation, provenance caveats, and unresolved project license status |
+| `ARTIFACTS.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` | artifact installation, MIT license, and third-party attribution |
 
 Areas (`<area>`):
 
@@ -110,7 +109,7 @@ original implementation; they are kept unchanged so that the code runs against t
 
 The five Genesis archives provide the main videos and states, changed viewpoints, new shapes, material controls and decorrelated friction. Use the [artifact guide](../ARTIFACTS.md) to identify the inputs for the selected experiment. The sample index gives each clip's scenario, split and repository-relative path. Simulation scripts in `code/genesis_states_dynamics/data_generation/`, `code/observation_controls/` and `code/interventions_editors/decorrelated_supplement/` are available for optional regeneration.
 
-Obtain the other benchmark inputs (ABO, PACO, RealImpact, RCT, IntPhys2 / IntPhys 2019, Something-Something v2, Physion++, Bonn RGB-D Dynamic and TUM RGB-D) from their official sources. The area guides above describe their expected data layouts.
+Install the saved ABO images and masks using [ABO_DATA.md](../ABO_DATA.md). Obtain the other benchmark inputs (PACO, RealImpact, RCT, IntPhys2 / IntPhys 2019, Something-Something v2, Physion++, Bonn RGB-D Dynamic and TUM RGB-D) from their official sources. The area guides above describe their expected data layouts.
 
 ## Models and licences
 
@@ -119,8 +118,7 @@ Third-party backbone checkpoints are not included; trained readout/editor weight
 licence notes. Some revisions were reconstructed after the runs; the BEATs and AnyTouch checkpoint revisions remain
 unknown. Consult these records when obtaining the external dependencies.
 
-Use of each third-party model is subject to its own terms. Project license status is recorded separately in
-[LICENSE_STATUS.md](../LICENSE_STATUS.md).
+Use each third-party model under its original license. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for source attribution.
 
 ## Known limitations
 

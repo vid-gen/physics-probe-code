@@ -4,7 +4,7 @@ This file lists every third-party backbone whose frozen features are evaluated i
 
 Locators: `hf:<repo>@<revision>:<file>` identifies a Hugging Face file; `model_root:<path>` is relative to `MODEL_ROOT`. Some unversioned downloads have equivalent-weight revisions identified retrospectively; these are marked separately from download-time revisions.
 
-Feature-extraction code is named by its module path inside the released code (`code/<area>/` holds the files; a leading run-directory name such as `baseline_runs/` identifies the original run). Weight files are not redistributed; `model_root:` paths give our local layout only.
+Feature-extraction code is named by its module path inside the released code (`code/<area>/` holds the files; a leading run-directory name such as `baseline_runs/` identifies the original run). Download backbone weights from their listed original sources under the corresponding model licenses. These third-party weights are obtained separately; `model_root:` paths describe the expected directory layout.
 
 Load-check status: `ok` = weights loaded with an exact key match (any intentionally unused keys are listed in the record) and the forward pass produced finite outputs; see `model_loading/load_records/<model_key>.json`.
 

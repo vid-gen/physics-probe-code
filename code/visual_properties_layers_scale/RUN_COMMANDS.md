@@ -54,7 +54,7 @@ export MASS_PROBE_ROOT="$DATA_ROOT"
 
 The data root contains `data/ABO_derived/`. The mass set has 2,145 rows, with 2,049 selected by the original `valid` flag. The material set has 3,183 selected images and its original 94,398 pair records. The installer places the frozen Parquet files in `$PROBE_REPO/data/manifests/`. Use their saved assignments and the supplied invalid-instance unions for the paper comparisons.
 
-The ABO data ZIPs are prepared for publication; use local copies until they appear in the artifact repository. The original image and mask bytes are retained. Some historical `my_code` construction modules remain unavailable, including mass-set construction and the SAM3 wrapper. Rebuilding ABO with `23_material_pair_build_abo.py --stage all` still requires those modules. The installation above starts from the saved experiment inputs.
+The ABO data ZIPs are available in the artifact repository; `--archive-dir` also accepts local copies. The original image and mask bytes are retained. Some historical `my_code` construction modules remain unavailable, including mass-set construction and the SAM3 wrapper. Rebuilding ABO with `23_material_pair_build_abo.py --stage all` still requires those modules. The installation above starts from the saved experiment inputs.
 
 ### PACO preparation from source data
 

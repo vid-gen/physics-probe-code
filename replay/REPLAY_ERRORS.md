@@ -1,6 +1,14 @@
-# Small-sample replay: error summary
+# Original experiment verification: error summary
 
-This file summarises the replay records of every area. Per-item details are in the area files:
+This file preserves the historical verification records of the original experiments. The numerical comparisons below
+were performed using the original run outputs. They do not certify that all replay inputs are included in the current public package.
+
+For a new replay, first run the corresponding experiment and generate its predictions, features, or summaries.
+Reference-based comparisons also require a local reference prediction set. `RELEASE_MANIFEST.csv` lists packaged files;
+full generated prediction/result folders are not published as precomputed downloads. The CPU observation-control example
+separately uses two bundled files in `examples/data/observation_controls/`.
+
+Per-item historical records and replay instructions:
 
 | Area | Record | Scripts and instructions |
 |---|---|---|
@@ -12,21 +20,21 @@ This file summarises the replay records of every area. Per-item details are in t
 | Observation changes, Fixed / Refit (Figure 5, Table 19) | `replay/observation_controls/replay_errors.csv` | `replay/observation_controls/README.md` |
 | Interventions and editors (Figure 6, Tables 21, 22) | `replay/interventions_editors/replay_errors.csv` (includes the rows of `native/replay_errors_native.csv`) | `replay/interventions_editors/README.md` |
 
-All replay scripts take the release folder as root and import the released code. Columns of every record:
+Replay scripts use their documented root/path settings and import the experiment code. Columns of the historical records:
 `item, level, n_samples, max_abs_err, metric_paper, metric_replay, status, note`.
 
 ## Replay levels
 
-- **Level 1 (CPU)**: recompute the paper numbers from the released per-sample prediction files with the released evaluation code.
+- **Level 1 (CPU)**: recompute metrics from locally generated per-sample prediction files with the released evaluation code.
   `max_abs_err` is the largest absolute difference to the original run summary or, where stated, to the printed value
   (differences up to 0.0005 are display rounding of three-decimal numbers).
-- **Level 2 (CPU)**: apply the released readouts / editors to stored features and compare with the released predictions.
-  Only possible where features (or reduced coordinates) were kept; most intermediate features were deleted
+- **Level 2 (CPU)**: apply the released readouts / editors to stored features and compare with local reference predictions.
+  This requires locally available features (or reduced coordinates) and reference predictions; most original intermediate features were deleted
   (see `DELETED_MATERIALS_AND_REBUILD.md`).
 - **Level 3 (GPU or CPU)**: re-extract features for a small number of samples with the released extraction code,
-  apply the released readout, and compare with the released per-sample predictions.
+  apply the released readout, and compare with local reference per-sample predictions.
 
-## Level 1: recompute from released predictions
+## Historical Level 1 checks: metrics from original predictions
 
 | Area | Items checked | Largest error | Result |
 |---|---|---|---|
@@ -35,21 +43,21 @@ All replay scripts take the release folder as root and import the released code.
 | Genesis states and dynamics | Tables 3 (with ranks), 8, 14, 15; constant direction baseline | 0 | pass |
 | Audio and touch | Tables 4, 11, 12, 13, 17 and Section 4 numbers (about 150 printed cells) | 0.0011 | pass; three cells of Tables 13 and 17 differ by at most 0.0015 because per-clip class probabilities were stored as float16 (near-tied argmax); full-precision per-run metrics in the selection logs agree to within rounding |
 | Events, Physion++, future states, depth | 83 items (Tables 5, 9, 16, 18, 23; appendix numbers) | 5.4e-5 (depth metrics, display rounding) | exact |
-| Observation changes | 966 cells with released per-sample predictions; Table 19 (648 printed cells); Figure 5 (48 annotated values) | 0 for the recomputation; 0.01 against three Figure 5 annotations | Table 19 exact; Figure 5: 45 exact, 3 differ in the last printed digit |
+| Observation changes | 966 cells with original per-sample predictions; Table 19 (648 printed cells); Figure 5 (48 annotated values) | 0 for the recomputation; 0.01 against three Figure 5 annotations | Table 19 exact; Figure 5: 45 exact, 3 differ in the last printed digit |
 | Interventions and editors | Table 21 (810 cells), Figure 6(a)(b) plotted values, Table 22 (100 cells), Figure 6(c), appendix numbers | 0 against the original seed-mean tables; at most 0.0005 against printed values; 0.003 for values read from the Figure 6(a)(b) plot | match |
 
-## Level 2: released readouts / editors on stored features
+## Historical Level 2 checks: readouts / editors on stored features
 
 | Area | Item | Samples | Largest error | Result |
 |---|---|---|---|---|
-| Events (Figures 7-10) | PCA refit from the released pooled features of the figure layer, 6 models | 1,012 clips | 4e-6 (explained variance in %, coordinates up to sign) | exact |
+| Events (Figures 7-10) | PCA refit from the original pooled features of the figure layer, 6 models | 1,012 clips | 4e-6 (explained variance in %, coordinates up to sign) | exact |
 | Interventions (Table 21, Figure 6(a)(b)) | all per-seed experiments re-run from the released editors (stored PCA16 coordinates) | 72 result folders | 0 | bitwise identical |
 | Interventions (Table 21) | per-sample exchange predictions recomputed from the editors | 288 | 0 | identical |
-| Interventions, native V-JEPA 2.1-L (Table 22, Figure 6(c)) | fixed future and context heads on the released pooled baseline features | 2,232 | 4.4e-15 | match |
+| Interventions, native V-JEPA 2.1-L (Table 22, Figure 6(c)) | fixed future and context heads on the original pooled baseline features | 2,232 | 4.4e-15 | match |
 | Interventions, native V-JEPA 2.1-L | fixed future heads on the saved pooled predicted tokens after every deletion / exchange strength | 27,360 | 0 | match |
 | Visual properties; observation changes; Physion++; native depth | - | - | - | not possible: features were deleted (see `DELETED_MATERIALS_AND_REBUILD.md`) |
 
-## Level 3: re-extract features for a few samples
+## Historical Level 3 checks: fresh feature extraction
 
 | Area | Item | Samples | Largest error | Result |
 |---|---|---|---|---|
@@ -65,4 +73,4 @@ All replay scripts take the release folder as root and import the released code.
 | Interventions, native V-JEPA 2.1-L (Table 22) | token-level LEACE edit + frozen native predictor | - | - | **pending GPU**: `code/interventions_editors/native/RUN_COMMANDS_native.md` (re-extract context tokens with `extract.py`, then `edit.py`); needs the official V-JEPA 2.1-L checkpoint and regenerated Genesis videos |
 | Observation changes, regression targets | e.g. mass, mean speed on the Genesis main set | - | - | not run: needs the main-set videos of the Genesis base package; same script pattern as the material replay |
 
-The area files may still list "pending GPU" for items that were completed later; the table above is the current status.
+The area files may still list "pending GPU" for items that were completed later; the table above preserves the later original verification status.

@@ -2,7 +2,7 @@
 
 The ABO packages preserve the images and object masks used for feature pooling in the original experiments. The installer uses the frozen sample, split, and pair manifests already supplied in `manifests-001.zip`.
 
-**Availability:** the two ABO ZIPs are prepared for the [artifact repository](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main). Until they appear in its file list, install locally supplied copies with `--archive-dir`. The existing manifest package can already be downloaded.
+**Download:** the two ABO ZIPs are available in the [artifact repository](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main). Install locally downloaded copies with `--archive-dir`.
 
 | Package | Compressed size | Contents | Download when |
 |---|---:|---|---|
@@ -29,7 +29,7 @@ To install both sets from local ZIPs:
 python tools/prepare_abo.py --task all --archive-dir /path/to/abo-zips
 ```
 
-Place the two raw-data ZIPs in that directory. After the ABO ZIPs are published on Hugging Face, omitting `--archive-dir` downloads them to `artifacts_download/`. The tool fetches `manifests-001.zip` if it is missing. To check an installed dataset again:
+Place the two raw-data ZIPs in that directory. Omitting `--archive-dir` downloads them to `artifacts_download/`. The tool fetches `manifests-001.zip` if it is missing. To check an installed dataset again:
 
 ```bash
 python tools/prepare_abo.py --task all --check-only
