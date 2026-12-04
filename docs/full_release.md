@@ -19,7 +19,7 @@ filesystem**; case-insensitive extraction can merge different models. Project li
 | Path | Content |
 |---|---|
 | `PAPER_RESULTS_MAP.csv`, `PAPER_RESULTS_MAP.md` | map from every printed table cell, plotted value and quoted number to run directory, model configuration, data split, readout, readout file, prediction file and code; known discrepancies recorded by the original experiment-to-paper checks |
-| `MODEL_SOURCES.csv`, `MODEL_SOURCES.md` | third-party backbones: official entry, recorded and reconstructed revision identifiers, licence notes, loading configuration, conda environment |
+| `MODEL_SOURCES.csv`, [MODEL_SOURCES.md](../MODEL_SOURCES.md) | third-party backbones: official entry, recorded and reconstructed revision identifiers, licence notes, loading configuration, conda environment |
 | `model_loading/` | loading configurations, loading checks (`load_check.py`), and their records |
 | `env/` | exported conda environments (`environment.yml`, `requirements.txt`, `versions.json`) and an environment -> entry-point table (`env/README.md`) |
 | `code/<area>/` | source code of feature extraction, readout training, evaluation and plotting; `code/<area>/RUN_COMMANDS.md` gives the complete commands and the conda environment of every step |
@@ -31,7 +31,7 @@ filesystem**; case-insensitive extraction can merge different models. Project li
 | `paco_material_abo_mass/` | full-PACO supplementary run (VideoMAEv2 ViT-g, VideoPrism Large, LTX-2.5, MiniMax-H3), with code, manifests, retained readouts and a README; shares the external data/model requirements |
 | `DELETED_MATERIALS_AND_REBUILD.md` | instructions for re-extracting features and rebuilding readout components |
 | `RELEASE_MANIFEST.csv`, `ARCHIVES.csv` | file paths, archive assignments, and installation catalog |
-| `ARTIFACTS.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` | artifact installation, MIT license, and third-party attribution |
+| [ARTIFACTS.md](../ARTIFACTS.md), [LICENSE](../LICENSE), [ABO_DATA.md](../ABO_DATA.md#attribution) | artifact installation, project license, and ABO image attribution |
 
 Areas (`<area>`):
 
@@ -108,8 +108,6 @@ Build the ABO inputs locally using [ABO_DATA.md](../ABO_DATA.md). Obtain the oth
 ## Models and licences
 
 Download backbone checkpoints from the official sources in [the model catalog](../MODEL_SOURCES.md), and trained readouts and editors from the [artifact repository](../ARTIFACTS.md). The catalog gives loading configurations and licence information. Its revision notes distinguish identifiers recorded during the experiments from those reconstructed later. For BEATs and AnyTouch, use the source and weight filename listed in each entry.
-
-Use each third-party model under its original license. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for source attribution.
 
 ## Reproducing the reported results
 

@@ -164,6 +164,4 @@ We thank the [Genesis](https://github.com/Genesis-Embodied-AI/genesis-world) tea
 
 ## License
 
-[MIT](LICENSE) (original project contributions).
-
-Third-party code, datasets, and pretrained models retain their original licenses. ABO source images are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [third-party materials](THIRD_PARTY_NOTICES.md) for source attribution.
+Original project contributions are licensed under [MIT](LICENSE), and third-party materials are subject to their respective licenses.

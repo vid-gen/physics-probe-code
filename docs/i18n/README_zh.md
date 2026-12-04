@@ -164,6 +164,4 @@ python src/ri_distance_probe.py --stage linear --encoders audiomae --probes line
 
 ## License
 
-[MIT](../../LICENSE)（项目原创内容）。
-
-第三方代码、数据集和预训练模型遵循各自的原始许可证。ABO 原始图片采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；来源和署名说明见[第三方材料](../../THIRD_PARTY_NOTICES.md)。
+项目原创内容采用 [MIT](../../LICENSE)，第三方材料遵循各自的许可证。

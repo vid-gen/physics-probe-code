@@ -2,4 +2,4 @@
 
 [MIT](LICENSE)
 
-[Third-party materials](THIRD_PARTY_NOTICES.md)
+See [model sources and licenses](MODEL_SOURCES.md) and [ABO image attribution](ABO_DATA.md#attribution).

@@ -78,4 +78,8 @@ export OUTPUT_ROOT=/path/to/run
 source code/visual_properties_layers_scale/env.sh
 ```
 
-Continue with the [visual-property extraction and readout commands](code/visual_properties_layers_scale/RUN_COMMANDS.md) or the [LTX ABO and PACO experiment commands](paco_material_abo_mass/code/RUN_COMMANDS.md). The original ABO images are credited to Amazon.com, Inc. or its affiliates. See the [official dataset page](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) for attribution and terms.
+Continue with the [visual-property extraction and readout commands](code/visual_properties_layers_scale/RUN_COMMANDS.md) or the [LTX ABO and PACO experiment commands](paco_material_abo_mass/code/RUN_COMMANDS.md).
+
+## Attribution
+
+Amazon.com, Inc. or its affiliates provide the source images used in the ABO experiments. The [official Amazon Berkeley Objects dataset](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) distributes these images under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
