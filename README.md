@@ -2,7 +2,6 @@
 
 # What Do Foundation Models Know About Physics?
 
-**Reading physical information from frozen models and testing how they use it for prediction.**
 
 English | [简体中文](docs/i18n/README_zh.md)
 
@@ -12,7 +11,6 @@ English | [简体中文](docs/i18n/README_zh.md)
   <a href="https://huggingface.co/datasets/Agnoto/physics-probe-artifacts"><img src="assets/badges/huggingface.svg" alt="Download the data and trained readouts"></a>
 </p>
 
-[Repository layout](#layout) · [Installation](#installation) · [Data and checkpoints](#downloads) · [Evaluation](#evaluation) · [Training](#training)
 
 </div>
 
