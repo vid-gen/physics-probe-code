@@ -9,7 +9,7 @@ properties (mass, material), physical states and dynamical parameters in simulat
 changes (temporal order, viewpoint, shape, material) and on targeted interventions in representation space.
 
 The GitHub repository contains the released project code, environment exports, result map, and replay/provenance documentation.
-The [artifact guide](../ARTIFACTS.md) lists the available Genesis videos and states, split manifests, trained readouts and fitted editors. Choose the inputs for your experiment, then extract features with the official backbone and generate predictions. The two [bundled CPU examples](../README.md) include their own test inputs.
+The [artifact guide](../ARTIFACTS.md) lists Genesis videos and states, split manifests, trained readouts and fitted editors. The [ABO input guide](../ABO_DATA.md) covers the saved original images and masks, package availability, and installation. Choose the inputs for your experiment, then extract features with the official backbone and generate predictions. The two [bundled CPU examples](../README.md) include their own test inputs.
 
 The artifacts preserve distinct `vjepa21_vitg` and `vjepa21_vitG` paths. Extract and run them on a **case-sensitive Linux
 filesystem**; case-insensitive extraction can merge different models. A project license has not yet been supplied; see

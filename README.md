@@ -108,6 +108,7 @@ conda activate audio_enc
 |---|---|---|
 | [Genesis main ZIP · 453 MB](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/84f95c6052575059138b615a61b519210086d81b/raw-genesis-main-001.zip?download=true) | Videos, target masks, states and grouped splits for 1,332 trajectories | Main Genesis experiments |
 | [Genesis control sets](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) | Separate ZIPs for viewpoint, new shape, material and decorrelated friction | The corresponding observation or intervention experiment |
+| [ABO images and original masks](ABO_DATA.md) · upload pending | Mass: 16.464 MB; material: 25.002 MB. Frozen experimental images, foreground masks and sample indexes | ABO mass and material experiments |
 | [Trained readouts and editors](ARTIFACTS.md) | Fitted task heads and representation edits, packaged by experiment | Evaluation and interventions |
 | [Official backbone checkpoints](MODEL_SOURCES.md) | Model sources, revisions, layers and pooling settings | Feature extraction |
 
@@ -119,7 +120,17 @@ python tools/prepare_experiment.py genesis-states
 python tools/prepare_experiment.py genesis-states --model vggt_1b_frame --install
 ```
 
-The installer places Genesis samples in `data/genesis/`, splits in `manifests/` and trained heads in `readouts/`. For other datasets, follow the data setup in the selected module's guide. See the [Genesis data layout](GENESIS_DATA.md) to load a video, its mask and its simulated states.
+The installer places Genesis samples in `data/genesis/`, splits in `manifests/` and trained heads in `readouts/`. See the [Genesis data layout](GENESIS_DATA.md) to load a video, its mask and its simulated states.
+
+The two ABO packages have been prepared and checked; their Hugging Face upload is pending. Until they appear in the dataset's **Files and versions** tab, use local ZIPs with the `--archive-dir` option described in [ABO data setup](ABO_DATA.md). The mass package preserves all 2,145 manifest rows, including 96 rows with `valid=false`; feature extraction uses the original 2,049 valid samples. The material package contains the final 3,183 images and masks used by the unchanged 94,398-pair manifest. The existing `manifests-001.zip` (45.253 MB) supplies the original manifests when they are not already installed. For other datasets, follow the selected module's data guide.
+
+Place the local ABO ZIPs in `artifacts_download/`, then run the command for your task:
+
+```bash
+python -m pip install pandas pyarrow Pillow huggingface_hub
+python tools/prepare_abo.py --task mass --archive-dir artifacts_download
+python tools/prepare_abo.py --task material --archive-dir artifacts_download
+```
 
 <a id="evaluation"></a>
 

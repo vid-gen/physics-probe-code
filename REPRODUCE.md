@@ -8,7 +8,11 @@ The release provides inputs and trained components for rerunning the experiments
 
 Use [ARTIFACTS.md](ARTIFACTS.md) to choose ZIPs. Install the sample/split manifests and the relevant raw data and readouts. Use `MODEL_PACKAGES.csv` to find the archive parts needed by an individual model.
 
-Genesis videos and annotations are provided in five packages. Obtain ABO, PACO, IntPhys2, SSv2, Physion++, RealImpact, RCT, Bonn, and TUM RGB-D inputs through the corresponding dataset source. Preserve released sample IDs, grouping, splits, and pair lists.
+Genesis videos and annotations are provided in five packages. The [ABO input guide](ABO_DATA.md) installs the frozen experimental images and original foreground masks together with the existing sample and pair manifests. Obtain PACO, IntPhys2, SSv2, Physion++, RealImpact, RCT, Bonn, and TUM RGB-D inputs through the corresponding dataset source. Preserve released sample IDs, grouping, splits, and pair lists.
+
+The ABO packages are prepared locally and awaiting upload to Hugging Face. Until `raw-abo-mass-001.zip` and `raw-abo-material-001.zip` appear in the dataset's **Files and versions** tab, use local copies through `--archive-dir` as shown in [ABO_DATA.md](ABO_DATA.md). Install only the package needed for the task: mass is 16.464 MB and material is 25.002 MB. The existing `manifests-001.zip` (45.253 MB) supplies the original manifests if they are not already installed.
+
+The mass inputs cover all 2,145 frozen manifest rows: 2,049 are valid and the remaining 96 retain `valid=false`. Use that flag in the original extraction pipeline. The material inputs cover the final 3,183 images and masks, aligned with the unchanged 94,398-pair manifest. These packages preserve the experimental foreground masks and the original evaluation splits; feature extraction starts from these fixed inputs.
 
 ## 2. Install the backbone and environment
 

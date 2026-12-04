@@ -41,22 +41,31 @@ Chinese name meaning "DINOv3 scale, ABO mass").
 
 Use the two material masks in `$PROBE_REPO/data/manifests/` for the paper results. `material_invalid_union_v2.json` fixes the main ABO and PACO sample sets. `material_invalid_union_v2_valid4.json` fixes the sensitivity sample sets that require at least four hard patches. The readout commands below use these files directly for every model.
 
-### Optional manifest preparation from source data
+### ABO images, masks, and frozen manifests
+
+From the repository root, install the original ABO inputs with the [ABO data guide](../../ABO_DATA.md):
 
 ```bash
-# ABO apparent-mass manifest (mass136): audit + de-duplicated, leak-free manifest with category-held-out folds
-conda activate diffusion_encoder; cd ${PROBE_REPO}; export PYTHONPATH=src
-python scripts/06_audit_mass136.py --data-root ${DATA_ROOT}/data/ABO_derived/mass136_dataset --out ${OUTPUT_ROOT}/abo_mass136_audit
-python scripts/07_build_abo_manifest.py --raw ${DATA_ROOT}/data/ABO_derived/mass136_dataset/_manifest.csv \
-    --dataset-root ${DATA_ROOT}/data/ABO_derived/mass136_dataset
-# ABO material pairs (census -> select -> segment (SAM3, GPU) -> manifest -> pairs -> audit)
-python scripts/23_material_pair_build_abo.py --stage all
-# PACO-LVIS material pairs (inventory -> select -> download -> masks -> pairs -> audit -> selfcheck)
+python -m pip install pandas pyarrow Pillow huggingface_hub
+python tools/prepare_abo.py --task all --archive-dir /path/to/abo-zips
+export DATA_ROOT="$PWD"
+export MASS_PROBE_ROOT="$DATA_ROOT"
+```
+
+The data root contains `data/ABO_derived/`. The mass set has 2,145 rows, with 2,049 selected by the original `valid` flag. The material set has 3,183 selected images and its original 94,398 pair records. The installer places the frozen Parquet files in `$PROBE_REPO/data/manifests/`. Use their saved assignments and the supplied invalid-instance unions for the paper comparisons.
+
+The ABO data ZIPs are prepared for publication; use local copies until they appear in the artifact repository. The original image and mask bytes are retained. Some historical `my_code` construction modules remain unavailable, including mass-set construction and the SAM3 wrapper. Rebuilding ABO with `23_material_pair_build_abo.py --stage all` still requires those modules. The installation above starts from the saved experiment inputs.
+
+### PACO preparation from source data
+
+PACO media are obtained separately. After setting the environment roots:
+
+```bash
+conda activate diffusion_encoder
+cd "${PROBE_REPO}"
+export PYTHONPATH=src
 python scripts/24_material_pair_build_paco.py --stage all
 ```
-The mass136 image set itself (`data/ABO_derived/mass136_dataset`, `_manifest.csv`) and the ABO material census used helper code from an
-earlier project (`my_code`: labels, SAM3 segmenter, `build_mass136_dataset`) that is not part of this release ("not recovered"); the
-released manifests in `R/manifests/visual_properties_layers_scale/` are the outputs.
 
 For a separate diagnostic on locally extracted models, write the computed mask to your run directory.
 

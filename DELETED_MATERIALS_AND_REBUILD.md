@@ -23,6 +23,8 @@ Set the data, model, code, and output roots using the linked task guide before r
 
 ### Visual properties, layers, and model scale
 
+Install the saved ABO images and object masks using [ABO_DATA.md](ABO_DATA.md) before feature extraction. The frozen sample and pair manifests supply the original labels and partitions. Some historical ABO construction helpers remain unavailable; the saved inputs allow extraction to start with the experiment's original masks. PACO media are prepared separately.
+
 From `code/visual_properties_layers_scale/probe_repo`, with its source directory on `PYTHONPATH`:
 
 ```bash

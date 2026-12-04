@@ -108,6 +108,7 @@ conda activate audio_enc
 |---|---|---|
 | [Genesis 主数据包 · 453 MB](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/resolve/84f95c6052575059138b615a61b519210086d81b/raw-genesis-main-001.zip?download=true) | 1,332 条轨迹的视频、目标掩码、物理状态和分组划分 | Genesis 主实验 |
 | [Genesis 对照数据](https://huggingface.co/datasets/Agnoto/physics-probe-artifacts/tree/main) | 视角、新形状、材质和去相关摩擦各有独立 ZIP | 对应的观测对照或干预实验 |
+| [ABO 原图与原实验掩码](../../ABO_DATA.md) · 待上传 | 质量包 16.464 MB；材质包 25.002 MB。包含冻结的实验图片、前景掩码和样本索引 | ABO 质量与材质实验 |
 | [训练好的读出头与编辑器](../../ARTIFACTS.md) | 按实验打包的任务读出头和表征编辑参数 | 评估与干预 |
 | [官方骨干权重](../../MODEL_SOURCES.md) | 模型来源、权重版本、特征层和池化方式 | 特征提取 |
 
@@ -119,7 +120,17 @@ python tools/prepare_experiment.py genesis-states
 python tools/prepare_experiment.py genesis-states --model vggt_1b_frame --install
 ```
 
-安装后，Genesis 样本位于 `data/genesis/`，划分文件位于 `manifests/`，训练好的读出头位于 `readouts/`。其他基准按模块指南准备数据。读取视频、掩码和仿真状态的方法见 [Genesis 数据结构](../../GENESIS_DATA.md)。
+安装后，Genesis 样本位于 `data/genesis/`，划分文件位于 `manifests/`，训练好的读出头位于 `readouts/`。读取视频、掩码和仿真状态的方法见 [Genesis 数据结构](../../GENESIS_DATA.md)。
+
+两个 ABO 数据包已完成整理和检查，目前等待上传 Hugging Face。在数据集的 **Files and versions** 中出现这两个 ZIP 前，请按 [ABO 数据准备指南](../../ABO_DATA.md)，通过 `--archive-dir` 使用本地压缩包。质量包保留原清单全部 2,145 行，其中 96 行为 `valid=false`，特征提取沿用原来的 2,049 个有效样本。材质包包含最终 3,183 张图片及掩码，与原有 94,398 对的配对清单一致。尚未安装对应清单时，按需使用现有的 `manifests-001.zip`（45.253 MB）。其他基准按各模块的数据指南准备。
+
+将本地 ABO ZIP 放到 `artifacts_download/`，然后运行所需任务对应的命令：
+
+```bash
+python -m pip install pandas pyarrow Pillow huggingface_hub
+python tools/prepare_abo.py --task mass --archive-dir artifacts_download
+python tools/prepare_abo.py --task material --archive-dir artifacts_download
+```
 
 <a id="evaluation"></a>
 

@@ -32,6 +32,8 @@ MODEL_TASKS = {
 CONTROLS = "readouts-observation-controls-001.zip"
 # In these experiments all models' components are distributed in the same ZIP.
 PACKAGE_TASKS = {
+    "abo-mass-data": ["raw-abo-mass-001.zip"],
+    "abo-material-data": ["raw-abo-material-001.zip"],
     "temporal-controls": [MAIN, CONTROLS],
     "viewpoint-controls": [MAIN, "raw-genesis-viewpoints-001.zip", CONTROLS],
     "shape-controls": [MAIN, "raw-genesis-new-shapes-001.zip", CONTROLS],
@@ -136,6 +138,11 @@ def main():
         archives = args.archive_dir.resolve()
         fetch_missing(archives, names, catalog, args.revision)
         install(ROOT, archives, names)
+        if args.task in ("abo-mass-data", "abo-material-data"):
+            from prepare_abo import check_inputs, print_environment
+
+            check_inputs(ROOT, "mass" if args.task == "abo-mass-data" else "material")
+            print_environment(ROOT)
     else:
         print("Append --install to download and unpack these archives.")
     if args.task == "genesis-future" and args.model == "dinov3_vitl16":
